@@ -18,7 +18,7 @@ it('[RND-R147] bundles pinned Codicons, notices and all toolbar glyphs locally',
   expect(result.ok).toBe(true);
   if (!result.ok) throw Error('Invalid icon font');
   for (const cp of [
-    0xeac4, 0xeb9c, 0xeaf7, 0xeb6d, 0xead2, 0xeb2c, 0xead1, 0xebac, 0xeb94, 0xeb52, 0xeb29,
+    0xea84, 0xeac4, 0xeb9c, 0xeaf7, 0xeb6d, 0xead2, 0xeb2c, 0xead1, 0xebac, 0xeb94, 0xeb52, 0xeb29,
   ]) {
     expect(result.font.outline(String.fromCodePoint(cp), 0.002).length).toBeGreaterThan(0);
   }

@@ -55,8 +55,9 @@ async function checkPages(base) {
   let session;
   try {
     const html = new TextDecoder().decode(await get(home));
-    for (const match of html.matchAll(/(?:src|href)="([^"#]+)"/g)) {
-      if (!match[1].startsWith('data:')) await get(new URL(match[1], home).href);
+    for (const match of html.matchAll(/<([a-z][\w-]*)\b[^>]*?\b(?:src|href)="([^"#]+)"/gi)) {
+      // Navigation anchors are checked through real activation below; audit every embedded asset.
+      if (match[1].toLowerCase() !== 'a' && !match[2].startsWith('data:')) await get(new URL(match[2], home).href);
     }
     const catalogURL = `${home}samples/gallery.json`;
     const catalog = JSON.parse(new TextDecoder().decode(await get(catalogURL)));
@@ -98,6 +99,52 @@ async function checkPages(base) {
     await page.waitForFunction(() => document.querySelector('#gallery-pane')?.getAttribute('data-loaded') === 'true');
     assert.equal(await page.locator('.gallery-card').count(), catalog.entries.length);
     await page.waitForFunction(() => document.documentElement.classList.contains('icons-ready'));
+    const github = page.getByRole('link', { name: 'GitHub', exact: true });
+    const docs = page.getByRole('menuitem', { name: 'Documentation', exact: true });
+    assert.equal(await github.getAttribute('href'), 'https://github.com/longknot/modeler');
+    assert.equal(await github.locator('.codicon-github').evaluate(el => getComputedStyle(el, '::before').content), `"${String.fromCodePoint(0xea84)}"`);
+    for (const [width, height] of [[1440, 900], [390, 844], [667, 375]]) {
+      await page.setViewportSize({ width, height });
+      const box = await github.boundingBox();
+      const minimum = width <= 820 ? 44 : 40;
+      assert.ok(box.width >= minimum && box.height >= minimum, `GitHub target at ${width}`);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+      await page.locator('#action-menu-button').focus();
+      await page.keyboard.press('ArrowUp');
+      assert.equal(await docs.evaluate(el => el === document.activeElement), true);
+      assert.equal(await docs.getAttribute('href'), 'https://longknot.github.io/modeler-docs/');
+      await page.keyboard.press('ArrowDown');
+      assert.equal(await page.locator('#compile').evaluate(el => el === document.activeElement), true);
+      await page.keyboard.press('Escape');
+      assert.equal(await page.locator('#action-menu-button').evaluate(el => el === document.activeElement), true);
+      await page.screenshot({path: `/tmp/webapp-links-${base === '/' ? 'root' : 'project'}-${width}.png`});
+    }
+    await page.setViewportSize({ width: 1280, height: 900 });
+    // Exercise native new-tab activation without fetching the external websites.
+    for (const [link, url, keyboard] of [
+      [github, 'https://github.com/longknot/modeler', true],
+      [docs, 'https://longknot.github.io/modeler-docs/', false],
+      [docs, 'https://longknot.github.io/modeler-docs/', 'Space'],
+      [docs, 'https://longknot.github.io/modeler-docs/', 'Enter'],
+    ]) {
+      await context.route(url, route => route.fulfill({ contentType: 'text/html', body: '<title>External link test</title>' }));
+      if (link === docs) await page.locator('#action-menu-button').click();
+      assert.equal(await link.getAttribute('target'), '_blank');
+      const rel = (await link.getAttribute('rel')).split(/\s+/);
+      assert.ok(rel.includes('noopener') && rel.includes('noreferrer'));
+      const popup = page.waitForEvent('popup');
+      if (keyboard) { await link.focus(); await page.keyboard.press(keyboard === true ? 'Enter' : keyboard); }
+      else await link.click();
+      const opened = await popup;
+      await opened.waitForLoadState('domcontentloaded');
+      assert.equal(opened.url(), url);
+      await opened.close();
+      assert.equal(await page.locator('#action-menu').isVisible(), false);
+    }
+    await page.evaluate(() => document.documentElement.classList.remove('icons-ready'));
+    assert.equal(await github.innerText(), 'GitHub');
+    assert.equal(await github.locator('.ui-icon').isVisible(), false);
+    await page.evaluate(() => document.documentElement.classList.add('icons-ready'));
     await page.click('#show-assets');
     await page.locator('#asset-font-name').fill('PagesSmokeFont');
     await page.selectOption('#bundled-font', 'OpenSans-Bold.ttf');
@@ -107,6 +154,20 @@ async function checkPages(base) {
     for (const path of ['samples/gallery.json', 'samples/meshes/imported-meshes.scene.json', 'samples/meshes/pyramid.obj', 'fonts/open-sans/OpenSans-Bold.ttf', 'icons/codicon.ttf']) {
       assert.ok(requests.has(`${base}${path}`), `Browser did not request ${path}`);
     }
+    const fallback = await context.newPage();
+    await fallback.route('**/icons/codicon.ttf', route => route.abort());
+    await fallback.setViewportSize({ width: 390, height: 844 });
+    await fallback.goto(`${home}?sample=meshes/imported-meshes.scene.json`);
+    await fallback.waitForFunction(() => document.querySelector('#source-state')?.textContent === 'Compiled');
+    await fallback.evaluate(() => document.fonts.ready);
+    assert.equal(await fallback.locator('html').evaluate(el => el.classList.contains('icons-ready')), false);
+    assert.equal(await fallback.locator('#github').innerText(), 'GitHub');
+    assert.equal(await fallback.locator('#github .ui-icon').isVisible(), false);
+    assert.equal(await fallback.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    await fallback.locator('#action-menu-button').click();
+    assert.equal(await fallback.getByRole('menuitem', { name: 'Documentation', exact: true }).isVisible(), true);
+    await fallback.screenshot({path: `/tmp/webapp-links-${base === '/' ? 'root' : 'project'}-fallback.png`});
+    await fallback.close();
     assert.deepEqual(errors, []);
     console.log(`[pages] ${base}: ${catalog.entries.length} manifests and ${verified.size} built URLs verified; query sample, gallery, font import and icons passed (${session.mode}).`);
   } finally {

@@ -22,7 +22,10 @@
           <button id="show-editor" type="button" title="Show or hide editor" aria-controls="source-pane" aria-pressed="false" class="icon-only" aria-label="Editor"><span class="ui-icon codicon-code" aria-hidden="true"></span><span class="button-label">Editor</span></button>
           <button id="show-gallery" type="button" title="Show or hide gallery" aria-controls="gallery-pane" aria-pressed="true" class="icon-only" aria-label="Gallery"><span class="ui-icon codicon-library" aria-hidden="true"></span><span class="button-label">Gallery</span></button>
         </div>
+        <div class="toolbar-group resource-actions" role="group" aria-label="Resources">
         <button id="show-assets" class="icon-only" type="button" aria-label="Assets" title="Assets" aria-controls="assets-pane" aria-pressed="false"><span class="ui-icon codicon-package" aria-hidden="true"></span><span class="button-label">Assets</span></button>
+        <a id="github" class="link-button icon-only github-link" href="https://github.com/longknot/modeler" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><span class="ui-icon codicon-github" aria-hidden="true"></span><span class="button-label">GitHub</span></a>
+        </div>
         <div class="action-menu-container" id="action-menu-container">
           <button id="action-menu-button" type="button" class="icon-only" aria-label="Actions" title="Actions" aria-haspopup="menu" aria-controls="action-menu" aria-expanded="false"><span class="ui-icon codicon-menu" aria-hidden="true"></span><span class="button-label">Menu</span></button>
           <div id="action-menu" class="action-menu" role="menu" aria-label="Actions" hidden>
@@ -30,6 +33,7 @@
           <button id="stl" type="button" role="menuitem" class="icon-export" aria-label="Export STL" title="Export STL" disabled><span class="ui-icon codicon-export" aria-hidden="true"></span><span class="button-label"><span class="export-verb">Export </span>STL</span></button>
           <button id="png" type="button" role="menuitem" class="icon-export" aria-label="Export PNG" title="Export PNG" disabled><span class="ui-icon codicon-export" aria-hidden="true"></span><span class="button-label"><span class="export-verb">Export </span>PNG</span></button>
             <button id="save-scene" type="button" role="menuitem" title="Download portable scene">Save scene</button>
+            <a id="documentation" class="link-button" role="menuitem" href="https://longknot.github.io/modeler-docs/" target="_blank" rel="noopener noreferrer">Documentation</a>
           </div>
         </div>
       </div>

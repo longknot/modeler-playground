@@ -1,6 +1,6 @@
-/** Native action buttons retain their existing handlers inside the popup. */
+/** Native buttons and links retain their default actions inside the popup. */
 export function createActionMenu(trigger: HTMLButtonElement, menu: HTMLElement, container: HTMLElement): void {
-  const items = () => Array.from(menu.querySelectorAll<HTMLButtonElement>('button:not(:disabled)'));
+  const items = () => Array.from(menu.querySelectorAll<HTMLElement>('button:not(:disabled), a[href][role="menuitem"]'));
   const close = (restoreFocus = false) => {
     menu.hidden = true;
     trigger.setAttribute('aria-expanded', 'false');
@@ -21,6 +21,11 @@ export function createActionMenu(trigger: HTMLButtonElement, menu: HTMLElement, 
     else if (event.key === 'Tab') close();
   });
   menu.addEventListener('keydown', event => {
+    if (event.key === ' ' && event.target instanceof HTMLAnchorElement) {
+      event.preventDefault();
+      event.target.click();
+      return;
+    }
     if (event.key === 'Escape' || event.key === 'Tab') {
       if (event.key === 'Escape') event.preventDefault();
       close(true);
@@ -30,13 +35,13 @@ export function createActionMenu(trigger: HTMLButtonElement, menu: HTMLElement, 
     event.preventDefault();
     const enabled = items();
     if (!enabled.length) return;
-    const current = enabled.indexOf(document.activeElement as HTMLButtonElement);
+    const current = enabled.indexOf(document.activeElement as HTMLElement);
     const index = event.key === 'Home' ? 0 : event.key === 'End' ? enabled.length - 1
       : (current + (event.key === 'ArrowDown' ? 1 : -1) + enabled.length) % enabled.length;
     enabled[index]?.focus();
   });
   menu.addEventListener('click', event => {
-    if (event.target instanceof Element && event.target.closest('button[role="menuitem"]')) close(true);
+    if (event.target instanceof Element && event.target.closest('[role="menuitem"]')) close(true);
   });
   document.addEventListener('pointerdown', event => {
     if (event.target instanceof Node && !container.contains(event.target)) close();

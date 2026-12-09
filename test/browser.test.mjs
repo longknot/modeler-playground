@@ -3319,7 +3319,7 @@ test('icon toolbar keeps accessible actions and responsive targets', async () =>
     for (const [width, height] of [[1440, 900], [390, 844], [667, 375]]) {
       await page.setViewportSize({ width, height });
       const min = width <= 820 ? 44 : 40;
-      for (const selector of ['#show-editor', '#show-gallery', '#action-menu-button', '.file-button:has(#file)', '#reset-camera', '#play']) {
+      for (const selector of ['#github', '#show-editor', '#show-gallery', '#action-menu-button', '.file-button:has(#file)', '#reset-camera', '#play']) {
         const box = await page.locator(selector).boundingBox();
         assert.ok(box.width >= min && box.height >= min, `${selector} target at ${width}: ${JSON.stringify(box)}`);
       }
@@ -3385,6 +3385,8 @@ for (const mode of ['blocked', 'missing-api', 'empty-result']) {
       assert.equal(await page.locator('html').evaluate(el => el.classList.contains('icons-ready')),false);
       assert.equal(await page.locator('#compile').innerText(),'Compile');
       assert.equal(await page.locator('#play').innerText(),'Play');
+      assert.equal(await page.locator('#github').innerText(),'GitHub');
+      assert.equal(await page.locator('#github .ui-icon').isVisible(),false);
       assert.equal(await page.locator('#compile .ui-icon').isVisible(),false);
       await page.click('#show-gallery');
       assert.equal(await page.locator('#show-gallery').getAttribute('aria-pressed'),'true');
@@ -3480,11 +3482,11 @@ test('actions overlay menu has keyboard navigation and retained compile/export a
     const trigger=page.getByRole('button',{name:'Actions',exact:true});
     await trigger.focus();await page.keyboard.press('ArrowDown');
     assert.equal(await trigger.getAttribute('aria-expanded'),'true');
-    assert.deepEqual(await page.getByRole('menuitem').allTextContents(),['Compile','Export STL','Export PNG','Save scene']);
+    assert.deepEqual(await page.getByRole('menuitem').allTextContents(),['Compile','Export STL','Export PNG','Save scene','Documentation']);
     assert.equal(await page.locator('#compile').evaluate(el=>el===document.activeElement),true);
-    await page.keyboard.press('End');assert.equal(await page.locator('#save-scene').evaluate(el=>el===document.activeElement),true);
+    await page.keyboard.press('End');assert.equal(await page.locator('#documentation').evaluate(el=>el===document.activeElement),true);
     await page.keyboard.press('ArrowDown');assert.equal(await page.locator('#compile').evaluate(el=>el===document.activeElement),true);
-    await page.keyboard.press('ArrowUp');assert.equal(await page.locator('#save-scene').evaluate(el=>el===document.activeElement),true);
+    await page.keyboard.press('ArrowUp');assert.equal(await page.locator('#documentation').evaluate(el=>el===document.activeElement),true);
     await page.keyboard.press('Home');assert.equal(await page.locator('#compile').evaluate(el=>el===document.activeElement),true);
     await page.keyboard.press('Escape');assert.equal(await trigger.getAttribute('aria-expanded'),'false');
     assert.equal(await trigger.evaluate(el=>el===document.activeElement),true);
@@ -3497,7 +3499,9 @@ test('actions overlay menu has keyboard navigation and retained compile/export a
     await page.locator('#editor .cm-content').fill('startshape S\nrule S { MISSING }');
     await openActions(page);
     assert.equal(await page.locator('#stl').isDisabled(),true);
-    await page.keyboard.press('End');assert.equal(await page.locator('#save-scene').evaluate(el=>el===document.activeElement),true,'disabled exports skipped while Save remains available');
+    await page.keyboard.press('End');assert.equal(await page.locator('#documentation').evaluate(el=>el===document.activeElement),true,'disabled exports skipped while Documentation remains available');
+    assert.equal(await page.locator('#save-scene').isEnabled(),true,'Save scene remains available with invalid source');
+    await page.keyboard.press('ArrowUp');assert.equal(await page.locator('#save-scene').evaluate(el=>el===document.activeElement),true);
     await clickAction(page, '#compile');await waitForState(page,'Failed');
     assert.equal(await page.locator('#action-menu').isVisible(),false);
     await page.locator('#editor .cm-content').fill(overlayFixture);
@@ -3515,7 +3519,8 @@ test('actions overlay menu has keyboard navigation and retained compile/export a
       await page.selectOption('#sample','sphere.mdg');
       await page.waitForFunction(()=>document.querySelector('#compile').disabled);
       await trigger.focus();await page.keyboard.press('ArrowDown');
-      assert.equal(await trigger.evaluate(el=>el===document.activeElement),true,'all-disabled menu retains trigger focus');
+      assert.equal(await page.locator('#documentation').evaluate(el=>el===document.activeElement),true,'Documentation remains available while model actions load');
+      for (const id of ['compile','stl','png','save-scene']) assert.equal(await page.locator(`#${id}`).isDisabled(),true);
       await page.keyboard.press('Tab');assert.equal(await page.locator('#action-menu').isVisible(),false);
     } finally {release();}
     await waitForState(page,'Load failed');

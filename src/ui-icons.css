@@ -40,3 +40,5 @@
 .codicon-settings::before { content: '\eb52'; }
 
 .codicon-package::before { content: '\eb29'; }
+
+.codicon-github::before { content: '\ea84'; }
