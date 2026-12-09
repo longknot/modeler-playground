@@ -43,6 +43,8 @@
 | GEO-R060 | 0540-architecture-scenes.md | Verified | webapp | `webapp/test/conformance/geometry/architecture-scenes.test.ts` |
 | GEO-R063 | 0670-christmas-tree-scene.md | Verified | webapp | `webapp/test/conformance/geometry/christmas-tree.test.ts` |
 | GEO-R064 | 0670-christmas-tree-scene.md | Verified | webapp | `webapp/test/conformance/geometry/christmas-tree.test.ts` |
+| GEO-R065 | 0680-human-dancer.md | Superseded | webapp | — |
+| GEO-R066 | 0680-human-dancer.md | Superseded | webapp | — |
 | GEO-R067 | 0690-skirt-dancer.md | Verified | webapp | `webapp/test/conformance/geometry/skirt-dancer.test.ts` |
 | GEO-R068 | 0690-skirt-dancer.md | Verified | webapp | `webapp/test/conformance/geometry/skirt-dancer.test.ts` |
 | GEO-R069 | 0690-skirt-dancer.md | Verified | webapp | `webapp/test/conformance/geometry/skirt-dancer.test.ts` |
@@ -107,6 +109,7 @@
 | RND-R142 | 0660-webapp-scene-gallery.md | Verified | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/scene/gallery.test.ts` |
 | RND-R143 | 0660-webapp-scene-gallery.md | Verified | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/scene/gallery.test.ts` |
 | RND-R144 | 0670-christmas-tree-scene.md | Verified | webapp | `webapp/test/conformance/geometry/christmas-tree.test.ts` |
+| RND-R145 | 0680-human-dancer.md | Superseded | webapp | — |
 | RND-R146 | 0690-skirt-dancer.md | Verified | webapp | `webapp/test/conformance/geometry/skirt-dancer.test.ts` |
 | RND-R147 | 0700-webapp-icon-toolbar.md | Verified | webapp | `webapp/test/conformance/browser-harness/icon-toolbar.test.ts` |
 | RND-R148 | 0700-webapp-icon-toolbar.md | Verified | webapp | `webapp/test/conformance/browser-harness/icon-toolbar.test.ts` |
