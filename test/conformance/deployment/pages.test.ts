@@ -59,6 +59,8 @@ it('[GOV-R005] validates sibling checkouts before building and smoke-testing the
   expect(config.on.push.branches).toEqual(['main']);
   expect(config.on).toHaveProperty('pull_request');
   expect(config.on).toHaveProperty('workflow_dispatch');
+  expect(config.jobs.build['runs-on']).toBe('ubuntu-24.04');
+  expect(JSON.stringify(config.jobs.build)).not.toContain('PLAYWRIGHT_HOST_PLATFORM_OVERRIDE');
   const steps = config.jobs.build.steps;
   const checkouts = steps.filter((step: { uses?: string }) => step.uses?.startsWith('actions/checkout@'));
   expect(checkouts[0].with.path).toBe('webapp');

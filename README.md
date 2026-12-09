@@ -94,6 +94,11 @@ registry and verification tools. Commit the playground source, public assets,
 lockfile and workflow to `longknot/modeler-playground`; leave `dist/` and
 `node_modules/` ignored. The repository checkout names above are intentional.
 
+The browser-bearing validation job pins `ubuntu-24.04`, which is supported by
+the locked Playwright 1.60.0 version. Keep this explicit runner label when
+updating the workflow: the moving `ubuntu-latest` alias can advance to an OS that
+the locked browser installer does not support. Node.js remains version 24.
+
 The workflow checks pull requests and main pushes by installing both lockfiles,
 running `npm run check` in each repository, and running library
 `npm run traceability:workspace`. It then builds the Pages site and runs
@@ -110,6 +115,9 @@ After pushing, enable **Settings → Pages → Build and deployment → Source �
 Actions**. Successful main pushes or manual workflow runs on main deploy to:
 
 https://longknot.github.io/modeler-playground/
+
+After changing the workflow, push it to main and start a new run on main. Re-running
+an older failed run retains that run's original commit and workflow definition.
 
 Pull requests and manual runs on other branches validate without deploying.
 Only the deployment job receives Pages write permissions. A library-only push
