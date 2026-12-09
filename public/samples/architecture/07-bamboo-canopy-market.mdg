@@ -1,0 +1,90 @@
+// Architecture: Bamboo canopy market.
+// Construction: Twelve branching timber columns carry a patchwork of raised sail roofs above market stalls.
+// Bound: A four-by-three bay grid,twelve columns and forty-eight canopy triangles.
+// Conceptual geometry in illustrative units; native colored panels suggest glazing.
+startshape SCENE
+minsize 0.005
+maxiter 6000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA {FRAME {x 8 y 6.5 z 10}}
+rule TARGET {FRAME {x 0 y 0.8 z 0}}
+rule LIGHTS {
+ LIGHT {x -5 y 8 z 7 s 0 R .98 G .90 B .78}
+ LIGHT {x 5 y 3 z -6 s 0 R .38 G .58 B .78}
+}
+rule MARKET_PLAZA {MOVETO {z -2.6} LINETO(MARKET_PLAZA_PROFILE) {z 5.2}}
+rule MARKET_PLAZA_PROFILE {
+ VERTEX {x -3.15 y -0.08 rz -135 ry 90}
+ VERTEX {x 3.15 y -0.08 rz -45 ry 90}
+ VERTEX {x 3.15 y 0.08 rz 45 ry 90}
+ VERTEX {x -3.15 y 0.08 rz 135 ry 90}
+ CLOSE CAP
+}
+rule TREE_COLUMN {MOVETO {z -0.74} LINETO(TREE_COLUMN_PROFILE) {z 1.48}}
+rule TREE_COLUMN_PROFILE {10*{rz 36} VERTEX {ry 90 z 0.042} CLOSE CAP}
+rule BRANCH_SECTION {8*{rz 45} VERTEX {ry 90 z 0.023} CLOSE CAP}
+rule TREE_BRANCH {MOVETO {x 0 y 1.25 z 0 ry 45 rx -28.9350874582} LINETO(BRANCH_SECTION) {z 0.888763185556}}
+rule STALL {MOVETO {z -0.265} LINETO(STALL_PROFILE) {z 0.53}}
+rule STALL_PROFILE {
+ VERTEX {x -0.38 y -0.25 rz -135 ry 90}
+ VERTEX {x 0.38 y -0.25 rz -45 ry 90}
+ VERTEX {x 0.38 y 0.25 rz 45 ry 90}
+ VERTEX {x -0.38 y 0.25 rz 135 ry 90}
+ CLOSE CAP
+}
+rule STALL_TOP {MOVETO {z -0.32} LINETO(STALL_TOP_PROFILE) {z 0.64}}
+rule STALL_TOP_PROFILE {
+ VERTEX {x -0.45 y -0.03 rz -135 ry 90}
+ VERTEX {x 0.45 y -0.03 rz -45 ry 90}
+ VERTEX {x 0.45 y 0.03 rz 45 ry 90}
+ VERTEX {x -0.45 y 0.03 rz 135 ry 90}
+ CLOSE CAP
+}
+rule PRODUCE {MOVETO {z -0.06} LINETO(PRODUCE_PROFILE) {z 0.12}}
+rule PRODUCE_PROFILE {
+ VERTEX {x -0.06 y -0.05 rz -135 ry 90}
+ VERTEX {x 0.06 y -0.05 rz -45 ry 90}
+ VERTEX {x 0.06 y 0.05 rz 45 ry 90}
+ VERTEX {x -0.06 y 0.05 rz 135 ry 90}
+ CLOSE CAP
+}
+rule CANOPY {
+ VERTEX {x 0 y 2.05 z 0 ry -180 rx -58.9124946765}
+ VERTEX {x 0.68 y 1.64 z -0.68 ry -180 rx -58.9124946765}
+ VERTEX {x -0.68 y 1.64 z -0.68 ry -180 rx -58.9124946765}
+ VERTEX {x 0 y 2.05 z 0 ry 90 rx -58.9124946765}
+ VERTEX {x 0.68 y 1.64 z 0.68 ry 90 rx -58.9124946765}
+ VERTEX {x 0.68 y 1.64 z -0.68 ry 90 rx -58.9124946765}
+ VERTEX {x 0 y 2.05 z 0 ry 0 rx -58.9124946765}
+ VERTEX {x -0.68 y 1.64 z 0.68 ry 0 rx -58.9124946765}
+ VERTEX {x 0.68 y 1.64 z 0.68 ry 0 rx -58.9124946765}
+ VERTEX {x 0 y 2.05 z 0 ry -90 rx -58.9124946765}
+ VERTEX {x -0.68 y 1.64 z -0.68 ry -90 rx -58.9124946765}
+ VERTEX {x -0.68 y 1.64 z 0.68 ry -90 rx -58.9124946765}
+}
+rule SCENE {MARKET {}}
+rule MARKET {
+ MARKET_PLAZA {y -.10 R .47 G .43 B .33}
+ MARKET_ROW {z -1.3}
+ MARKET_ROW {z 0 ry 180}
+ MARKET_ROW {z 1.3}
+}
+rule MARKET_ROW {
+ MARKET_BAY {x -1.95}
+ MARKET_BAY_WARM {x -.65}
+ MARKET_BAY {x .65}
+ MARKET_BAY_WARM {x 1.95}
+}
+rule MARKET_BAY {TREE_STRUCTURE {} CANOPY {R .20 G .53 B .48} MARKET_STALL {}}
+rule MARKET_BAY_WARM {TREE_STRUCTURE {} CANOPY {R .86 G .64 B .31} MARKET_STALL {}}
+rule TREE_STRUCTURE {
+ TREE_COLUMN {y .74 rx -90 R .54 G .36 B .16}
+ 4*{ry 90} TREE_BRANCH {R .65 G .45 B .22}
+}
+rule MARKET_STALL {
+ STALL {y .25 z .14 R .51 G .32 B .16}
+ STALL_TOP {y .53 z .14 R .77 G .67 B .44}
+ 4*{x .17} PRODUCE {x -.425 y .60 z .14 R .72 G .31 B .16}
+}

@@ -1,0 +1,59 @@
+// Clear-glass studio: stripes and colored props reveal bending and magnification.
+// Choose WebGPU ray tracing, ordinary sampling, 6 interactions and 64+ samples.
+// Entry and exit each cost one interaction. Shadows remain opaque: no caustics.
+// Glass objects are separate solids in air; no nested media or rough glass.
+startshape SCENE
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+maxiter 1000
+rule CAMERA { FRAME {x 3.8 y 2.8 z 7} }
+rule TARGET { FRAME {y 1} }
+rule LIGHTS {
+ LIGHT {x -3 y 5 z 4 s .9 R 240 G 220 B 190}
+ LIGHT {x 4 y 4 z 0 s .7 R 140 G 180 B 240}
+}
+rule FACE {
+ VERTEX {x -1 y -1} VERTEX {x 1 y -1} VERTEX {x 1 y 1}
+ VERTEX {x -1 y -1} VERTEX {x 1 y 1} VERTEX {x -1 y 1}
+}
+rule STRIPE {
+ VERTEX {x -.12} VERTEX {x .12} VERTEX {x .12 y 3.6}
+ VERTEX {x -.12} VERTEX {x .12 y 3.6} VERTEX {x -.12 y 3.6}
+}
+rule SCENE {
+ // Bright diffuse floor, with thin grid lines for a sense of scale.
+ MATERIAL {basecolor .72 .76 .8 glossiness 1 reflectivity .03 transmission 0 emission 0 0 0}
+ FACE {s 6 rx -90}
+ MATERIAL {basecolor .19 .24 .3 glossiness 1 reflectivity 0}
+ GRID_ROWS
+ GRID_COLUMNS
+ // Softly luminous backdrop stays visible through glass without caustic lighting.
+ MATERIAL {basecolor .85 .88 .94 glossiness 1 reflectivity 0 emission .32 .36 .44}
+ FACE {z -3 y 1.8 s 5}
+ MATERIAL {basecolor .08 .24 .6 emission .04 .13 .38}
+ BLUE_STRIPES
+ MATERIAL {basecolor .9 .3 .05 emission .5 .12 .02}
+ GOLD_STRIPES
+ // Opaque colored reference objects behind the glass (not inside it).
+ MATERIAL {basecolor .9 .08 .04 glossiness .7 reflectivity .04 emission 0 0 0}
+ BALL {x -1.45 y .42 z -1.8 s .42}
+ MATERIAL {basecolor .04 .3 .9}
+ BALL {x .1 y .48 z -1.9 s .48}
+ MATERIAL {basecolor .12 .65 .2}
+ BALL {x 1.55 y .4 z -1.5 s .4}
+ // Two separated clear spheres: IOR controls reflection as well as bending.
+ MATERIAL {basecolor 1 1 1 glossiness 1 metallicity 0 transmission 1 ior 1.5 emission 0 0 0}
+ BALL {x -.65 y 1 z .15}
+ BALL {x 1.15 y .55 z .55 s .55}
+}
+rule GRID_LINE {
+ VERTEX {x -4} VERTEX {x 4} VERTEX {x 4 z .012}
+ VERTEX {x -4} VERTEX {x 4 z .012} VERTEX {x -4 z .012}
+}
+
+// Isolate repeat transforms so later objects retain the scene origin.
+rule GRID_ROWS { 9*{z 1} GRID_LINE {z -4 y .003} }
+rule GRID_COLUMNS { 9*{x 1} GRID_LINE {x -4 y .004 ry 90} }
+rule BLUE_STRIPES { 4*{x 1.6} STRIPE {x -2.4 z -2.98} }
+rule GOLD_STRIPES { 3*{x 1.6} STRIPE {x -1.6 z -2.97} }

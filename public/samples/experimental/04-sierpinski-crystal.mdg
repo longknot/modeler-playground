@@ -1,0 +1,38 @@
+// Experiment: Four tetrahedral recursive placements made visible as open edge cages.
+// Bound: Every CRYSTAL child scales .5; minsize 0.12 gives four cage levels.
+// Static study: orbit to inspect; edit angles, scales or repeat counts to explore.
+startshape SCENE
+minsize 0.12
+maxiter 6000
+duration 8
+fps 24
+linerule ROUND
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA { FRAME {x 5 y 4 z 7} }
+rule TARGET { FRAME {x 0 y 0 z 0} }
+rule LIGHTS {
+  LIGHT {x -5 y 7 z 9 s 0 R 1.1 G 1.0 B .9}
+  LIGHT {x 6 y 2 z -4 s 0 R .45 G .65 B .95}
+}
+rule ROUND { 8*{rz 45} VERTEX {x .045} CLOSE CAP }
+
+rule SCENE { CRYSTAL {R .25 G .68 B .94} }
+rule CRYSTAL {
+  CAGE {}
+  CRYSTAL {x .5 y .5 z .5 s .5 R .14}
+  CRYSTAL {x -.5 y -.5 z .5 s .5 G .06}
+  CRYSTAL {x -.5 y .5 z -.5 s .5 B -.12}
+  CRYSTAL {x .5 y -.5 z -.5 s .5 R .08 B -.06}
+}
+// Six independent edges; nested transforms orient each tube along its edge.
+rule CAGE {
+  EDGE {x 1 y 1 z 1 rz -45 rx 90}
+  EDGE {x 1 y 1 z 1 ry -135}
+  EDGE {x 1 y 1 z 1 rx 135}
+  EDGE {x -1 y -1 z 1 rx -135}
+  EDGE {x -1 y -1 z 1 ry 135}
+  EDGE {x -1 y 1 z -1 rz 45 rx 90}
+}
+rule EDGE { MOVETO {} LINETO {z 2.82842712474619} }

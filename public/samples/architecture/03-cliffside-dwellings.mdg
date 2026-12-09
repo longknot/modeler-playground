@@ -1,0 +1,99 @@
+// Architecture: Cliffside dwellings.
+// Construction: Six pale pods cantilever from three rock ledges above an ascending public stair.
+// Bound: Three cliff tiers,two three-pod rows and six balconies.
+// Conceptual geometry in illustrative units; native colored panels suggest glazing.
+startshape SCENE
+minsize 0.005
+maxiter 6000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA {FRAME {x 8.7 y 6.5 z 11}}
+rule TARGET {FRAME {x 0 y 1.2 z 0}}
+rule LIGHTS {
+ LIGHT {x -5 y 8 z 7 s 0 R .98 G .90 B .78}
+ LIGHT {x 5 y 3 z -6 s 0 R .38 G .58 B .78}
+}
+rule VILLAGE_BASE {MOVETO {z -2.3} LINETO(VILLAGE_BASE_PROFILE) {z 4.6}}
+rule VILLAGE_BASE_PROFILE {
+ VERTEX {x -3.25 y -0.09 rz -135 ry 90}
+ VERTEX {x 3.25 y -0.09 rz -45 ry 90}
+ VERTEX {x 3.25 y 0.09 rz 45 ry 90}
+ VERTEX {x -3.25 y 0.09 rz 135 ry 90}
+ CLOSE CAP
+}
+rule CLIFF_TIER {MOVETO {rx -90} LINETO(CLIFF_TIER_PROFILE) {z 0.85 s 0.795918367347}}
+rule CLIFF_TIER_PROFILE {7*{rz 51.4285714286} VERTEX {ry 90 z 2.45} CLOSE CAP}
+rule POD_SHELL {MOVETO {z -0.45} LINETO(POD_SHELL_PROFILE) {z 0.9}}
+rule POD_SHELL_PROFILE {
+ VERTEX {x -0.55 y -0.31 rz -135 ry 90}
+ VERTEX {x 0.55 y -0.31 rz -45 ry 90}
+ VERTEX {x 0.55 y 0.31 rz 45 ry 90}
+ VERTEX {x -0.55 y 0.31 rz 135 ry 90}
+ CLOSE CAP
+}
+rule POD_WINDOW {MOVETO {z -0.0125} LINETO(POD_WINDOW_PROFILE) {z 0.025}}
+rule POD_WINDOW_PROFILE {
+ VERTEX {x -0.435 y -0.175 rz -135 ry 90}
+ VERTEX {x 0.435 y -0.175 rz -45 ry 90}
+ VERTEX {x 0.435 y 0.175 rz 45 ry 90}
+ VERTEX {x -0.435 y 0.175 rz 135 ry 90}
+ CLOSE CAP
+}
+rule BALCONY {MOVETO {z -0.215} LINETO(BALCONY_PROFILE) {z 0.43}}
+rule BALCONY_PROFILE {
+ VERTEX {x -0.64 y -0.05 rz -135 ry 90}
+ VERTEX {x 0.64 y -0.05 rz -45 ry 90}
+ VERTEX {x 0.64 y 0.05 rz 45 ry 90}
+ VERTEX {x -0.64 y 0.05 rz 135 ry 90}
+ CLOSE CAP
+}
+rule POD_RAIL {MOVETO {z -0.0175} LINETO(POD_RAIL_PROFILE) {z 0.035}}
+rule POD_RAIL_PROFILE {
+ VERTEX {x -0.64 y -0.03 rz -135 ry 90}
+ VERTEX {x 0.64 y -0.03 rz -45 ry 90}
+ VERTEX {x 0.64 y 0.03 rz 45 ry 90}
+ VERTEX {x -0.64 y 0.03 rz 135 ry 90}
+ CLOSE CAP
+}
+rule VILLAGE_STEP {MOVETO {z -0.4} LINETO(VILLAGE_STEP_PROFILE) {z 0.8}}
+rule VILLAGE_STEP_PROFILE {
+ VERTEX {x -0.115 y -0.06 rz -135 ry 90}
+ VERTEX {x 0.115 y -0.06 rz -45 ry 90}
+ VERTEX {x 0.115 y 0.06 rz 45 ry 90}
+ VERTEX {x -0.115 y 0.06 rz 135 ry 90}
+ CLOSE CAP
+}
+rule BRACE_PROFILE {8*{rz 45} VERTEX {ry 90 z 0.035} CLOSE CAP}
+rule POD_BRACE {MOVETO {x -0.4 y -0.54 z -0.22 ry 48.2572219407 rx -16.6180769081} LINETO(BRACE_PROFILE) {z 0.909120454065}}
+rule DOOR {MOVETO {z -0.015} LINETO(DOOR_PROFILE) {z 0.03}}
+rule DOOR_PROFILE {
+ VERTEX {x -0.11 y -0.21 rz -135 ry 90}
+ VERTEX {x 0.11 y -0.21 rz -45 ry 90}
+ VERTEX {x 0.11 y 0.21 rz 45 ry 90}
+ VERTEX {x -0.11 y 0.21 rz 135 ry 90}
+ CLOSE CAP
+}
+rule SCENE {CLIFF_VILLAGE {}}
+rule CLIFF_VILLAGE {
+ VILLAGE_BASE {y -.15 R .28 G .31 B .27}
+ CLIFF {z -.8}
+ POD_ROW {y 1.05 z .87}
+ POD_ROW {x .18 y 2.00 z .58 s .9}
+ STAIRS {x -2.35 y .05 z 1.55}
+}
+rule CLIFF {
+ CLIFF_TIER {R .53 G .43 B .33}
+ CLIFF_TIER {y .78 s .85 R .60 G .49 B .36}
+ CLIFF_TIER {x .15 y 1.44 s .72 R .66 G .55 B .42}
+}
+rule POD_ROW {3*{x 1.48} DWELLING {x -2.96}}
+rule DWELLING {
+ POD_SHELL {R .83 G .78 B .64}
+ POD_WINDOW {z .46 y .03 R .10 G .32 B .38}
+ BALCONY {y -.32 z .58 R .49 G .38 B .27}
+ POD_RAIL {y -.05 z .78 R .82 G .61 B .34}
+ POD_BRACE {R .25 G .28 B .26}
+ DOOR {x -.3 z .476 y -.07 R .33 G .22 B .15}
+}
+rule STAIRS {20*{x .22 y .10} VILLAGE_STEP {R .67 G .61 B .49}}

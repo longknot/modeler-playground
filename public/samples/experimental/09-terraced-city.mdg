@@ -1,0 +1,45 @@
+// Experiment: A recursive quadtree city; each district contains a nested tiered tower.
+// Bound: Four district children shrink .43; minsize 0.07 bounds the quadtree.
+// Static study: orbit to inspect; edit angles, scales or repeat counts to explore.
+startshape SCENE
+minsize 0.07
+maxiter 6000
+duration 8
+fps 24
+linerule ROUND
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA { FRAME {x 7 y 7 z 9} }
+rule TARGET { FRAME {x 0 y 0.7 z 0} }
+rule LIGHTS {
+  LIGHT {x -5 y 7 z 9 s 0 R 1.1 G 1.0 B .9}
+  LIGHT {x 6 y 2 z -4 s 0 R .45 G .65 B .95}
+}
+rule ROUND {
+  VERTEX {x -.5 y -.5} VERTEX {x .5 y -.5}
+  VERTEX {x .5 y .5} VERTEX {x -.5 y .5}
+  CLOSE CAP
+}
+rule BLOCK {
+  MOVETO {z -.12 s 1.0}
+  LINETO {z .24}
+}
+
+rule SCENE { DISTRICT {R .36 G .63 B .73} }
+rule DISTRICT {
+  BUILDING {}
+  DISTRICT {x 1.4 z 1.4 s .43 R .15 G .025 B -.08}
+  DISTRICT {x -1.4 z 1.4 s .43 R .04 G .12 B -.04}
+  DISTRICT {x 1.4 z -1.4 s .43 R .11 G -.04 B .08}
+  DISTRICT {x -1.4 z -1.4 s .43 R .18 G .08 B -.07}
+}
+rule BUILDING {
+  FLOOR {s 1.4}
+  FLOOR {y .45 s 1.05}
+  FLOOR {y .85 s .72}
+  FLOOR {y 1.15 s .42}
+  SPIRE {y 1.32 s .14}
+}
+rule FLOOR { BLOCK {rx -90} }
+rule SPIRE { MOVETO {rx -90} LINETO {z 2} }

@@ -1,0 +1,12 @@
+startshape SCENE
+duration 60
+
+isosurface SPHERE {
+  xyz -0.8 0.8 24
+  function { 0.64 - (x*x + y*y + z*z) }
+}
+
+rule SCENE {
+  R 0.95 G 0.65 B 0.2 A 1
+  SPHERE
+}

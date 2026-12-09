@@ -1,0 +1,41 @@
+// Animated orbit demo: nested transform tracks and per-track keyframe rates.
+startshape SCENE
+duration 6
+fps 24
+maxiter 240
+background 0.04 0.06 0.1 1
+
+// 144 frames at 24 fps = 6 seconds.
+rule SPIN fps 24 {
+  144*[ry 2.5] FRAME{}
+}
+
+rule ORBIT fps 24 {
+  144*[rz 2.5] FRAME{x 0.03}
+}
+
+rule SQUARE {
+  MOVETO { x 0.6 y 0.6 }
+  LINETO { x 0.6 y -0.6 }
+  LINETO { x -0.6 y -0.6 }
+  LINETO { x -0.6 y 0.6 }
+  LINETO { x 0.6 y 0.6 }
+}
+
+rule INNER : SPIN {
+  SQUARE { R 0.25 G 0.8 B 1 }
+}
+
+rule OUTER : ORBIT : SPIN {
+  SQUARE { s 0.4 R 1 G 0.55 B 0.2 }
+}
+
+rule CORE {
+  SQUARE { s 0.12 R 1 G 0.85 B 0.3 }
+}
+
+rule SCENE {
+  CORE{}
+  INNER{}
+  OUTER{}
+}

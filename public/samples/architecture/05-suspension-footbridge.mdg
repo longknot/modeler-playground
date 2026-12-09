@@ -1,0 +1,115 @@
+// Architecture: Suspension footbridge.
+// Construction: Two cable planes hang a timber deck between tapered portal pylons above water.
+// Bound: Two24segment main cables,nine hangers per side and two pylon pairs.
+// Conceptual geometry in illustrative units; native colored panels suggest glazing.
+startshape SCENE
+minsize 0.005
+maxiter 6000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA {FRAME {x 9.0 y 6.5 z 11}}
+rule TARGET {FRAME {x 0 y 1 z 0}}
+rule LIGHTS {
+ LIGHT {x -5 y 8 z 7 s 0 R .98 G .90 B .78}
+ LIGHT {x 5 y 3 z -6 s 0 R .38 G .58 B .78}
+}
+rule RIVER {MOVETO {z -1.8} LINETO(RIVER_PROFILE) {z 3.6}}
+rule RIVER_PROFILE {
+ VERTEX {x -4.2 y -0.06 rz -135 ry 90}
+ VERTEX {x 4.2 y -0.06 rz -45 ry 90}
+ VERTEX {x 4.2 y 0.06 rz 45 ry 90}
+ VERTEX {x -4.2 y 0.06 rz 135 ry 90}
+ CLOSE CAP
+}
+rule BRIDGE_DECK {MOVETO {z -0.475} LINETO(BRIDGE_DECK_PROFILE) {z 0.95}}
+rule BRIDGE_DECK_PROFILE {
+ VERTEX {x -3.5 y -0.065 rz -135 ry 90}
+ VERTEX {x 3.5 y -0.065 rz -45 ry 90}
+ VERTEX {x 3.5 y 0.065 rz 45 ry 90}
+ VERTEX {x -3.5 y 0.065 rz 135 ry 90}
+ CLOSE CAP
+}
+rule DECK_TILE {MOVETO {z -0.47} LINETO(DECK_TILE_PROFILE) {z 0.94}}
+rule DECK_TILE_PROFILE {
+ VERTEX {x -0.11 y -0.0175 rz -135 ry 90}
+ VERTEX {x 0.11 y -0.0175 rz -45 ry 90}
+ VERTEX {x 0.11 y 0.0175 rz 45 ry 90}
+ VERTEX {x -0.11 y 0.0175 rz 135 ry 90}
+ CLOSE CAP
+}
+rule PYLON_FOOT {MOVETO {z -0.3} LINETO(PYLON_FOOT_PROFILE) {z 0.6}}
+rule PYLON_FOOT_PROFILE {
+ VERTEX {x -0.31 y -0.09 rz -135 ry 90}
+ VERTEX {x 0.31 y -0.09 rz -45 ry 90}
+ VERTEX {x 0.31 y 0.09 rz 45 ry 90}
+ VERTEX {x -0.31 y 0.09 rz 135 ry 90}
+ CLOSE CAP
+}
+rule PYLON_BEAM {MOVETO {z -0.85} LINETO(PYLON_BEAM_PROFILE) {z 1.7}}
+rule PYLON_BEAM_PROFILE {
+ VERTEX {x -0.1 y -0.085 rz -135 ry 90}
+ VERTEX {x 0.1 y -0.085 rz -45 ry 90}
+ VERTEX {x 0.1 y 0.085 rz 45 ry 90}
+ VERTEX {x -0.1 y 0.085 rz 135 ry 90}
+ CLOSE CAP
+}
+rule CABLE_PROFILE {8*{rz 45} VERTEX {ry 90 z 0.025} CLOSE CAP}
+rule HANGER_PROFILE {6*{rz 60} VERTEX {ry 90 z 0.012} CLOSE CAP}
+rule PYLON_PROFILE {10*{rz 36} VERTEX {ry 90 z 0.095} CLOSE CAP}
+rule ABUTMENT {MOVETO {z -0.725} LINETO(ABUTMENT_PROFILE) {z 1.45}}
+rule ABUTMENT_PROFILE {
+ VERTEX {x -0.31 y -0.37 rz -135 ry 90}
+ VERTEX {x 0.31 y -0.37 rz -45 ry 90}
+ VERTEX {x 0.31 y 0.37 rz 45 ry 90}
+ VERTEX {x -0.31 y 0.37 rz 135 ry 90}
+ CLOSE CAP
+}
+rule MAIN_CABLE {
+ MOVETO {x -2.68115555092 y 2.5002433661 rz -50 ry 90}
+ 24*{} LINETO(CABLE_PROFILE) {rx -2.08333333333 z 0.254471100198 rx -2.08333333333}
+}
+rule PYLON {MOVETO {x 0 y 0 z 0 ry 90 rx -85.7349895062} LINETO(PYLON_PROFILE) {z 2.9581920154}}
+rule HANGER_0 {MOVETO {x -2.4 y .96 rx -90} LINETO(HANGER_PROFILE) {z 1.24245215943}}
+rule HANGER_1 {MOVETO {x -1.8 y .96 rx -90} LINETO(HANGER_PROFILE) {z 0.788333796039}}
+rule HANGER_2 {MOVETO {x -1.2 y .96 rx -90} LINETO(HANGER_PROFILE) {z 0.502143555445}}
+rule HANGER_3 {MOVETO {x -0.6 y .96 rx -90} LINETO(HANGER_PROFILE) {z 0.341812070087}}
+rule HANGER_4 {MOVETO {x 0 y .96 rx -90} LINETO(HANGER_PROFILE) {z 0.29}}
+rule HANGER_5 {MOVETO {x 0.6 y .96 rx -90} LINETO(HANGER_PROFILE) {z 0.341812070087}}
+rule HANGER_6 {MOVETO {x 1.2 y .96 rx -90} LINETO(HANGER_PROFILE) {z 0.502143555445}}
+rule HANGER_7 {MOVETO {x 1.8 y .96 rx -90} LINETO(HANGER_PROFILE) {z 0.788333796039}}
+rule HANGER_8 {MOVETO {x 2.4 y .96 rx -90} LINETO(HANGER_PROFILE) {z 1.24245215943}}
+rule SCENE {BRIDGE {}}
+rule BRIDGE {
+ RIVER {y -.24 R .08 G .28 B .37}
+ BRIDGE_DECK {y .88 R .52 G .33 B .18}
+ DECK_BOARDS {}
+ CABLE_SIDE {z -.52}
+ CABLE_SIDE {z .52}
+ TOWER_PAIR {x -2.9}
+ TOWER_PAIR {x 2.9 ry 180}
+ ABUTMENT {x -3.32 y .33 R .50 G .53 B .48}
+ ABUTMENT {x 3.32 y .33 R .50 G .53 B .48}
+}
+rule DECK_BOARDS {28*{x .24} DECK_TILE {x -3.48 y .966 R .68 G .49 B .28}}
+rule CABLE_SIDE {
+ MAIN_CABLE {R .83 G .76 B .59}
+ HANGERS {R .67 G .73 B .72}
+}
+rule HANGERS { HANGER_0 {}
+ HANGER_1 {}
+ HANGER_2 {}
+ HANGER_3 {}
+ HANGER_4 {}
+ HANGER_5 {}
+ HANGER_6 {}
+ HANGER_7 {}
+ HANGER_8 {}
+}
+rule TOWER_PAIR {
+ PYLON {z -.72 R .77 G .65 B .43}
+ PYLON {z .72 R .77 G .65 B .43}
+ PYLON_FOOT {y -.03 z -.72 R .48 G .46 B .38}
+ PYLON_FOOT {y -.03 z .72 R .48 G .46 B .38}
+ PYLON_BEAM {x .20 y 2.56 R .77 G .65 B .43}
+}

@@ -1,0 +1,59 @@
+// 01 — Angular seed: eight jade facets inside twelve offset plum blades.
+// All contours are shallow capped solids. No curves or imported meshes.
+startshape MANDALA
+maxiter 1000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA { FRAME { z 13.5 } }
+rule TARGET { FRAME {} }
+rule LIGHTS {
+ LIGHT { x -4 y 5 z 8 s 0 R .9 G .82 B .7 }
+ LIGHT { x 4 y -2 z 6 s 0 R .35 G .48 B .6 }
+}
+// Track product: each FRAME supplies one independent rotated copy of the motif.
+rule EIGHT { 7/7*[rz 315] FRAME {} }
+rule TWELVE { 11/11*[rz 330 H .055] FRAME {} }
+rule TWENTY_FOUR { 23/23*[rz 345] FRAME {} }
+rule FORTY_EIGHT { 47/47*[rz 352.5] FRAME {} }
+rule NINETY_SIX { 95/95*[rz 356.25] FRAME {} }
+rule LEAF {
+ VERTEX { x -1 }
+ VERTEX { x -.28 y -.36 }
+ VERTEX { x .42 y -.38 }
+ VERTEX { x 1.1 }
+ VERTEX { x .42 y .38 }
+ VERTEX { x -.28 y .36 }
+ CLOSE CAP
+}
+rule LEAF_SOLID { MOVETO {z -.045} LINETO(LEAF) {z .09} }
+rule DIAMOND {
+ VERTEX {x -.5} VERTEX {y -.26} VERTEX {x .5} VERTEX {y .26}
+ CLOSE CAP
+}
+rule DIAMOND_SOLID { MOVETO {z -.025} LINETO(DIAMOND) {z .05} }
+rule ANNULUS {
+ CONTOUR { 96*{rz 3.75} VERTEX {x 1} CLOSE }
+ CONTOUR { 96*{rz -3.75} VERTEX {x .982} CLOSE }
+ CAP
+}
+rule BAND { MOVETO {z -.009} LINETO(ANNULUS) {z .018} }
+rule GOLD { R .95 G .63 B .22 LEAF_SOLID {} }
+rule JADE { R .035 G .48 B .39 LEAF_SOLID {} }
+rule PLUM { R .26 G .065 B .35 LEAF_SOLID {} }
+rule GOLD_BAND {R .9 G .56 B .17 BAND {}}
+rule PIN { R .93 G .76 B .38 BALL {s .035} }
+rule DARK_DISC {
+ // 96-sided low cylinder, solid profile rather than a background plane.
+ MOVETO {z -.16}
+ LINETO(DISC) {z .07}
+}
+rule DISC { 96*{rz 3.75} VERTEX {x 4.22} CLOSE CAP }
+
+rule SEED * EIGHT { GOLD {x .83 s .8} JADE {x .83 z .07 s .73} }
+rule OUTER * TWELVE { PLUM {x 2.38 s 1.15 rz -12} }
+rule MANDALA {
+ OUTER {} SEED {z .18}
+ GOLD_BAND {s 3.8}
+ R .95 G .63 B .22 BALL {s .22 z .35}
+}

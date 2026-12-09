@@ -1,0 +1,82 @@
+// Sci-fi: Holographic star map.
+// Construction: A projector table supports a wireframe planet, orbit markers and a recursive constellation.
+// Bound: 12 meridians, five latitudes, four projection beams; constellation shrinks .56/.49.
+startshape SCENE
+minsize 0.055
+maxiter 6000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA {FRAME {x 3.5 y 3.0 z 6.7}}
+rule TARGET {FRAME {x 0 y 0.85 z 0}}
+rule LIGHTS {
+ LIGHT {x -4 y 6 z 8 s 0 R .92 G .86 B .76}
+ LIGHT {x 5 y 2 z -5 s 0 R .36 G .50 B .76}
+}
+rule TABLE {MOVETO {z -0.095} LINETO(TABLE_PROFILE) {z 0.19}}
+rule TABLE_PROFILE {80*{rz 4.5} VERTEX {ry 90 z 1.45} CLOSE CAP}
+rule TABLE_RIM {MOVETO {x 1} 64*{} LINETO(TABLE_RIM_PROFILE) {ry -2.8125 z 0.098135348654836 ry -2.8125}}
+// A single eight-sample round section retains each original offset and angular phase.
+rule OCTAGON {7/7*[rz 315] VERTEX {ry 90 z 1} CLOSE}
+rule TABLE_RIM_PROFILE {x 0.36 s 0.023 OCTAGON {}}
+rule GREAT_CIRCLE {MOVETO {x 1} 64*{} LINETO(GREAT_CIRCLE_PROFILE) {ry -2.8125 z 0.098135348654836 ry -2.8125}}
+rule GREAT_CIRCLE_PROFILE {x -0.28 s 0.008 OCTAGON {}}
+rule LATITUDE_SMALL {MOVETO {x 1} 64*{} LINETO(LATITUDE_SMALL_PROFILE) {ry -2.8125 z 0.098135348654836 ry -2.8125}}
+rule LATITUDE_SMALL_PROFILE {x -0.64 s 0.008 OCTAGON {}}
+rule LATITUDE_LARGE {MOVETO {x 1} 64*{} LINETO(LATITUDE_LARGE_PROFILE) {ry -2.8125 z 0.098135348654836 ry -2.8125}}
+rule LATITUDE_LARGE_PROFILE {x -0.376461709 s 0.008 OCTAGON {}}
+rule ORBIT_PATH {MOVETO {x 1} 64*{} LINETO(ORBIT_PATH_PROFILE) {ry -2.8125 z 0.098135348654836 ry -2.8125}}
+rule ORBIT_PATH_PROFILE {x 0.1 s 0.008 OCTAGON {}}
+rule BEAM_PROFILE {6*{rz 60} VERTEX {ry 90 z .006} CLOSE CAP}
+rule MAP_LINK_PROFILE {6*{rz 60} VERTEX {ry 90 z .008} CLOSE CAP}
+rule STAR_NODE {
+ VERTEX {z .035} VERTEX {x .035 ry 90} VERTEX {y .035 rx -90}
+ VERTEX {z .035} VERTEX {y .035 rx -90} VERTEX {x -.035 ry -90}
+ VERTEX {z .035} VERTEX {x -.035 ry -90} VERTEX {y -.035 rx 90}
+ VERTEX {z .035} VERTEX {y -.035 rx 90} VERTEX {x .035 ry 90}
+ VERTEX {z -.035 ry 180} VERTEX {y .035 rx -90} VERTEX {x .035 ry 90}
+ VERTEX {z -.035 ry 180} VERTEX {x -.035 ry -90} VERTEX {y .035 rx -90}
+ VERTEX {z -.035 ry 180} VERTEX {y -.035 rx -90} VERTEX {x -.035 ry -90}
+ VERTEX {z -.035 ry 180} VERTEX {x .035 ry 90} VERTEX {y -.035 rx 90}
+}
+rule SHIP_MARKER {
+ VERTEX {z .13} VERTEX {x -.07 z -.07} VERTEX {y .04 z -.03}
+ VERTEX {z .13} VERTEX {y .04 z -.03} VERTEX {x .07 z -.07}
+ VERTEX {z .13} VERTEX {x .07 z -.07} VERTEX {x -.07 z -.07}
+ VERTEX {x -.07 z -.07} VERTEX {x .07 z -.07} VERTEX {y .04 z -.03}
+}
+rule SCENE { STAR_MAP {}}
+rule STAR_MAP {
+ TABLE {rx -90 R .13 G .20 B .27}
+ TABLE_LIGHT {y .11}
+ PLANET {y 1.20}
+ MARKERS {y 1.20 rx 25}
+ 4*{ry 90} PROJECTION_BEAM {}
+ CONSTELLATION {x -.91 y 1.10 z -.45 rx -90 s .54 R .08 G .80 B 1}
+}
+rule TABLE_LIGHT {R .08 G .80 B 1 TABLE_RIM {}}
+rule PLANET {
+ R .08 G .80 B 1
+ MERIDIANS {}
+ LATITUDE_SMALL {y .623538290725}
+ LATITUDE_SMALL {y -.623538290725}
+ LATITUDE_LARGE {y .36}
+ LATITUDE_LARGE {y -.36}
+ GREAT_CIRCLE {}
+ ORBIT_PATH {rx 25}
+}
+rule MERIDIANS {12*{ry 15} MERIDIAN {}}
+rule MERIDIAN {GREAT_CIRCLE {rx 90}}
+rule MARKERS {R 1 G .60 B .12 4*{ry 90} SHIP_MARKER {x 1.1 ry 90}}
+rule PROJECTION_BEAM {
+ R .08 G .80 B 1
+ MOVETO {x 1 y .12 ry -90 rx -52}
+ LINETO(BEAM_PROFILE) {z .97}
+}
+rule CONSTELLATION {
+ STAR_NODE {}
+ MOVETO {}
+ LINETO(MAP_LINK_PROFILE) {z .34}
+ CONSTELLATION {ry -48 s .56}
+ CONSTELLATION {ry 39 rz 18 s .49}
+}

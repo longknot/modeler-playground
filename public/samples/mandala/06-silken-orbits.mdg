@@ -1,0 +1,135 @@
+// 06 — Silken orbits: open elliptical loops, airy negative space.
+startshape MANDALA
+maxiter 2000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA { FRAME {x 1.3 y -2.2 z 14} }
+rule TARGET { FRAME {} }
+rule LIGHTS {
+ LIGHT {x -4 y 5 z 8 s 0 R .67 G .59 B .48}
+ LIGHT {x 4 y -2 z 7 s 0 R .22 G .30 B .42}
+}
+rule EIGHT {7/7*[rz 315] FRAME {}}
+rule TWELVE {11/11*[rz 330 H .035] FRAME {}}
+rule TWENTY_FOUR {23/23*[rz 345] FRAME {}}
+rule FORTY_EIGHT {47/47*[rz 352.5] FRAME {}}
+// Curves are native repeated rotational frames, not imported outlines.
+rule DISC {96*{rz 3.75} VERTEX {x 1} CLOSE CAP}
+rule ANNULUS {
+ CONTOUR {96*{rz 3.75} VERTEX {x 1} CLOSE}
+ CONTOUR {96*{rz -3.75} VERTEX {x .94} CLOSE}
+ CAP
+}
+rule OVAL {MOVETO {z -.025} LINETO(DISC) {z .05}}
+rule LOOP {MOVETO {z -.035} LINETO(ANNULUS) {z .07}}
+rule GOLD {R .94 G .68 B .30 LOOP {}}
+rule JADE {R .035 G .42 B .36 OVAL {}}
+rule IRIS {R .27 G .10 B .40 OVAL {}}
+rule RIM {R .85 G .57 B .22 LOOP {}}
+rule BACKING {R .018 G .028 B .043 OVAL {s 4.17 z -.20}}
+rule CENTER {
+ RIM {s .46 z .48}
+ BALL {s .25 z .55 R .91 G .66 B .27}
+ BALL {s .16 z .72 R .13 G .38 B .35}
+}
+
+rule LOOPS * TWELVE {
+ CURVE_0 {x 2.05   rz 18 ry -5 z .10}
+ CURVE_1 {x 2.10   rz -18 ry -5 z .21}
+ CURVE_2 {x 2.10   rz 18 z .17}
+}
+rule HALO * TWENTY_FOUR {
+ CURVE_3 {x 3.35   rz 32 z -.02}
+ CURVE_4 {x 3.35   rz 32 z .03}
+}
+rule HEART * EIGHT {
+ CURVE_5 {x .75   rz 16 z .32}
+ CURVE_6 {x .75   rz 16 z .37}
+}
+rule MANDALA {
+ BACKING {}
+ HALO {rz 7.5}
+ RIM {s 3.96 z -.05}
+ LOOPS {}
+ RIM {s 1.18 z .30}
+ HEART {}
+ CENTER {}
+}
+
+// Reusable smooth local profiles; all radial composition remains in the rules above.
+// Ellipses are sums of counter-rotating circles: a=(A+B)/2, b=(A-B)/2.
+// A forward frame at a, then a -2*angle attachment and offset b, gives (A*cos,B*sin).
+// Track attachment is indexed in the SAME header; it is independent of playback time.
+rule ELLIPSE_FRAME {FRAME {}}
+rule ELLIPSE_BACK {95/95*[rz -712.5] FRAME {}}
+rule ELLIPSE_BACK_CW {96*{rz 7.5} FRAME {}}
+rule LENS_BACK {rz -60 31/31*[rz -232.5] FRAME {}}
+
+rule CURVE_0 { R .94 G .68 B .30 MOVETO {z -.03} LINETO(CURVE_0_PROFILE) {z .06} }
+rule CURVE_0_PROFILE {
+ CONTOUR {CURVE_0_ELLIPSE_0 {} CLOSE}
+ CONTOUR {CURVE_0_ELLIPSE_1 {} CLOSE}
+ CAP
+}
+rule CURVE_0_ELLIPSE_0 * CURVE_0_PATH_0 : ELLIPSE_BACK {VERTEX {x 0.54}}
+rule CURVE_0_PATH_0 {95/95*[rz 356.25] ELLIPSE_FRAME {x 0.94}}
+rule CURVE_0_ELLIPSE_1 * CURVE_0_PATH_1 : ELLIPSE_BACK_CW {VERTEX {x 0.5076}}
+rule CURVE_0_PATH_1 {96*{rz -3.75} ELLIPSE_FRAME {x 0.8836}}
+
+rule CURVE_1 { R .94 G .68 B .30 MOVETO {z -.03} LINETO(CURVE_1_PROFILE) {z .06} }
+rule CURVE_1_PROFILE {
+ CONTOUR {CURVE_1_ELLIPSE_0 {} CLOSE}
+ CONTOUR {CURVE_1_ELLIPSE_1 {} CLOSE}
+ CAP
+}
+rule CURVE_1_ELLIPSE_0 * CURVE_1_PATH_0 : ELLIPSE_BACK {VERTEX {x 0.55}}
+rule CURVE_1_PATH_0 {95/95*[rz 356.25] ELLIPSE_FRAME {x 0.85}}
+rule CURVE_1_ELLIPSE_1 * CURVE_1_PATH_1 : ELLIPSE_BACK_CW {VERTEX {x 0.517}}
+rule CURVE_1_PATH_1 {96*{rz -3.75} ELLIPSE_FRAME {x 0.799}}
+
+rule CURVE_2 { R .035 G .42 B .36 MOVETO {z -.03} LINETO(CURVE_2_PROFILE) {z .06} }
+rule CURVE_2_PROFILE {
+ CURVE_2_ELLIPSE_0 {} CLOSE
+ CAP
+}
+rule CURVE_2_ELLIPSE_0 * CURVE_2_PATH_0 : ELLIPSE_BACK {VERTEX {x 0.38}}
+rule CURVE_2_PATH_0 {95/95*[rz 356.25] ELLIPSE_FRAME {x 0.58}}
+
+rule CURVE_3 { R .94 G .68 B .30 MOVETO {z -.03} LINETO(CURVE_3_PROFILE) {z .06} }
+rule CURVE_3_PROFILE {
+ CONTOUR {CURVE_3_ELLIPSE_0 {} CLOSE}
+ CONTOUR {CURVE_3_ELLIPSE_1 {} CLOSE}
+ CAP
+}
+rule CURVE_3_ELLIPSE_0 * CURVE_3_PATH_0 : ELLIPSE_BACK {VERTEX {x 0.18}}
+rule CURVE_3_PATH_0 {95/95*[rz 356.25] ELLIPSE_FRAME {x 0.42}}
+rule CURVE_3_ELLIPSE_1 * CURVE_3_PATH_1 : ELLIPSE_BACK_CW {VERTEX {x 0.1692}}
+rule CURVE_3_PATH_1 {96*{rz -3.75} ELLIPSE_FRAME {x 0.3948}}
+
+rule CURVE_4 { R .27 G .10 B .40 MOVETO {z -.03} LINETO(CURVE_4_PROFILE) {z .06} }
+rule CURVE_4_PROFILE {
+ CURVE_4_ELLIPSE_0 {} CLOSE
+ CAP
+}
+rule CURVE_4_ELLIPSE_0 * CURVE_4_PATH_0 : ELLIPSE_BACK {VERTEX {x 0.17}}
+rule CURVE_4_PATH_0 {95/95*[rz 356.25] ELLIPSE_FRAME {x 0.34}}
+
+rule CURVE_5 { R .94 G .68 B .30 MOVETO {z -.03} LINETO(CURVE_5_PROFILE) {z .06} }
+rule CURVE_5_PROFILE {
+ CONTOUR {CURVE_5_ELLIPSE_0 {} CLOSE}
+ CONTOUR {CURVE_5_ELLIPSE_1 {} CLOSE}
+ CAP
+}
+rule CURVE_5_ELLIPSE_0 * CURVE_5_PATH_0 : ELLIPSE_BACK {VERTEX {x 0.21}}
+rule CURVE_5_PATH_0 {95/95*[rz 356.25] ELLIPSE_FRAME {x 0.43}}
+rule CURVE_5_ELLIPSE_1 * CURVE_5_PATH_1 : ELLIPSE_BACK_CW {VERTEX {x 0.1974}}
+rule CURVE_5_PATH_1 {96*{rz -3.75} ELLIPSE_FRAME {x 0.4042}}
+
+rule CURVE_6 { R .27 G .10 B .40 MOVETO {z -.03} LINETO(CURVE_6_PROFILE) {z .06} }
+rule CURVE_6_PROFILE {
+ CURVE_6_ELLIPSE_0 {} CLOSE
+ CAP
+}
+rule CURVE_6_ELLIPSE_0 * CURVE_6_PATH_0 : ELLIPSE_BACK {VERTEX {x 0.2}}
+rule CURVE_6_PATH_0 {95/95*[rz 356.25] ELLIPSE_FRAME {x 0.35}}

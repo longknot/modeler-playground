@@ -1,0 +1,50 @@
+// Chemistry: Graphene honeycomb sheet.
+// Construction: Four-by-four two-site cells make one open-boundary carbon monolayer.
+// Bound: Sixteen cells,thirty-two unique atoms and finite nearest-neighbor links.
+// Ball sizes and coordinates are illustrative model units, not an optimized structure.
+startshape SCENE
+minsize 0.005
+maxiter 6000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA {FRAME {x 1.5 y 2.6 z 8.0}}
+rule TARGET {FRAME {x 0 y 0 z 0}}
+rule LIGHTS {
+ LIGHT {x -4 y 6 z 8 s 0 R .95 G .87 B .78}
+ LIGHT {x 5 y 1 z -5 s 0 R .40 G .55 B .78}
+}
+// Named elements: native colors and illustrative sphere radii.
+rule CARBON {BALL {s 0.14 R 0.3 G 0.36 B 0.43}}
+rule SCENE {GRAPHENE {x -2.33826859022 y -1.65}}
+rule GRAPHENE {LATTICE_ATOMS {} NEAREST_BONDS {}}
+rule LATTICE_ATOMS {
+ ROW {}
+ \ ROW {x -3.63730669589 y 0.9}
+ \ ROW {x -3.63730669589 y 0.9}
+ \ ROW {x -3.63730669589 y 0.9}
+}
+rule ROW {
+ CELL {}
+ \ CELL {}
+ \ CELL {}
+ \ CELL {}
+}
+rule CELL {CARBON {} CARBON {y .6} FRAME {x 1.03923048454}}
+// Vertical links: 4x4; rising-right links: 4x3; falling-right links: 3x3.
+// Row offsets follow the same honeycomb basis as CELL; no boundary wraps.
+rule NEAREST_BONDS {VERTICAL_GRID {} RISING_GRID {} FALLING_GRID {}}
+rule VERTICAL_GRID {4*{x 1.03923048454} VERTICAL_ROWS {x -1.03923048454}}
+rule RISING_GRID {4*{x 1.03923048454} RISING_ROWS {x -1.03923048454}}
+rule FALLING_GRID {3*{x 1.03923048454} FALLING_ROWS {x -1.03923048454}}
+rule VERTICAL_ROWS {
+ 4*{x .519615242271 y .9} NEAREST_BONDS_L0 {x -.519615242271 y -.9 rx -90}
+}
+rule RISING_ROWS {
+ 3*{x .519615242271 y .9} NEAREST_BONDS_L0 {x -.519615242271 y -.3 ry 90 rx -30}
+}
+rule FALLING_ROWS {
+ 3*{x .519615242271 y .9} NEAREST_BONDS_L0 {ry 90 rx 30}
+}
+rule NEAREST_BONDS_L0 {R 0.58 G 0.65 B 0.72 MOVETO {} LINETO(BOND_PROFILE) {z 0.6}}
+rule BOND_PROFILE {6*{rz 60} VERTEX {ry 90 z 0.028} CLOSE CAP}

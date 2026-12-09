@@ -1,0 +1,97 @@
+// Chemistry: Cubic3C silicon carbide,SiC.
+// Construction: Eight-site conventional cells use continuation to build a2x2x2 fragment; nearest neighbors are tetrahedral.
+// Bound: Eight cells,sixty-four atoms and a finite nearest-neighbor bond list.
+// Ball sizes and coordinates are illustrative model units, not an optimized structure.
+startshape SCENE
+minsize 0.005
+maxiter 6000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA {FRAME {x 4.2 y 3.2 z 7.2}}
+rule TARGET {FRAME {x 0 y 0 z 0}}
+rule LIGHTS {
+ LIGHT {x -4 y 6 z 8 s 0 R .95 G .87 B .78}
+ LIGHT {x 5 y 1 z -5 s 0 R .40 G .55 B .78}
+}
+// Named elements: native colors and illustrative sphere radii.
+rule SILICON {BALL {s 0.234 R 0.12 G 0.75 B 0.53}}
+rule CARBON {BALL {s 0.154 R 0.3 G 0.36 B 0.43}}
+rule SCENE {SIC {x -1.4 y -1.4 z -1.4}}
+rule SIC {
+ LATTICE_ATOMS {}
+ NEAREST_BONDS {}
+}
+// Each CELL publishes an explicit exit frame for the next continued cell.
+// Ordinary calls keep bonds separate from the lattice cursor's final position.
+rule LATTICE_ATOMS {
+ LAYER {}
+ \ LAYER {x -3.2 y -1.6 z 1.6}
+}
+rule LAYER {
+ ROW {}
+ \ ROW {x -3.2 y 1.6}
+}
+rule ROW {
+ CELL {}
+ \ CELL {}
+}
+rule CELL {
+ SILICON {x 0 y 0 z 0}
+ SILICON {x 0 y 0.8 z 0.8}
+ SILICON {x 0.8 y 0 z 0.8}
+ SILICON {x 0.8 y 0.8 z 0}
+ CARBON {x 0.4 y 0.4 z 0.4}
+ CARBON {x 0.4 y 1.2 z 1.2}
+ CARBON {x 1.2 y 0.4 z 1.2}
+ CARBON {x 1.2 y 1.2 z 0.4}
+ FRAME {x 1.6}
+}
+// Cartesian track products repeat translated cell bonds without rotating their sections.
+// Shorter arrays retain every open-boundary exception; no links leave the fragment.
+rule CELL_X {FRAME {} FRAME {x 1.6}}
+rule CELL_Y {FRAME {} FRAME {y 1.6}}
+rule CELL_Z {FRAME {} FRAME {z 1.6}}
+rule NEAREST_BONDS {
+ BONDS_XYZ {}
+ BONDS_YZ {}
+ BONDS_XZ {}
+ BONDS_Z {}
+ BONDS_XY {}
+ BONDS_Y {}
+ BONDS_X {}
+}
+rule BONDS_XYZ * CELL_X * CELL_Y * CELL_Z {
+ NEAREST_BONDS_L0 {x 0.8 y 0 z 0.8 ry -135 rx -35.2643896828}
+ NEAREST_BONDS_L0 {x 0.8 y 0.8 z 0 ry -45 rx 35.2643896828}
+ NEAREST_BONDS_L0 {x 0 y 0 z 0 ry 45 rx -35.2643896828}
+ NEAREST_BONDS_L0 {x 0 y 0.8 z 0.8 ry 45 rx -35.2643896828}
+ NEAREST_BONDS_L0 {x 0.8 y 0 z 0.8 ry 45 rx -35.2643896828}
+ NEAREST_BONDS_L0 {x 0.8 y 0.8 z 0 ry 45 rx -35.2643896828}
+ NEAREST_BONDS_L0 {x 0 y 0.8 z 0.8 ry 135 rx 35.2643896828}
+}
+rule BONDS_YZ * CELL_Y * CELL_Z {
+ NEAREST_BONDS_L0 {x 1.2 y 1.2 z 0.4 ry 45 rx 35.2643896828}
+ NEAREST_BONDS_L0 {x 1.2 y 0.4 z 1.2 ry 135 rx -35.2643896828}
+}
+rule BONDS_XZ * CELL_X * CELL_Z {
+ NEAREST_BONDS_L0 {x 1.2 y 1.2 z 0.4 ry -45 rx -35.2643896828}
+ NEAREST_BONDS_L0 {x 0.4 y 1.2 z 1.2 ry 135 rx -35.2643896828}
+}
+rule BONDS_Z * CELL_Z {
+ NEAREST_BONDS_L0 {x 1.2 y 1.2 z 0.4 ry 135 rx -35.2643896828}
+}
+rule BONDS_XY * CELL_X * CELL_Y {
+ NEAREST_BONDS_L0 {x 1.2 y 0.4 z 1.2 ry -45 rx -35.2643896828}
+ NEAREST_BONDS_L0 {x 0.4 y 1.2 z 1.2 ry 45 rx 35.2643896828}
+}
+rule BONDS_Y * CELL_Y {
+ NEAREST_BONDS_L0 {x 1.2 y 0.4 z 1.2 ry 45 rx 35.2643896828}
+}
+rule BONDS_X * CELL_X {
+ NEAREST_BONDS_L0 {x 0.4 y 1.2 z 1.2 ry -45 rx -35.2643896828}
+}
+rule NEAREST_BONDS_L0 {R 0.58 G 0.65 B 0.72 MOVETO {} LINETO(BOND_PROFILE) {z 0.692820323}}
+rule BOND_PROFILE {6*{rz 60} VERTEX {ry 90 z 0.035} CLOSE CAP}
+// Legacy modeler/models/sic.mdg was read as an assembly reference only.
+// Its ABCB4H example is not copied: this model uses the standard cubic3C basis.

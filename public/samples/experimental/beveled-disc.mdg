@@ -1,0 +1,33 @@
+// Left: sharp. Middle: straight chamfer. Right: rounded bevel (8 bands).
+// BEVEL belongs to a closed capped profile. Width/depth use local profile units.
+// First implementation: convex XY outline, one straight positive-Z segment/path,
+// unchanged scale/orientation/attributes, and thickness greater than 2*depth.
+startshape SCENE
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+maxiter 1000
+rule CAMERA { FRAME {x 2 y 5 z 11} }
+rule TARGET { FRAME {y .1} }
+rule LIGHTS {
+ LIGHT {x -3 y 6 z 5 s 0 R 1.2 G 1.1 B .95}
+ LIGHT {x 5 y 2 z -3 s 0 R .45 G .65 B .9}
+}
+rule SCENE {
+ SHARP {x -2.4 rx -90 R .25 G .65 B .82}
+ CHAMFER {rx -90 R .25 G .65 B .82}
+ ROUNDED {x 2.4 rx -90 R .25 G .65 B .82}
+}
+rule CIRCLE {64*{rz 5.625} VERTEX {ry 90 z 1}}
+rule SHARP {MOVETO {} LINETO(SHARP_PROFILE) {z .4}}
+rule CHAMFER {MOVETO {} LINETO(CHAMFER_PROFILE) {z .4}}
+rule ROUNDED {MOVETO {} LINETO(ROUND_PROFILE) {z .4}}
+rule SHARP_PROFILE {CIRCLE {} CLOSE CAP}
+rule CHAMFER_PROFILE {
+ CIRCLE {} CLOSE CAP
+ BEVEL {width .14 depth .14 segments 1}
+}
+rule ROUND_PROFILE {
+ CIRCLE {} CLOSE CAP
+ BEVEL {width .14 depth .14 segments 8}
+}

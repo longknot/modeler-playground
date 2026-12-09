@@ -1,0 +1,192 @@
+// 07 — Moonwater lotus: curved petals, scalloped embroidery, raised heart.
+startshape MANDALA
+maxiter 2000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA { FRAME {x 1.3 y -2.2 z 14} }
+rule TARGET { FRAME {} }
+rule LIGHTS {
+ LIGHT {x -4 y 5 z 8 s 0 R .67 G .59 B .48}
+ LIGHT {x 4 y -2 z 7 s 0 R .22 G .30 B .42}
+}
+rule EIGHT {7/7*[rz 315] FRAME {}}
+rule TWELVE {11/11*[rz 330 H .035] FRAME {}}
+rule TWENTY_FOUR {23/23*[rz 345] FRAME {}}
+rule FORTY_EIGHT {47/47*[rz 352.5] FRAME {}}
+// Curves are native repeated rotational frames, not imported outlines.
+rule DISC {96*{rz 3.75} VERTEX {x 1} CLOSE CAP}
+rule ANNULUS {
+ CONTOUR {96*{rz 3.75} VERTEX {x 1} CLOSE}
+ CONTOUR {96*{rz -3.75} VERTEX {x .94} CLOSE}
+ CAP
+}
+rule OVAL {MOVETO {z -.025} LINETO(DISC) {z .05}}
+rule LOOP {MOVETO {z -.035} LINETO(ANNULUS) {z .07}}
+rule GOLD {R .94 G .68 B .30 LOOP {}}
+rule JADE {R .035 G .42 B .36 OVAL {}}
+rule IRIS {R .27 G .10 B .40 OVAL {}}
+rule RIM {R .85 G .57 B .22 LOOP {}}
+rule BACKING {R .018 G .028 B .043 OVAL {s 4.17 z -.20}}
+rule CENTER {
+ RIM {s .46 z .48}
+ BALL {s .25 z .55 R .91 G .66 B .27}
+ BALL {s .16 z .72 R .13 G .38 B .35}
+}
+
+// Pointed curved petals use paired elliptical-arc profiles below.
+rule PETALS * TWELVE {
+ CURVE_0 {x 2.10   rz 9 ry -5 z .12}
+ CURVE_1 {x 2.10   rz 9 ry -5 z .20}
+ CURVE_2 {x 2.10   rz 9 z .32}
+ CURVE_3 {x 2.10   rz 9 z .35}
+}
+rule UNDERPETALS * TWELVE {
+ CURVE_4 {x 2.45   rz -12 z -.07}
+ CURVE_5 {x 2.45   rz -12 z .0}
+}
+rule SCALLOPS * TWENTY_FOUR {
+ CURVE_6 {x 3.65   z .02}
+ CURVE_7 {x 3.65   z .09}
+}
+rule EMBROIDERY * FORTY_EIGHT {
+ CURVE_8 {x 3.20   rz 37 z .12}
+}
+rule HEART * EIGHT {
+ CURVE_9 {x .68   rz 12 ry -8 z .44}
+ CURVE_10 {x .68   rz 12 ry -8 z .52}
+}
+rule MANDALA {
+ BACKING {}
+ RIM {s 4.10 z -.05}
+ SCALLOPS {rz 7.5}
+ UNDERPETALS {rz 15}
+ EMBROIDERY {rz 3.75}
+ PETALS {}
+ RIM {s 1.20 z .37}
+ HEART {}
+ CENTER {z .14}
+}
+
+// Reusable smooth local profiles; all radial composition remains in the rules above.
+// Ellipses are sums of counter-rotating circles: a=(A+B)/2, b=(A-B)/2.
+// A forward frame at a, then a -2*angle attachment and offset b, gives (A*cos,B*sin).
+// Track attachment is indexed in the SAME header; it is independent of playback time.
+rule ELLIPSE_FRAME {FRAME {}}
+rule ELLIPSE_BACK {95/95*[rz -712.5] FRAME {}}
+rule ELLIPSE_BACK_CW {96*{rz 7.5} FRAME {}}
+rule LENS_BACK {rz -60 31/31*[rz -232.5] FRAME {}}
+
+rule CURVE_0 { R .93 G .66 B .29 MOVETO {z -.03} LINETO(CURVE_0_PROFILE) {z .06} }
+// Two 32-sample elliptical arcs; the closing seam supplies the final edge.
+rule CURVE_0_PROFILE {
+ CURVE_0_ARC {y -0.6466323}
+ CURVE_0_ARC {y 0.6466323 rz 180}
+ CLOSE CAP
+}
+rule CURVE_0_ARC * CURVE_0_PATH : LENS_BACK {VERTEX {x 0.28867513608719}}
+rule CURVE_0_PATH {rz 30 31/31*[rz 116.25] ELLIPSE_FRAME {x 1.5819397360872}}
+
+rule CURVE_1 { R .04 G .44 B .38 MOVETO {z -.03} LINETO(CURVE_1_PROFILE) {z .06} }
+// Two 32-sample elliptical arcs; the closing seam supplies the final edge.
+rule CURVE_1_PROFILE {
+ CURVE_1_ARC {y -0.5715768}
+ CURVE_1_ARC {y 0.5715768 rz 180}
+ CLOSE CAP
+}
+rule CURVE_1_ARC * CURVE_1_PATH : LENS_BACK {VERTEX {x 0.30022210647633}}
+rule CURVE_1_PATH {rz 30 31/31*[rz 116.25] ELLIPSE_FRAME {x 1.4433757064763}}
+
+rule CURVE_2 { R .94 G .68 B .30 MOVETO {z -.03} LINETO(CURVE_2_PROFILE) {z .06} }
+rule CURVE_2_PROFILE {
+ CONTOUR {CURVE_2_ELLIPSE_0 {} CLOSE}
+ CONTOUR {CURVE_2_ELLIPSE_1 {} CLOSE}
+ CAP
+}
+rule CURVE_2_ELLIPSE_0 * CURVE_2_PATH_0 : ELLIPSE_BACK {VERTEX {x 0.42}}
+rule CURVE_2_PATH_0 {95/95*[rz 356.25] ELLIPSE_FRAME {x 0.71}}
+rule CURVE_2_ELLIPSE_1 * CURVE_2_PATH_1 : ELLIPSE_BACK_CW {VERTEX {x 0.3948}}
+rule CURVE_2_PATH_1 {96*{rz -3.75} ELLIPSE_FRAME {x 0.6674}}
+
+rule CURVE_3 { R .28 G .095 B .39 MOVETO {z -.03} LINETO(CURVE_3_PROFILE) {z .06} }
+// Two 32-sample elliptical arcs; the closing seam supplies the final edge.
+rule CURVE_3_PROFILE {
+ CURVE_3_ARC {y -0.2078461}
+ CURVE_3_ARC {y 0.2078461 rz 180}
+ CLOSE CAP
+}
+rule CURVE_3_ARC * CURVE_3_PATH : LENS_BACK {VERTEX {x 0.24248710996791}}
+rule CURVE_3_PATH {rz 30 31/31*[rz 116.25] ELLIPSE_FRAME {x 0.65817930996791}}
+
+rule CURVE_4 { R .93 G .66 B .29 MOVETO {z -.03} LINETO(CURVE_4_PROFILE) {z .06} }
+// Two 32-sample elliptical arcs; the closing seam supplies the final edge.
+rule CURVE_4_PROFILE {
+ CURVE_4_ARC {y -0.5196152}
+ CURVE_4_ARC {y 0.5196152 rz 180}
+ CLOSE CAP
+}
+rule CURVE_4_ARC * CURVE_4_PATH : LENS_BACK {VERTEX {x 0.28867517686548}}
+rule CURVE_4_PATH {rz 30 31/31*[rz 116.25] ELLIPSE_FRAME {x 1.3279055768655}}
+
+rule CURVE_5 { R .28 G .095 B .39 MOVETO {z -.03} LINETO(CURVE_5_PROFILE) {z .06} }
+// Two 32-sample elliptical arcs; the closing seam supplies the final edge.
+rule CURVE_5_PROFILE {
+ CURVE_5_ARC {y -0.4503332}
+ CURVE_5_ARC {y 0.4503332 rz 180}
+ CLOSE CAP
+}
+rule CURVE_5_ARC * CURVE_5_PATH : LENS_BACK {VERTEX {x 0.30022214994651}}
+rule CURVE_5_PATH {rz 30 31/31*[rz 116.25] ELLIPSE_FRAME {x 1.2008885499465}}
+
+rule CURVE_6 { R .94 G .68 B .30 MOVETO {z -.03} LINETO(CURVE_6_PROFILE) {z .06} }
+rule CURVE_6_PROFILE {
+ CONTOUR {CURVE_6_ELLIPSE_0 {} CLOSE}
+ CONTOUR {CURVE_6_ELLIPSE_1 {} CLOSE}
+ CAP
+}
+rule CURVE_6_ELLIPSE_0 * CURVE_6_PATH_0 : ELLIPSE_BACK {VERTEX {x 0.06}}
+rule CURVE_6_PATH_0 {95/95*[rz 356.25] ELLIPSE_FRAME {x 0.37}}
+rule CURVE_6_ELLIPSE_1 * CURVE_6_PATH_1 : ELLIPSE_BACK_CW {VERTEX {x 0.0564}}
+rule CURVE_6_PATH_1 {96*{rz -3.75} ELLIPSE_FRAME {x 0.3478}}
+
+rule CURVE_7 { R .94 G .68 B .30 MOVETO {z -.03} LINETO(CURVE_7_PROFILE) {z .06} }
+rule CURVE_7_PROFILE {
+ CONTOUR {CURVE_7_ELLIPSE_0 {} CLOSE}
+ CONTOUR {CURVE_7_ELLIPSE_1 {} CLOSE}
+ CAP
+}
+rule CURVE_7_ELLIPSE_0 * CURVE_7_PATH_0 : ELLIPSE_BACK {VERTEX {x 0.045}}
+rule CURVE_7_PATH_0 {95/95*[rz 356.25] ELLIPSE_FRAME {x 0.245}}
+rule CURVE_7_ELLIPSE_1 * CURVE_7_PATH_1 : ELLIPSE_BACK_CW {VERTEX {x 0.0423}}
+rule CURVE_7_PATH_1 {96*{rz -3.75} ELLIPSE_FRAME {x 0.2303}}
+
+rule CURVE_8 { R .94 G .68 B .30 MOVETO {z -.03} LINETO(CURVE_8_PROFILE) {z .06} }
+rule CURVE_8_PROFILE {
+ CONTOUR {CURVE_8_ELLIPSE_0 {} CLOSE}
+ CONTOUR {CURVE_8_ELLIPSE_1 {} CLOSE}
+ CAP
+}
+rule CURVE_8_ELLIPSE_0 * CURVE_8_PATH_0 : ELLIPSE_BACK {VERTEX {x 0.145}}
+rule CURVE_8_PATH_0 {95/95*[rz 356.25] ELLIPSE_FRAME {x 0.285}}
+rule CURVE_8_ELLIPSE_1 * CURVE_8_PATH_1 : ELLIPSE_BACK_CW {VERTEX {x 0.1363}}
+rule CURVE_8_PATH_1 {96*{rz -3.75} ELLIPSE_FRAME {x 0.2679}}
+
+rule CURVE_9 { R .93 G .66 B .29 MOVETO {z -.03} LINETO(CURVE_9_PROFILE) {z .06} }
+// Two 32-sample elliptical arcs; the closing seam supplies the final edge.
+rule CURVE_9_PROFILE {
+ CURVE_9_ARC {y -0.3002221}
+ CURVE_9_ARC {y 0.3002221 rz 180}
+ CLOSE CAP
+}
+rule CURVE_9_ARC * CURVE_9_PATH : LENS_BACK {VERTEX {x 0.080829077665153}}
+rule CURVE_9_PATH {rz 30 31/31*[rz 116.25] ELLIPSE_FRAME {x 0.68127327766515}}
+
+rule CURVE_10 { R .28 G .095 B .39 MOVETO {z -.03} LINETO(CURVE_10_PROFILE) {z .06} }
+// Two 32-sample elliptical arcs; the closing seam supplies the final edge.
+rule CURVE_10_PROFILE {
+ CURVE_10_ARC {y -0.2309401}
+ CURVE_10_ARC {y 0.2309401 rz 180}
+ CLOSE CAP
+}
+rule CURVE_10_ARC * CURVE_10_PATH : LENS_BACK {VERTEX {x 0.098149553438087}}
+rule CURVE_10_PATH {rz 30 31/31*[rz 116.25] ELLIPSE_FRAME {x 0.56002975343809}}

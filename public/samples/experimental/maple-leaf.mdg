@@ -1,0 +1,108 @@
+// Maple leaf: a five-lobed silhouette inspired by red-maple-leaf.webp.
+// LEAF_PROFILE -> FIVE_LOBES -> LOBE -> edge/tooth rules emits the perimeter
+// in order. Only boundary vertices enter this profile; veins are separate tubes.
+// CLOSE + CAP fills the concave outline at both ends of a thin LINETO extrusion.
+startshape SCENE
+minsize 0.05
+maxiter 1000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA { FRAME {x .3 y .6 z 8} }
+rule TARGET { FRAME {y 1.15} }
+rule LIGHTS {
+ LIGHT {x -3 y 5 z 7 s 0 R 1.0 G .82 B .66}
+ LIGHT {x 4 y 0 z 4 s 0 R .45 G .55 B .7}
+}
+rule SCENE {
+ LAMINA {R .82 G .12 B .045}
+ VEINS {z .036 R .36 G .095 B .025}
+ STEM {z .028 R .46 G .16 B .045}
+}
+rule LAMINA {
+ MOVETO {}
+ LINETO(LEAF_PROFILE) {z .018}
+}
+rule LEAF_PROFILE {
+ FIVE_LOBES {}
+ VERTEX {y -.08}
+ CLOSE
+ CAP
+}
+// Both boundary and vein passes reuse these exact five lobe placements.
+rule FIVE_LOBES {
+ LOBE {rz 94 s .64}
+ LOBE {rz 47 s .88}
+ LOBE {}
+ LOBE {rz -47 s .88}
+ LOBE {rz -94 s .64}
+}
+rule LOBE {
+ ASCENDING_EDGE {}
+ VERTEX {y 3.35}
+ DESCENDING_EDGE {}
+}
+// Each tooth is a branch tip followed by an inward valley. Keep this order!
+rule ASCENDING_EDGE {
+ VERTEX {x -.40 y 1.10}
+ TOOTH {x -.48 y 1.50 s .8}
+ TOOTH {x -.38 y 2.05 s .7}
+ TOOTH {x -.20 y 2.55 s .5}
+}
+rule TOOTH {
+ VERTEX {x -.14 y .18}
+ VERTEX {x .04 y .24}
+}
+// Reverse the vertex order as well as the x signs for the opposite margin.
+rule DESCENDING_EDGE {
+ RETURN_TOOTH {x .20 y 2.55 s .5}
+ RETURN_TOOTH {x .38 y 2.05 s .7}
+ RETURN_TOOTH {x .48 y 1.50 s .8}
+ VERTEX {x .40 y 1.10}
+}
+rule RETURN_TOOTH {
+ VERTEX {x -.04 y .24}
+ VERTEX {x .14 y .18}
+}
+rule VEINS {
+ PRIMARY {rz 94 s .64}
+ PRIMARY {rz 47 s .88}
+ PRIMARY {}
+ PRIMARY {rz -47 s .88}
+ PRIMARY {rz -94 s .64}
+}
+rule PRIMARY {
+ VEIN_AXIS {rx -90}
+}
+rule VEIN_AXIS {
+ MOVETO {}
+ // Direct LINETO repeats advance the turtle; ordinary helper calls are isolated.
+ 6*{} LINETO(VEIN_PROFILE) {z .52}
+ SECONDARIES {z -3.12}
+}
+rule SECONDARIES {
+ FORK_PAIR {z .52 s .65}
+ FORK_PAIR {z 1.04 s .62}
+ FORK_PAIR {z 1.56 s .52}
+ FORK_PAIR {z 2.08 s .36}
+ FORK_PAIR {z 2.60 s .20}
+}
+rule FORK_PAIR {
+ SIDE_BRANCH {ry 42}
+ SIDE_BRANCH {ry -42}
+}
+// Bound: each side branch shrinks .55; minsize .05 ends recursion.
+rule SIDE_BRANCH {
+ MOVETO {}
+ LINETO(VEIN_PROFILE) {z .55}
+ SIDE_BRANCH {s .55 ry -7}
+}
+rule VEIN_PROFILE {
+ 8*{rz 45} VERTEX {ry 90 z .018}
+ CLOSE
+ CAP
+}
+rule STEM {
+ MOVETO {rx 90}
+ 8*{} LINETO(VEIN_PROFILE) {z .1 ry 1 s .98}
+}

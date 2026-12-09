@@ -1,0 +1,114 @@
+// Sci-fi: Neon megacity.
+// Construction: Recursive terraced towers rise above luminous streets and elevated bridges.
+// Bound: TOWER shrinks .84 with minsize .07; streets and window rows have finite repeats.
+startshape SCENE
+minsize 0.07
+maxiter 6000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA {FRAME {x 6.5 y 4.4 z 9.5}}
+rule TARGET {FRAME {x 0 y 1.05 z 0}}
+rule LIGHTS {
+ LIGHT {x -4 y 6 z 8 s 0 R .92 G .86 B .76}
+ LIGHT {x 5 y 2 z -5 s 0 R .36 G .50 B .76}
+}
+rule CITY_BASE {MOVETO {z -1.9} LINETO(CITY_BASE_PROFILE) {z 3.8}}
+rule CITY_BASE_PROFILE {
+ VERTEX {x -2.25 y -0.07 rz -135 ry 90}
+ VERTEX {x 2.25 y -0.07 rz -45 ry 90}
+ VERTEX {x 2.25 y 0.07 rz 45 ry 90}
+ VERTEX {x -2.25 y 0.07 rz 135 ry 90}
+ CLOSE CAP
+ BEVEL {width 0.0182 depth 0.0182 segments 2}
+}
+rule FLOOR_BLOCK {MOVETO {z -0.37} LINETO(FLOOR_BLOCK_PROFILE) {z 0.74}}
+rule FLOOR_BLOCK_PROFILE {
+ VERTEX {x -0.37 y -0.17 rz -135 ry 90}
+ VERTEX {x 0.37 y -0.17 rz -45 ry 90}
+ VERTEX {x 0.37 y 0.17 rz 45 ry 90}
+ VERTEX {x -0.37 y 0.17 rz 135 ry 90}
+ CLOSE CAP
+ BEVEL {width 0.025 depth 0.025 segments 2}
+}
+rule WINDOW_STRIP {MOVETO {z -0.007} LINETO(WINDOW_STRIP_PROFILE) {z 0.014}}
+rule WINDOW_STRIP_PROFILE {
+ VERTEX {x -0.27 y -0.017 rz -135 ry 90}
+ VERTEX {x 0.27 y -0.017 rz -45 ry 90}
+ VERTEX {x 0.27 y 0.017 rz 45 ry 90}
+ VERTEX {x -0.27 y 0.017 rz 135 ry 90}
+ CLOSE CAP
+}
+rule BRIDGE_BODY {MOVETO {z -0.08} LINETO(BRIDGE_BODY_PROFILE) {z 0.16}}
+rule BRIDGE_BODY_PROFILE {
+ VERTEX {x -0.75 y -0.045 rz -135 ry 90}
+ VERTEX {x 0.75 y -0.045 rz -45 ry 90}
+ VERTEX {x 0.75 y 0.045 rz 45 ry 90}
+ VERTEX {x -0.75 y 0.045 rz 135 ry 90}
+ CLOSE CAP
+ BEVEL {width 0.0117 depth 0.0117 segments 2}
+}
+rule BRIDGE_RAIL {MOVETO {z -0.009} LINETO(BRIDGE_RAIL_PROFILE) {z 0.018}}
+rule BRIDGE_RAIL_PROFILE {
+ VERTEX {x -0.74 y -0.009 rz -135 ry 90}
+ VERTEX {x 0.74 y -0.009 rz -45 ry 90}
+ VERTEX {x 0.74 y 0.009 rz 45 ry 90}
+ VERTEX {x -0.74 y 0.009 rz 135 ry 90}
+ CLOSE CAP
+}
+rule STREET_LINE {MOVETO {z -1.725} LINETO(STREET_LINE_PROFILE) {z 3.45}}
+rule STREET_LINE_PROFILE {
+ VERTEX {x -0.009 y -0.004 rz -135 ry 90}
+ VERTEX {x 0.009 y -0.004 rz -45 ry 90}
+ VERTEX {x 0.009 y 0.004 rz 45 ry 90}
+ VERTEX {x -0.009 y 0.004 rz 135 ry 90}
+ CLOSE CAP
+}
+rule CROSS_LINE {MOVETO {z -0.009} LINETO(CROSS_LINE_PROFILE) {z 0.018}}
+rule CROSS_LINE_PROFILE {
+ VERTEX {x -2.05 y -0.004 rz -135 ry 90}
+ VERTEX {x 2.05 y -0.004 rz -45 ry 90}
+ VERTEX {x 2.05 y 0.004 rz 45 ry 90}
+ VERTEX {x -2.05 y 0.004 rz 135 ry 90}
+ CLOSE CAP
+}
+rule SPIRE_PROFILE {6*{rz 60} VERTEX {ry 90 z .018} CLOSE CAP}
+rule SCENE {
+ 
+ CITY_BASE {R .11 G .15 B .22}
+ TOWER {x -.95 y .24 z -.70 s 1.10}
+ TOWER {x .12 y .24 z -.70 s .82}
+ TOWER {x 1.10 y .24 z -.60 s .64}
+ TOWER {x -.90 y .24 z .65 s .62}
+ TOWER {x .20 y .24 z .65 s .95}
+ TOWER {x 1.18 y .24 z .70 s .73}
+ BRIDGE {x -.37 y .93 z -.70}
+ BRIDGE {x .58 y .68 z .66}
+ STREETS {}
+ SPIRE {x -.95 y 2.67 z -.70}
+}
+rule TOWER {
+ FLOOR_BLOCK {R .16 G .22 B .31}
+ 4*{ry 90} WINDOWS {y .16 z .38}
+ TOWER {y .37 s .84}
+}
+rule WINDOWS {R .08 G .80 B 1 WINDOW_STRIP {}}
+rule BRIDGE {
+ BRIDGE_BODY {R .35 G .40 B .50}
+ R .95 G .15 B .65
+ BRIDGE_RAIL {y .07 z .065}
+ BRIDGE_RAIL {y .07 z -.065}
+}
+rule STREETS {
+ R .08 G .80 B 1
+ AVENUES {}
+ CROSS_STREETS {}
+}
+rule AVENUES {4*{x 1.02} STREET_LINE {x -2.55 y .078}}
+rule CROSS_STREETS {3*{z 1.15} CROSS_LINE {z -2.3 y .078}}
+rule SPIRE {
+ MOVETO {rx -90}
+ LINETO(SPIRE_PROFILE) {z .38 R .53 G .62 B .72}
+ R .95 G .15 B .65
+ BALL {s .045}
+}

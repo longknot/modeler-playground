@@ -1,0 +1,60 @@
+// Sci-fi: Quantum computer.
+// Construction: A cryogenic plate stack exposes nested cable bundles, support rods and a processor.
+// Bound: Five cooling stages, four rods and eight three-cable bundles of ten steps.
+startshape SCENE
+minsize 0.01
+maxiter 6000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA {FRAME {x 3.4 y 1.7 z 5.8}}
+rule TARGET {FRAME {x 0 y 0.23 z 0}}
+rule LIGHTS {
+ LIGHT {x -4 y 6 z 8 s 0 R .92 G .86 B .76}
+ LIGHT {x 5 y 2 z -5 s 0 R .36 G .50 B .76}
+}
+rule PLATE {MOVETO {z -0.0275} LINETO(PLATE_PROFILE) {z 0.055}}
+rule PLATE_PROFILE {64*{rz 5.625} VERTEX {ry 90 z 0.72} CLOSE CAP}
+rule SUPPORT_BASE {MOVETO {z -0.05} LINETO(SUPPORT_BASE_PROFILE) {z 0.1}}
+rule SUPPORT_BASE_PROFILE {64*{rz 5.625} VERTEX {ry 90 z 0.95} CLOSE CAP}
+rule ROD_PROFILE {8*{rz 45} VERTEX {ry 90 z .015} CLOSE CAP}
+rule CABLE_PROFILE {6*{rz 60} VERTEX {ry 90 z .009} CLOSE CAP}
+rule PROCESSOR {MOVETO {z -0.115} LINETO(PROCESSOR_PROFILE) {z 0.23}}
+rule PROCESSOR_PROFILE {
+ VERTEX {x -0.115 y -0.1 rz -135 ry 90}
+ VERTEX {x 0.115 y -0.1 rz -45 ry 90}
+ VERTEX {x 0.115 y 0.1 rz 45 ry 90}
+ VERTEX {x -0.115 y 0.1 rz 135 ry 90}
+ CLOSE CAP
+ BEVEL {width 0.025 depth 0.025 segments 2}
+}
+rule CHIP_LIGHT {MOVETO {z -0.006} LINETO(CHIP_LIGHT_PROFILE) {z 0.012}}
+rule CHIP_LIGHT_PROFILE {
+ VERTEX {x -0.075 y -0.0175 rz -135 ry 90}
+ VERTEX {x 0.075 y -0.0175 rz -45 ry 90}
+ VERTEX {x 0.075 y 0.0175 rz 45 ry 90}
+ VERTEX {x -0.075 y 0.0175 rz 135 ry 90}
+ CLOSE CAP
+}
+rule SCENE { CRYOSTAT {}}
+rule CRYOSTAT {
+ SUPPORT_BASE {y -1.02 rx -90 R .13 G .19 B .24}
+ PLATE {y 1.29 rx -90 R .72 G .46 B .22}
+ PLATE {y .80 rx -90 s .87 R .70 G .43 B .21}
+ PLATE {y .31 rx -90 s .74 R .70 G .43 B .21}
+ PLATE {y -.18 rx -90 s .61 R .70 G .43 B .21}
+ PLATE {y -.65 rx -90 s .43 R .70 G .43 B .21}
+ 4*{ry 90} SUPPORT_ROD {}
+ 8*{ry 45} CABLE_BUNDLE {}
+ PROCESSOR {y -.84 R .43 G .49 B .55}
+ CHIP_STATUS {y -.84 z .125}
+}
+rule SUPPORT_ROD {MOVETO {x .43 y -.90 rx -90} LINETO(ROD_PROFILE) {z 2.25 R .68 G .72 B .74}}
+rule CABLE_BUNDLE {3*{x .025} CABLE {x -.05}}
+rule CABLE {
+ R .74 G .48 B .20
+ MOVETO {x .59 y 1.29 rx 90}
+ 4*{} LINETO(CABLE_PROFILE) {z .13 ry -4}
+ 6*{} LINETO(CABLE_PROFILE) {z .15}
+}
+rule CHIP_STATUS {R .08 G .80 B 1 CHIP_LIGHT {}}

@@ -1,0 +1,41 @@
+// Fantasy: The Moonweaver Gate.
+// Construction: repeated motifs use local helpers; no external resources.
+startshape SCENE
+minsize .001
+maxiter 18000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA {FRAME {x 5 y 4.5 z 11}}
+rule TARGET {FRAME {y 2.3}}
+rule LIGHTS {LIGHT {x -5 y 8 z 7 s 0 R .98 G .87 B .7} LIGHT {x 5 y 4 z -4 s 0 R .36 G .63 B .9} LIGHT {x -3 y 1 z 4 s 0 R .25 G .35 B .5}}
+// Local reusable construction kit; all instances below are rule calls and bounded repeats.
+rule BEAD_PROFILE {12*{rz 30} VERTEX {x 1 ry 90} CLOSE CAP}
+rule PEARL {MOVETO {y -1 rx -90 s .05} LINETO(BEAD_PROFILE) {z 3 s 12} LINETO(BEAD_PROFILE) {z .7 s 1.6} LINETO(BEAD_PROFILE) {z .65} LINETO(BEAD_PROFILE) {z .45 s .63} LINETO(BEAD_PROFILE) {z .3 s .08}}
+rule ROUND {24*{rz 15} VERTEX {x 1 ry 90} CLOSE CAP}
+rule HEX {6*{rz 60} VERTEX {x .32 ry 90} CLOSE CAP}
+rule DISC {MOVETO {rx -90} LINETO(ROUND) {z .16}}
+rule COLUMN {MOVETO {rx -90 s .13} LINETO(ROUND) {z 8}}
+rule GEM {MOVETO {rx -90 s .05} LINETO(HEX) {z 2 s 20} LINETO(HEX) {z 1 s .7} LINETO(HEX) {z .6 s .01}}
+rule RING_PROFILE {CONTOUR {64*{rz 5.625} VERTEX {x 1} CLOSE} CONTOUR {64*{rz -5.625} VERTEX {x .91} CLOSE} CAP}
+rule RING {MOVETO {z -.04} LINETO(RING_PROFILE) {z .08}}
+
+rule SCENE {
+ DISC {s 2.5 R .22 G .29 B .42}
+ DISC {y .12 s 2.2 R .34 G .25 B .46}
+ GATE {y 2.65}
+ 2*{ry 180} OBELISK {x 2.2 z -.25 y .25}
+ 12*{ry 30} GEM {z 2.1 y .25 s .22 R .95 G .64 B .23}
+}
+rule GATE {
+ RING {s 2 R .95 G .64 B .23}
+ RING {s 1.78 z .07 R .13 G .68 B .59}
+ RING {s 1.65 z .1 R .55 G .4 B .9}
+ 16*{rz 22.5} RUNE {x 1.9 z .18}
+ 3*{rz 120} SPIRAL {z .1}
+ PEARL {y .7 z .05 s .32 R .78 G .93 B 1}
+}
+rule RUNE {GEM {s .16 rz 90 R .95 G .64 B .23} PEARL {y .15 s .035 R .13 G .68 B .59}}
+rule SPIRAL {28*{rz 13 s .965} STAR {x 1.5}}
+rule STAR {PEARL {s .045 R .42 G .77 B .96}}
+rule OBELISK {COLUMN {s 1.1 R .22 G .29 B .42} GEM {y 1.05 s .65 R .13 G .68 B .59} 3*{y .25} RING {y .15 rx 90 s .22 R .95 G .64 B .23}}

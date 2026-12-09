@@ -1,0 +1,33 @@
+// Shape-driven animation: tube thickness changes while the ring centerline stays fixed.
+// The animated line profile changes vertex positions, using today's CPU geometry path.
+startshape SCENE
+duration 4
+fps 24
+maxiter 100
+linerule SECTION
+camerarule CAMERA
+cameratarget LOOK_AT
+
+rule CAMERA { FRAME { x 2.5 y -3.5 z 3 rx 90 } }
+rule LOOK_AT { FRAME {} }
+
+// FRAME changes accumulate; these five keys close a four-second breathing cycle.
+// One key per second is interpolated during playback.
+rule BREATH fps 1 {
+  FRAME { s 0.5 }
+  FRAME { s 2 }
+  FRAME { s 1.5 }
+  FRAME { s 0.6666666666666666 }
+  FRAME { s 0.5 }
+}
+
+rule SECTION : BREATH {
+  12*{rz 30} VERTEX { ry 90 z 0.2 }
+  CLOSE
+}
+
+rule SCENE dynamic {
+  R 0.5 G 0.8 B 1 u 0.55
+  MOVETO { x 1.2 rx -90 }
+  72*{} LINETO { ry -2.5 z 0.104686 ry -2.5 }
+}

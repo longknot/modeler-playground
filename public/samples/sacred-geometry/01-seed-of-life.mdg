@@ -1,0 +1,36 @@
+// Sacred geometry: Seed of Life.
+// Construction: Seven equal circles with six outer centers one radius from the central center.
+// Bound: Seven96-step circles and two finite border hoops.
+startshape SCENE
+minsize 0.005
+maxiter 6000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA {FRAME {x 0.35 y -0.45 z 7.3}}
+rule TARGET {FRAME {x 0 y 0 z 0}}
+rule LIGHTS {
+ LIGHT {x -4 y 6 z 8 s 0 R .95 G .85 B .68}
+ LIGHT {x 5 y -1 z 5 s 0 R .34 G .53 B .74}
+}
+rule CIRCLE {
+ MOVETO {x 1 rx -90}
+ 96*{} LINETO(CIRCLE_PROFILE) {ry -1.875 z 0.0654381656436 ry -1.875}
+}
+rule CIRCLE_PROFILE {6*{rz 60} VERTEX {ry 90 z 0.018} CLOSE}
+rule BORDER_INNER {
+ MOVETO {x 2.1 rx -90}
+ 96*{} LINETO(BORDER_INNER_PROFILE) {ry -1.875 z 0.137420147851 ry -1.875}
+}
+rule BORDER_INNER_PROFILE {6*{rz 60} VERTEX {ry 90 z 0.012} CLOSE}
+rule BORDER_OUTER {
+ MOVETO {x 2.18 rx -90}
+ 96*{} LINETO(BORDER_OUTER_PROFILE) {ry -1.875 z 0.142655201103 ry -1.875}
+}
+rule BORDER_OUTER_PROFILE {6*{rz 60} VERTEX {ry 90 z 0.02} CLOSE}
+rule SCENE {
+ SEED {R .95 G .70 B .29}
+ BORDER_INNER {z -.03 R .16 G .54 B .61}
+ BORDER_OUTER {z -.03 R .60 G .42 B .22}
+}
+rule SEED { CIRCLE {} 6*{rz 60} CIRCLE {x 1} }

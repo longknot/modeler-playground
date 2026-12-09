@@ -1,0 +1,37 @@
+// Bones: The Brass Orrery.
+// Construction: named rigid modules, finite joints, constant-scale absolute key poses.
+startshape SCENE
+duration 8
+fps 24
+maxiter 6000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA {FRAME {x 6 y -8 z 5.5 rx 90}}
+rule TARGET {FRAME {z 1.4}}
+rule LIGHTS {LIGHT {x -4 y -5 z 8 s 0 R 1 G .88 B .72} LIGHT {x 5 y 4 z 5 s 0 R .4 G .7 B 1}}
+rule SCENE {
+ DISC {s 2 R .13 G .2 B .3}
+ 12*{rz 30} PIN {x 1.8 z .15 s .07 R .9 G .62 B .25}
+ ROD {s 1.3 R .68 G .48 B .22}
+ COSMOS {z 1.4 R .92 G .64 B .24}
+}
+rule COSMOS : TURN {PIN {s .38} 3*{rz 120} ORBIT {rz 15}}
+rule ORBIT : SWING {RING {s 1.25} ROD {ry 90 s 1.25} PLANET {x 1.25}}
+rule PLANET : TILT {PIN {s .2 R .11 G .7 B .79} RING {s .28 rx 65} MOON_ARM {s .6 R .87 G .87 B .7}}
+rule MOON_ARM : MOON {ROD {ry 90 s .65} PIN {x .65 s .13}}
+
+rule TURN fps .5 {KEY {} KEY {rz 20} KEY {} KEY {rz -20} KEY {}}
+rule SWING fps .5 {KEY {} KEY {rz 65} KEY {rz -20} KEY {rz -65} KEY {}}
+rule TILT fps .5 {KEY {} KEY {rx 20} KEY {} KEY {ry -20} KEY {}}
+rule MOON fps .5 {KEY {} KEY {rz -70} KEY {rz 20} KEY {rz 70} KEY {}}
+// Reusable low-poly construction; all geometry stays rigid during playback.
+rule ROD {MOVETO {} LINETO(ROUND) {z 1}}
+rule ROUND {10*{rz 36} VERTEX {x .065 ry 90} CLOSE CAP}
+rule DISC {MOVETO {} LINETO(DISC_PROFILE) {z .12}}
+rule DISC_PROFILE {32*{rz 11.25} VERTEX {x 1 ry 90} CLOSE CAP}
+rule RING {MOVETO {} LINETO(RING_PROFILE) {z .055}}
+rule RING_PROFILE {CONTOUR {40*{rz 9} VERTEX {x 1 ry 90} CLOSE} CONTOUR {40*{rz -9} VERTEX {x .9 ry -90} CLOSE} CAP}
+rule PIN {4*{rz 90} PIN_FACE {}}
+rule PIN_FACE {VERTEX {x 1 ry 90} VERTEX {y 1 rx -90} VERTEX {z 1} VERTEX {y 1 rx -90} VERTEX {x 1 ry 90} VERTEX {z -1 rx 180}}
+rule KEY {FRAME {}}

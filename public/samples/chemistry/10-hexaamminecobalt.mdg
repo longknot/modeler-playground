@@ -1,0 +1,66 @@
+// Chemistry: Hexaamminecobalt(III),[Co(NH3)6]3+.
+// Construction: Six ammonia donors form an octahedron around one cobalt; each N has three H.
+// Bound: One isolated cation:CoN6H18,twenty-five atoms and twenty-four primary links.
+// Ball sizes and coordinates are illustrative model units, not an optimized structure.
+startshape SCENE
+minsize 0.005
+maxiter 6000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA {FRAME {x 3.7 y 2.7 z 6.8}}
+rule TARGET {FRAME {x 0 y 0 z 0}}
+rule LIGHTS {
+ LIGHT {x -4 y 6 z 8 s 0 R .95 G .87 B .78}
+ LIGHT {x 5 y 1 z -5 s 0 R .40 G .55 B .78}
+}
+// Named elements: native colors and illustrative sphere radii.
+rule COBALT {BALL {s 0.28 R 0.85 G 0.28 B 0.58}}
+rule NITROGEN {BALL {s 0.18 R 0.12 G 0.35 B 0.92}}
+rule HYDROGEN {BALL {s 0.1 R 0.92 G 0.95 B 0.98}}
+rule SCENE {COMPLEX {}}
+rule COMPLEX {
+ COBALT {}
+ AMMINE {x 1.12 y 0 z 0 ry 90 rx 0}
+ AMMINE {x -1.12 y 0 z 0 ry -90 rx 0}
+ AMMINE {x 0 y 1.12 z 0 ry 0 rx -90}
+ AMMINE {x 0 y -1.12 z 0 ry 0 rx 90}
+ AMMINE {x 0 y 0 z 1.12 ry 0 rx 0}
+ AMMINE {x 0 y 0 z -1.12 ry 180 rx 0}
+ COMPLEX_BONDS {}
+}
+rule AMMINE {
+ NITROGEN {}
+ HYDROGEN {x 0.565685424949 y 0 z 0.2}
+ HYDROGEN {x -0.282842712475 y 0.489897948557 z 0.2}
+ HYDROGEN {x -0.282842712475 y -0.489897948557 z 0.2}
+}
+rule COMPLEX_BONDS {
+ COMPLEX_BONDS_L1 {x 0 y 0 z 0 ry 90 rx 0}
+ COMPLEX_BONDS_L0 {x 1.12 y 0 z 0 ry 160.528779366 rx 0}
+ COMPLEX_BONDS_L0 {x 1.12 y 0 z 0 ry 35.2643896828 rx -54.7356103172}
+ COMPLEX_BONDS_L0 {x 1.12 y 0 z 0 ry 35.2643896828 rx 54.7356103172}
+ COMPLEX_BONDS_L1 {x 0 y 0 z 0 ry -90 rx 0}
+ COMPLEX_BONDS_L0 {x -1.12 y 0 z 0 ry -19.4712206345 rx 0}
+ COMPLEX_BONDS_L0 {x -1.12 y 0 z 0 ry -144.735610317 rx -54.7356103172}
+ COMPLEX_BONDS_L0 {x -1.12 y 0 z 0 ry -144.735610317 rx 54.7356103172}
+ COMPLEX_BONDS_L1 {x 0 y 0 z 0 ry 0 rx -90}
+ COMPLEX_BONDS_L0 {x 0 y 1.12 z 0 ry 90 rx -19.4712206345}
+ COMPLEX_BONDS_L0 {x 0 y 1.12 z 0 ry -150 rx -19.4712206345}
+ COMPLEX_BONDS_L0 {x 0 y 1.12 z 0 ry -30 rx -19.4712206345}
+ COMPLEX_BONDS_L1 {x 0 y 0 z 0 ry 0 rx 90}
+ COMPLEX_BONDS_L0 {x 0 y -1.12 z 0 ry 90 rx 19.4712206345}
+ COMPLEX_BONDS_L0 {x 0 y -1.12 z 0 ry -30 rx 19.4712206345}
+ COMPLEX_BONDS_L0 {x 0 y -1.12 z 0 ry -150 rx 19.4712206345}
+ COMPLEX_BONDS_L1 {x 0 y 0 z 0 ry 0 rx 0}
+ COMPLEX_BONDS_L0 {x 0 y 0 z 1.12 ry 70.5287793655 rx 0}
+ COMPLEX_BONDS_L0 {x 0 y 0 z 1.12 ry -54.7356103172 rx -54.7356103172}
+ COMPLEX_BONDS_L0 {x 0 y 0 z 1.12 ry -54.7356103172 rx 54.7356103172}
+ COMPLEX_BONDS_L1 {x 0 y 0 z 0 ry 180 rx 0}
+ COMPLEX_BONDS_L0 {x 0 y 0 z -1.12 ry -109.471220634 rx 0}
+ COMPLEX_BONDS_L0 {x 0 y 0 z -1.12 ry 125.264389683 rx -54.7356103172}
+ COMPLEX_BONDS_L0 {x 0 y 0 z -1.12 ry 125.264389683 rx 54.7356103172}
+}
+rule COMPLEX_BONDS_L0 {R 0.58 G 0.65 B 0.72 MOVETO {} LINETO(BOND_PROFILE) {z 0.6}}
+rule COMPLEX_BONDS_L1 {R 0.58 G 0.65 B 0.72 MOVETO {} LINETO(BOND_PROFILE) {z 1.12}}
+rule BOND_PROFILE {6*{rz 60} VERTEX {ry 90 z 0.028} CLOSE CAP}

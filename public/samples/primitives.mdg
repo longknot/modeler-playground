@@ -1,0 +1,114 @@
+// Five basic solids on a 56 cm cyan display disc. World +Z is up.
+// World dimensions are in metres; the sphere and ring use scaled local fields.
+// The disc and cylinder use a circular LINETO profile with filled end caps;
+// flat VERTEX faces form the polyhedra; isosurfaces form the sphere and ring.
+startshape SCENE
+duration 12
+fps 24
+maxiter 300
+linerule ROUND_PROFILE
+camerarule CAMERA
+cameratarget LOOK_AT
+lightrule STUDIO_LIGHTS
+
+rule CAMERA fps 24 {
+  // Include the starting pose and one full turn: 289 frames span 12 seconds.
+  // The child rule keeps each camera offset local, rather than accumulating it.
+  288/288*[rz 360] CAMERA_POSE {}
+}
+
+rule CAMERA_POSE {
+  // Rotate the camera's up vector onto world +Z before aiming at LOOK_AT.
+  FRAME { x 0.4 y -0.8 z 0.8 rx 90 }
+}
+
+rule LOOK_AT {
+  FRAME { z 0.035 }
+}
+
+rule STUDIO_LIGHTS {
+  // Opposite the camera, the key light gives the silver disc a broad highlight.
+  LIGHT { x -0.4 y 0.8 z 0.8 R 0.5 G 0.54 B 0.6 }
+  LIGHT { x 0.4 y 0.1 z 0.5 R 0.2 G 0.23 B 0.28 }
+}
+
+rule ROUND_PROFILE {
+  64*{rz 5.625} VERTEX { ry 90 z 1 }
+  CLOSE
+  CAP
+}
+
+rule DISC {
+  // Caller scale is 0.28: local depth 1/14 yields 0.02 m; top is at z=0.
+  MOVETO { z -0.07142857142857143 }
+  LINETO { z 0.07142857142857143 }
+}
+
+rule CYLINDER {
+  // Caller scale is 0.052: local length 2.5 yields a 0.13 m cylinder.
+  MOVETO {}
+  LINETO { z 2.5 }
+}
+
+rule PYRAMID_SIDE {
+  // All three vertices share the sloping face's outward normal.
+  VERTEX { x -0.065 y -0.065 rx 63.4349488229 }
+  VERTEX { x 0.065 y -0.065 rx 63.4349488229 }
+  VERTEX { z 0.13 rx 63.4349488229 }
+}
+
+rule PYRAMID {
+  4*{rz 90} PYRAMID_SIDE {}
+  // Two downward-facing triangles close the square base.
+  VERTEX { x -0.065 y -0.065 rx 180 }
+  VERTEX { x 0.065 y 0.065 rx 180 }
+  VERTEX { x 0.065 y -0.065 rx 180 }
+  VERTEX { x -0.065 y -0.065 rx 180 }
+  VERTEX { x -0.065 y 0.065 rx 180 }
+  VERTEX { x 0.065 y 0.065 rx 180 }
+}
+
+rule CUBE_FACE {
+  // A square made from two triangles, with its normal along local +Z.
+  VERTEX { x -0.055 y -0.055 }
+  VERTEX { x 0.055 y -0.055 }
+  VERTEX { x 0.055 y 0.055 }
+  VERTEX { x -0.055 y -0.055 }
+  VERTEX { x 0.055 y 0.055 }
+  VERTEX { x -0.055 y 0.055 }
+}
+
+rule CUBE {
+  CUBE_FACE { z 0.11 }
+  CUBE_FACE { rx 180 }
+  CUBE_FACE { y -0.055 z 0.055 rx 90 }
+  CUBE_FACE { y 0.055 z 0.055 rx -90 }
+  CUBE_FACE { x 0.055 z 0.055 ry 90 }
+  CUBE_FACE { x -0.055 z 0.055 ry -90 }
+}
+
+isosurface SPHERE {
+  x -0.7 0.7 28
+  y -0.7 0.7 28
+  z -0.1 1.3 28
+  function { 0.36 - (x*x + y*y + (z - 0.6)*(z - 0.6)) }
+}
+
+isosurface RING {
+  x -0.73 0.73 36
+  y -0.73 0.73 36
+  z -0.06 0.4 16
+  function { 0.0289 - (pow(sqrt(x*x + y*y) - 0.48, 2) + pow(z - 0.17, 2)) }
+}
+
+rule SCENE {
+  // Native H/L are neutral here; u values below remain generic weights.
+  DISC { s 0.28 R 0.35 G 1 B 1 }
+
+  // Each solid rests on z = 0, spaced around the disc without touching.
+  PYRAMID { x -0.102 y 0.14 R 0.9 G 0.72 B 0.3 u 0.08 }
+  CYLINDER { x 0.102 y 0.14 s 0.052 R 0.65 G 0.8 B 0.95 u 0.56 }
+  SPHERE { x 0.165 y -0.055 s 0.1 R 0.7 G 0.9 B 0.65 u 0.32 }
+  CUBE { x -0.165 y -0.055 R 0.8 G 0.65 B 0.9 u 0.73 }
+  RING { y -0.175 s 0.1 R 0.95 G 0.8 B 0.4 u 0.12 }
+}

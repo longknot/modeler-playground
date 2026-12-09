@@ -1,0 +1,63 @@
+// Biology: Mycelium network — a stylized procedural study.
+// Construction: Forking surface hyphae form two interwoven colonies over a dark culture bed.
+// Bound: HYPHA forks shrink .62/.58; minsize .065 ends every branch.
+startshape SCENE
+minsize 0.065
+maxiter 6000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA { FRAME {x 3.5 y 5.0 z 6.6} }
+rule TARGET { FRAME {x 0 y 0.1 z 0} }
+rule LIGHTS {
+ LIGHT {x -4 y 6 z 8 s 0 R .85 G .79 B .68}
+ LIGHT {x 5 y 1 z -4 s 0 R .28 G .42 B .58}
+}
+rule HYPHA_PROFILE { 6*{rz 60} VERTEX {ry 90 z .024} CLOSE CAP }
+rule BED_PROFILE { 80*{rz 4.5} VERTEX {ry 90 z 2.1} CLOSE CAP }
+rule NODE {
+ VERTEX {x 0 y 0 z 0.028 }
+ VERTEX {x 0.028 y 0 z 0 ry 90}
+ VERTEX {x 0 y 0.028 z 0 rx -90}
+ VERTEX {x 0 y 0 z -0.028 ry 180}
+ VERTEX {x 0 y 0.028 z 0 rx -90}
+ VERTEX {x 0.028 y 0 z 0 ry 90}
+ VERTEX {x 0 y 0 z 0.028 }
+ VERTEX {x 0 y 0.028 z 0 rx -90}
+ VERTEX {x -0.028 y 0 z 0 ry -90}
+ VERTEX {x 0 y 0 z -0.028 ry 180}
+ VERTEX {x -0.028 y 0 z 0 ry -90}
+ VERTEX {x 0 y 0.028 z 0 rx -90}
+ VERTEX {x 0 y 0 z 0.028 }
+ VERTEX {x -0.028 y 0 z 0 ry -90}
+ VERTEX {x 0 y -0.028 z 0 rx 90}
+ VERTEX {x 0 y 0 z -0.028 ry 180}
+ VERTEX {x 0 y -0.028 z 0 rx 90}
+ VERTEX {x -0.028 y 0 z 0 ry -90}
+ VERTEX {x 0 y 0 z 0.028 }
+ VERTEX {x 0 y -0.028 z 0 rx 90}
+ VERTEX {x 0.028 y 0 z 0 ry 90}
+ VERTEX {x 0 y 0 z -0.028 ry 180}
+ VERTEX {x 0.028 y 0 z 0 ry 90}
+ VERTEX {x 0 y -0.028 z 0 rx 90}
+}
+rule SCENE {
+ BED {R .11 G .16 B .15}
+ COLONY {x -.18 y .035 z -.13 R .70 G .88 B .78}
+ COLONY {x .85 y .04 z .65 ry 27 s .55 R .53 G .77 B .81}
+}
+rule BED {MOVETO {y -.11 rx -90} LINETO(BED_PROFILE) {z .11}}
+rule COLONY {
+ HYPHA {}
+ HYPHA {ry 57 s .90}
+ HYPHA {ry 126 s .95}
+ HYPHA {ry 207 s 1.05}
+ HYPHA {ry 284 s .82}
+}
+rule HYPHA {
+ MOVETO {}
+ 3*{} LINETO(HYPHA_PROFILE) {z .22 y .004 ry 4}
+ NODE {R .13 G -.05 B -.20}
+ HYPHA {ry -39 s .62}
+ HYPHA {ry 47 s .58}
+}

@@ -1,0 +1,158 @@
+// Sci-fi: Survey mech.
+// Construction: A bipedal survey robot combines armored blocks, joint drums and a sensor visor.
+// Bound: Two legs,two arms, two coolant tanks and one sensor antenna.
+startshape SCENE
+minsize 0.01
+maxiter 6000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA {FRAME {x 3.3 y 2.5 z 6.1}}
+rule TARGET {FRAME {x 0 y 1.03 z 0}}
+rule LIGHTS {
+ LIGHT {x -4 y 6 z 8 s 0 R .92 G .86 B .76}
+ LIGHT {x 5 y 2 z -5 s 0 R .36 G .50 B .76}
+}
+rule TORSO {MOVETO {z -0.26} LINETO(TORSO_PROFILE) {z 0.52}}
+rule TORSO_PROFILE {
+ VERTEX {x -0.51 y -0.36 rz -135 ry 90}
+ VERTEX {x 0.51 y -0.36 rz -45 ry 90}
+ VERTEX {x 0.51 y 0.36 rz 45 ry 90}
+ VERTEX {x -0.51 y 0.36 rz 135 ry 90}
+ CLOSE CAP
+ BEVEL {width 0.025 depth 0.025 segments 2}
+}
+rule PELVIS {MOVETO {z -0.22} LINETO(PELVIS_PROFILE) {z 0.44}}
+rule PELVIS_PROFILE {
+ VERTEX {x -0.325 y -0.125 rz -135 ry 90}
+ VERTEX {x 0.325 y -0.125 rz -45 ry 90}
+ VERTEX {x 0.325 y 0.125 rz 45 ry 90}
+ VERTEX {x -0.325 y 0.125 rz 135 ry 90}
+ CLOSE CAP
+ BEVEL {width 0.025 depth 0.025 segments 2}
+}
+rule HEAD {MOVETO {z -0.225} LINETO(HEAD_PROFILE) {z 0.45}}
+rule HEAD_PROFILE {
+ VERTEX {x -0.275 y -0.16 rz -135 ry 90}
+ VERTEX {x 0.275 y -0.16 rz -45 ry 90}
+ VERTEX {x 0.275 y 0.16 rz 45 ry 90}
+ VERTEX {x -0.275 y 0.16 rz 135 ry 90}
+ CLOSE CAP
+ BEVEL {width 0.025 depth 0.025 segments 2}
+}
+rule VISOR {MOVETO {z -0.011} LINETO(VISOR_PROFILE) {z 0.022}}
+rule VISOR_PROFILE {
+ VERTEX {x -0.21 y -0.045 rz -135 ry 90}
+ VERTEX {x 0.21 y -0.045 rz -45 ry 90}
+ VERTEX {x 0.21 y 0.045 rz 45 ry 90}
+ VERTEX {x -0.21 y 0.045 rz 135 ry 90}
+ CLOSE CAP
+}
+rule CHEST {MOVETO {z -0.011} LINETO(CHEST_PROFILE) {z 0.022}}
+rule CHEST_PROFILE {
+ VERTEX {x -0.17 y -0.1 rz -135 ry 90}
+ VERTEX {x 0.17 y -0.1 rz -45 ry 90}
+ VERTEX {x 0.17 y 0.1 rz 45 ry 90}
+ VERTEX {x -0.17 y 0.1 rz 135 ry 90}
+ CLOSE CAP
+}
+rule UPPER_LEG {MOVETO {z -0.14} LINETO(UPPER_LEG_PROFILE) {z 0.28}}
+rule UPPER_LEG_PROFILE {
+ VERTEX {x -0.135 y -0.215 rz -135 ry 90}
+ VERTEX {x 0.135 y -0.215 rz -45 ry 90}
+ VERTEX {x 0.135 y 0.215 rz 45 ry 90}
+ VERTEX {x -0.135 y 0.215 rz 135 ry 90}
+ CLOSE CAP
+ BEVEL {width 0.025 depth 0.025 segments 2}
+}
+rule SHIN {MOVETO {z -0.15} LINETO(SHIN_PROFILE) {z 0.3}}
+rule SHIN_PROFILE {
+ VERTEX {x -0.12 y -0.3 rz -135 ry 90}
+ VERTEX {x 0.12 y -0.3 rz -45 ry 90}
+ VERTEX {x 0.12 y 0.3 rz 45 ry 90}
+ VERTEX {x -0.12 y 0.3 rz 135 ry 90}
+ CLOSE CAP
+ BEVEL {width 0.025 depth 0.025 segments 2}
+}
+rule FOOT {MOVETO {z -0.29} LINETO(FOOT_PROFILE) {z 0.58}}
+rule FOOT_PROFILE {
+ VERTEX {x -0.18 y -0.09 rz -135 ry 90}
+ VERTEX {x 0.18 y -0.09 rz -45 ry 90}
+ VERTEX {x 0.18 y 0.09 rz 45 ry 90}
+ VERTEX {x -0.18 y 0.09 rz 135 ry 90}
+ CLOSE CAP
+ BEVEL {width 0.0234 depth 0.0234 segments 2}
+}
+rule UPPER_ARM {MOVETO {z -0.135} LINETO(UPPER_ARM_PROFILE) {z 0.27}}
+rule UPPER_ARM_PROFILE {
+ VERTEX {x -0.12 y -0.21 rz -135 ry 90}
+ VERTEX {x 0.12 y -0.21 rz -45 ry 90}
+ VERTEX {x 0.12 y 0.21 rz 45 ry 90}
+ VERTEX {x -0.12 y 0.21 rz 135 ry 90}
+ CLOSE CAP
+ BEVEL {width 0.025 depth 0.025 segments 2}
+}
+rule FOREARM {MOVETO {z -0.155} LINETO(FOREARM_PROFILE) {z 0.31}}
+rule FOREARM_PROFILE {
+ VERTEX {x -0.11 y -0.185 rz -135 ry 90}
+ VERTEX {x 0.11 y -0.185 rz -45 ry 90}
+ VERTEX {x 0.11 y 0.185 rz 45 ry 90}
+ VERTEX {x -0.11 y 0.185 rz 135 ry 90}
+ CLOSE CAP
+ BEVEL {width 0.025 depth 0.025 segments 2}
+}
+rule FINGER {MOVETO {z -0.045} LINETO(FINGER_PROFILE) {z 0.09}}
+rule FINGER_PROFILE {
+ VERTEX {x -0.0275 y -0.115 rz -135 ry 90}
+ VERTEX {x 0.0275 y -0.115 rz -45 ry 90}
+ VERTEX {x 0.0275 y 0.115 rz 45 ry 90}
+ VERTEX {x -0.0275 y 0.115 rz 135 ry 90}
+ CLOSE CAP
+ BEVEL {width 0.00715 depth 0.00715 segments 2}
+}
+rule JOINT {MOVETO {z -0.0325} LINETO(JOINT_PROFILE) {z 0.065}}
+rule JOINT_PROFILE {20*{rz 18} VERTEX {ry 90 z 0.125} CLOSE CAP}
+rule COOLANT {MOVETO {z -0.385} LINETO(COOLANT_PROFILE) {z 0.77}}
+rule COOLANT_PROFILE {24*{rz 15} VERTEX {ry 90 z 0.13} CLOSE CAP}
+rule MECH_BASE {MOVETO {z -0.05} LINETO(MECH_BASE_PROFILE) {z 0.1}}
+rule MECH_BASE_PROFILE {64*{rz 5.625} VERTEX {ry 90 z 1.1} CLOSE CAP}
+rule AERIAL_PROFILE {6*{rz 60} VERTEX {ry 90 z .009} CLOSE CAP}
+rule SCENE { MECH {}}
+rule MECH {
+ MECH_BASE {y -.30 rx -90 R .12 G .18 B .23}
+ TORSO {y 1.62 R .53 G .59 B .61}
+ PELVIS {y 1.12 R .23 G .29 B .36}
+ JOINT {x -.62 y 1.90 R .78 G .47 B .22}
+ JOINT {x .62 y 1.90 R .78 G .47 B .22}
+ HEAD {y 2.18 R .48 G .55 B .59}
+ FACE {y 2.18 z .24}
+ CORE_LIGHT {y 1.62 z .28}
+ LEG {x -.32 y 1.0}
+ LEG {x .32 y 1.0}
+ ARM {x -.68 y 1.92 rz -12}
+ ARM {x .68 y 1.92 rz 22}
+ COOLANT {x -.33 y 1.62 z -.40 rx -90 R .73 G .42 B .20}
+ COOLANT {x .33 y 1.62 z -.40 rx -90 R .73 G .42 B .20}
+ ANTENNA {x -.18 y 2.33}
+}
+rule FACE {R .08 G .80 B 1 VISOR {}}
+rule CORE_LIGHT {R .08 G .80 B 1 CHEST {}}
+rule LEG {
+ UPPER_LEG {y -.22 R .35 G .42 B .49}
+ JOINT {y -.46 z .16 R .78 G .47 B .22}
+ SHIN {y -.82 R .49 G .56 B .62}
+ FOOT {y -1.16 z .13 R .20 G .27 B .32}
+}
+rule ARM {
+ UPPER_ARM {y -.20 R .48 G .55 B .60}
+ JOINT {y -.43 z .15 R .78 G .47 B .22}
+ FOREARM {y -.66 R .35 G .43 B .51}
+ FINGER {x -.08 y -.96 z .04 R .63 G .69 B .71}
+ FINGER {x .08 y -.96 z .04 R .63 G .69 B .71}
+}
+rule ANTENNA {
+ MOVETO {rx -90}
+ LINETO(AERIAL_PROFILE) {z .27 R .69 G .74 B .76}
+ R 1 G .60 B .12
+ BALL {s .032}
+}

@@ -1,0 +1,54 @@
+// Chemistry: Water hydrogen-bond chain,3 H2O.
+// Construction: Three bent water units carry six covalent sticks and two dashed intermolecular guides.
+// Bound: Three water units and six dashes per illustrative hydrogen-bond guide.
+// Ball sizes and coordinates are illustrative model units, not an optimized structure.
+startshape SCENE
+minsize 0.005
+maxiter 6000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA {FRAME {x 1.2 y 2.4 z 11.0}}
+rule TARGET {FRAME {x 0.35 y 0.15 z 0}}
+rule LIGHTS {
+ LIGHT {x -4 y 6 z 8 s 0 R .95 G .87 B .78}
+ LIGHT {x 5 y 1 z -5 s 0 R .40 G .55 B .78}
+}
+// Named elements: native colors and illustrative sphere radii.
+rule OXYGEN {BALL {s 0.25 R 0.95 G 0.16 B 0.12}}
+rule HYDROGEN {BALL {s 0.12 R 0.92 G 0.95 B 0.98}}
+rule SCENE {WATER_CLUSTER {}}
+rule WATER_CLUSTER {
+ WATER {x -2.7}
+ WATER {rx 180}
+ WATER {x 2.7}
+ HYDROGEN_BOND_GUIDES {}
+}
+rule WATER {
+ OXYGEN {}
+ HYDROGEN {x 1}
+ HYDROGEN {x -0.250380004054 y 0.968147640378}
+ COVALENT_BONDS {}
+}
+rule COVALENT_BONDS {
+ COVALENT_BONDS_L0 {x 0 y 0 z 0 ry 90 rx 0}
+ COVALENT_BONDS_L0 {x 0 y 0 z 0 ry -90 rx -75.5}
+}
+rule COVALENT_BONDS_L0 {R 0.58 G 0.65 B 0.72 MOVETO {} LINETO(BOND_PROFILE) {z 1}}
+rule BOND_PROFILE {6*{rz 60} VERTEX {ry 90 z 0.035} CLOSE CAP}
+rule HYDROGEN_BOND_GUIDES {
+ HYDROGEN_BOND_GUIDES_L0 {x -1.64333333333 y 0 z 0 ry 90 rx 0}
+ HYDROGEN_BOND_GUIDES_L0 {x -1.36 y 0 z 0 ry 90 rx 0}
+ HYDROGEN_BOND_GUIDES_L0 {x -1.07666666667 y 0 z 0 ry 90 rx 0}
+ HYDROGEN_BOND_GUIDES_L0 {x -0.793333333333 y 0 z 0 ry 90 rx 0}
+ HYDROGEN_BOND_GUIDES_L0 {x -0.51 y 0 z 0 ry 90 rx 0}
+ HYDROGEN_BOND_GUIDES_L0 {x -0.226666666667 y 0 z 0 ry 90 rx 0}
+ HYDROGEN_BOND_GUIDES_L0 {x 1.05666666667 y 0 z 0 ry 90 rx 0}
+ HYDROGEN_BOND_GUIDES_L0 {x 1.34 y 0 z 0 ry 90 rx 0}
+ HYDROGEN_BOND_GUIDES_L0 {x 1.62333333333 y 0 z 0 ry 90 rx 0}
+ HYDROGEN_BOND_GUIDES_L0 {x 1.90666666667 y 0 z 0 ry 90 rx 0}
+ HYDROGEN_BOND_GUIDES_L0 {x 2.19 y 0 z 0 ry 90 rx 0}
+ HYDROGEN_BOND_GUIDES_L0 {x 2.47333333333 y 0 z 0 ry 90 rx 0}
+}
+rule HYDROGEN_BOND_GUIDES_L0 {R 0.15 G 0.66 B 0.76 MOVETO {} LINETO(HBOND_PROFILE) {z 0.141666667}}
+rule HBOND_PROFILE {6*{rz 60} VERTEX {ry 90 z 0.017} CLOSE CAP}

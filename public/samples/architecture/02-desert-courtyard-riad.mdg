@@ -1,0 +1,114 @@
+// Architecture: Desert courtyard riad.
+// Construction: Four repeated stone arcades surround a planted open courtyard and a tiled fountain.
+// Bound: Four bays on each of four sides; one open fountain bowl.
+// Conceptual geometry in illustrative units; native colored panels suggest glazing.
+startshape SCENE
+minsize 0.005
+maxiter 6000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA {FRAME {x 7.7 y 6.7 z 10}}
+rule TARGET {FRAME {x 0 y 0.55 z 0}}
+rule LIGHTS {
+ LIGHT {x -5 y 8 z 7 s 0 R .98 G .90 B .78}
+ LIGHT {x 5 y 3 z -6 s 0 R .38 G .58 B .78}
+}
+rule RIAD_BASE {MOVETO {z -2.7} LINETO(RIAD_BASE_PROFILE) {z 5.4}}
+rule RIAD_BASE_PROFILE {
+ VERTEX {x -2.7 y -0.09 rz -135 ry 90}
+ VERTEX {x 2.7 y -0.09 rz -45 ry 90}
+ VERTEX {x 2.7 y 0.09 rz 45 ry 90}
+ VERTEX {x -2.7 y 0.09 rz 135 ry 90}
+ CLOSE CAP
+}
+rule ARCADE_ROOF {MOVETO {z -0.425} LINETO(ARCADE_ROOF_PROFILE) {z 0.85}}
+rule ARCADE_ROOF_PROFILE {
+ VERTEX {x -2.175 y -0.085 rz -135 ry 90}
+ VERTEX {x 2.175 y -0.085 rz -45 ry 90}
+ VERTEX {x 2.175 y 0.085 rz 45 ry 90}
+ VERTEX {x -2.175 y 0.085 rz 135 ry 90}
+ CLOSE CAP
+}
+rule PARAPET {MOVETO {z -0.06} LINETO(PARAPET_PROFILE) {z 0.12}}
+rule PARAPET_PROFILE {
+ VERTEX {x -2.175 y -0.11 rz -135 ry 90}
+ VERTEX {x 2.175 y -0.11 rz -45 ry 90}
+ VERTEX {x 2.175 y 0.11 rz 45 ry 90}
+ VERTEX {x -2.175 y 0.11 rz 135 ry 90}
+ CLOSE CAP
+}
+rule PAVER {MOVETO {z -0.19} LINETO(PAVER_PROFILE) {z 0.38}}
+rule PAVER_PROFILE {
+ VERTEX {x -0.19 y -0.0175 rz -135 ry 90}
+ VERTEX {x 0.19 y -0.0175 rz -45 ry 90}
+ VERTEX {x 0.19 y 0.0175 rz 45 ry 90}
+ VERTEX {x -0.19 y 0.0175 rz 135 ry 90}
+ CLOSE CAP
+}
+rule ARCH_FRAME {MOVETO {z -0.11} LINETO(ARCH_FRAME_PROFILE) {z 0.22}}
+rule ARCH_FRAME_PROFILE {
+ VERTEX {x -0.525 y 0 rz -135 ry 90}
+ VERTEX {x -0.525 y 1.38 rz 135 ry 90}
+ VERTEX {x 0.525 y 1.38 rz 45 ry 90}
+ VERTEX {x 0.525 y 0 rz -45 ry 90}
+ VERTEX {x 0.38 y 0 rz -135 ry 90}
+ VERTEX {x 0.38 y 0.76 rz -176.25 ry 90}
+ VERTEX {x 0.36705181399 y 0.858351237139 rz -165 ry 90}
+ VERTEX {x 0.329089653438 y 0.95 rz -150 ry 90}
+ VERTEX {x 0.268700576851 y 1.02870057685 rz -135 ry 90}
+ VERTEX {x 0.19 y 1.08908965344 rz -120 ry 90}
+ VERTEX {x 0.098351237139 y 1.12705181399 rz -105 ry 90}
+ VERTEX {x 0 y 1.14 rz -90 ry 90}
+ VERTEX {x -0.098351237139 y 1.12705181399 rz -75 ry 90}
+ VERTEX {x -0.19 y 1.08908965344 rz -60 ry 90}
+ VERTEX {x -0.268700576851 y 1.02870057685 rz -45 ry 90}
+ VERTEX {x -0.329089653438 y 0.95 rz -30 ry 90}
+ VERTEX {x -0.36705181399 y 0.858351237139 rz -15 ry 90}
+ VERTEX {x -0.38 y 0.76 rz -3.75 ry 90}
+ VERTEX {x -0.38 y 0 rz -45 ry 90}
+ CLOSE CAP
+}
+rule FOUNTAIN_BOWL {MOVETO {z -0.11} LINETO(FOUNTAIN_BOWL_PROFILE) {z 0.22}}
+rule FOUNTAIN_BOWL_PROFILE {
+ CONTOUR {32*{rz 11.25} VERTEX {ry 90 z 0.49} CLOSE}
+ CONTOUR {32*{rz -11.25} VERTEX {ry 90 z 0.37} CLOSE}
+ CAP
+}
+rule FOUNTAIN_WATER {MOVETO {z -0.0125} LINETO(FOUNTAIN_WATER_PROFILE) {z 0.025}}
+rule FOUNTAIN_WATER_PROFILE {32*{rz 11.25} VERTEX {ry 90 z 0.365} CLOSE CAP}
+rule FOUNTAIN_JET {MOVETO {z -0.175} LINETO(FOUNTAIN_JET_PROFILE) {z 0.35}}
+rule FOUNTAIN_JET_PROFILE {8*{rz 45} VERTEX {ry 90 z 0.023} CLOSE CAP}
+rule CYPRESS {MOVETO {rx -90} LINETO(CYPRESS_PROFILE) {z 0.75 s 0.15625}}
+rule CYPRESS_PROFILE {12*{rz 30} VERTEX {ry 90 z 0.16} CLOSE CAP}
+rule GARDEN_BED {MOVETO {z -0.275} LINETO(GARDEN_BED_PROFILE) {z 0.55}}
+rule GARDEN_BED_PROFILE {
+ VERTEX {x -0.275 y -0.05 rz -135 ry 90}
+ VERTEX {x 0.275 y -0.05 rz -45 ry 90}
+ VERTEX {x 0.275 y 0.05 rz 45 ry 90}
+ VERTEX {x -0.275 y 0.05 rz 135 ry 90}
+ CLOSE CAP
+}
+rule SCENE {RIAD {}}
+rule RIAD {
+ RIAD_BASE {y -.11 R .62 G .44 B .29}
+ ARCADES {}
+ COURTYARD_TILES {}
+ FOUNTAIN_BOWL {y .15 rx -90 R .80 G .69 B .45}
+ FOUNTAIN_WATER {y .25 rx -90 R .06 G .48 B .57}
+ FOUNTAIN_JET {y .41 rx -90 R .40 G .72 B .75}
+ 4*{ry 90} COURT_GARDEN {x 1.15 z 1.15}
+}
+rule ARCADES {4*{ry 90} ARCADE {z -2.13}}
+rule ARCADE {
+ ARCH_BAYS {}
+ ARCADE_ROOF {y 1.44 R .67 G .43 B .27}
+ PARAPET {y 1.61 z -.32 R .85 G .70 B .47}
+}
+rule COURTYARD_TILES {5*{x .41} TILE_ROW {x -1.23}}
+rule TILE_ROW {5*{z .41} PAVER {z -1.23 y .005 R .18 G .46 B .48}}
+rule COURT_GARDEN {
+ GARDEN_BED {y .05 R .35 G .31 B .19}
+ CYPRESS {y .1 R .17 G .35 B .19}
+}
+rule ARCH_BAYS {4*{x 1.05} ARCH_FRAME {x -2.625 R .85 G .70 B .47}}

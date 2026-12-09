@@ -1,0 +1,60 @@
+// Lathe vase on a disc. World Y is the revolution axis (up).
+// Edit the radius/height pairs in MERIDIAN to change the silhouette.
+// Local x = radius - 1: the frame path itself is a unit circle.
+// The closed meridian runs under the base, up the outside, over the lip,
+// down the inside and across the inner floor. The mouth stays open.
+startshape SCENE
+maxiter 500
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA { FRAME {x 3.2 y 3.1 z 4.7} }
+rule TARGET { FRAME {y .95} }
+rule LIGHTS {
+ LIGHT {x -3 y 5 z 5 s 0 R 1.1 G 1.0 B .85}
+ LIGHT {x 4 y 2 z -3 s 0 R .5 G .7 B 1}
+}
+rule SCENE {
+ DISC {R .30 G .36 B .43}
+ VASE {R .12 G .65 B .63}
+}
+rule VASE {
+ MOVETO {x 1}
+ // 96 symmetric arc steps, each 3.75 degrees. Chord = 2*sin(pi/96).
+ // Translating the frame avoids rotation-only zero-length segments.
+ 96*{} LINETO(MERIDIAN) {ry -1.875 z .06543816564355227 ry -1.875}
+}
+rule MERIDIAN {
+ VERTEX {x -1 y 0 rz -112.83365 ry 90} // radius, height: 0, 0
+ VERTEX {x -0.62 y 0 rz -75.379126 ry 90} // radius, height: 0.38, 0
+ VERTEX {x -0.54 y 0.12 rz -43.15239 ry 90} // radius, height: 0.46, 0.12
+ VERTEX {x -0.32 y 0.32 rz -37.234834 ry 90} // radius, height: 0.68, 0.32
+ VERTEX {x -0.16 y 0.62 rz -17.241459 ry 90} // radius, height: 0.84, 0.62
+ VERTEX {x -0.14 y 0.9 rz 8.1301024 ry 90} // radius, height: 0.86, 0.9
+ VERTEX {x -0.24 y 1.18 rz 30.379126 ry 90} // radius, height: 0.76, 1.18
+ VERTEX {x -0.48 y 1.48 rz 37.874984 ry 90} // radius, height: 0.52, 1.48
+ VERTEX {x -0.66 y 1.72 rz 22.249024 ry 90} // radius, height: 0.34, 1.72
+ VERTEX {x -0.66 y 1.92 rz -14.743563 ry 90} // radius, height: 0.34, 1.92
+ VERTEX {x -0.56 y 2.1 rz -6.3401917 ry 90} // radius, height: 0.44, 2.1
+ VERTEX {x -0.64 y 2.1 rz 133.2643 ry 90} // radius, height: 0.36, 2.1
+ VERTEX {x -0.73 y 1.94 rz 166.67547 ry 90} // radius, height: 0.27, 1.94
+ VERTEX {x -0.73 y 1.72 rz -157.28559 ry 90} // radius, height: 0.27, 1.72
+ VERTEX {x -0.55 y 1.51 rz -141.07246 ry 90} // radius, height: 0.45, 1.51
+ VERTEX {x -0.31 y 1.2 rz -150.78075 ry 90} // radius, height: 0.69, 1.2
+ VERTEX {x -0.22 y 0.92 rz -172.74681 ry 90} // radius, height: 0.78, 0.92
+ VERTEX {x -0.24 y 0.65 rz 161.56505 ry 90} // radius, height: 0.76, 0.65
+ VERTEX {x -0.4 y 0.38 rz 140.77433 ry 90} // radius, height: 0.6, 0.38
+ VERTEX {x -0.64 y 0.16 rz 110.1363 ry 90} // radius, height: 0.36, 0.16
+ VERTEX {x -1 y 0.16 rz 113.96249 ry 90} // radius, height: 0, 0.16
+ CLOSE
+ // No CAP: the 360-degree sweep closes the angular seam itself.
+}
+rule DISC {
+ MOVETO {y -.12 rx -90}
+ LINETO(DISC_PROFILE) {z .12}
+}
+rule DISC_PROFILE {
+ 96*{rz 3.75} VERTEX {ry 90 z 1.2}
+ CLOSE
+ CAP
+}

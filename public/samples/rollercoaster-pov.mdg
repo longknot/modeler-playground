@@ -1,0 +1,123 @@
+// Modular rollercoaster: 48 reusable pieces, 768 rail steps, 192 crossbars.
+// Choose rollercoaster-pov.mdg for the ride camera; Play or scrub over 32 seconds.
+// Piece = 8 units / 16 steps; bend = 22.5 degrees; rail centers +/-0.8.
+// Open demonstration course: no closure, collision or physics guarantee.
+startshape RIDE_SCENE
+camerarule RIDE
+duration 32
+fps 24
+maxiter 4000
+lightrule LIGHTS
+rule OBSERVER {FRAME {x -195 y 340 z 172}}
+rule TARGET {FRAME {x -40 y 30 z 95}}
+rule LIGHTS {
+ LIGHT {x -50 y 150 z 80 R 1.1 G 1 B .85}
+ LIGHT {x 100 y 30 z 140 R .5 G .7 B 1}
+ LIGHT {x -150 y 220 z 200 R 1.2 G 1.2 B 1.2}
+}
+rule SCENE {COURSE TRAIN}
+rule RIDE_SCENE {COURSE}
+rule RIDE : COURSE {FRAME {y .8 z -.4}}
+// Both rails share a compound profile. End faces remain open.
+rule RAILS {
+ CONTOUR {CIRCLE {x -.8}}
+ CONTOUR {CIRCLE {x .8}}
+}
+rule CIRCLE {12*{rz 30} VERTEX {x .085 ry 90} CLOSE}
+rule TIE {
+ VERTEX {x -.14 y -.075 rz -135 ry 90}
+ VERTEX {x .14 y -.075 rz -45 ry 90}
+ VERTEX {x .14 y .075 rz 45 ry 90}
+ VERTEX {x -.14 y .075 rz 135 ry 90}
+ CLOSE CAP
+}
+rule BAR {
+ R .85 G .5 B .16
+ MOVETO {x -1.1 y -.16 ry 90}
+ LINETO(TIE) {z 2.2}
+ NEWLINE {}
+}
+rule CAR {
+ VERTEX {x -.58 y -.2 rz -135 ry 90}
+ VERTEX {x .58 y -.2 rz -45 ry 90}
+ VERTEX {x .58 y .2 rz 45 ry 90}
+ VERTEX {x -.58 y .2 rz 135 ry 90}
+ CLOSE CAP
+}
+rule TRAIN : COURSE {
+ BODY {y .36 z -.7 R .95 G .2 B .1}
+ SEAT {y .67 z -.55 R .12 G .16 B .22}
+}
+rule BODY {MOVETO {} LINETO(CAR) {z 1.4} NEWLINE {}}
+rule SEAT {MOVETO {} LINETO(CAR) {z .55 s .8} NEWLINE {}}
+// FRAME is the single source of course poses in geometry and camera passes.
+// Drawing helpers undo/reapply that step, then z0 restores parent context.
+rule STRAIGHT {4*{} \ STRAIGHT_QUARTER}
+rule STRAIGHT_QUARTER {4*{} \ STRAIGHT_STEP \ BAR {} z 0}
+rule STRAIGHT_STEP {FRAME {z .5} STRAIGHT_RAIL {z -.5} z 0}
+rule STRAIGHT_RAIL {R .12 G .66 B .76 LINETO(RAILS) {z .5}}
+rule LEFT {4*{} \ LEFT_QUARTER}
+rule LEFT_QUARTER {4*{} \ LEFT_STEP \ BAR {} z 0}
+rule LEFT_STEP {FRAME {ry -0.703125 z .5 ry -0.703125} LEFT_RAIL {ry 0.703125 z -.5 ry 0.703125} z 0}
+rule LEFT_RAIL {R .12 G .66 B .76 LINETO(RAILS) {ry -0.703125 z .5 ry -0.703125}}
+rule RIGHT {4*{} \ RIGHT_QUARTER}
+rule RIGHT_QUARTER {4*{} \ RIGHT_STEP \ BAR {} z 0}
+rule RIGHT_STEP {FRAME {ry 0.703125 z .5 ry 0.703125} RIGHT_RAIL {ry -0.703125 z -.5 ry -0.703125} z 0}
+rule RIGHT_RAIL {R .12 G .66 B .76 LINETO(RAILS) {ry 0.703125 z .5 ry 0.703125}}
+rule UP {4*{} \ UP_QUARTER}
+rule UP_QUARTER {4*{} \ UP_STEP \ BAR {} z 0}
+rule UP_STEP {FRAME {rx -0.703125 z .5 rx -0.703125} UP_RAIL {rx 0.703125 z -.5 rx 0.703125} z 0}
+rule UP_RAIL {R .12 G .66 B .76 LINETO(RAILS) {rx -0.703125 z .5 rx -0.703125}}
+rule DOWN {4*{} \ DOWN_QUARTER}
+rule DOWN_QUARTER {4*{} \ DOWN_STEP \ BAR {} z 0}
+rule DOWN_STEP {FRAME {rx 0.703125 z .5 rx 0.703125} DOWN_RAIL {rx -0.703125 z -.5 rx -0.703125} z 0}
+rule DOWN_RAIL {R .12 G .66 B .76 LINETO(RAILS) {rx 0.703125 z .5 rx 0.703125}}
+rule LEFT_UP {4*{} \ LEFT_UP_QUARTER}
+rule LEFT_UP_QUARTER {4*{} \ LEFT_UP_STEP \ BAR {} z 0}
+rule LEFT_UP_STEP {FRAME {ry -0.703125 rx -0.703125 z .5 rx -0.703125 ry -0.703125} LEFT_UP_RAIL {ry 0.703125 rx 0.703125 z -.5 rx 0.703125 ry 0.703125} z 0}
+rule LEFT_UP_RAIL {R .12 G .66 B .76 LINETO(RAILS) {ry -0.703125 rx -0.703125 z .5 rx -0.703125 ry -0.703125}}
+rule RIGHT_UP {4*{} \ RIGHT_UP_QUARTER}
+rule RIGHT_UP_QUARTER {4*{} \ RIGHT_UP_STEP \ BAR {} z 0}
+rule RIGHT_UP_STEP {FRAME {ry 0.703125 rx -0.703125 z .5 rx -0.703125 ry 0.703125} RIGHT_UP_RAIL {ry -0.703125 rx 0.703125 z -.5 rx 0.703125 ry -0.703125} z 0}
+rule RIGHT_UP_RAIL {R .12 G .66 B .76 LINETO(RAILS) {ry 0.703125 rx -0.703125 z .5 rx -0.703125 ry 0.703125}}
+rule LEFT_DOWN {4*{} \ LEFT_DOWN_QUARTER}
+rule LEFT_DOWN_QUARTER {4*{} \ LEFT_DOWN_STEP \ BAR {} z 0}
+rule LEFT_DOWN_STEP {FRAME {ry -0.703125 rx 0.703125 z .5 rx 0.703125 ry -0.703125} LEFT_DOWN_RAIL {ry 0.703125 rx -0.703125 z -.5 rx -0.703125 ry 0.703125} z 0}
+rule LEFT_DOWN_RAIL {R .12 G .66 B .76 LINETO(RAILS) {ry -0.703125 rx 0.703125 z .5 rx 0.703125 ry -0.703125}}
+rule RIGHT_DOWN {4*{} \ RIGHT_DOWN_QUARTER}
+rule RIGHT_DOWN_QUARTER {4*{} \ RIGHT_DOWN_STEP \ BAR {} z 0}
+rule RIGHT_DOWN_STEP {FRAME {ry 0.703125 rx 0.703125 z .5 rx 0.703125 ry 0.703125} RIGHT_DOWN_RAIL {ry -0.703125 rx -0.703125 z -.5 rx -0.703125 ry -0.703125} z 0}
+rule RIGHT_DOWN_RAIL {R .12 G .66 B .76 LINETO(RAILS) {ry 0.703125 rx 0.703125 z .5 rx 0.703125 ry 0.703125}}
+rule BANK_LEFT {4*{} \ BANK_LEFT_QUARTER}
+rule BANK_LEFT_QUARTER {4*{} \ BANK_LEFT_STEP \ BAR {} z 0}
+rule BANK_LEFT_STEP {FRAME {rz -0.703125 z .5 rz -0.703125} BANK_LEFT_RAIL {rz 0.703125 z -.5 rz 0.703125} z 0}
+rule BANK_LEFT_RAIL {R .12 G .66 B .76 LINETO(RAILS) {rz -0.703125 z .5 rz -0.703125}}
+rule BANK_RIGHT {4*{} \ BANK_RIGHT_QUARTER}
+rule BANK_RIGHT_QUARTER {4*{} \ BANK_RIGHT_STEP \ BAR {} z 0}
+rule BANK_RIGHT_STEP {FRAME {rz 0.703125 z .5 rz 0.703125} BANK_RIGHT_RAIL {rz -0.703125 z -.5 rz -0.703125} z 0}
+rule BANK_RIGHT_RAIL {R .12 G .66 B .76 LINETO(RAILS) {rz 0.703125 z .5 rz 0.703125}}
+
+// Feature modules are assembled from the same Lego pieces.
+rule DEPARTURE {STRAIGHT {} \ STRAIGHT {} \ STRAIGHT {}}
+rule LIFT {UP {} \ UP {} \ STRAIGHT {} \ STRAIGHT {} \ DOWN {} \ DOWN {}}
+rule CREST_DROP {DOWN {} \ DOWN {} \ STRAIGHT {} \ STRAIGHT {} \ UP {} \ UP {}}
+rule WIDE_LEFT {LEFT {} \ LEFT {} \ LEFT {} \ LEFT {}}
+rule HILLS {UP {} \ DOWN {} \ DOWN {} \ UP {}}
+rule BANKED_RIGHT {BANK_RIGHT {} \ RIGHT {} \ RIGHT {} \ RIGHT {} \ RIGHT {} \ BANK_LEFT {}}
+rule COMBINATIONS {LEFT_UP {} \ RIGHT_UP {} \ LEFT_DOWN {} \ RIGHT_DOWN {}}
+rule HELIX {RIGHT_DOWN {} \ RIGHT_DOWN {} \ RIGHT_DOWN {} \ RIGHT_DOWN {} \ RIGHT_UP {} \ RIGHT_UP {} \ RIGHT_UP {} \ RIGHT_UP {}}
+rule SLALOM {LEFT {} \ RIGHT {} \ RIGHT {} \ LEFT {}}
+rule BRAKES {STRAIGHT {} \ STRAIGHT {} \ STRAIGHT {}}
+rule COURSE {
+ FRAME {y 4}
+ DEPARTURE {} \
+ LIFT {} \
+ CREST_DROP {} \
+ WIDE_LEFT {} \
+ HILLS {} \
+ BANKED_RIGHT {} \
+ COMBINATIONS {} \
+ HELIX {} \
+ SLALOM {} \
+ BRAKES {}
+}

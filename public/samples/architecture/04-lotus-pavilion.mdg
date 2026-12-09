@@ -1,0 +1,71 @@
+// Architecture: Lotus pavilion.
+// Construction: Eight folded roof sails open around an oculus above slender branching supports.
+// Bound: Eight petals of four triangles and eight structural columns.
+// Conceptual geometry in illustrative units; native colored panels suggest glazing.
+startshape SCENE
+minsize 0.005
+maxiter 6000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA {FRAME {x 7 y 5.6 z 10}}
+rule TARGET {FRAME {x 0 y 1 z 0}}
+rule LIGHTS {
+ LIGHT {x -5 y 8 z 7 s 0 R .98 G .90 B .78}
+ LIGHT {x 5 y 3 z -6 s 0 R .38 G .58 B .78}
+}
+rule PAVILION_BASE {MOVETO {z -0.09} LINETO(PAVILION_BASE_PROFILE) {z 0.18}}
+rule PAVILION_BASE_PROFILE {64*{rz 5.625} VERTEX {ry 90 z 2.55} CLOSE CAP}
+rule PAVILION_COLUMN {MOVETO {z -0.79} LINETO(PAVILION_COLUMN_PROFILE) {z 1.58}}
+rule PAVILION_COLUMN_PROFILE {12*{rz 30} VERTEX {ry 90 z 0.05} CLOSE CAP}
+rule TIE_RING {MOVETO {z -0.03} LINETO(TIE_RING_PROFILE) {z 0.06}}
+rule TIE_RING_PROFILE {
+ CONTOUR {48*{rz 7.5} VERTEX {ry 90 z 1.5} CLOSE}
+ CONTOUR {48*{rz -7.5} VERTEX {ry 90 z 1.46} CLOSE}
+ CAP
+}
+rule PETAL_OCULUS {MOVETO {z -0.045} LINETO(PETAL_OCULUS_PROFILE) {z 0.09}}
+rule PETAL_OCULUS_PROFILE {
+ CONTOUR {32*{rz 11.25} VERTEX {ry 90 z 0.48} CLOSE}
+ CONTOUR {32*{rz -11.25} VERTEX {ry 90 z 0.34} CLOSE}
+ CAP
+}
+rule BENCH {MOVETO {z -0.125} LINETO(BENCH_PROFILE) {z 0.25}}
+rule BENCH_PROFILE {
+ VERTEX {x -0.4 y -0.06 rz -135 ry 90}
+ VERTEX {x 0.4 y -0.06 rz -45 ry 90}
+ VERTEX {x 0.4 y 0.06 rz 45 ry 90}
+ VERTEX {x -0.4 y 0.06 rz 135 ry 90}
+ CLOSE CAP
+}
+rule PAVILION_RIB_PROFILE {8*{rz 45} VERTEX {ry 90 z 0.028} CLOSE CAP}
+rule PAVILION_RIB {MOVETO {x 0 y 1.55 z 1.35 ry 180 rx -79.2157021324} LINETO(PAVILION_RIB_PROFILE) {z 1.06887791632}}
+rule SAIL {
+ VERTEX {x 0 y 2.25 z 0.25 ry -103.134022306 rx -30.297945843}
+ VERTEX {x -0.57 y 1.65 z 1.15 ry -103.134022306 rx -30.297945843}
+ VERTEX {x 0 y 2.6 z 1.15 ry -103.134022306 rx -30.297945843}
+ VERTEX {x -0.57 y 1.65 z 1.15 ry -56.4493379885 rx -26.5668148432}
+ VERTEX {x 0 y 1.55 z 2.1 ry -56.4493379885 rx -26.5668148432}
+ VERTEX {x 0 y 2.6 z 1.15 ry -56.4493379885 rx -26.5668148432}
+ VERTEX {x 0 y 2.25 z 0.25 ry 103.134022306 rx -30.297945843}
+ VERTEX {x 0 y 2.6 z 1.15 ry 103.134022306 rx -30.297945843}
+ VERTEX {x 0.57 y 1.65 z 1.15 ry 103.134022306 rx -30.297945843}
+ VERTEX {x 0 y 2.6 z 1.15 ry 56.4493379885 rx -26.5668148432}
+ VERTEX {x 0 y 1.55 z 2.1 ry 56.4493379885 rx -26.5668148432}
+ VERTEX {x 0.57 y 1.65 z 1.15 ry 56.4493379885 rx -26.5668148432}
+}
+rule SCENE {PAVILION {}}
+rule PAVILION {
+ PAVILION_BASE {y -.08 rx -90 R .32 G .38 B .37}
+ PETAL_ROOF {}
+ COLUMNS {}
+ TIE_RING {y 1.57 rx -90 R .66 G .48 B .27}
+ PETAL_OCULUS {y 2.25 rx -90 R .77 G .55 B .29}
+ 4*{ry 90} BENCH {y .24 z 1.9 R .51 G .31 B .16}
+}
+rule PETAL_ROOF {8*{ry 45} SAIL {R .87 G .81 B .63}}
+rule COLUMNS {8*{ry 45} COLUMN_MODULE {}}
+rule COLUMN_MODULE {
+ PAVILION_COLUMN {y .78 z 1.35 rx -90 R .67 G .49 B .29}
+ PAVILION_RIB {R .67 G .49 B .29}
+}

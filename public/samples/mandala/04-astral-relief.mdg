@@ -1,0 +1,108 @@
+// 04 — Astral relief: enamel-like jade and plum cells on a burnished gold armature.
+// Native raster edition: shallow raised petals and a dark sculpted backing.
+// Products in rule headers apply angular FRAME tracks to nested geometric motifs.
+// 12 main petals; 24 counter-rotated blades; 48 opposing rim scales; 96 pins.
+// Orbit to see relief. Works with native raster and ordinary ray tracing.
+startshape MANDALA
+maxiter 1000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA { FRAME { x 1.8 y -2.6 z 14 } }
+rule TARGET { FRAME {} }
+rule LIGHTS {
+ LIGHT { x -4 y 5 z 8 s 0 R .65 G .58 B .46 }
+ LIGHT { x 4 y -2 z 6 s 0 R .22 G .31 B .43 }
+}
+// Track product: each FRAME supplies one independent rotated copy of the motif.
+rule EIGHT { 7/7*[rz 315] FRAME {} }
+rule TWELVE { 11/11*[rz 330 H .055] FRAME {} }
+rule TWENTY_FOUR { 23/23*[rz 345] FRAME {} }
+rule FORTY_EIGHT { 47/47*[rz 352.5] FRAME {} }
+rule NINETY_SIX { 95/95*[rz 356.25] FRAME {} }
+rule LEAF {
+ VERTEX { x -1 }
+ VERTEX { x -.28 y -.36 }
+ VERTEX { x .42 y -.38 }
+ VERTEX { x 1.1 }
+ VERTEX { x .42 y .38 }
+ VERTEX { x -.28 y .36 }
+ CLOSE CAP
+}
+rule LEAF_SOLID { MOVETO {z -.045} LINETO(LEAF) {z .09} }
+rule DIAMOND {
+ VERTEX {x -.5} VERTEX {y -.26} VERTEX {x .5} VERTEX {y .26}
+ CLOSE CAP
+}
+rule DIAMOND_SOLID { MOVETO {z -.025} LINETO(DIAMOND) {z .05} }
+rule ANNULUS {
+ CONTOUR { 96*{rz 3.75} VERTEX {x 1} CLOSE }
+ CONTOUR { 96*{rz -3.75} VERTEX {x .982} CLOSE }
+ CAP
+}
+rule BAND { MOVETO {z -.009} LINETO(ANNULUS) {z .018} }
+rule GOLD {  R .95 G .63 B .22 LEAF_SOLID {} }
+rule JADE {  R .035 G .48 B .39 LEAF_SOLID {} }
+rule PLUM {  R .26 G .065 B .35 LEAF_SOLID {} }
+rule GOLD_BAND { R .9 G .56 B .17 BAND {}}
+rule PIN {  R .93 G .76 B .38 BALL {s .035} }
+rule DARK_DISC {
+ // 96-sided low cylinder, solid profile rather than a background plane.
+ MOVETO {z -.16}
+ LINETO(DISC) {z .07}
+}
+rule DISC { 96*{rz 3.75} VERTEX {x 4.22} CLOSE CAP }
+
+rule PETALS * TWELVE { PETAL {ry -6} }
+rule PETAL {
+ GOLD {x 1.94 s 1.23 rz 10}
+ JADE {x 1.94 z .10 s 1.13 rz 10}
+ // A small second leaf nests inside each large one, rather than baked vertices.
+ GOLD {x 2.24 z .16 s .37 rz 10}
+ PLUM {x 2.24 z .205 s .30 rz 10}
+}
+rule HALO * TWENTY_FOUR {
+ GOLD {x 2.56 s .97 rz -14}
+ PLUM {x 2.56 z .06 s .89 rz -14}
+}
+rule SCALES * FORTY_EIGHT {
+ 
+ DIAMOND_SOLID {R .92 G .62 B .22 x 3.77 s .62 rz 42 z .02}
+ DIAMOND_SOLID {R .69 G .37 B .12 x 3.77 s .58 rz -42 z -.01}
+}
+rule SEALS * TWENTY_FOUR {
+ GOLD {x 3.24 s .25 rz 180}
+ JADE {x 3.24 z .05 s .19 rz 180}
+ PIN {x 3.53 z .03 s .85}
+}
+rule DOTS * NINETY_SIX { PIN {x 4.05 z .035 s .63} }
+rule HEART * EIGHT {
+ GOLD {x .57 s .52 rz 12}
+ PLUM {x .57 z .08 s .435 rz 12}
+ PIN {x .94 z .11 s .7}
+}
+rule MICRO * TWELVE { R .9 G .64 B .27 DIAMOND_SOLID {x 1.1 s .25 rz 20}}
+rule MANDALA {
+ BACKING {}
+ HALO {rz 7.5}
+ PETALS {z .18}
+ GOLD_BAND {s 1.24 z .39}
+ GOLD_BAND {s 3.38 z -.035}
+ SCALES {}
+ SEALS {rz 7.5 z .12}
+ GOLD_BAND {s 3.46 z .04}
+ GOLD_BAND {s 4.16 z -.015}
+ DOTS {}
+ MICRO {z .37 rz 15}
+ HEART {z .46}
+ CROWN {}
+ 
+}
+
+rule BACKING {  DARK_DISC {R .024 G .032 B .055} }
+rule CROWN {
+ 
+ BALL {s .23 z .64 R .91 G .65 B .22}
+ 
+ BALL {s .145 z .82 R .23 G .035 B .29}
+}

@@ -1,0 +1,513 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "sample": "primitives.mdg",
+      "manifest": "./primitives.scene.json"
+    },
+    {
+      "sample": "sphere.mdg",
+      "manifest": "./sphere.scene.json"
+    },
+    {
+      "sample": "christmas-tree.mdg",
+      "manifest": "./christmas-tree.scene.json"
+    },
+    {
+      "sample": "human-dancer.mdg",
+      "manifest": "./human-dancer.scene.json"
+    },
+    {
+      "sample": "skirt-dancer.mdg",
+      "manifest": "./skirt-dancer.scene.json"
+    },
+    {
+      "sample": "breathing-ring.mdg",
+      "manifest": "./breathing-ring.scene.json"
+    },
+    {
+      "sample": "rigid-motion.mdg",
+      "manifest": "./rigid-motion.scene.json"
+    },
+    {
+      "sample": "bone-table-256.mdg",
+      "manifest": "./bone-table-256.scene.json"
+    },
+    {
+      "sample": "bones/01-mechanical-centipede.mdg",
+      "manifest": "./bones/01-mechanical-centipede.scene.json"
+    },
+    {
+      "sample": "bones/02-kinetic-canopy.mdg",
+      "manifest": "./bones/02-kinetic-canopy.scene.json"
+    },
+    {
+      "sample": "bones/03-clockwork-aviary.mdg",
+      "manifest": "./bones/03-clockwork-aviary.scene.json"
+    },
+    {
+      "sample": "bones/04-aurora-humanoid.mdg",
+      "manifest": "./bones/04-aurora-humanoid.scene.json"
+    },
+    {
+      "sample": "bones/05-orbital-orrery.mdg",
+      "manifest": "./bones/05-orbital-orrery.scene.json"
+    },
+    {
+      "sample": "bones/06-clockwork-manta.mdg",
+      "manifest": "./bones/06-clockwork-manta.scene.json"
+    },
+    {
+      "sample": "bones/07-mechanical-lotus.mdg",
+      "manifest": "./bones/07-mechanical-lotus.scene.json"
+    },
+    {
+      "sample": "bones/08-robotic-gripper.mdg",
+      "manifest": "./bones/08-robotic-gripper.scene.json"
+    },
+    {
+      "sample": "bones/09-concertina.mdg",
+      "manifest": "./bones/09-concertina.scene.json"
+    },
+    {
+      "sample": "bones/10-pendulum-mobile.mdg",
+      "manifest": "./bones/10-pendulum-mobile.scene.json"
+    },
+    {
+      "sample": "solar-system.mdg",
+      "manifest": "./solar-system.scene.json"
+    },
+    {
+      "sample": "ring.mdg",
+      "manifest": "./ring.scene.json"
+    },
+    {
+      "sample": "extruded-text.mdg",
+      "manifest": "./extruded-text.scene.json"
+    },
+    {
+      "sample": "text-cutout-circle.mdg",
+      "manifest": "./text-cutout-circle.scene.json"
+    },
+    {
+      "sample": "two-rail-text.mdg",
+      "manifest": "./two-rail-text.scene.json"
+    },
+    {
+      "sample": "continuation-track.mdg",
+      "manifest": "./continuation-track.scene.json"
+    },
+    {
+      "sample": "rollercoaster.mdg",
+      "manifest": "./rollercoaster.scene.json"
+    },
+    {
+      "sample": "rollercoaster-pov.mdg",
+      "manifest": "./rollercoaster-pov.scene.json"
+    },
+    {
+      "sample": "color-tints.mdg",
+      "manifest": "./color-tints.scene.json"
+    },
+    {
+      "sample": "legacy/knots.mdg",
+      "manifest": "./legacy/knots.scene.json"
+    },
+    {
+      "sample": "legacy/tendrils.mdg",
+      "manifest": "./legacy/tendrils.scene.json"
+    },
+    {
+      "sample": "experimental/01-branching-coral.mdg",
+      "manifest": "./experimental/01-branching-coral.scene.json"
+    },
+    {
+      "sample": "experimental/02-recursive-fern.mdg",
+      "manifest": "./experimental/02-recursive-fern.scene.json"
+    },
+    {
+      "sample": "experimental/03-romanesco-spires.mdg",
+      "manifest": "./experimental/03-romanesco-spires.scene.json"
+    },
+    {
+      "sample": "experimental/04-sierpinski-crystal.mdg",
+      "manifest": "./experimental/04-sierpinski-crystal.scene.json"
+    },
+    {
+      "sample": "experimental/05-infinite-pagoda.mdg",
+      "manifest": "./experimental/05-infinite-pagoda.scene.json"
+    },
+    {
+      "sample": "experimental/06-chambered-nautilus.mdg",
+      "manifest": "./experimental/06-chambered-nautilus.scene.json"
+    },
+    {
+      "sample": "experimental/07-orbital-relays.mdg",
+      "manifest": "./experimental/07-orbital-relays.scene.json"
+    },
+    {
+      "sample": "experimental/08-woven-vortex.mdg",
+      "manifest": "./experimental/08-woven-vortex.scene.json"
+    },
+    {
+      "sample": "experimental/09-terraced-city.mdg",
+      "manifest": "./experimental/09-terraced-city.scene.json"
+    },
+    {
+      "sample": "experimental/10-frost-dendrites.mdg",
+      "manifest": "./experimental/10-frost-dendrites.scene.json"
+    },
+    {
+      "sample": "experimental/lathe-vase.mdg",
+      "manifest": "./experimental/lathe-vase.scene.json"
+    },
+    {
+      "sample": "experimental/maple-leaf.mdg",
+      "manifest": "./experimental/maple-leaf.scene.json"
+    },
+    {
+      "sample": "experimental/flower.mdg",
+      "manifest": "./experimental/flower.scene.json"
+    },
+    {
+      "sample": "experimental/beveled-disc.mdg",
+      "manifest": "./experimental/beveled-disc.scene.json"
+    },
+    {
+      "sample": "biology/01-dna-double-helix.mdg",
+      "manifest": "./biology/01-dna-double-helix.scene.json"
+    },
+    {
+      "sample": "biology/02-pyramidal-neuron.mdg",
+      "manifest": "./biology/02-pyramidal-neuron.scene.json"
+    },
+    {
+      "sample": "biology/03-fern-frond.mdg",
+      "manifest": "./biology/03-fern-frond.scene.json"
+    },
+    {
+      "sample": "biology/04-branching-coral.mdg",
+      "manifest": "./biology/04-branching-coral.scene.json"
+    },
+    {
+      "sample": "biology/05-mushroom-colony.mdg",
+      "manifest": "./biology/05-mushroom-colony.scene.json"
+    },
+    {
+      "sample": "biology/06-sunflower-phyllotaxis.mdg",
+      "manifest": "./biology/06-sunflower-phyllotaxis.scene.json"
+    },
+    {
+      "sample": "biology/07-diatom-shell.mdg",
+      "manifest": "./biology/07-diatom-shell.scene.json"
+    },
+    {
+      "sample": "biology/08-virus-capsid.mdg",
+      "manifest": "./biology/08-virus-capsid.scene.json"
+    },
+    {
+      "sample": "biology/09-mycelium-network.mdg",
+      "manifest": "./biology/09-mycelium-network.scene.json"
+    },
+    {
+      "sample": "biology/10-jellyfish-medusa.mdg",
+      "manifest": "./biology/10-jellyfish-medusa.scene.json"
+    },
+    {
+      "sample": "sci-fi/01-orbital-ring-station.mdg",
+      "manifest": "./sci-fi/01-orbital-ring-station.scene.json"
+    },
+    {
+      "sample": "sci-fi/02-deep-space-explorer.mdg",
+      "manifest": "./sci-fi/02-deep-space-explorer.scene.json"
+    },
+    {
+      "sample": "sci-fi/03-warp-gate.mdg",
+      "manifest": "./sci-fi/03-warp-gate.scene.json"
+    },
+    {
+      "sample": "sci-fi/04-neon-megacity.mdg",
+      "manifest": "./sci-fi/04-neon-megacity.scene.json"
+    },
+    {
+      "sample": "sci-fi/05-fusion-reactor.mdg",
+      "manifest": "./sci-fi/05-fusion-reactor.scene.json"
+    },
+    {
+      "sample": "sci-fi/06-survey-mech.mdg",
+      "manifest": "./sci-fi/06-survey-mech.scene.json"
+    },
+    {
+      "sample": "sci-fi/07-lunar-outpost.mdg",
+      "manifest": "./sci-fi/07-lunar-outpost.scene.json"
+    },
+    {
+      "sample": "sci-fi/08-dyson-swarm.mdg",
+      "manifest": "./sci-fi/08-dyson-swarm.scene.json"
+    },
+    {
+      "sample": "sci-fi/09-quantum-computer.mdg",
+      "manifest": "./sci-fi/09-quantum-computer.scene.json"
+    },
+    {
+      "sample": "sci-fi/10-holographic-star-map.mdg",
+      "manifest": "./sci-fi/10-holographic-star-map.scene.json"
+    },
+    {
+      "sample": "sacred-geometry/01-seed-of-life.mdg",
+      "manifest": "./sacred-geometry/01-seed-of-life.scene.json"
+    },
+    {
+      "sample": "sacred-geometry/02-flower-of-life.mdg",
+      "manifest": "./sacred-geometry/02-flower-of-life.scene.json"
+    },
+    {
+      "sample": "sacred-geometry/03-vesica-piscis.mdg",
+      "manifest": "./sacred-geometry/03-vesica-piscis.scene.json"
+    },
+    {
+      "sample": "sacred-geometry/04-metatrons-cube.mdg",
+      "manifest": "./sacred-geometry/04-metatrons-cube.scene.json"
+    },
+    {
+      "sample": "sacred-geometry/05-merkaba-star-tetrahedron.mdg",
+      "manifest": "./sacred-geometry/05-merkaba-star-tetrahedron.scene.json"
+    },
+    {
+      "sample": "sacred-geometry/06-platonic-solids.mdg",
+      "manifest": "./sacred-geometry/06-platonic-solids.scene.json"
+    },
+    {
+      "sample": "sacred-geometry/07-golden-spiral.mdg",
+      "manifest": "./sacred-geometry/07-golden-spiral.scene.json"
+    },
+    {
+      "sample": "sacred-geometry/08-toroidal-weave.mdg",
+      "manifest": "./sacred-geometry/08-toroidal-weave.scene.json"
+    },
+    {
+      "sample": "sacred-geometry/09-sierpinski-tetrahedron.mdg",
+      "manifest": "./sacred-geometry/09-sierpinski-tetrahedron.scene.json"
+    },
+    {
+      "sample": "sacred-geometry/10-yantra-inspired-relief.mdg",
+      "manifest": "./sacred-geometry/10-yantra-inspired-relief.scene.json"
+    },
+    {
+      "sample": "chemistry/01-water-hydrogen-bonds.mdg",
+      "manifest": "./chemistry/01-water-hydrogen-bonds.scene.json"
+    },
+    {
+      "sample": "chemistry/02-methane-tetrahedron.mdg",
+      "manifest": "./chemistry/02-methane-tetrahedron.scene.json"
+    },
+    {
+      "sample": "chemistry/03-benzene-ring.mdg",
+      "manifest": "./chemistry/03-benzene-ring.scene.json"
+    },
+    {
+      "sample": "chemistry/04-ethanol.mdg",
+      "manifest": "./chemistry/04-ethanol.scene.json"
+    },
+    {
+      "sample": "chemistry/05-buckminsterfullerene.mdg",
+      "manifest": "./chemistry/05-buckminsterfullerene.scene.json"
+    },
+    {
+      "sample": "chemistry/06-diamond-cubic.mdg",
+      "manifest": "./chemistry/06-diamond-cubic.scene.json"
+    },
+    {
+      "sample": "chemistry/07-graphene-sheet.mdg",
+      "manifest": "./chemistry/07-graphene-sheet.scene.json"
+    },
+    {
+      "sample": "chemistry/08-sodium-chloride.mdg",
+      "manifest": "./chemistry/08-sodium-chloride.scene.json"
+    },
+    {
+      "sample": "chemistry/09-silicon-carbide.mdg",
+      "manifest": "./chemistry/09-silicon-carbide.scene.json"
+    },
+    {
+      "sample": "chemistry/10-hexaamminecobalt.mdg",
+      "manifest": "./chemistry/10-hexaamminecobalt.scene.json"
+    },
+    {
+      "sample": "architecture/01-spiral-terrace-tower.mdg",
+      "manifest": "./architecture/01-spiral-terrace-tower.scene.json"
+    },
+    {
+      "sample": "architecture/02-desert-courtyard-riad.mdg",
+      "manifest": "./architecture/02-desert-courtyard-riad.scene.json"
+    },
+    {
+      "sample": "architecture/03-cliffside-dwellings.mdg",
+      "manifest": "./architecture/03-cliffside-dwellings.scene.json"
+    },
+    {
+      "sample": "architecture/04-lotus-pavilion.mdg",
+      "manifest": "./architecture/04-lotus-pavilion.scene.json"
+    },
+    {
+      "sample": "architecture/05-suspension-footbridge.mdg",
+      "manifest": "./architecture/05-suspension-footbridge.scene.json"
+    },
+    {
+      "sample": "architecture/06-brutalist-library.mdg",
+      "manifest": "./architecture/06-brutalist-library.scene.json"
+    },
+    {
+      "sample": "architecture/07-bamboo-canopy-market.mdg",
+      "manifest": "./architecture/07-bamboo-canopy-market.scene.json"
+    },
+    {
+      "sample": "architecture/08-tidal-observatory.mdg",
+      "manifest": "./architecture/08-tidal-observatory.scene.json"
+    },
+    {
+      "sample": "architecture/09-cascading-hanging-gardens.mdg",
+      "manifest": "./architecture/09-cascading-hanging-gardens.scene.json"
+    },
+    {
+      "sample": "architecture/10-hyperboloid-atrium.mdg",
+      "manifest": "./architecture/10-hyperboloid-atrium.scene.json"
+    },
+    {
+      "sample": "mandala/01-angular-seed.mdg",
+      "manifest": "./mandala/01-angular-seed.scene.json"
+    },
+    {
+      "sample": "mandala/02-counterpoint.mdg",
+      "manifest": "./mandala/02-counterpoint.scene.json"
+    },
+    {
+      "sample": "mandala/03-astral-filigree.mdg",
+      "manifest": "./mandala/03-astral-filigree.scene.json"
+    },
+    {
+      "sample": "mandala/04-astral-relief.mdg",
+      "manifest": "./mandala/04-astral-relief.scene.json"
+    },
+    {
+      "sample": "mandala/06-silken-orbits.mdg",
+      "manifest": "./mandala/06-silken-orbits.scene.json"
+    },
+    {
+      "sample": "mandala/07-moonwater-lotus.mdg",
+      "manifest": "./mandala/07-moonwater-lotus.scene.json"
+    },
+    {
+      "sample": "mandala/08-rooted-spirals.mdg",
+      "manifest": "./mandala/08-rooted-spirals.scene.json"
+    },
+    {
+      "sample": "mandala/09-branching-arabesque.mdg",
+      "manifest": "./mandala/09-branching-arabesque.scene.json"
+    },
+    {
+      "sample": "mandala/10-wild-canopy.mdg",
+      "manifest": "./mandala/10-wild-canopy.scene.json"
+    },
+    {
+      "sample": "mandala/11-feral-rosette.mdg",
+      "manifest": "./mandala/11-feral-rosette.scene.json"
+    },
+    {
+      "sample": "mandala/trace-05-astral-relief.mdg",
+      "manifest": "./mandala/trace-05-astral-relief.scene.json"
+    },
+    {
+      "sample": "pathtracer/trace-shadows.mdg",
+      "manifest": "./pathtracer/trace-shadows.scene.json"
+    },
+    {
+      "sample": "pathtracer/trace-emission.mdg",
+      "manifest": "./pathtracer/trace-emission.scene.json"
+    },
+    {
+      "sample": "pathtracer/trace-balls.mdg",
+      "manifest": "./pathtracer/trace-balls.scene.json"
+    },
+    {
+      "sample": "pathtracer/trace-glass.mdg",
+      "manifest": "./pathtracer/trace-glass.scene.json"
+    },
+    {
+      "sample": "pathtracer/trace-materials.mdg",
+      "manifest": "./pathtracer/trace-materials.scene.json"
+    },
+    {
+      "sample": "pathtracer/trace-glossiness.mdg",
+      "manifest": "./pathtracer/trace-glossiness.scene.json"
+    },
+    {
+      "sample": "pathtracer/trace-normal-maps.mdg",
+      "manifest": "./pathtracer/trace-normal-maps.scene.json"
+    },
+    {
+      "sample": "pathtracer/trace-mirror-targets.mdg",
+      "manifest": "./pathtracer/trace-mirror-targets.scene.json"
+    },
+    {
+      "sample": "pathtracer/trace-mirror-spheres-64.mdg",
+      "manifest": "./pathtracer/trace-mirror-spheres-64.scene.json"
+    },
+    {
+      "sample": "pathtracer/trace-metallic-tendrils.mdg",
+      "manifest": "./pathtracer/trace-metallic-tendrils.scene.json"
+    },
+    {
+      "sample": "pathtracer/trace-tendrils-mirrors.mdg",
+      "manifest": "./pathtracer/trace-tendrils-mirrors.scene.json"
+    },
+    {
+      "sample": "fantasy/01-floating-citadel.mdg",
+      "manifest": "./fantasy/01-floating-citadel.scene.json"
+    },
+    {
+      "sample": "fantasy/02-moonlit-portal.mdg",
+      "manifest": "./fantasy/02-moonlit-portal.scene.json"
+    },
+    {
+      "sample": "fantasy/03-crystal-sanctuary.mdg",
+      "manifest": "./fantasy/03-crystal-sanctuary.scene.json"
+    },
+    {
+      "sample": "fantasy/04-fey-mushroom-grove.mdg",
+      "manifest": "./fantasy/04-fey-mushroom-grove.scene.json"
+    },
+    {
+      "sample": "fantasy/05-arcane-observatory.mdg",
+      "manifest": "./fantasy/05-arcane-observatory.scene.json"
+    },
+    {
+      "sample": "fantasy/06-jade-dragon.mdg",
+      "manifest": "./fantasy/06-jade-dragon.scene.json"
+    },
+    {
+      "sample": "meshes/imported-meshes.scene.json",
+      "manifest": "./meshes/imported-meshes.scene.json"
+    },
+    {
+      "sample": "textures/material-quads.scene.json",
+      "manifest": "./textures/material-quads.scene.json"
+    },
+    {
+      "sample": "textures/uv-ribbon.scene.json",
+      "manifest": "./textures/uv-ribbon.scene.json"
+    },
+    {
+      "sample": "environments/01-studio-metals.scene.json",
+      "manifest": "./environments/01-studio-metals.scene.json"
+    },
+    {
+      "sample": "environments/02-daylight-diffuse.scene.json",
+      "manifest": "./environments/02-daylight-diffuse.scene.json"
+    },
+    {
+      "sample": "environments/03-glass-gallery.scene.json",
+      "manifest": "./environments/03-glass-gallery.scene.json"
+    }
+  ]
+}

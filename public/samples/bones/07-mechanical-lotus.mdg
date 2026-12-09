@@ -1,0 +1,37 @@
+// Bones: The Copper Lotus.
+// Construction: named rigid modules, finite joints, constant-scale absolute key poses.
+startshape SCENE
+duration 8
+fps 24
+maxiter 6000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA {FRAME {x 5 y -7 z 5 rx 90}}
+rule TARGET {FRAME {z 1.1}}
+rule LIGHTS {LIGHT {x -4 y -5 z 8 s 0 R 1 G .88 B .72} LIGHT {x 5 y 4 z 5 s 0 R .4 G .7 B 1}}
+rule SCENE {
+ DISC {s 1.7 R .12 G .27 B .26}
+ ROD {s .85 R .2 G .63 B .42}
+ BLOOM {z .85 R .84 G .34 B .38}
+ 8*{rz 45} LEAF {x .45 ry 80 s .65 R .1 G .55 B .43}
+}
+rule BLOOM : TURN {PIN {s .25 R .98 G .75 B .25} 8*{rz 45} PETAL_1 {ry 35}}
+rule PETAL_LINK {LEAF {} ROD {s .5 R .95 G .65 B .29} PIN {s .06 R 1 G .8 B .35}}
+rule PETAL_1 : OPEN {PETAL_LINK {} PETAL_2 {z .5 ry 20 s .85}}
+rule PETAL_2 : CURL {PETAL_LINK {} PETAL_3 {z .5 ry 20 s .8}}
+rule PETAL_3 : CURL {PETAL_LINK {}}
+
+rule TURN fps .5 {KEY {} KEY {rz 8} KEY {} KEY {rz -8} KEY {}}
+rule OPEN fps .5 {KEY {} KEY {ry 25} KEY {ry -20} KEY {ry 12} KEY {}}
+rule CURL fps .5 {KEY {} KEY {ry 14} KEY {ry -22} KEY {ry 8} KEY {}}
+// Reusable low-poly construction; all geometry stays rigid during playback.
+rule ROD {MOVETO {} LINETO(ROUND) {z 1}}
+rule ROUND {10*{rz 36} VERTEX {x .065 ry 90} CLOSE CAP}
+rule DISC {MOVETO {} LINETO(DISC_PROFILE) {z .12}}
+rule DISC_PROFILE {32*{rz 11.25} VERTEX {x 1 ry 90} CLOSE CAP}
+rule PIN {4*{rz 90} PIN_FACE {}}
+rule PIN_FACE {VERTEX {x 1 ry 90} VERTEX {y 1 rx -90} VERTEX {z 1} VERTEX {y 1 rx -90} VERTEX {x 1 ry 90} VERTEX {z -1 rx 180}}
+rule LEAF {4*{rz 90} LEAF_FACE {}}
+rule LEAF_FACE {VERTEX {y .22} VERTEX {x .035 z .32} VERTEX {z .7} VERTEX {y .22} VERTEX {} VERTEX {x .035 z .32}}
+rule KEY {FRAME {}}

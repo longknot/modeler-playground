@@ -1,0 +1,15 @@
+// A swept ribbon with explicit UVs; U spans the profile and V follows each segment.
+startshape SCENE
+camerarule CAMERA
+cameratarget TARGET
+rule CAMERA { FRAME {z 4} }
+rule TARGET { FRAME {} }
+rule SCENE {
+ MATERIAL {basecolor 1 1 1 reflectivity 0 texture "Quadrants" uvscale 2 4 wrap "repeat" filter "linear"}
+ MOVETO {x -.65 y -1.1}
+ 24*{} LINETO(PROFILE) {y .09 v .0416666667 rz -2}
+}
+rule PROFILE {
+ VERTEX {x -.45 u 0}
+ VERTEX {x .45 u 1}
+}

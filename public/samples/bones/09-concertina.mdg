@@ -1,0 +1,35 @@
+// Bones: The Traveling Concertina.
+// Construction: named rigid modules, finite joints, constant-scale absolute key poses.
+startshape SCENE
+duration 8
+fps 24
+maxiter 6000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA {FRAME {x 4.5 y -7 z 4 rx 90}}
+rule TARGET {FRAME {z 1}}
+rule LIGHTS {LIGHT {x -4 y -5 z 8 s 0 R 1 G .88 B .72} LIGHT {x 5 y 4 z 5 s 0 R .4 G .7 B 1}}
+rule SCENE {DISC {s 2 R .13 G .2 B .28} INSTRUMENT {x -1 z 1.2 ry 90 R .5 G .19 B .39}}
+rule INSTRUMENT : SWAY {ENDCAP {} FOLD_1 {z .12}}
+rule FOLD {RING {s .53 R .94 G .65 B .28} DISC {s .43 R .3 G .15 B .3}}
+rule ENDCAP {DISC {s .65 R .2 G .5 B .6} 8*{rz 45} PIN {x .45 z -.06 s .055 R .98 G .8 B .4} RING {z -.12 s .32 R .85 G .65 B .4}}
+rule FOLD_1 : EXPAND {FOLD {} FOLD_2 {z .22}}
+rule FOLD_2 : EXPAND {FOLD {} FOLD_3 {z .22}}
+rule FOLD_3 : EXPAND {FOLD {} FOLD_4 {z .22}}
+rule FOLD_4 : EXPAND {FOLD {} FOLD_5 {z .22}}
+rule FOLD_5 : EXPAND {FOLD {} FOLD_6 {z .22}}
+rule FOLD_6 : EXPAND {FOLD {} FOLD_7 {z .22}}
+rule FOLD_7 : EXPAND {FOLD {} FOLD_8 {z .22}}
+rule FOLD_8 : EXPAND {FOLD {} ENDCAP {z .23 rx 180}}
+
+rule SWAY fps .5 {KEY {} KEY {rx 5 rz 3} KEY {} KEY {rx -5 rz -3} KEY {}}
+rule EXPAND fps .5 {KEY {} KEY {z .07} KEY {z -.03} KEY {z .04} KEY {}}
+// Reusable low-poly construction; all geometry stays rigid during playback.
+rule DISC {MOVETO {} LINETO(DISC_PROFILE) {z .12}}
+rule DISC_PROFILE {32*{rz 11.25} VERTEX {x 1 ry 90} CLOSE CAP}
+rule RING {MOVETO {} LINETO(RING_PROFILE) {z .055}}
+rule RING_PROFILE {CONTOUR {40*{rz 9} VERTEX {x 1 ry 90} CLOSE} CONTOUR {40*{rz -9} VERTEX {x .9 ry -90} CLOSE} CAP}
+rule PIN {4*{rz 90} PIN_FACE {}}
+rule PIN_FACE {VERTEX {x 1 ry 90} VERTEX {y 1 rx -90} VERTEX {z 1} VERTEX {y 1 rx -90} VERTEX {x 1 ry 90} VERTEX {z -1 rx 180}}
+rule KEY {FRAME {}}

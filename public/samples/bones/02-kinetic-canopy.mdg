@@ -1,0 +1,50 @@
+// Bones: a kinetic copper tree whose forks are nested hinges, not deforming branches.
+// Construction: one animated trunk + 1+2+4+8+16+32 branch joints = 64 moving bindings.
+// Bound: six named crown tiers; the final tier carries two turquoise leaf panels.
+startshape SCENE
+duration 8
+fps 24
+maxiter 6000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA { FRAME { x 3.8 y -5 z 3.4 rx 90 } }
+rule TARGET { FRAME { z 1.4 } }
+rule LIGHTS {
+  LIGHT { x -3 y -4 z 7 s 0 R 1 G .9 B .7 }
+  LIGHT { x 4 y 3 z 4 s 0 R .4 G .8 B 1 }
+}
+rule SCENE {
+  MOVETO { z -.09 R .13 G .2 B .27 }
+  LINETO(PLINTH) { z .02 R .13 G .2 B .27 }
+  12*{rz 30} BASE_RIB { R .85 G .5 B .2 }
+  TRUNK { R .8 G .43 B .16 }
+}
+rule PLINTH { 32*{rz 11.25} VERTEX { x .65 ry 90 } CLOSE CAP }
+rule BASE_RIB { ROD { x .38 ry -35 s .28 } }
+rule TRUNK : ROOT_SWAY { ROD { s .5 } PIN { z .5 s .085 R 1 G .7 B .25 } CROWN_0 { z .5 } }
+rule STEM { ROD { s .6 } PIN { z .6 s .085 R 1 G .7 B .25 } }
+rule CROWN_0 : BEND_A { STEM {} 2*{rz 180} CROWN_1 { z .6 ry 32 rz 25 s .76 } }
+rule CROWN_1 : BEND_B { STEM {} 2*{rz 180} CROWN_2 { z .6 ry 32 rz 25 s .76 } }
+rule CROWN_2 : BEND_A { STEM {} 2*{rz 180} CROWN_3 { z .6 ry 32 rz 25 s .76 } }
+rule CROWN_3 : BEND_B { STEM {} 2*{rz 180} CROWN_4 { z .6 ry 32 rz 25 s .76 } }
+rule CROWN_4 : BEND_A { STEM {} 2*{rz 180} CROWN_5 { z .6 ry 32 rz 25 s .76 } }
+rule CROWN_5 : BEND_B { ROD { s .3 } PIN { z .3 s .075 R 1 G .7 B .25 } 2*{rz 180} LEAF { z .3 ry 25 R .06 G .8 B .69 } }
+rule LEAF {
+  VERTEX { x -.12 rx 90 } VERTEX { x .12 rx 90 } VERTEX { z .45 rx 90 }
+  VERTEX { x -.12 rx 90 } VERTEX { z .45 rx 90 } VERTEX { z .45 x -.17 rx 90 }
+  ROD { s .43 R .95 G .7 B .27 }
+}
+rule ROOT_SWAY fps .5 { POSE_KEY {} POSE_KEY { ry 7 } POSE_KEY { rx 5 } POSE_KEY { ry -7 } POSE_KEY {} }
+rule BEND_A fps .5 { POSE_KEY {} POSE_KEY { ry 16 rx 6 } POSE_KEY { ry -9 rz 8 } POSE_KEY { ry -16 rx -6 } POSE_KEY {} }
+rule BEND_B fps .5 { POSE_KEY {} POSE_KEY { rx -14 rz 10 } POSE_KEY { ry 12 } POSE_KEY { rx 14 rz -10 } POSE_KEY {} }
+
+// Standalone mesh helpers: capped octagonal strut and a smooth octahedral pin.
+rule ROD { MOVETO {} LINETO(ROUND) { z 1 } }
+rule ROUND { 8*{rz 45} VERTEX { x .12 ry 90 } CLOSE CAP }
+rule PIN { 4*{rz 90} PIN_FACE {} }
+rule PIN_FACE {
+  VERTEX { x 1 ry 90 } VERTEX { y 1 rx -90 } VERTEX { z 1 }
+  VERTEX { y 1 rx -90 } VERTEX { x 1 ry 90 } VERTEX { z -1 rx 180 }
+}
+rule POSE_KEY { FRAME {} }

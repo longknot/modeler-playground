@@ -1,0 +1,31 @@
+// Experiment: Fivefold recursive crowns of cones: a geometric romanesco study.
+// Bound: Each crown child shrinks to .43; minsize 0.055 bounds five-way growth.
+// Static study: orbit to inspect; edit angles, scales or repeat counts to explore.
+startshape SCENE
+minsize 0.055
+maxiter 6000
+duration 8
+fps 24
+linerule ROUND
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA { FRAME {x 2.6 y 2.1 z 3.8} }
+rule TARGET { FRAME {x 0 y 0.45 z 0} }
+rule LIGHTS {
+  LIGHT {x -5 y 7 z 9 s 0 R 1.1 G 1.0 B .9}
+  LIGHT {x 6 y 2 z -4 s 0 R .45 G .65 B .95}
+}
+rule ROUND { 8*{rz 45} VERTEX {x .045} CLOSE CAP }
+rule SPIRE { 12*{rz 30} SPIRE_FACE {} }
+rule SPIRE_FACE {
+  VERTEX {x .38}
+  VERTEX {rz 30 x .38}
+  VERTEX {z 1}
+}
+
+rule SCENE { CROWN {rx -90 R .46 G .72 B .16} }
+rule CROWN {
+  SPIRE {}
+  5*{rz 72} CROWN {x .50 z .35 ry 24 s .43 R .04 G .025 B .02}
+}

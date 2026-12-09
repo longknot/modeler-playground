@@ -1,0 +1,83 @@
+// Architecture: Tidal observatory.
+// Construction: A copper dome crowns a finned observation drum reached by a stilted timber pier.
+// Bound: One dome,twenty-four drum fins and twelve pier posts.
+// Conceptual geometry in illustrative units; native colored panels suggest glazing.
+startshape SCENE
+minsize 0.005
+maxiter 6000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA {FRAME {x 7.7 y 5.7 z 10.5}}
+rule TARGET {FRAME {x 0 y 1.05 z 0.25}}
+rule LIGHTS {
+ LIGHT {x -5 y 8 z 7 s 0 R .98 G .90 B .78}
+ LIGHT {x 5 y 3 z -6 s 0 R .38 G .58 B .78}
+}
+rule TIDE {MOVETO {z -3.25} LINETO(TIDE_PROFILE) {z 6.5}}
+rule TIDE_PROFILE {
+ VERTEX {x -3.4 y -0.05 rz -135 ry 90}
+ VERTEX {x 3.4 y -0.05 rz -45 ry 90}
+ VERTEX {x 3.4 y 0.05 rz 45 ry 90}
+ VERTEX {x -3.4 y 0.05 rz 135 ry 90}
+ CLOSE CAP
+}
+rule TIDAL_PLATFORM {MOVETO {z -0.08} LINETO(TIDAL_PLATFORM_PROFILE) {z 0.16}}
+rule TIDAL_PLATFORM_PROFILE {48*{rz 7.5} VERTEX {ry 90 z 1.35} CLOSE CAP}
+rule DRUM_BODY {MOVETO {z -0.775} LINETO(DRUM_BODY_PROFILE) {z 1.55}}
+rule DRUM_BODY_PROFILE {40*{rz 9} VERTEX {ry 90 z 0.82} CLOSE CAP}
+rule DRUM_FIN {MOVETO {z -0.065} LINETO(DRUM_FIN_PROFILE) {z 0.13}}
+rule DRUM_FIN_PROFILE {
+ VERTEX {x -0.0275 y -0.625 rz -135 ry 90}
+ VERTEX {x 0.0275 y -0.625 rz -45 ry 90}
+ VERTEX {x 0.0275 y 0.625 rz 45 ry 90}
+ VERTEX {x -0.0275 y 0.625 rz 135 ry 90}
+ CLOSE CAP
+}
+rule LOOKOUT_RING {MOVETO {z -0.05} LINETO(LOOKOUT_RING_PROFILE) {z 0.1}}
+rule LOOKOUT_RING_PROFILE {
+ CONTOUR {48*{rz 7.5} VERTEX {ry 90 z 1.12} CLOSE}
+ CONTOUR {48*{rz -7.5} VERTEX {ry 90 z 0.86} CLOSE}
+ CAP
+}
+rule PIER_POST {MOVETO {z -0.39} LINETO(PIER_POST_PROFILE) {z 0.78}}
+rule PIER_POST_PROFILE {10*{rz 36} VERTEX {ry 90 z 0.038} CLOSE CAP}
+rule PIER_BOARD {MOVETO {z -0.145} LINETO(PIER_BOARD_PROFILE) {z 0.29}}
+rule PIER_BOARD_PROFILE {
+ VERTEX {x -0.5 y -0.035 rz -135 ry 90}
+ VERTEX {x 0.5 y -0.035 rz -45 ry 90}
+ VERTEX {x 0.5 y 0.035 rz 45 ry 90}
+ VERTEX {x -0.5 y 0.035 rz 135 ry 90}
+ CLOSE CAP
+}
+rule DOME_SLIT {MOVETO {z -0.19} LINETO(DOME_SLIT_PROFILE) {z 0.38}}
+rule DOME_SLIT_PROFILE {
+ VERTEX {x -0.035 y -0.13 rz -135 ry 90}
+ VERTEX {x 0.035 y -0.13 rz -45 ry 90}
+ VERTEX {x 0.035 y 0.13 rz 45 ry 90}
+ VERTEX {x -0.035 y 0.13 rz 135 ry 90}
+ CLOSE CAP
+}
+rule TELESCOPE_SECTION {16*{rz 22.5} VERTEX {ry 90 z 0.1} CLOSE CAP}
+rule TELESCOPE {MOVETO {x 0 y 2.38 z 0.42 ry 21.8014094864 rx -35.9758959041} LINETO(TELESCOPE_SECTION) {z 0.731983606374}}
+rule SCENE {OBSERVATORY {}}
+rule OBSERVATORY {
+ TIDE {y -.37 R .08 G .29 B .36}
+ TIDAL_PLATFORM {y .15 rx -90 R .46 G .46 B .37}
+ DRUM {y .3}
+ LOOKOUT_RING {y 1.8 rx -90 R .66 G .48 B .29}
+ BALL {y 1.99 s .77 R .67 G .43 B .25}
+ DOME_SLIT {y 2.62 z .35 rx -20 R .08 G .16 B .20}
+ TELESCOPE {R .76 G .74 B .58}
+ PIER {z .95}
+}
+rule DRUM {
+ DRUM_BODY {y .775 rx -90 R .11 G .30 B .36}
+ 24*{ry 15} DRUM_FIN {y .77 z .84 R .78 G .73 B .56}
+}
+rule PIER {6*{z .3} PIER_BAY {}}
+rule PIER_BAY {
+ PIER_BOARD {y .22 R .55 G .37 B .20}
+ PIER_POST {x -.42 y -.1 rx -90 R .48 G .40 B .27}
+ PIER_POST {x .42 y -.1 rx -90 R .48 G .40 B .27}
+}

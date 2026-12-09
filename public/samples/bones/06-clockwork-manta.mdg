@@ -1,0 +1,49 @@
+// Bones: The Clockwork Manta.
+// Construction: named rigid modules, finite joints, constant-scale absolute key poses.
+startshape SCENE
+duration 8
+fps 24
+maxiter 6000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA {FRAME {x 4 y -7 z 6 rx 90}}
+rule TARGET {FRAME {z 1}}
+rule LIGHTS {LIGHT {x -4 y -5 z 8 s 0 R 1 G .88 B .72} LIGHT {x 5 y 4 z 5 s 0 R .4 G .7 B 1}}
+rule SCENE {DISC {s 2.2 R .12 G .2 B .3} MANTA {z 1.3 R .07 G .61 B .7}}
+rule MANTA : HOVER {
+ MOVETO {} LINETO(BODY) {z .12}
+ PIN {x .19 y -.3 z .17 s .07 R 1 G .76 B .22}
+ PIN {x -.19 y -.3 z .17 s .07 R 1 G .76 B .22}
+ WING_1 {x .25 ry 90}
+ WING_1 {x -.25 ry -90}
+ TAIL_1 {y .48 rx -90 R .9 G .56 B .2}
+ LEAF {x .28 y -.4 rx 90 s .5 R .95 G .65 B .24}
+ LEAF {x -.28 y -.4 rx 90 s .5 R .95 G .65 B .24}
+}
+rule BODY {VERTEX {y -.6 rz -90 ry 90} VERTEX {x .45 ry 90} VERTEX {y .6 rz 90 ry 90} VERTEX {x -.45 rz 180 ry 90} CLOSE CAP}
+rule SPAR {ROD {s .55 R .9 G .65 B .24} FIN {s .8} PIN {s .07 R 1 G .7 B .3}}
+rule WING_1 : FLAP_A {SPAR {} WING_2 {z .5}}
+rule WING_2 : FLAP_B {SPAR {s .85} WING_3 {z .43}}
+rule WING_3 : FLAP_A {SPAR {s .7} WING_4 {z .35}}
+rule WING_4 : FLAP_B {SPAR {s .5}}
+rule TAIL_1 : RUDDER {ROD {s .55} TAIL_2 {z .55 s .7}}
+rule TAIL_2 : RUDDER {ROD {s .6} LEAF {z .35 s .45}}
+
+rule HOVER fps .5 {KEY {} KEY {z .15 rx 5} KEY {z -.08} KEY {z .1 rx -5} KEY {}}
+rule FLAP_A fps .5 {KEY {} KEY {ry -18} KEY {ry 10} KEY {ry -12} KEY {}}
+rule FLAP_B fps .5 {KEY {} KEY {ry -12} KEY {ry 18} KEY {ry -15} KEY {}}
+rule RUDDER fps .5 {KEY {} KEY {ry 18 rx 7} KEY {ry -12} KEY {ry -18 rx -7} KEY {}}
+// Reusable low-poly construction; all geometry stays rigid during playback.
+rule ROD {MOVETO {} LINETO(ROUND) {z 1}}
+rule ROUND {10*{rz 36} VERTEX {x .065 ry 90} CLOSE CAP}
+rule DISC {MOVETO {} LINETO(DISC_PROFILE) {z .12}}
+rule DISC_PROFILE {32*{rz 11.25} VERTEX {x 1 ry 90} CLOSE CAP}
+rule PIN {4*{rz 90} PIN_FACE {}}
+rule PIN_FACE {VERTEX {x 1 ry 90} VERTEX {y 1 rx -90} VERTEX {z 1} VERTEX {y 1 rx -90} VERTEX {x 1 ry 90} VERTEX {z -1 rx 180}}
+rule LEAF {4*{rz 90} LEAF_FACE {}}
+rule LEAF_FACE {VERTEX {y .22} VERTEX {x .035 z .32} VERTEX {z .7} VERTEX {y .22} VERTEX {} VERTEX {x .035 z .32}}
+rule KEY {FRAME {}}
+
+rule FIN {MOVETO {ry -90} LINETO(FIN_PROFILE) {z .035}}
+rule FIN_PROFILE {VERTEX {y -.4 rz -135 ry 90} VERTEX {x .6 y -.2 rz -30 ry 90} VERTEX {x .7 ry 90} VERTEX {x .6 y .2 rz 30 ry 90} VERTEX {y .4 rz 135 ry 90} CLOSE CAP}

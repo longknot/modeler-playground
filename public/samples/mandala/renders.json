@@ -1,0 +1,309 @@
+{
+  "browser": "158.0.8127.88",
+  "adapter": {
+    "vendor": "nvidia",
+    "architecture": "pascal",
+    "fallback": false
+  },
+  "engine": "current modeler-v2 working-tree source via Vite; no renderer modifications",
+  "captures": {
+    "01-angular-seed": {
+      "source": "01-angular-seed.mdg",
+      "sourceSha256": "de86dad203339f95936529b7765b3c2594b9e7375b5453f3b0f8b9f1b083c7cd",
+      "image": "01-angular-seed.png",
+      "imageSha256": "b4477803c986dfacb8c8459daa3823f5979d30a942e78b3648b0ecfa96908122",
+      "width": 1024,
+      "height": 1024,
+      "triangles": 2288,
+      "stlBytes": 114484,
+      "deterministicSTLAfterSeek": true,
+      "backend": "WebGL2 native",
+      "seed": 0,
+      "time": 0,
+      "samples": 1,
+      "options": {
+        "lights": "authored in source",
+        "shader": "engine native"
+      }
+    },
+    "02-counterpoint": {
+      "source": "02-counterpoint.mdg",
+      "sourceSha256": "cc3abb69e8bf7c15cec6d7a8e8b73103516df6c46faf7bbd34d1cca95b0a6192",
+      "image": "02-counterpoint.png",
+      "imageSha256": "56c5428e515e4453be1b1163176a8ad1774d903ca33a72de190fc3cd4213e929",
+      "width": 1024,
+      "height": 1024,
+      "triangles": 4352,
+      "stlBytes": 217684,
+      "deterministicSTLAfterSeek": true,
+      "backend": "WebGL2 native",
+      "seed": 0,
+      "time": 0,
+      "samples": 1,
+      "options": {
+        "lights": "authored in source",
+        "shader": "engine native"
+      }
+    },
+    "03-astral-filigree": {
+      "source": "03-astral-filigree.mdg",
+      "sourceSha256": "286960cbcdf6ba045bd5b3087cfbac2f0fd241c2ddc840bd74a4276b85b2336a",
+      "image": "03-astral-filigree.png",
+      "imageSha256": "3623c92277a755f6353e9f425796521fdf72e9d11f970c51eee9be598ed83b94",
+      "width": 1024,
+      "height": 1024,
+      "triangles": 132748,
+      "stlBytes": 6637484,
+      "deterministicSTLAfterSeek": true,
+      "backend": "WebGL2 native",
+      "seed": 0,
+      "time": 0,
+      "samples": 1,
+      "options": {
+        "lights": "authored in source",
+        "shader": "engine native"
+      }
+    },
+    "04-astral-relief": {
+      "source": "04-astral-relief.mdg",
+      "sourceSha256": "33eeb7bafa48a0d0c73b868de19b34ae56ab9a3bb30e408c7fd82ac79c56a399",
+      "image": "04-astral-relief.png",
+      "imageSha256": "42f3199d6c93e424c9230464bc1d1cca979d159e0b3c35607d635f3226744afc",
+      "width": 1024,
+      "height": 1024,
+      "triangles": 132748,
+      "stlBytes": 6637484,
+      "deterministicSTLAfterSeek": true,
+      "backend": "WebGL2 native",
+      "seed": 0,
+      "time": 0,
+      "samples": 1,
+      "options": {
+        "lights": "authored in source",
+        "shader": "engine native"
+      }
+    },
+    "trace-04-astral-relief-front": {
+      "source": "trace-04-astral-relief-front.mdg",
+      "sourceSha256": "cbe766a9848f84f8b8e26eb149f60fc9606f837d895c74bab5f1b96ccd67eafa",
+      "image": "trace-04-astral-relief-front.png",
+      "imageSha256": "48f094b0e331b6a201797a095b2c3b70c2b8bfb4d08087251b7ba5449dafceb2",
+      "width": 1024,
+      "height": 1024,
+      "triangles": 132748,
+      "stlBytes": 6637484,
+      "deterministicSTLAfterSeek": true,
+      "backend": "WebGPU path tracer",
+      "seed": 0,
+      "time": 0,
+      "samples": 128,
+      "options": {
+        "maxSurfaceInteractions": 5,
+        "environment": [
+          0.02,
+          0.024,
+          0.035
+        ],
+        "shadows": false,
+        "indirect": "stochastic",
+        "reflections": "ordinary",
+        "photons": "off"
+      }
+    },
+    "trace-04-astral-relief": {
+      "source": "trace-04-astral-relief.mdg",
+      "sourceSha256": "86e152f845dc12754239fe159dc74649bba3b482c9585c9c920a046fe08d4cb8",
+      "image": "trace-04-astral-relief.png",
+      "imageSha256": "0cf3b99385b9127844e8665fb71b05905d4f8c8ae5cc1ca0ed49458ab14351f4",
+      "width": 1024,
+      "height": 1024,
+      "triangles": 132748,
+      "stlBytes": 6637484,
+      "deterministicSTLAfterSeek": true,
+      "backend": "WebGPU path tracer",
+      "seed": 0,
+      "time": 0,
+      "samples": 128,
+      "options": {
+        "maxSurfaceInteractions": 5,
+        "environment": [
+          0.02,
+          0.024,
+          0.035
+        ],
+        "shadows": false,
+        "indirect": "stochastic",
+        "reflections": "ordinary",
+        "photons": "off"
+      }
+    },
+    "trace-05-astral-relief-front": {
+      "source": "trace-05-astral-relief-front.mdg",
+      "sourceSha256": "a85033914986772538f4ffede8fa11f93f063636efecae62a57efb5daae60fe2",
+      "image": "trace-05-astral-relief-front.png",
+      "imageSha256": "e3b0914e1094a8dfc896b03a13543e4ffc21c5397792ca804f6d21bac127d8d5",
+      "width": 512,
+      "height": 512,
+      "triangles": 132748,
+      "stlBytes": 6637484,
+      "deterministicSTLAfterSeek": true,
+      "backend": "WebGPU path tracer",
+      "seed": 0,
+      "time": 0,
+      "samples": 32,
+      "options": {
+        "maxSurfaceInteractions": 5,
+        "environment": [
+          0.02,
+          0.024,
+          0.035
+        ],
+        "shadows": true,
+        "indirect": "stochastic",
+        "reflections": "ordinary",
+        "photons": "off"
+      }
+    },
+    "trace-05-astral-relief": {
+      "source": "trace-05-astral-relief.mdg",
+      "sourceSha256": "47a1481171cc93956d0b5cfe59715f7d5c95ec41dcf6c93a92c69d15b71c0d68",
+      "image": "trace-05-astral-relief.png",
+      "imageSha256": "5f2e2a55fae54e25ad036445299755ea5bbf2efe837b4ec767a95410c522d8ec",
+      "width": 512,
+      "height": 512,
+      "triangles": 132748,
+      "stlBytes": 6637484,
+      "deterministicSTLAfterSeek": true,
+      "backend": "WebGPU path tracer",
+      "seed": 0,
+      "time": 0,
+      "samples": 32,
+      "options": {
+        "maxSurfaceInteractions": 5,
+        "environment": [
+          0.02,
+          0.024,
+          0.035
+        ],
+        "shadows": true,
+        "indirect": "stochastic",
+        "reflections": "ordinary",
+        "photons": "off"
+      }
+    },
+    "06-silken-orbits": {
+      "source": "06-silken-orbits.mdg",
+      "sourceSha256": "31449f171575c9d4f83504aede05a34abf7734fd4c65ba09a0457b6b3f082020",
+      "image": "06-silken-orbits.png",
+      "imageSha256": "765b2a3fd89601d71d7cf976f8b7b39c397fa9b42056a8eae5a78568d365dbb7",
+      "width": 1024,
+      "height": 1024,
+      "triangles": 64332,
+      "stlBytes": 3216684,
+      "deterministicSTLAfterSeek": true,
+      "backend": "WebGL2 native",
+      "seed": 0,
+      "time": 0,
+      "samples": 1,
+      "options": {
+        "lights": "authored in source",
+        "shader": "engine native"
+      }
+    },
+    "07-moonwater-lotus": {
+      "source": "07-moonwater-lotus.mdg",
+      "sourceSha256": "e470f671a91ae0901f15ce1b098f614824653ef78943935307c7d28f46310812",
+      "image": "07-moonwater-lotus.png",
+      "imageSha256": "c77df8a8eea57d7599811599a69f8d511a95bbac080a00007387fd5fbaeab798",
+      "width": 1024,
+      "height": 1024,
+      "triangles": 106700,
+      "stlBytes": 5335084,
+      "deterministicSTLAfterSeek": true,
+      "backend": "WebGL2 native",
+      "seed": 0,
+      "time": 0,
+      "samples": 1,
+      "options": {
+        "lights": "authored in source",
+        "shader": "engine native"
+      }
+    },
+    "08-rooted-spirals": {
+      "source": "08-rooted-spirals.mdg",
+      "sourceSha256": "3fa6ab39a4151490a9ed2085e134f3bcf9f485d220212eabff2c698751eb8b33",
+      "image": "08-rooted-spirals.png",
+      "imageSha256": "41a6c57471afcb2ca4274794d3dacedf666038d5158bc0e65edce6d5489a9962",
+      "width": 1024,
+      "height": 1024,
+      "triangles": 135648,
+      "stlBytes": 6782484,
+      "deterministicSTLAfterSeek": true,
+      "backend": "WebGL2 native",
+      "seed": 0,
+      "time": 0,
+      "samples": 1,
+      "options": {
+        "lights": "authored in source",
+        "shader": "engine native"
+      }
+    },
+    "09-branching-arabesque": {
+      "source": "09-branching-arabesque.mdg",
+      "sourceSha256": "3c15370862863fdff052381c63daf10dd9cbe7c97b3528bfbdb5549e547f4d5c",
+      "image": "09-branching-arabesque.png",
+      "imageSha256": "98dc65b3b27466a6b3e46e16126eec5ab48e9254d6c9e0d30ccbeada04ce923f",
+      "width": 1024,
+      "height": 1024,
+      "triangles": 132352,
+      "stlBytes": 6617684,
+      "deterministicSTLAfterSeek": true,
+      "backend": "WebGL2 native",
+      "seed": 0,
+      "time": 0,
+      "samples": 1,
+      "options": {
+        "lights": "authored in source",
+        "shader": "engine native"
+      }
+    },
+    "10-wild-canopy": {
+      "source": "10-wild-canopy.mdg",
+      "sourceSha256": "da73fe5107ba106826c0819dcb33d7025353e038ccff04dc1581caf10eafb107",
+      "image": "10-wild-canopy.png",
+      "imageSha256": "9b3c08747d9adddb89a84225f04771b49825c2f53337cb9f3e62d1c52ec82f41",
+      "width": 1024,
+      "height": 1024,
+      "triangles": 174368,
+      "stlBytes": 8718484,
+      "deterministicSTLAfterSeek": true,
+      "backend": "WebGL2 native",
+      "seed": 0,
+      "time": 0,
+      "samples": 1,
+      "options": {
+        "lights": "authored in source",
+        "shader": "engine native"
+      }
+    },
+    "11-feral-rosette": {
+      "source": "11-feral-rosette.mdg",
+      "sourceSha256": "5828438b007d2e2ba60c1af1a559e2285baedf75cb2bc14d3be2f872ce338df9",
+      "image": "11-feral-rosette.png",
+      "imageSha256": "ad9bdfb3b93db13671a4e6562d5cd51838abba7c72b41db0d9357bd47a5a0bdb",
+      "width": 1024,
+      "height": 1024,
+      "triangles": 281576,
+      "stlBytes": 14078884,
+      "deterministicSTLAfterSeek": true,
+      "backend": "WebGL2 native",
+      "seed": 0,
+      "time": 0,
+      "samples": 1,
+      "options": {
+        "lights": "authored in source",
+        "shader": "engine native"
+      }
+    }
+  }
+}

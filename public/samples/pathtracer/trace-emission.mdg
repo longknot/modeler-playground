@@ -1,0 +1,40 @@
+// WebGPU ray-tracing sample. Drag to orbit; scroll to zoom.
+startshape SCENE
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+maxiter 500
+rule CAMERA { FRAME { x 0 y 2.6 z 7.5 } }
+rule TARGET { FRAME { y 1.5 z -0.4 } }
+rule FACE {
+ VERTEX { x -1 y -1 }
+ VERTEX { x 1 y -1 }
+ VERTEX { x 1 y 1 }
+ VERTEX { x -1 y -1 }
+ VERTEX { x 1 y 1 }
+ VERTEX { x -1 y 1 }
+}
+rule BOX {
+ FACE {z 1} FACE {z -1 ry 180}
+ FACE {y 1 rx -90} FACE {y -1 rx 90}
+ FACE {x 1 ry 90} FACE {x -1 ry -90}
+}
+
+// Empty light rule: illumination is sampled from the emissive panel.
+// Several samples may be needed to converge; reflection/refraction are deferred.
+rule LIGHTS {}
+rule SCENE {
+ MATERIAL { glossiness 1 basecolor 0.75 0.75 0.75 }
+ FACE {s 2 rx -90}
+ FACE {y 2 z -2 s 2}
+ FACE {y 4 s 2 rx 90}
+ MATERIAL { glossiness 1 basecolor 0.75 0.07 0.035 }
+ FACE {x -2 y 2 s 2 ry 90}
+ MATERIAL { glossiness 1 basecolor 0.05 0.55 0.18 }
+ FACE {x 2 y 2 s 2 ry -90}
+ MATERIAL { glossiness 1 basecolor 0.7 0.7 0.7 }
+ BOX {x -0.8 y 0.65 z -0.4 s 0.65 ry 18}
+ BALL {x 0.85 y 0.6 z 0.5 s 0.6}
+ MATERIAL { glossiness 1 basecolor 0 0 0 emission 8 7 5 }
+ FACE {y 3.9 s 1.35 rx 90}
+}

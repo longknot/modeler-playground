@@ -1,0 +1,94 @@
+// Sacred geometry: Metatron's Cube.
+// Construction: Thirteen center nodes carry all78 pairwise straight connectors and small node rings.
+// Bound: Thirteen64-step node rings,78 links and one finite border.
+startshape SCENE
+minsize 0.005
+maxiter 6000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA {FRAME {x 0.45 y -0.55 z 7.8}}
+rule TARGET {FRAME {x 0 y 0 z 0}}
+rule LIGHTS {
+ LIGHT {x -4 y 6 z 8 s 0 R .95 G .85 B .68}
+ LIGHT {x 5 y -1 z 5 s 0 R .34 G .53 B .74}
+}
+rule NODE_RING {
+ MOVETO {x 0.14 rx -90}
+ 64*{} LINETO(NODE_RING_PROFILE) {ry -2.8125 z 0.0137389488117 ry -2.8125}
+}
+rule NODE_RING_PROFILE {6*{rz 60} VERTEX {ry 90 z 0.014} CLOSE}
+rule OUTER_BORDER {
+ MOVETO {x 2.25 rx -90}
+ 96*{} LINETO(OUTER_BORDER_PROFILE) {ry -1.875 z 0.147235872698 ry -1.875}
+}
+rule OUTER_BORDER_PROFILE {6*{rz 60} VERTEX {ry 90 z 0.017} CLOSE}
+rule LINK_PROFILE {6*{rz 60} VERTEX {ry 90 z .008} CLOSE CAP}
+rule SCENE { METATRON {} }
+rule METATRON {
+ CONNECTORS {R .26 G .67 B .72}
+ NODES {z .025 R .98 G .71 B .28}
+ OUTER_BORDER {z -.035 R .67 G .46 B .23}
+}
+// Design centers: origin, six radius1 centers, six radius2 centers, same60-degree rays.
+rule NODES {
+ NODE_RING {x 0 y 0}
+ NODE_RING {x 1 y 0}
+ NODE_RING {x 0.5 y 0.866025403784}
+ NODE_RING {x -0.5 y 0.866025403784}
+ NODE_RING {x -1 y 0}
+ NODE_RING {x -0.5 y -0.866025403784}
+ NODE_RING {x 0.5 y -0.866025403784}
+ NODE_RING {x 2 y 0}
+ NODE_RING {x 1 y 1.73205080757}
+ NODE_RING {x -1 y 1.73205080757}
+ NODE_RING {x -2 y 0}
+ NODE_RING {x -1 y -1.73205080757}
+ NODE_RING {x 1 y -1.73205080757}
+}
+// Rotate complete posed hexagonal links, preserving tube phase as well as endpoints.
+// Vertical-section exceptions remain in smaller orbits rather than changing the mesh.
+rule CONNECTORS {
+ SIX_LINKS_ORBIT {}
+ DIAMETERS_ORBIT {}
+ OPPOSITE_LINKS_ORBIT {}
+ FIXED_LINKS {}
+}
+rule SIX_LINKS_ORBIT {6*{rz 60} SIX_LINKS {}}
+rule DIAMETERS_ORBIT {3*{rz 60} DIAMETERS {}}
+rule OPPOSITE_LINKS_ORBIT {2*{rz 180} OPPOSITE_LINKS {}}
+rule SIX_LINKS {
+ PAIR_LINK_0 {x 1 y 0 z 0 ry 90 rx 0}
+ PAIR_LINK_2 {x 2 y 0 z 0 ry -90 rx -60}
+ PAIR_LINK_1 {x 1 y 0 z 0 ry 90 rx -90}
+ PAIR_LINK_1 {x 1 y 0 z 0 ry 90 rx 90}
+ PAIR_LINK_0 {x 1 y 0 z 0 ry -90 rx -60}
+ PAIR_LINK_3 {x 0.5 y 0.866025403784 z 0 ry 90 rx 79.1066053509}
+ PAIR_LINK_3 {x 0.5 y -0.866025403784 z 0 ry 90 rx -79.1066053509}
+ PAIR_LINK_2 {x 0 y 0 z 0 ry 90 rx 0}
+ PAIR_LINK_0 {x 0 y 0 z 0 ry 90 rx 0}
+ PAIR_LINK_4 {x -0.5 y 0.866025403784 z 0 ry 90 rx 60}
+}
+rule DIAMETERS {
+ PAIR_LINK_2 {x -0.5 y 0.866025403784 z 0 ry 90 rx 60}
+ PAIR_LINK_6 {x -1 y 1.73205080757 z 0 ry 90 rx 60}
+}
+rule OPPOSITE_LINKS {
+ PAIR_LINK_1 {x 1 y 0 z 0 ry -90 rx -30}
+ PAIR_LINK_1 {x 1 y 0 z 0 ry -90 rx 30}
+ PAIR_LINK_5 {x 2 y 0 z 0 ry -90 rx -30}
+ PAIR_LINK_5 {x 2 y 0 z 0 ry -90 rx 30}
+}
+rule FIXED_LINKS {
+ PAIR_LINK_5 {x 1 y 1.73205080757 z 0 ry 0 rx 90}
+ PAIR_LINK_1 {x 0.5 y 0.866025403784 z 0 ry 0 rx 90}
+ PAIR_LINK_1 {x -0.5 y 0.866025403784 z 0 ry -90 rx 90}
+ PAIR_LINK_5 {x -1 y 1.73205080757 z 0 ry -90 rx 90}
+}
+rule PAIR_LINK_0 {MOVETO {} LINETO(LINK_PROFILE) {z 1}}
+rule PAIR_LINK_1 {MOVETO {} LINETO(LINK_PROFILE) {z 1.732050808}}
+rule PAIR_LINK_2 {MOVETO {} LINETO(LINK_PROFILE) {z 2}}
+rule PAIR_LINK_3 {MOVETO {} LINETO(LINK_PROFILE) {z 2.645751311}}
+rule PAIR_LINK_4 {MOVETO {} LINETO(LINK_PROFILE) {z 3}}
+rule PAIR_LINK_5 {MOVETO {} LINETO(LINK_PROFILE) {z 3.464101615}}
+rule PAIR_LINK_6 {MOVETO {} LINETO(LINK_PROFILE) {z 4}}

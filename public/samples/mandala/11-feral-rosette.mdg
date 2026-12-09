@@ -1,0 +1,77 @@
+// 11 — Feral rosette. A radial tree with weighted botanical variations.
+// One vertex instruction generates every round tube by rotation.
+// Weighted alternatives use the evaluator's seeded RNG (webapp seed 0).
+startshape MANDALA
+maxiter 5000
+linerule ROUND
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA {FRAME {x 1.2 y -2 z 14.4}}
+rule TARGET {FRAME {}}
+rule LIGHTS {
+ LIGHT {x -3 y 4 z 6 s 0 R 1.5 G 1.35 B 1.1}
+ LIGHT {x 4 y -2 z 5 s 0 R .55 G .75 B .9}
+}
+rule ROUND {12*{rz 30} VERTEX {x .065} CLOSE CAP}
+rule SIXTEEN {15/15*[rz 337.5] FRAME {}}
+rule ROOTS * SIXTEEN {TRUNK {ry 90}}
+rule UNDERGROWTH * SIXTEEN {SAPLING {ry 90}}
+rule HEART * SIXTEEN {LEFT_CURL {ry 90 s .32}}
+rule MANDALA {
+ ROOTS {R .91 G .63 B .29}
+ UNDERGROWTH {rz 11.25 s .78 z .18 R .08 G .56 B .42}
+ HEART {rz 11.25 z .32 R .90 G .56 B .31}
+ BALL {s .16 z .36 R .92 G .61 B .27}
+}
+rule TRUNK {MOVETO {} GROW {}}
+rule ROOT_FORK {
+ FORK {rx -28 s .75 R .10 G .57 B .44}
+ FORK {rx 31 s .72 R .18 G .49 B .46}
+ MOVETO {}
+ 8*{} LINETO {z .09 rx 3 s .98}
+ FLOWER {s .65}
+}
+rule FORK {MOVETO {} BRANCH_GROW {}}
+rule BRANCH_FORK {
+ TWIG {rx -29 s .73}
+ TWIG {rx 34 s .69}
+}
+rule TWIG {MOVETO {} SHOOT {}}
+// Long, short and lifted growth: each invocation selects independently.
+rule GROW 4 {18*{} LINETO {z .10 rx -1.4 s .995} ROOT_FORK {}}
+rule GROW 3 {15*{} LINETO {z .105 rx 1.8 ry .35 s .993} ROOT_FORK {}}
+rule GROW 2 {21*{} LINETO {z .09 rx -.6 ry -.25 s .992} ROOT_FORK {}}
+rule BRANCH_GROW 4 {18*{} LINETO {z .10 rx -1.4 s .995} BRANCH_FORK {}}
+rule BRANCH_GROW 3 {15*{} LINETO {z .105 rx 1.8 ry .35 s .993} BRANCH_FORK {}}
+rule BRANCH_GROW 2 {21*{} LINETO {z .09 rx -.6 ry -.25 s .992} BRANCH_FORK {}}
+rule SHOOT 3 {9*{} LINETO {z .10 rx -3 s .985} FLOWER {s .78}}
+rule SHOOT 2 {12*{} LINETO {z .09 rx 2.5 s .98} FLOWER {s .78}}
+rule SHOOT 1 {7*{} LINETO {z .11 rx 1 ry .7 s .99} FLOWER {s .78}}
+// Different terminal structures, rather than noisy jitter at every vertex.
+rule FLOWER 4 {
+ LEFT_CURL {rx -30 R .93 G .68 B .32}
+ RIGHT_CURL {rx 30 R .93 G .68 B .32}
+}
+rule FLOWER 2 {
+ LEFT_CURL {rx -20 R .63 G .28 B .48}
+ RIGHT_CURL {rx 42 s .72 R .85 G .47 B .49}
+}
+rule FLOWER 1 {
+ LEFT_CURL {rx -42 R .91 G .67 B .31}
+ RIGHT_CURL {rx 40 R .91 G .67 B .31}
+ MOVETO {}
+ 8*{} LINETO {z .075 s .97}
+ LEFT_CURL {s .55 R .10 G .61 B .44}
+}
+rule LEFT_CURL 3 {MOVETO {} 40*{} LINETO {z .08 rx 7 s .98}}
+rule LEFT_CURL 2 {MOVETO {} 48*{} LINETO {z .075 rx 6 s .982}}
+rule LEFT_CURL 1 {MOVETO {} 34*{} LINETO {z .09 rx 8 ry .3 s .975}}
+rule RIGHT_CURL 3 {MOVETO {} 40*{} LINETO {z .08 rx -7 s .98}}
+rule RIGHT_CURL 2 {MOVETO {} 48*{} LINETO {z .075 rx -6 s .982}}
+rule RIGHT_CURL 1 {MOVETO {} 34*{} LINETO {z .09 rx -8 ry -.3 s .975}}
+rule SAPLING {
+ MOVETO {}
+ 14*{} LINETO {z .10 rx 1.5 s .99}
+ FLOWER {s .75}
+}

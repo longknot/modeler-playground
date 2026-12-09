@@ -1,0 +1,217 @@
+// Bones: AURORA, a pearl-armored humanoid greeting the audience from a lit plinth.
+// Construction: pelvis -> three spine joints -> chest -> neck/head or arm chains.
+// Each hand has five three-joint digits; each foot has three articulated toes.
+// Mesh helpers are scoped: drawing a shell never advances a child joint pivot.
+// Bound: finite named anatomy. 80 moving bindings; all keys close at eight seconds.
+startshape SCENE
+duration 8
+fps 24
+maxiter 10000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA { FRAME { x 3.2 y -6 z 3.1 rx 90 } }
+rule TARGET { FRAME { z 1.4 } }
+rule LIGHTS {
+  LIGHT { x -3 y -4 z 7 s 0 R .85 G .86 B 1 }
+  LIGHT { x 4 y 2 z 5 s 0 R .35 G .5 B .7 }
+}
+rule SCENE {
+  u .2 v .3
+  PLINTH { R .035 G .07 B .12 }
+  STANCE { z 1.18 R .07 G .12 B .19 }
+}
+
+// A circular presentation stage with individually spaced cyan perimeter markers.
+rule PLINTH {
+  BASE_MESH { z -.08 }
+  DECK_MESH { z .015 R .055 G .09 B .11 }
+  24*{rz 15} FLOOR_LED { x .7 z .068 R .03 G .75 B .95 }
+}
+rule BASE_MESH { MOVETO {} LINETO(BASE_DISC) { z .095 } }
+rule DECK_MESH { MOVETO {} LINETO(INNER_DISC) { z .05 } }
+rule BASE_DISC { 48*{rz 7.5} VERTEX { x .85 ry 90 } CLOSE CAP }
+rule INNER_DISC { 48*{rz 7.5} VERTEX { x .76 ry 90 } CLOSE CAP }
+rule FLOOR_LED { MOVETO {} LINETO(LED_PROFILE) { z .008 } }
+rule LED_PROFILE { VERTEX { x -.025 y -.012 rz 225 ry 90 } VERTEX { x .025 y -.012 rz 315 ry 90 } VERTEX { x .025 y .012 rz 45 ry 90 } VERTEX { x -.025 y .012 rz 135 ry 90 } CLOSE CAP }
+
+rule STANCE : WEIGHT_SHIFT {
+  PELVIS_MESH {}
+  BELT { y -.14 z .08 rx 90 R .9 G .63 B .22 }
+  HIP_R { x .18 z -.06 rx 180 }
+  HIP_L { x -.18 z -.06 rx 180 }
+  SPINE_1 { z .16 }
+}
+rule PELVIS_MESH { MOVETO {} LINETO(PELVIS_PROFILE) { z .16 } }
+rule PELVIS_PROFILE {
+  VERTEX { x .25 y -.09 rz 315 ry 90 } VERTEX { x .25 y .09 rz 45 ry 90 }
+  VERTEX { x -.25 y .09 rz 135 ry 90 } VERTEX { x -.25 y -.09 rz 225 ry 90 }
+  CLOSE CAP BEVEL { width .035 depth .035 segments 2 }
+}
+rule BELT { MOVETO {} LINETO(BELT_PROFILE) { z .015 } }
+rule BELT_PROFILE { VERTEX { x -.19 y -.025 rz 225 ry 90 } VERTEX { x .19 y -.025 rz 315 ry 90 } VERTEX { x .19 y .025 rz 45 ry 90 } VERTEX { x -.19 y .025 rz 135 ry 90 } CLOSE CAP }
+rule SPINE_1 : LUMBAR_A { VERTEBRA {} SPINE_2 { z .16 } }
+rule SPINE_2 : LUMBAR_B { VERTEBRA { s .9 } SPINE_3 { z .14 } }
+rule SPINE_3 : LUMBAR_A { VERTEBRA {} CHEST { z .16 } }
+rule VERTEBRA {
+  PIN { s .075 R .88 G .65 B .25 }
+  ROD { s .15 }
+  ABDOMEN_MESH { z .025 R .68 G .71 B .71 }
+  2*{rz 180} ROD { x .1 y .035 s .15 R .28 G .42 B .53 }
+}
+rule ABDOMEN_MESH { MOVETO {} LINETO(ABDOMEN_PROFILE) { z .095 } }
+rule ABDOMEN_PROFILE { 8*{rz 45} VERTEX { x .13 ry 90 } CLOSE CAP }
+
+rule CHEST : TORSO_TURN {
+  TORSO_MESH { R .68 G .71 B .71 }
+  PECTORAL { x -.16 y -.16 z .23 rx 90 R .75 G .8 B .85 }
+  PECTORAL { x .16 y -.16 z .23 rx 90 R .75 G .8 B .85 }
+  REACTOR { y -.176 z .14 rx 90 }
+  BACKPACK { y .15 z .16 rx -90 }
+  SHOULDER_R { x .4 z .29 ry 165 }
+  SHOULDER_L { x -.4 z .29 rz 180 ry 165 }
+  NECK { z .4 }
+}
+rule TORSO_MESH { MOVETO {} LINETO(CHEST_PROFILE) { z .34 } }
+rule CHEST_PROFILE {
+  VERTEX { x .24 y -.14 rz 315 ry 90 } VERTEX { x .31 y .04 rz 0 ry 90 }
+  VERTEX { x .21 y .15 rz 60 ry 90 } VERTEX { x -.21 y .15 rz 120 ry 90 }
+  VERTEX { x -.31 y .04 rz 180 ry 90 } VERTEX { x -.24 y -.14 rz 225 ry 90 }
+  CLOSE CAP BEVEL { width .035 depth .035 segments 3 }
+}
+rule PECTORAL { MOVETO {} LINETO(PECTORAL_PROFILE) { z .025 } }
+rule PECTORAL_PROFILE { VERTEX { x -.105 y -.06 rz 225 ry 90 } VERTEX { x .105 y -.06 rz 315 ry 90 } VERTEX { x .105 y .06 rz 45 ry 90 } VERTEX { x -.105 y .06 rz 135 ry 90 } CLOSE CAP BEVEL { width .018 depth .008 segments 2 } }
+rule REACTOR {
+  RIM_MESH { R .78 G .46 B .01 }
+  CORE_MESH { z .015 R -.05 G .53 B .81 }
+  PIN { z .032 s .025 R .65 G 1 B 1 }
+}
+rule RIM_MESH { MOVETO {} LINETO(REACTOR_RIM) { z .014 } }
+rule CORE_MESH { MOVETO {} LINETO(REACTOR_CORE) { z .013 } }
+rule REACTOR_RIM { 16*{rz 22.5} VERTEX { x .105 ry 90 } CLOSE CAP }
+rule REACTOR_CORE { 16*{rz 22.5} VERTEX { x .077 ry 90 } CLOSE CAP }
+rule BACKPACK {
+  PACK_MESH {}
+  5*{y .045} BELT { y -.135 z .125 s .65 R .9 G .62 B .2 }
+}
+rule PACK_MESH { MOVETO {} LINETO(PACK_PROFILE) { z .12 } }
+rule PACK_PROFILE { VERTEX { x -.17 y -.14 rz 225 ry 90 } VERTEX { x .17 y -.14 rz 315 ry 90 } VERTEX { x .17 y .14 rz 45 ry 90 } VERTEX { x -.17 y .14 rz 135 ry 90 } CLOSE CAP BEVEL { width .02 depth .02 segments 2 } }
+
+// A two-axis head, scanning eyes, jaw and two independently hinged antenna tips.
+rule NECK : NECK_LOOK { PIN { s .065 R .85 G .6 B .24 } ROD { s .12 } HEAD { z .12 } }
+rule HEAD : HEAD_TILT {
+  HELMET_MESH { R .83 G .82 B .81 }
+  VISOR { y -.145 z .14 rx 90 }
+  JAW { y -.095 z -.015 }
+  2*{rz 180} AERIAL { x .14 z .24 ry 20 }
+  2*{rz 180} PIN { x .185 z .13 s .055 R .85 G .6 B .2 }
+}
+rule HELMET_MESH { MOVETO {} LINETO(HELMET_PROFILE) { z .25 } }
+rule HELMET_PROFILE { VERTEX { x -.17 y -.13 rz 225 ry 90 } VERTEX { x .17 y -.13 rz 315 ry 90 } VERTEX { x .17 y .13 rz 45 ry 90 } VERTEX { x -.17 y .13 rz 135 ry 90 } CLOSE CAP BEVEL { width .04 depth .035 segments 3 } }
+rule VISOR {
+  VISOR_MESH { R -.045 G -.045 B -.06 }
+  EYE { x -.075 z .024 R .02 G .85 B 1 }
+  EYE { x .075 z .024 R .02 G .85 B 1 }
+}
+rule VISOR_MESH { MOVETO {} LINETO(VISOR_PROFILE) { z .022 } }
+rule VISOR_PROFILE { VERTEX { x -.143 y -.043 rz 225 ry 90 } VERTEX { x .143 y -.043 rz 315 ry 90 } VERTEX { x .143 y .043 rz 45 ry 90 } VERTEX { x -.143 y .043 rz 135 ry 90 } CLOSE CAP BEVEL { width .016 depth .008 segments 2 } }
+rule EYE : EYE_SCAN { MOVETO {} LINETO(EYE_PROFILE) { z .009 } }
+rule EYE_PROFILE { VERTEX { x -.035 y -.012 rz 225 ry 90 } VERTEX { x .035 y -.012 rz 315 ry 90 } VERTEX { x .035 y .012 rz 45 ry 90 } VERTEX { x -.035 y .012 rz 135 ry 90 } CLOSE CAP }
+rule JAW : JAW_TALK { CUFF { s 1.4 R .28 G .39 B .5 } BELT { y -.045 z .03 rx 90 s .48 R .02 G .72 B .9 } }
+rule AERIAL : ANTENNA_SWAY { ROD { s .12 R .85 G .62 B .22 } PIN { s .025 } AERIAL_TIP { z .12 } }
+rule AERIAL_TIP : ANTENNA_TIP { ROD { s .1 R .8 G .86 B .95 } PIN { z .1 s .035 R .02 G .8 B 1 } }
+
+// Each arm has three moving shoulder guards and a five-digit hand.
+rule SHOULDER_R : WAVE_SHOULDER { SHOULDER_DETAILS {} UPPER_R { z .07 } }
+rule SHOULDER_L : REST_SHOULDER { SHOULDER_DETAILS {} UPPER_L { z .07 } }
+rule SHOULDER_DETAILS {
+  PIN { s .105 R .87 G .65 B .25 }
+  3*{rz 120} GUARD { x .08 z -.03 ry 15 R .9 G .94 B 1 }
+}
+rule GUARD : GUARD_FAN { MOVETO {} LINETO(GUARD_PROFILE) { z .18 } }
+rule GUARD_PROFILE { VERTEX { x -.035 y -.07 rz 225 ry 90 } VERTEX { x .035 y -.07 rz 315 ry 90 } VERTEX { x .035 y .07 rz 45 ry 90 } VERTEX { x -.035 y .07 rz 135 ry 90 } CLOSE CAP BEVEL { width .012 depth .012 segments 2 } }
+rule UPPER_R : UPPER_ROLL { UPPER_DETAILS {} ELBOW_R { z .4 ry -12 } }
+rule UPPER_L : UPPER_ROLL { UPPER_DETAILS {} ELBOW_L { z .4 ry -12 } }
+rule UPPER_DETAILS { ROD { s .4 } ARMOR { z .03 R .82 G .9 B 1 } ROD { x .085 y .025 z .05 s .3 R .85 G .6 B .2 } }
+rule ARMOR { MOVETO {} LINETO(LIMB_PROFILE) { z .28 } }
+rule LIMB_PROFILE { VERTEX { x -.075 y -.06 rz 225 ry 90 } VERTEX { x .075 y -.06 rz 315 ry 90 } VERTEX { x .075 y .06 rz 45 ry 90 } VERTEX { x -.075 y .06 rz 135 ry 90 } CLOSE CAP BEVEL { width .022 depth .022 segments 2 } }
+rule ELBOW_R : WAVE_ELBOW { ELBOW_DETAILS {} FOREARM { z .08 } }
+rule ELBOW_L : REST_ELBOW { ELBOW_DETAILS {} FOREARM { z .08 } }
+rule ELBOW_DETAILS { PIN { s .08 R .87 G .65 B .25 } CUFF { s 1.15 } }
+rule FOREARM : FOREARM_ROLL { ROD { s .32 } ARMOR { z .025 s .9 R .82 G .9 B 1 } WRIST { z .32 } }
+rule WRIST : WRIST_SWIVEL { PIN { s .05 R .87 G .65 B .25 } CUFF {} PALM { z .06 } }
+rule CUFF { MOVETO {} LINETO(CUFF_PROFILE) { z .045 } }
+rule CUFF_PROFILE { 8*{rz 45} VERTEX { x .06 ry 90 } CLOSE CAP }
+rule PALM : PALM_FLEX {
+  GLOVE_MESH { R .73 G .75 B .76 }
+  FINGER_A { x -.075 z .17 s .86 }
+  FINGER_B { x -.025 z .17 s 1.04 }
+  FINGER_A { x .025 z .17 }
+  FINGER_B { x .075 z .17 s .82 }
+  FINGER_B { x -.105 z .045 ry -55 rz -25 s .9 }
+}
+rule GLOVE_MESH { MOVETO {} LINETO(PALM_PROFILE) { z .17 } }
+rule PALM_PROFILE { VERTEX { x -.105 y -.045 rz 225 ry 90 } VERTEX { x .105 y -.045 rz 315 ry 90 } VERTEX { x .105 y .045 rz 45 ry 90 } VERTEX { x -.105 y .045 rz 135 ry 90 } CLOSE CAP BEVEL { width .014 depth .014 segments 2 } }
+rule FINGER_A : CURL_A { DIGIT_LINK {} FINGER_MIDDLE { z .085 } }
+rule FINGER_B : CURL_B { DIGIT_LINK {} FINGER_MIDDLE { z .085 } }
+rule FINGER_MIDDLE : CURL_MIDDLE { DIGIT_LINK { s .82 } FINGER_TIP { z .07 } }
+rule FINGER_TIP : CURL_TIP { DIGIT_LINK { s .65 } }
+rule DIGIT_LINK { PIN { s .022 R .88 G .62 B .22 } MOVETO { z .012 R .75 G .84 B .94 } LINETO(DIGIT_PROFILE) { z .083    } }
+rule DIGIT_PROFILE { VERTEX { x -.018 y -.014 rz 225 ry 90 } VERTEX { x .018 y -.014 rz 315 ry 90 } VERTEX { x .018 y .014 rz 45 ry 90 } VERTEX { x -.018 y .014 rz 135 ry 90 } CLOSE CAP }
+
+// Hip yaw, knee flexion, shin twist, ankle roll and three toes on each foot.
+rule HIP_R : HIP_STEP_R { PIN { s .09 R .87 G .65 B .25 } THIGH { z .07 } }
+rule HIP_L : HIP_STEP_L { PIN { s .09 R .87 G .65 B .25 } THIGH { z .07 } }
+rule THIGH : THIGH_ROLL { ROD { s .42 } ARMOR { z .04 s 1.12 R .83 G .9 B 1 } KNEE { z .42 rx -10 } }
+rule KNEE : KNEE_FLEX { PIN { s .08 R .87 G .65 B .25 } SHIN { z .06 } }
+rule SHIN : SHIN_ROLL { ROD { s .42 } ARMOR { z .04 s 1.12 R .83 G .9 B 1 } ANKLE { z .42 rx 10 } }
+rule ANKLE : ANKLE_ROLL { PIN { s .065 R .87 G .65 B .25 } FOOT { z .065 rx 180 } }
+rule FOOT : FOOT_ROCK {
+  BOOT_MESH { R .05 G .09 B .11 }
+  3*{x .07} TOE { x -.14 y -.19 z .035 rx 90 R .82 G .9 B 1 }
+}
+rule BOOT_MESH { MOVETO {} LINETO(FOOT_PROFILE) { z .085 } }
+rule FOOT_PROFILE { VERTEX { x -.115 y -.19 rz 225 ry 90 } VERTEX { x .115 y -.19 rz 315 ry 90 } VERTEX { x .115 y .1 rz 45 ry 90 } VERTEX { x -.115 y .1 rz 135 ry 90 } CLOSE CAP BEVEL { width .022 depth .022 segments 2 } }
+rule TOE : TOE_CURL { DIGIT_LINK { s 1.15 } }
+
+// Absolute poses, sampled at 0/2/4/6/8 seconds. Scale and color never animate.
+rule WEIGHT_SHIFT fps .5 { POSE_KEY {} POSE_KEY { x .025 rz -3 } POSE_KEY { x -.02 rz 3 } POSE_KEY { x .015 rz -2 } POSE_KEY {} }
+rule LUMBAR_A fps .5 { POSE_KEY {} POSE_KEY { ry 2 rz 2 } POSE_KEY { ry -2 } POSE_KEY { rx 2 rz -2 } POSE_KEY {} }
+rule LUMBAR_B fps .5 { POSE_KEY {} POSE_KEY { rx -2 } POSE_KEY { rz 3 } POSE_KEY { rx 2 } POSE_KEY {} }
+rule TORSO_TURN fps .5 { POSE_KEY {} POSE_KEY { rz -6 ry 3 } POSE_KEY { rz 5 rx 2 } POSE_KEY { rz -4 ry -3 } POSE_KEY {} }
+rule NECK_LOOK fps .5 { POSE_KEY {} POSE_KEY { rz -12 } POSE_KEY { rz 12 } POSE_KEY { rz -5 } POSE_KEY {} }
+rule HEAD_TILT fps .5 { POSE_KEY {} POSE_KEY { rx 5 ry -7 } POSE_KEY { rx -4 ry 4 } POSE_KEY { ry 7 } POSE_KEY {} }
+rule EYE_SCAN fps .5 { POSE_KEY {} POSE_KEY { x .009 } POSE_KEY { x -.009 } POSE_KEY { x .004 } POSE_KEY {} }
+rule JAW_TALK fps .5 { POSE_KEY {} POSE_KEY { rx 6 } POSE_KEY { rx 2 } POSE_KEY { rx 8 } POSE_KEY {} }
+rule ANTENNA_SWAY fps .5 { POSE_KEY {} POSE_KEY { ry 10 rx 4 } POSE_KEY { ry -8 } POSE_KEY { rx -6 } POSE_KEY {} }
+rule ANTENNA_TIP fps .5 { POSE_KEY {} POSE_KEY { rx -15 } POSE_KEY { ry 12 } POSE_KEY { rx 10 } POSE_KEY {} }
+rule WAVE_SHOULDER fps .5 { POSE_KEY {} POSE_KEY { ry -65 rz -8 } POSE_KEY { ry -75 rz 8 } POSE_KEY { ry -60 rz -8 } POSE_KEY {} }
+rule REST_SHOULDER fps .5 { POSE_KEY {} POSE_KEY { ry -18 rz 4 } POSE_KEY { ry -8 } POSE_KEY { ry -24 } POSE_KEY {} }
+rule GUARD_FAN fps .5 { POSE_KEY {} POSE_KEY { ry 12 } POSE_KEY { ry -5 } POSE_KEY { ry 8 } POSE_KEY {} }
+rule UPPER_ROLL fps .5 { POSE_KEY {} POSE_KEY { rz 7 } POSE_KEY { rz -5 } POSE_KEY { rz 3 } POSE_KEY {} }
+rule WAVE_ELBOW fps .5 { POSE_KEY {} POSE_KEY { ry -85 } POSE_KEY { ry -95 } POSE_KEY { ry -70 } POSE_KEY {} }
+rule REST_ELBOW fps .5 { POSE_KEY {} POSE_KEY { ry -30 } POSE_KEY { ry -18 rz 5 } POSE_KEY { ry -35 } POSE_KEY {} }
+rule FOREARM_ROLL fps .5 { POSE_KEY {} POSE_KEY { rz -8 } POSE_KEY { rz 12 } POSE_KEY { rz -5 } POSE_KEY {} }
+rule WRIST_SWIVEL fps .5 { POSE_KEY {} POSE_KEY { rz 22 } POSE_KEY { rz -18 } POSE_KEY { rz 25 } POSE_KEY {} }
+rule PALM_FLEX fps .5 { POSE_KEY {} POSE_KEY { rx 8 ry 5 } POSE_KEY { rx -5 ry -4 } POSE_KEY { rx 12 } POSE_KEY {} }
+rule CURL_A fps .5 { POSE_KEY {} POSE_KEY { rx 12 } POSE_KEY { rx 55 } POSE_KEY { rx 5 } POSE_KEY {} }
+rule CURL_B fps .5 { POSE_KEY {} POSE_KEY { rx 18 } POSE_KEY { rx 48 } POSE_KEY { rx 8 } POSE_KEY {} }
+rule CURL_MIDDLE fps .5 { POSE_KEY {} POSE_KEY { rx 15 } POSE_KEY { rx 65 } POSE_KEY { rx 5 } POSE_KEY {} }
+rule CURL_TIP fps .5 { POSE_KEY {} POSE_KEY { rx 12 } POSE_KEY { rx 45 } POSE_KEY { rx 3 } POSE_KEY {} }
+rule HIP_STEP_R fps .5 { POSE_KEY {} POSE_KEY { rx -3 ry 2 } POSE_KEY { rx 2 } POSE_KEY { ry -2 } POSE_KEY {} }
+rule HIP_STEP_L fps .5 { POSE_KEY {} POSE_KEY { rx 3 ry -2 } POSE_KEY { rx -2 } POSE_KEY { ry 2 } POSE_KEY {} }
+rule THIGH_ROLL fps .5 { POSE_KEY {} POSE_KEY { rz 2 } POSE_KEY { rz -2 } POSE_KEY { rz 1 } POSE_KEY {} }
+rule KNEE_FLEX fps .5 { POSE_KEY {} POSE_KEY { rx -3 } POSE_KEY { rx 2 } POSE_KEY { rx -2 } POSE_KEY {} }
+rule SHIN_ROLL fps .5 { POSE_KEY {} POSE_KEY { rz -2 } POSE_KEY { rz 2 } POSE_KEY { rz -1 } POSE_KEY {} }
+rule ANKLE_ROLL fps .5 { POSE_KEY {} POSE_KEY { ry 3 } POSE_KEY { ry -3 } POSE_KEY { ry 2 } POSE_KEY {} }
+rule FOOT_ROCK fps .5 { POSE_KEY {} POSE_KEY { rx 2 } POSE_KEY { ry 2 } POSE_KEY { rx -2 } POSE_KEY {} }
+rule TOE_CURL fps .5 { POSE_KEY {} POSE_KEY { rx 8 } POSE_KEY { rx 12 } POSE_KEY { rx 4 } POSE_KEY {} }
+
+rule ROD { MOVETO {} LINETO(ROUND) { z 1 } }
+rule ROUND { 8*{rz 45} VERTEX { x .075 ry 90 } CLOSE CAP }
+rule PIN { 4*{rz 90} PIN_FACE {} }
+rule PIN_FACE {
+  VERTEX { x 1 ry 90 } VERTEX { y 1 rx -90 } VERTEX { z 1 }
+  VERTEX { y 1 rx -90 } VERTEX { x 1 ry 90 } VERTEX { z -1 rx 180 }
+}
+rule POSE_KEY { FRAME {} }

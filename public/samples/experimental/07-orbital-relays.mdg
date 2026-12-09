@@ -1,0 +1,44 @@
+// Experiment: Nested orbital rings surround a recursive three-way satellite hierarchy.
+// Bound: Each relay child shrinks .38; minsize 0.07 limits the hierarchy.
+// Static study: orbit to inspect; edit angles, scales or repeat counts to explore.
+startshape SCENE
+minsize 0.07
+maxiter 6000
+duration 8
+fps 24
+linerule ROUND
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA { FRAME {x 5 y 3.5 z 7} }
+rule TARGET { FRAME {x 0 y 0 z 0} }
+rule LIGHTS {
+  LIGHT {x -5 y 7 z 9 s 0 R 1.1 G 1.0 B .9}
+  LIGHT {x 6 y 2 z -4 s 0 R .45 G .65 B .95}
+}
+rule ROUND { 8*{rz 45} VERTEX {x .045} CLOSE CAP }
+rule GEM {
+  4*{rz 90} GEM_FACE {}
+}
+rule GEM_FACE {
+  VERTEX {x .22} VERTEX {y .22} VERTEX {z .38}
+  VERTEX {y .22} VERTEX {x .22} VERTEX {z -.18 rx 180}
+}
+rule RING {
+  MOVETO {x 1}
+  48*{} LINETO {rz 7.5 y .1305261922}
+}
+
+rule SCENE { RELAY {R .35 G .65 B .95} }
+rule RELAY {
+  GEM {s 1.2 R .55 G .03 B -.65}
+  RING {}
+  RING {rx 65 s .82}
+  RING {ry 65 s .82}
+  3*{rz 120} SATELLITE {}
+}
+rule SATELLITE {
+  MOVETO {x 1}
+  LINETO {x .8}
+  RELAY {s .38 ry 35 R .12 G -.04}
+}

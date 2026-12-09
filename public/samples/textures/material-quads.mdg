@@ -1,0 +1,16 @@
+// Two named material images: clamp/nearest on the left, repeated linear tiles on the right.
+startshape SCENE
+camerarule CAMERA
+cameratarget TARGET
+rule CAMERA { FRAME {z 4} }
+rule TARGET { FRAME {} }
+rule SCENE {
+ MATERIAL {basecolor 1 1 1 reflectivity 0 texture "Quadrants" wrap "clamp" filter "nearest"}
+ QUAD {x -.75}
+ MATERIAL {texture "Tiles" uvscale 3 3 wrap "repeat" filter "linear"}
+ QUAD {x .75}
+}
+rule QUAD {
+ VERTEX {x -.65 y -.65 u 0 v 0} VERTEX {x .65 y -.65 u 1 v 0} VERTEX {x .65 y .65 u 1 v 1}
+ VERTEX {x -.65 y -.65 u 0 v 0} VERTEX {x .65 y .65 u 1 v 1} VERTEX {x -.65 y .65 u 0 v 1}
+}

@@ -1,0 +1,83 @@
+// Bones: a twelve-link mechanical centipede with three hinges in each of 24 legs.
+// Construction: spine -> hip -> knee -> toe; terminal neck -> jaw. 86 moving bindings.
+// Bound: twelve named spine levels and three named leg levels; no recursive cutoff.
+startshape SCENE
+duration 8
+fps 24
+maxiter 6000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA { FRAME { x 3.6 y -4.8 z 4 rx 90 } }
+rule TARGET { FRAME { y .1 z .15 } }
+rule LIGHTS {
+  LIGHT { x -3 y -3 z 6 s 0 R 1 G .88 B .73 }
+  LIGHT { x 4 y 3 z 3 s 0 R .45 G .7 B 1 }
+}
+rule SCENE {
+  SPINE_01 { y -1.8 z .32 R .08 G .48 B .58 L .1 }
+  12*{y .32} MARK { y -2.12 z -.03 R .12 G .18 B .24 }
+}
+rule MARK { MOVETO {} LINETO(CROSSBAR) { z .015 } }
+rule CROSSBAR { VERTEX { x -.9 y -.02 } VERTEX { x .9 y -.02 } VERTEX { x .9 y .02 } VERTEX { x -.9 y .02 } CLOSE CAP }
+rule SEGMENT {
+  SHELL {}
+  PIN { y .16 z .04 s .065 R .95 G .57 B .16 }
+  BADGE { z .135 R 1 G .68 B .2 }
+  HIP_A { x .18 z .02 ry 100 R .7 G .78 B .84 }
+  HIP_B { x -.18 z .02 rz 180 ry 100 R .7 G .78 B .84 }
+}
+rule SHELL { MOVETO {} LINETO(ARMOR) { z .12 } }
+rule ARMOR {
+  VERTEX { x .22 ry 90 }
+  VERTEX { x .14 y .15 rz 60 ry 90 }
+  VERTEX { x -.14 y .15 rz 120 ry 90 }
+  VERTEX { x -.22 rz 180 ry 90 }
+  VERTEX { x -.14 y -.15 rz 240 ry 90 }
+  VERTEX { x .14 y -.15 rz 300 ry 90 }
+  CLOSE CAP
+  BEVEL { width .018 depth .018 segments 2 }
+}
+rule BADGE { VERTEX { x -.08 y -.09 } VERTEX { x .08 y -.09 } VERTEX { y .1 } }
+rule HIP_A : LIFT_A { UPPER {} }
+rule HIP_B : LIFT_B { UPPER {} }
+rule UPPER { PIN { s .05 R .98 G .6 B .16 } ROD { s .24 } KNEE { z .24 ry 25 } }
+rule KNEE : FLEX { PIN { s .05 R .98 G .6 B .16 } ROD { s .23 } TOE { z .23 ry -35 } }
+rule TOE : FLEX { PIN { s .04 R .98 G .6 B .16 } ROD { s .16 R .12 G .2 B .28 } }
+rule NECK : NOD {
+  SHELL { s .85 R .12 G .55 B .65 }
+  2*{rz 180} PIN { x .12 y .05 z .11 s .045 R .95 G 1 B .7 }
+  JAW { y .16 z .02 R .95 G .6 B .15 }
+}
+rule JAW : CLAMP { ROD { rx -90 s .17 } PIN { y .17 s .07 } }
+rule SPINE_01 : SWAY_A { SEGMENT {} SPINE_02 { y .32 } }
+rule SPINE_02 : SWAY_B { SEGMENT {} SPINE_03 { y .32 } }
+rule SPINE_03 : SWAY_A { SEGMENT {} SPINE_04 { y .32 } }
+rule SPINE_04 : SWAY_B { SEGMENT {} SPINE_05 { y .32 } }
+rule SPINE_05 : SWAY_A { SEGMENT {} SPINE_06 { y .32 } }
+rule SPINE_06 : SWAY_B { SEGMENT {} SPINE_07 { y .32 } }
+rule SPINE_07 : SWAY_A { SEGMENT {} SPINE_08 { y .32 } }
+rule SPINE_08 : SWAY_B { SEGMENT {} SPINE_09 { y .32 } }
+rule SPINE_09 : SWAY_A { SEGMENT {} SPINE_10 { y .32 } }
+rule SPINE_10 : SWAY_B { SEGMENT {} SPINE_11 { y .32 } }
+rule SPINE_11 : SWAY_A { SEGMENT {} SPINE_12 { y .32 } }
+rule SPINE_12 : SWAY_B { SEGMENT {} NECK { y .28 z .03 } }
+
+// Independent, absolute key poses; the fifth key closes the eight-second loop.
+rule SWAY_A fps .5 { POSE_KEY {} POSE_KEY { rz 4 rx 1 } POSE_KEY {} POSE_KEY { rz -4 rx -1 } POSE_KEY {} }
+rule SWAY_B fps .5 { POSE_KEY {} POSE_KEY { rz -2 ry 2 } POSE_KEY {} POSE_KEY { rz 2 ry -2 } POSE_KEY {} }
+rule LIFT_A fps .5 { POSE_KEY {} POSE_KEY { ry -22 rz 12 } POSE_KEY {} POSE_KEY { ry 12 rz -12 } POSE_KEY {} }
+rule LIFT_B fps .5 { POSE_KEY {} POSE_KEY { ry 12 rz -12 } POSE_KEY {} POSE_KEY { ry -22 rz 12 } POSE_KEY {} }
+rule FLEX fps .5 { POSE_KEY {} POSE_KEY { ry 20 } POSE_KEY { ry -12 } POSE_KEY { ry 10 } POSE_KEY {} }
+rule NOD fps .5 { POSE_KEY {} POSE_KEY { rx -10 rz 8 } POSE_KEY { rx 8 } POSE_KEY { rz -8 } POSE_KEY {} }
+rule CLAMP fps .5 { POSE_KEY {} POSE_KEY { rx 25 } POSE_KEY {} POSE_KEY { rx 25 } POSE_KEY {} }
+
+// Standalone mesh helpers: capped octagonal strut and a smooth octahedral pin.
+rule ROD { MOVETO {} LINETO(ROUND) { z 1 } }
+rule ROUND { 8*{rz 45} VERTEX { x .12 ry 90 } CLOSE CAP }
+rule PIN { 4*{rz 90} PIN_FACE {} }
+rule PIN_FACE {
+  VERTEX { x 1 ry 90 } VERTEX { y 1 rx -90 } VERTEX { z 1 }
+  VERTEX { y 1 rx -90 } VERTEX { x 1 ry 90 } VERTEX { z -1 rx 180 }
+}
+rule POSE_KEY { FRAME {} }

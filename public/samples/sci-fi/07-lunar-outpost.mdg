@@ -1,0 +1,148 @@
+// Sci-fi: Lunar outpost.
+// Construction: Domed habitats are joined by corridors beside a landing pad, solar banks and a dish.
+// Bound: Three habitats, two tunnels, two solar banks and one landing pad/dish.
+startshape SCENE
+minsize 0.01
+maxiter 6000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA {FRAME {x 5.2 y 4.8 z 8.5}}
+rule TARGET {FRAME {x 0 y 0.35 z 0}}
+rule LIGHTS {
+ LIGHT {x -4 y 6 z 8 s 0 R .92 G .86 B .76}
+ LIGHT {x 5 y 2 z -5 s 0 R .36 G .50 B .76}
+}
+rule TERRAIN {MOVETO {z -0.065} LINETO(TERRAIN_PROFILE) {z 0.13}}
+rule TERRAIN_PROFILE {80*{rz 4.5} VERTEX {ry 90 z 2.25} CLOSE CAP}
+rule PAD {MOVETO {z -0.04} LINETO(PAD_PROFILE) {z 0.08}}
+rule PAD_PROFILE {48*{rz 7.5} VERTEX {ry 90 z 0.53} CLOSE CAP}
+rule PAD_RING {MOVETO {x 1} 64*{} LINETO(PAD_RING_PROFILE) {ry -2.8125 z 0.098135348654836 ry -2.8125}}
+rule PAD_RING_PROFILE {
+ VERTEX {x -0.542 y 0 rz 3.44260758e-15 ry 90}
+ VERTEX {x -0.547272078 y 0.0127279221 rz 45 ry 90}
+ VERTEX {x -0.56 y 0.018 rz 90 ry 90}
+ VERTEX {x -0.572727922 y 0.0127279221 rz 135 ry 90}
+ VERTEX {x -0.578 y 2.20436424e-18 rz 180 ry 90}
+ VERTEX {x -0.572727922 y -0.0127279221 rz -135 ry 90}
+ VERTEX {x -0.56 y -0.018 rz -90 ry 90}
+ VERTEX {x -0.547272078 y -0.0127279221 rz -45 ry 90}
+ CLOSE
+}
+rule PAD_BAR {MOVETO {z -0.16} LINETO(PAD_BAR_PROFILE) {z 0.32}}
+rule PAD_BAR_PROFILE {
+ VERTEX {x -0.02 y -0.005 rz -135 ry 90}
+ VERTEX {x 0.02 y -0.005 rz -45 ry 90}
+ VERTEX {x 0.02 y 0.005 rz 45 ry 90}
+ VERTEX {x -0.02 y 0.005 rz 135 ry 90}
+ CLOSE CAP
+}
+rule PAD_CROSS {MOVETO {z -0.02} LINETO(PAD_CROSS_PROFILE) {z 0.04}}
+rule PAD_CROSS_PROFILE {
+ VERTEX {x -0.125 y -0.005 rz -135 ry 90}
+ VERTEX {x 0.125 y -0.005 rz -45 ry 90}
+ VERTEX {x 0.125 y 0.005 rz 45 ry 90}
+ VERTEX {x -0.125 y 0.005 rz 135 ry 90}
+ CLOSE CAP
+}
+rule SOLAR_CELL {MOVETO {z -0.011} LINETO(SOLAR_CELL_PROFILE) {z 0.022}}
+rule SOLAR_CELL_PROFILE {
+ VERTEX {x -0.09 y -0.155 rz -135 ry 90}
+ VERTEX {x 0.09 y -0.155 rz -45 ry 90}
+ VERTEX {x 0.09 y 0.155 rz 45 ry 90}
+ VERTEX {x -0.09 y 0.155 rz 135 ry 90}
+ CLOSE CAP
+}
+rule SOLAR_FRAME {MOVETO {z -0.0125} LINETO(SOLAR_FRAME_PROFILE) {z 0.025}}
+rule SOLAR_FRAME_PROFILE {
+ VERTEX {x -0.425 y -0.35 rz -135 ry 90}
+ VERTEX {x 0.425 y -0.35 rz -45 ry 90}
+ VERTEX {x 0.425 y 0.35 rz 45 ry 90}
+ VERTEX {x -0.425 y 0.35 rz 135 ry 90}
+ CLOSE CAP
+ BEVEL {width 0.00325 depth 0.00325 segments 2}
+}
+rule ARRAY_POST {MOVETO {z -0.0225} LINETO(ARRAY_POST_PROFILE) {z 0.045}}
+rule ARRAY_POST_PROFILE {
+ VERTEX {x -0.0225 y -0.175 rz -135 ry 90}
+ VERTEX {x 0.0225 y -0.175 rz -45 ry 90}
+ VERTEX {x 0.0225 y 0.175 rz 45 ry 90}
+ VERTEX {x -0.0225 y 0.175 rz 135 ry 90}
+ CLOSE CAP
+ BEVEL {width 0.00585 depth 0.00585 segments 2}
+}
+rule TUNNEL_PROFILE {12*{rz 30} VERTEX {ry 90 z .13} CLOSE CAP}
+rule DISH_POST_PROFILE {8*{rz 45} VERTEX {ry 90 z .025} CLOSE CAP}
+rule HAB_WINDOW {MOVETO {x 1} 64*{} LINETO(HAB_WINDOW_PROFILE) {ry -2.8125 z 0.098135348654836 ry -2.8125}}
+rule HAB_WINDOW_PROFILE {
+ VERTEX {x -0.282 y 0 rz 3.44260758e-15 ry 90}
+ VERTEX {x -0.287272078 y 0.0127279221 rz 45 ry 90}
+ VERTEX {x -0.3 y 0.018 rz 90 ry 90}
+ VERTEX {x -0.312727922 y 0.0127279221 rz 135 ry 90}
+ VERTEX {x -0.318 y 2.20436424e-18 rz 180 ry 90}
+ VERTEX {x -0.312727922 y -0.0127279221 rz -135 ry 90}
+ VERTEX {x -0.3 y -0.018 rz -90 ry 90}
+ VERTEX {x -0.287272078 y -0.0127279221 rz -45 ry 90}
+ CLOSE
+}
+rule DOME {MOVETO {x 1} 64*{} LINETO(DOME_PROFILE) {ry -2.8125 z 0.098135348654836 ry -2.8125}}
+rule DOME_PROFILE {
+ VERTEX {x -1 y 0.72 rz 132.402786 ry 90}
+ VERTEX {x -0.78 y 0.7 rz 72.5303449 ry 90}
+ VERTEX {x -0.57 y 0.58 rz 51.893159 ry 90}
+ VERTEX {x -0.38 y 0.38 rz 34.5455822 ry 90}
+ VERTEX {x -0.27 y 0.15 rz 16.5773043 ry 90}
+ VERTEX {x -0.25 y 0 rz -29.6033831 ry 90}
+ VERTEX {x -0.32 y -0.03 rz -78.4007047 ry 90}
+ VERTEX {x -1 y -0.03 rz -135 ry 90}
+ CLOSE
+}
+rule DISH {MOVETO {x 1} 48*{} LINETO(DISH_PROFILE) {ry -3.75 z 0.130806258460286 ry -3.75}}
+rule DISH_PROFILE {
+ VERTEX {x -1 y 0 rz -128.830456 ry 90}
+ VERTEX {x -0.84 y 0.035 rz -70.5479308 ry 90}
+ VERTEX {x -0.69 y 0.11 rz -54.2174744 ry 90}
+ VERTEX {x -0.6 y 0.2 rz 13.2825256 ry 90}
+ VERTEX {x -0.63 y 0.21 rz 101.599295 ry 90}
+ VERTEX {x -0.72 y 0.13 rz 123.325216 ry 90}
+ VERTEX {x -0.87 y 0.06 rz 109.005755 ry 90}
+ VERTEX {x -1 y 0.03 rz 141.497308 ry 90}
+ CLOSE
+}
+rule SCENE { OUTPOST {}}
+rule OUTPOST {
+ TERRAIN {y -.04 rx -90 R .27 G .30 B .34}
+ HABITAT {x -.70 y .09 z -.35 s .95}
+ HABITAT {x .55 y .09 z -.60 s .67}
+ HABITAT {x .85 y .09 z .65 s .55}
+ TUNNEL {x -.70 y .22 z -.35 ry 101.309932 z .10}
+ TUNNEL {x .55 y .22 z -.60 ry 13.495733 z .08}
+ LANDING_PAD {x -.88 y .10 z 1.04}
+ SOLAR_BANK {x .55 y .34 z -1.42 rx -58}
+ SOLAR_BANK {x 1.42 y .34 z -.98 rx -58 ry -12 s .8}
+ ANTENNA_DISH {x -1.50 y .05 z -.95}
+}
+rule HABITAT {
+ DOME {R .58 G .66 B .69}
+ R .08 G .80 B 1
+ HAB_WINDOW {y .15}
+}
+rule TUNNEL {MOVETO {} LINETO(TUNNEL_PROFILE) {z 1.16 R .43 G .51 B .55}}
+rule LANDING_PAD {
+ PAD {rx -90 R .16 G .20 B .24}
+ PAD_BAR {x -.11 y .045 R .87 G .87 B .72}
+ PAD_BAR {x .11 y .045 R .87 G .87 B .72}
+ PAD_CROSS {y .045 R .87 G .87 B .72}
+ R 1 G .60 B .12
+ PAD_RING {y .05}
+}
+rule SOLAR_BANK {
+ SOLAR_FRAME {R .52 G .54 B .56}
+ 4*{x .2} CELL_COLUMN {x -.5}
+}
+rule CELL_COLUMN {2*{y .34} SOLAR_CELL {y -.51 z .027 R .04 G .17 B .34}}
+rule ANTENNA_DISH {
+ MOVETO {rx -90}
+ LINETO(DISH_POST_PROFILE) {z .78 R .61 G .66 B .69}
+ DISH {rx 90 rz -16 R .67 G .72 B .74}
+}

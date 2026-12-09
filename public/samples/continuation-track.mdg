@@ -1,0 +1,31 @@
+// Explicit continuation: each marked piece starts at the preceding piece's exit.
+// Removing a backslash restores normal isolated rule-call placement.
+startshape COURSE
+maxiter 1000
+linerule RAIL
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA {FRAME {x 24 y 18 z 30}}
+rule TARGET {FRAME {x -1.8 y 1.8 z 10.5}}
+rule LIGHTS {
+ LIGHT {x -3 y 12 z 9 R 1 G .95 B .8}
+ LIGHT {x 8 y -5 z 14 R .35 G .6 B .9}
+}
+rule RAIL {8*{rz 45} VERTEX {x .12 ry 90} CLOSE CAP}
+rule COURSE {
+ R .18 G .72 B .65
+ MOVETO {}
+ STRAIGHT {} \
+ LEFT {} \
+ UP {} \
+ STRAIGHT {} \
+ RIGHT {} \
+ DOWN {} \
+ STRAIGHT {}
+}
+rule STRAIGHT {16*{} LINETO {z .2}}
+rule LEFT {16*{} LINETO {ry -1.40625 z .2}}
+rule RIGHT {16*{} LINETO {ry 1.40625 z .2}}
+rule UP {16*{} LINETO {rx -1.40625 z .2}}
+rule DOWN {16*{} LINETO {rx 1.40625 z .2}}

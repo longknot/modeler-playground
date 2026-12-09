@@ -1,0 +1,1096 @@
+{
+  "version": 1,
+  "generator": "scripts/generate-gallery.mjs",
+  "entries": {
+    "primitives.mdg": {
+      "sourceSHA256": "663f4a804404b3e47e47c63771c7c4508af70a3dce501ecc03e8a064f848e611",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "sphere.mdg": {
+      "sourceSHA256": "1cddff37e34bf2b79cfb038cb359fa7a60f2a11167c5bb86d0138a5a0db97c44",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "animation.mdg": {
+      "sourceSHA256": "0097989a7c19266fef5b8209b32c11f4e618618184eb15a5a35b2d6b5b169433",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "breathing-ring.mdg": {
+      "sourceSHA256": "46b2167e927da325990f9bffb20f262fba0ebd02a742c5573c0655e396efd543",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "rigid-motion.mdg": {
+      "sourceSHA256": "3cb45ca65d21b33ae86d52e267e7b1762bedb5e4d6cde3cfd6926e96eec10bc7",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "bone-table-256.mdg": {
+      "sourceSHA256": "c9aad3aa88551d9c62a9046c39b363354c080389cbf486dfa44799b33b23e4c7",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "bones/01-mechanical-centipede.mdg": {
+      "sourceSHA256": "39e2a4d568ae90e2c465062a7514f50249a261a45135338150091db052e40560",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "bones/02-kinetic-canopy.mdg": {
+      "sourceSHA256": "0b5456720705a476d40e2c7abb3afc488c9b1657084e2051d160584441798194",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "bones/03-clockwork-aviary.mdg": {
+      "sourceSHA256": "524a2b6796132f82b0aedd04e4edcc3c4dbf2b03b0ec86902c8e28bfe1145c7b",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "bones/04-aurora-humanoid.mdg": {
+      "sourceSHA256": "47cbb344793cd387b2feba9f2f7f5814172863aaca2d83ef9950516690d00303",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "solar-system.mdg": {
+      "sourceSHA256": "503de18412a0df9b208bb540e4ba9b22de7568a09e15528f7560672304bf70c8",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "ring.mdg": {
+      "sourceSHA256": "b76637a4bd2b0ba728e06a93607f29be84a68766e5849eefc8c873517ee97068",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "glyph-profile.mdg": {
+      "sourceSHA256": "023997e975cd14161b573b8828484bf4f19c660924f7b87b993049ffccd81c0e",
+      "dependencies": {
+        "../fonts/open-sans/OpenSans-Bold.ttf": "5f4c6f0c6beae94863a099a7a538059c480f91587f1abffc06552e9fa3a44f40"
+      },
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "extruded-text.mdg": {
+      "sourceSHA256": "c5968ced403d2cb0a86a69c3fa1c54b09fbec0549fc0925c2ae177f07d131fd5",
+      "dependencies": {
+        "../fonts/open-sans/OpenSans-Bold.ttf": "5f4c6f0c6beae94863a099a7a538059c480f91587f1abffc06552e9fa3a44f40"
+      },
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "text-cutout-circle.mdg": {
+      "sourceSHA256": "097b652268fe1cb76f382171a5e296389658407b1792bed71385917c855f4c14",
+      "dependencies": {
+        "../fonts/open-sans/OpenSans-Bold.ttf": "5f4c6f0c6beae94863a099a7a538059c480f91587f1abffc06552e9fa3a44f40"
+      },
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "two-rail-text.mdg": {
+      "sourceSHA256": "9db9b40c488497252953f3337022c98e67ca37ca12e37f83c3e2744abd9253f5",
+      "dependencies": {
+        "../fonts/open-sans/OpenSans-Bold.ttf": "5f4c6f0c6beae94863a099a7a538059c480f91587f1abffc06552e9fa3a44f40"
+      },
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "continuation-track.mdg": {
+      "sourceSHA256": "3a2820ee18a4f5f8a29407c53d90e4402d053e2bdd12bb44ebd2d1ed88ac9382",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "rollercoaster.mdg": {
+      "sourceSHA256": "76596d7e445ded6daa5800fb5385e0010840910afe6db334afa517ae9849dc91",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "rollercoaster-pov.mdg": {
+      "sourceSHA256": "fc9a9bf3c347265c585f571c654dbba97ccda72e9eb793de8c907ed4929581bf",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "color-tints.mdg": {
+      "sourceSHA256": "ecdfcdc7c6d3663abcaccda135a79f450dd09c0639cc05bd2a5e81ccf8f5b8c7",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "legacy/knots.mdg": {
+      "sourceSHA256": "45dad3104c521c893278f0582e0c2bd8c6e3fe2603ef488df11953db6c694b81",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "legacy/tendrils.mdg": {
+      "sourceSHA256": "6dfb4ef2d2647e472b3dc428fbce9dc88ac22d657bda4fbc4be4e6acee530e60",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "experimental/01-branching-coral.mdg": {
+      "sourceSHA256": "5e93e3927cb3e62f12ca14105ff08954f7dbe989b9bd379f511e8b67ca808ed7",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "experimental/02-recursive-fern.mdg": {
+      "sourceSHA256": "60932e3b1383a4c9169b5c039d9c7daad4ce285cd6e2241c89e85037431730f5",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "experimental/03-romanesco-spires.mdg": {
+      "sourceSHA256": "f47735d91b3dff9b9ce15217f3a40cad1e2a146ca045bc674e18b9c3ee42c655",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "experimental/04-sierpinski-crystal.mdg": {
+      "sourceSHA256": "dce7d7e8742a8b954c32e96d3ef2b2301e22aa91335c855935b1448f171367ec",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "experimental/05-infinite-pagoda.mdg": {
+      "sourceSHA256": "634454aa52f85e659381455df031876cc1b2edd752692d6f7a6094d62c087cf7",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "experimental/06-chambered-nautilus.mdg": {
+      "sourceSHA256": "5ed0beb9afef9a0b991fbe68bc8d88bb17bb376699084cb6d873a357755cc89b",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "experimental/07-orbital-relays.mdg": {
+      "sourceSHA256": "26e50252c9bfe4a4572ec5c8bc34a56e0a08ca5da06b4e8f840d5a1fb68b132a",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "experimental/08-woven-vortex.mdg": {
+      "sourceSHA256": "d654f4dce363fe549b5ad98a6d3d03cd45b74ceb411c74080d8363f3d723645c",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "experimental/09-terraced-city.mdg": {
+      "sourceSHA256": "402fc60bb1cea8b4ff7a8da397db8e77379546c88c101c4fb4b680b62ae182c1",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "experimental/10-frost-dendrites.mdg": {
+      "sourceSHA256": "a606035da738c0a6c321a8d85fba5916cdc3e4f929ee7abc6ce164d3333a3de4",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "experimental/lathe-vase.mdg": {
+      "sourceSHA256": "228b569ac894cb6a78e953bf9c03a530e0734e69e86944989fdbd87acb9fe862",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "experimental/maple-leaf.mdg": {
+      "sourceSHA256": "ed147d89dc439e9c5156cdb5841855df32808450d799f7f64dd9dc112f98869a",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "experimental/flower.mdg": {
+      "sourceSHA256": "9174b296ac7c38f3b41eecd6c8585b24fe5a7b93f4f14947f8bad68adb46a964",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "experimental/beveled-disc.mdg": {
+      "sourceSHA256": "416fd112e1b6dfb8cb323e58ccd829c2060c73f3575a31243e8f97a5b5f49c06",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "biology/01-dna-double-helix.mdg": {
+      "sourceSHA256": "f9a04dc25cdb731a40772b4654b770981ff858870c3ea2a126a8451027439fe6",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "biology/02-pyramidal-neuron.mdg": {
+      "sourceSHA256": "418597dd55d59e423092b499e865fc62d2ea21e2eb2566d3c20c06005d52e0cc",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "biology/03-fern-frond.mdg": {
+      "sourceSHA256": "2443d7ee66a37d85fcacd666de8c42af83d271cef7022d8877765b7f71a92b4a",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "biology/04-branching-coral.mdg": {
+      "sourceSHA256": "ecafa2eb40f3a88258399b87b76f778b283c37fac7644701292daf5476fd5b5f",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "biology/05-mushroom-colony.mdg": {
+      "sourceSHA256": "1d5a2d58592450078ac563bf389e07217927bf06250710e7a0b58f0888598f65",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "biology/06-sunflower-phyllotaxis.mdg": {
+      "sourceSHA256": "b5ae618c22325ea1eccc35d347c5ea42f5813c604cbeed1245f2efb7fe9209b9",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "biology/07-diatom-shell.mdg": {
+      "sourceSHA256": "4a5f5ad999ffdcc5d2fcdeeae82c922f28ecf136ce491899493bb1dcf22ab202",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "biology/08-virus-capsid.mdg": {
+      "sourceSHA256": "272b7b9e19230243b9210432b58cfc5c8afe128d77f0ece3027047825fa1f0f9",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "biology/09-mycelium-network.mdg": {
+      "sourceSHA256": "8be27356d20e9e8548ac4fd3a1ef17080deacc1f34cd3a6d8282b34f6311571f",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "biology/10-jellyfish-medusa.mdg": {
+      "sourceSHA256": "2c20469c1aa1e08cb01d7b1953e35f1f8571243729259c064a0b7963876e76aa",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "sci-fi/01-orbital-ring-station.mdg": {
+      "sourceSHA256": "c09cb528141b1c24eb1e15f68945d512163ff4eccb0490ddc24d5cc3cd3d1924",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "sci-fi/02-deep-space-explorer.mdg": {
+      "sourceSHA256": "e8b61f3f18b3a19a539fad94de9f42bfbed3f46508bf45bef532ae5a839301da",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "sci-fi/03-warp-gate.mdg": {
+      "sourceSHA256": "068d12f9e9b0f3dfe3e9dd0e4ffe03e317ba33af11f2c99a4db5a89b10a27add",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "sci-fi/04-neon-megacity.mdg": {
+      "sourceSHA256": "470d399980efe61ea8bbb0f2e0d854eede771733d44649bf7756f3568d009e8c",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "sci-fi/05-fusion-reactor.mdg": {
+      "sourceSHA256": "4ed604693b17b7af76519ef420b2a8996e0ca17fef4e61a019de21769bd229fa",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "sci-fi/06-survey-mech.mdg": {
+      "sourceSHA256": "1eac371efd18833b5f94b80255a86db7fa23f77d79c014bae5608c4e4b90b31b",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "sci-fi/07-lunar-outpost.mdg": {
+      "sourceSHA256": "3be244b96c68a5cbc2efa58ababb16ef787845953010f8e65d2f5ca5a5d2b269",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "sci-fi/08-dyson-swarm.mdg": {
+      "sourceSHA256": "ea343b968b2853ba5033ef0438d1526443a87f6bed83b844d6b59ccfd3ed1c3b",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "sci-fi/09-quantum-computer.mdg": {
+      "sourceSHA256": "b2ac72b45aab51f9c749a7ca2a1b23f9b516d283020afa3df93196e7f0de1e1d",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "sci-fi/10-holographic-star-map.mdg": {
+      "sourceSHA256": "018ecd6f7e04745fe9db6442aeb93236a7225107c96aa009a16113e04d8e8513",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "sacred-geometry/01-seed-of-life.mdg": {
+      "sourceSHA256": "c7ad2e2f2e946d946f8b261f68252e4faed7bfa4c8db2cea6f0dfb41150945c6",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "sacred-geometry/02-flower-of-life.mdg": {
+      "sourceSHA256": "3d878dc4bf1bc6b3ce194e1ea5a2f1dd30c508c88f60f40ca80457dc60d51907",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "sacred-geometry/03-vesica-piscis.mdg": {
+      "sourceSHA256": "b200563dfe1e77c86f377ca5034ba0fbc3ad2a574a33bf162f51cf612d12107f",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "sacred-geometry/04-metatrons-cube.mdg": {
+      "sourceSHA256": "5fe224a132c58ca9c1fe67acc452a4dcb0ab184438298fd19bec7be194af9749",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "sacred-geometry/05-merkaba-star-tetrahedron.mdg": {
+      "sourceSHA256": "c70e8ed920367312c5aaca67bbc86140b9308fe54d1e432611b73bf7ae3a42c0",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "sacred-geometry/06-platonic-solids.mdg": {
+      "sourceSHA256": "dc9667c6f33b000c6e36ea695f314772e36a744deb7dad2a8ba134984df61368",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "sacred-geometry/07-golden-spiral.mdg": {
+      "sourceSHA256": "e85c3ef692d6dff755dad3823ed6859a004fa4102fb5d2384b25f82a9bba1d20",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "sacred-geometry/08-toroidal-weave.mdg": {
+      "sourceSHA256": "54e95acfc5de8150b7c6ab99560f2f0635ab38bed7ce0785c5ed7b6f02d4e7dc",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "sacred-geometry/09-sierpinski-tetrahedron.mdg": {
+      "sourceSHA256": "2db9f48eb102054b1f0d851084a6485424455b4090ae2645cd826e07b43e2e07",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "sacred-geometry/10-yantra-inspired-relief.mdg": {
+      "sourceSHA256": "3fdebfdce397f49f93215f43494277eacb9d4789f5d4b978887832c1c006d7cb",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "chemistry/01-water-hydrogen-bonds.mdg": {
+      "sourceSHA256": "1a7f52674604e09ebb1fc55430b58f7017d9adcff40d3d75c6211154c00c1800",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "chemistry/02-methane-tetrahedron.mdg": {
+      "sourceSHA256": "4bb36cfa5ae7193b3dc730ae6819e5861d680a5a95a9443028017aa18fb57ec6",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "chemistry/03-benzene-ring.mdg": {
+      "sourceSHA256": "64dd509c468150437c7bf5dd5ff257230b9e6cadcb93b1941d1880eef837851c",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "chemistry/04-ethanol.mdg": {
+      "sourceSHA256": "081a0e715f90ed960bcfd30a7b4db6c1fcc8e35e3974682263b64d8a78644131",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "chemistry/05-buckminsterfullerene.mdg": {
+      "sourceSHA256": "050fe69f1b4a8f419e5aecf2bcfcb61e824f62d0c46459f6ddcc554b51c726f3",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "chemistry/06-diamond-cubic.mdg": {
+      "sourceSHA256": "1f5c8918aa06650b98c43adb0629ec1a92cc170ec9477f33c33e49945a5dd33c",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "chemistry/07-graphene-sheet.mdg": {
+      "sourceSHA256": "5716449a9a341a93804e67c8d0be5d89880595e637c89300e0ae5345703cf828",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "chemistry/08-sodium-chloride.mdg": {
+      "sourceSHA256": "4ca9e815abd3d0aaa8b794c0aee0d4abe6d3a89e9af570dc86d2406c1c8beb77",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "chemistry/09-silicon-carbide.mdg": {
+      "sourceSHA256": "7145312bc9134130519b5805b9f06c0b83a7a902f06860a10d69370dee53c682",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "chemistry/10-hexaamminecobalt.mdg": {
+      "sourceSHA256": "f8d4a81889dfbebcef3c533de9a97ec295129bd7af871eece834fe823befab19",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "architecture/01-spiral-terrace-tower.mdg": {
+      "sourceSHA256": "f868654f160b38c089b7eb6a1e846c02dcbf3f1a197374efdeaa532b3cf82812",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "architecture/02-desert-courtyard-riad.mdg": {
+      "sourceSHA256": "fb8d5afa6418520b3554ef0392582b8b09348423c4337785e2ea25990245feef",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "architecture/03-cliffside-dwellings.mdg": {
+      "sourceSHA256": "0e9655aa815cd94c9f5956cff7d8f0c9e16510036f70a3780a17eb672492cb2f",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "architecture/04-lotus-pavilion.mdg": {
+      "sourceSHA256": "fa9bf4c378c18aa3129913c145b96a8f3fb3ca3f40138d55d5d26b41bbee0d15",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "architecture/05-suspension-footbridge.mdg": {
+      "sourceSHA256": "55c0057750ae076d6b4f6261d667501305ff97bfe3aec42230c080bb2a788dfd",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "architecture/06-brutalist-library.mdg": {
+      "sourceSHA256": "9ac740618a64f5396489812bd6c3009707a4ab2e5ea7f801e52dc751463d2e0e",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "architecture/07-bamboo-canopy-market.mdg": {
+      "sourceSHA256": "2f41d0489f98ac7aa4c22b4de565ddace484e34c5855b97a283ec714ed84403a",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "architecture/08-tidal-observatory.mdg": {
+      "sourceSHA256": "82bf32fad68580cf3265a894c794c55f7a3ba1be31a81aba836e7fe2b4b2721e",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "architecture/09-cascading-hanging-gardens.mdg": {
+      "sourceSHA256": "e9d4a628cdb89b53510af9f3cc816c65ccd0a2a74dd2c8ec1a621bf07d7421d1",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "architecture/10-hyperboloid-atrium.mdg": {
+      "sourceSHA256": "864ec3cab4501ce3f89071083bfd053c8ae720ca1bbbcf720ebd5d90d113d54c",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "mandala/01-angular-seed.mdg": {
+      "sourceSHA256": "de86dad203339f95936529b7765b3c2594b9e7375b5453f3b0f8b9f1b083c7cd",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "mandala/02-counterpoint.mdg": {
+      "sourceSHA256": "cc3abb69e8bf7c15cec6d7a8e8b73103516df6c46faf7bbd34d1cca95b0a6192",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "mandala/03-astral-filigree.mdg": {
+      "sourceSHA256": "286960cbcdf6ba045bd5b3087cfbac2f0fd241c2ddc840bd74a4276b85b2336a",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "mandala/04-astral-relief.mdg": {
+      "sourceSHA256": "33eeb7bafa48a0d0c73b868de19b34ae56ab9a3bb30e408c7fd82ac79c56a399",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "mandala/06-silken-orbits.mdg": {
+      "sourceSHA256": "635eaf103656203457f4cb2b5a6051bc43caef7b8f7d2a3a874fde6d7928527b",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "mandala/07-moonwater-lotus.mdg": {
+      "sourceSHA256": "679c347c8192b2bff5412923e1ac715199c2ea5db93e8f46644cc9b7f4871a6f",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "mandala/08-rooted-spirals.mdg": {
+      "sourceSHA256": "3fa6ab39a4151490a9ed2085e134f3bcf9f485d220212eabff2c698751eb8b33",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "mandala/09-branching-arabesque.mdg": {
+      "sourceSHA256": "3c15370862863fdff052381c63daf10dd9cbe7c97b3528bfbdb5549e547f4d5c",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "mandala/10-wild-canopy.mdg": {
+      "sourceSHA256": "da73fe5107ba106826c0819dcb33d7025353e038ccff04dc1581caf10eafb107",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "mandala/11-feral-rosette.mdg": {
+      "sourceSHA256": "5828438b007d2e2ba60c1af1a559e2285baedf75cb2bc14d3be2f872ce338df9",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "mandala/trace-05-astral-relief.mdg": {
+      "sourceSHA256": "47a1481171cc93956d0b5cfe59715f7d5c95ec41dcf6c93a92c69d15b71c0d68",
+      "dependencies": {},
+      "renderer": "pathtracer",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "samples": 8,
+      "interactions": 3,
+      "resolution": 128
+    },
+    "pathtracer/trace-shadows.mdg": {
+      "sourceSHA256": "3a6115ac897d60e8cf6c654ade3185ae41990a7a2ddda600ea6313d5152cb977",
+      "dependencies": {},
+      "renderer": "pathtracer",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "samples": 8,
+      "interactions": 3,
+      "resolution": 128
+    },
+    "pathtracer/trace-emission.mdg": {
+      "sourceSHA256": "589d4acc6a15385200647d4660190e7cfca7212f3a2affaa1369a2ec23ca237b",
+      "dependencies": {},
+      "renderer": "pathtracer",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "samples": 8,
+      "interactions": 3,
+      "resolution": 128
+    },
+    "pathtracer/trace-balls.mdg": {
+      "sourceSHA256": "563b2707459dea7266f8fc883c46ce163613cab57a8243f948452439f895a016",
+      "dependencies": {},
+      "renderer": "pathtracer",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "samples": 8,
+      "interactions": 3,
+      "resolution": 128
+    },
+    "pathtracer/trace-glass.mdg": {
+      "sourceSHA256": "3b28ae9d83167df2414935e6e518a4b43ac48517c8ca0dfa2d8d2d8fc75817f9",
+      "dependencies": {},
+      "renderer": "pathtracer",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "samples": 8,
+      "interactions": 3,
+      "resolution": 128
+    },
+    "pathtracer/trace-materials.mdg": {
+      "sourceSHA256": "583e8d5a9fc178834b7b376af976155860f66cbca8f1a6f60361050071126d5c",
+      "dependencies": {},
+      "renderer": "pathtracer",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "samples": 8,
+      "interactions": 3,
+      "resolution": 128
+    },
+    "pathtracer/trace-glossiness.mdg": {
+      "sourceSHA256": "c8bb35e868a88aa0f40d6409a9b07ca94ee0d63eb4ba47bf8aaac382de437465",
+      "dependencies": {},
+      "renderer": "pathtracer",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "samples": 8,
+      "interactions": 3,
+      "resolution": 128
+    },
+    "pathtracer/trace-normal-maps.mdg": {
+      "sourceSHA256": "31bb7118807127f93ea693ded16064dacc5dc00f06fd5f0493a9761bce46e574",
+      "dependencies": {},
+      "renderer": "pathtracer",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "samples": 8,
+      "interactions": 3,
+      "resolution": 128
+    },
+    "pathtracer/trace-mirror-targets.mdg": {
+      "sourceSHA256": "db18fa7e7d862707ef1f72c9bdfab5c59d15b87922841dc10d730b69508f6b17",
+      "dependencies": {},
+      "renderer": "pathtracer",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "samples": 8,
+      "interactions": 3,
+      "resolution": 128
+    },
+    "pathtracer/trace-mirror-spheres-64.mdg": {
+      "sourceSHA256": "5b1a247f3bc5d9261fcc663b4a789cffd00a7b6ea08256c2e67eb23bc7afae56",
+      "dependencies": {},
+      "renderer": "pathtracer",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "samples": 8,
+      "interactions": 3,
+      "resolution": 128
+    },
+    "pathtracer/trace-metallic-tendrils.mdg": {
+      "sourceSHA256": "f77c786c8b85f3005f97332dd07e25c6022eaffa19843229a809c113872d1088",
+      "dependencies": {},
+      "renderer": "pathtracer",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "samples": 8,
+      "interactions": 3,
+      "resolution": 128
+    },
+    "pathtracer/trace-tendrils-mirrors.mdg": {
+      "sourceSHA256": "6d0b496f5be7c860fb149ee3febefbd57d40dfeec44a32b3eb9dd60e49d6b61d",
+      "dependencies": {},
+      "renderer": "pathtracer",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "samples": 8,
+      "interactions": 3,
+      "resolution": 128
+    },
+    "environments/01-studio-metals.scene.json": {
+      "sourceSHA256": "b7351d91025861a564df5c0f4dbe09ea58bb63ba63a30c0d0e33e12a348009d4",
+      "dependencies": {
+        "environments/studio.hdr": "238532946e5d430f9510a76b64257060a5f271772c0665d12baa1103262fb41e"
+      },
+      "renderer": "webgpu",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "environments/02-daylight-diffuse.scene.json": {
+      "sourceSHA256": "2df65be0aa39eb785f391e6acb457532bafdbe4ccc771f587d1e11221b92d74b",
+      "dependencies": {
+        "environments/daylight.hdr": "c596697473ec3381cf60481cd4068b8ed75f10b0fad234c6faa1f0f5ecedaefa"
+      },
+      "renderer": "webgpu",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "environments/03-glass-gallery.scene.json": {
+      "sourceSHA256": "7f44ae8b11e0239be26f4409eba86234b4716fe53975a244ac9a871d6f3cc0b9",
+      "dependencies": {
+        "environments/studio.hdr": "238532946e5d430f9510a76b64257060a5f271772c0665d12baa1103262fb41e"
+      },
+      "renderer": "webgpu",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "christmas-tree.mdg": {
+      "sourceSHA256": "7f83f688d34b643e34cf50885ab0b655fdc9e9097b7b20dd33d3390343f98e75",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "human-dancer.mdg": {
+      "sourceSHA256": "78e80e0b4cb064b3fd6214b3b69ed8f4fef8b94a194c3a01abdb6c4fd7bc17a1",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "skirt-dancer.mdg": {
+      "sourceSHA256": "3e6ecbacea158334fa1882454f4dbd82bc9a6b39708b99af36b3326264a20046",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "textures/material-quads.scene.json": {
+      "sourceSHA256": "a04da0fb3a7fde3aae2cc095ffa0affaa30d330e6364a6f89b26e448881700e8",
+      "dependencies": {
+        "textures/quadrants.png": "a1c1f1f11626b4134c1cec3b18f9bbb986b3eb09282234c932309f56e529022c",
+        "textures/tiles.png": "245e81fd479b6a9d9318ea7490d05f67f4226e82980612830c8cd206ed55668a"
+      },
+      "renderer": "webgpu",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "textures/uv-ribbon.scene.json": {
+      "sourceSHA256": "f94ec2ab9c5d13ed3a7a2f19a718ef91a0b87c6ccb3264fabd22aa4590785390",
+      "dependencies": {
+        "textures/quadrants.png": "a1c1f1f11626b4134c1cec3b18f9bbb986b3eb09282234c932309f56e529022c"
+      },
+      "renderer": "webgpu",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "meshes/imported-meshes.scene.json": {
+      "sourceSHA256": "1eae4ea8fd19df6d5081a098ffae5b7a7dc1c23b4708c5498ebade122a4162da",
+      "dependencies": {
+        "meshes/pyramid.obj": "694335e6361aba7fc5729101677c2a2637023a92731c86a52d65c976ffd0144c",
+        "meshes/tetrahedron.stl": "471511d45b134f8580f5d0b4d6bf7812362df654a9460bf9bf71021585b62650"
+      },
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "fantasy/01-floating-citadel.mdg": {
+      "sourceSHA256": "54a1861808c172118025e438425539d573afcc26938d910d3eedc2fe43949ab7",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "fantasy/02-moonlit-portal.mdg": {
+      "sourceSHA256": "d9378578528107921301e3eae6dc984675e49b903e16778a4d5466e93d1e236d",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "fantasy/03-crystal-sanctuary.mdg": {
+      "sourceSHA256": "679227ffd727f850c7b104415bf98de5fcc3838fc1e6a70554790f1232b824c4",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "fantasy/04-fey-mushroom-grove.mdg": {
+      "sourceSHA256": "b9c7962d1bf8b469fec7232e5ebb0dbfe2b1b40db8609d2bc4a07ae3778a3a90",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "fantasy/05-arcane-observatory.mdg": {
+      "sourceSHA256": "9b01c4c507cf72e28066bb77e9162b836ec8f8d84dd961e4f92f0443aa455569",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "fantasy/06-jade-dragon.mdg": {
+      "sourceSHA256": "b2adde31af11bf2a885b20db330ca5cd4d1c43b072cf589e211225489dae7281",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "bones/05-orbital-orrery.mdg": {
+      "sourceSHA256": "5677b86fed45bf3d8cc4ca2596508c7043a9f05a5813c1c0650a234a8e796cbc",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "bones/06-clockwork-manta.mdg": {
+      "sourceSHA256": "1c6ffdc8880f3a57662fae4bb920a2d3afbc1ff4b95d276435dea6efd17f507e",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "bones/07-mechanical-lotus.mdg": {
+      "sourceSHA256": "1b9b9427540518d64833621f775211ba834e0d4c3c36d8abb821b352f92aee1e",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "bones/08-robotic-gripper.mdg": {
+      "sourceSHA256": "5a25e5d51462252eea4fd2600dd7d068d754db74f63c4a112c431250b4478d30",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "bones/09-concertina.mdg": {
+      "sourceSHA256": "12c0f23c24d33ad0b085059ac32649fd8c3dca4d8124cd7877edf451fa8e1c10",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "bones/10-pendulum-mobile.mdg": {
+      "sourceSHA256": "a6415aae80c0b145e12f9641b062e10ddcf131640b2f9857bbc750ccf5509aeb",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    }
+  }
+}

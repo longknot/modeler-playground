@@ -1,0 +1,40 @@
+// Experiment: Nested strand/turn/step rules make a woven hyperboloid with counterwinding ribs.
+// Bound: 24 strands per handedness, 36 steps each, plus nine finite cross rings.
+// Static study: orbit to inspect; edit angles, scales or repeat counts to explore.
+startshape SCENE
+minsize 0.01
+maxiter 6000
+duration 8
+fps 24
+linerule ROUND
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA { FRAME {x 6 y 4 z 10} }
+rule TARGET { FRAME {x 0 y 0 z 0} }
+rule LIGHTS {
+  LIGHT {x -5 y 7 z 9 s 0 R 1.1 G 1.0 B .9}
+  LIGHT {x 6 y 2 z -4 s 0 R .45 G .65 B .95}
+}
+rule ROUND { 8*{rz 45} VERTEX {x .045} CLOSE CAP }
+
+rule SCENE {
+  WEAVE {R .15 G .68 B .72}
+  COUNTERWEAVE {rz 7.5 R .89 G .51 B .22}
+  HOOPS {R .7 G .75 B .85}
+}
+rule WEAVE {24*{ry 15} STRAND {x 1.5 y -1.8}}
+rule COUNTERWEAVE {24*{ry 15} COUNTERSTRAND {x 1.5 y -1.8}}
+rule STRAND {
+  MOVETO {}
+  36*{} LINETO {y .1 ry -4 z .08}
+}
+rule COUNTERSTRAND {
+  MOVETO {}
+  36*{} LINETO {y .1 ry 4 z -.08}
+}
+rule HOOPS {9*{y .45} HOOP {y -2.25}}
+rule HOOP {
+  MOVETO {x 1.5}
+  48*{} LINETO {ry -7.5 z .196}
+}

@@ -1,0 +1,72 @@
+// Architecture: Hyperboloid atrium.
+// Construction: Forty-eight straight diagrid generators enclose six ring floors beneath an open oculus.
+// Bound: Two24-member generator families,six floor rings and one roof oculus.
+// Conceptual geometry in illustrative units; native colored panels suggest glazing.
+startshape SCENE
+minsize 0.005
+maxiter 6000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA {FRAME {x 6.5 y 5.2 z 8.8}}
+rule TARGET {FRAME {x 0 y 1.95 z 0}}
+rule LIGHTS {
+ LIGHT {x -5 y 8 z 7 s 0 R .98 G .90 B .78}
+ LIGHT {x 5 y 3 z -6 s 0 R .38 G .58 B .78}
+}
+rule ATRIUM_BASE {MOVETO {z -1.8} LINETO(ATRIUM_BASE_PROFILE) {z 3.6}}
+rule ATRIUM_BASE_PROFILE {
+ VERTEX {x -1.8 y -0.085 rz -135 ry 90}
+ VERTEX {x 1.8 y -0.085 rz -45 ry 90}
+ VERTEX {x 1.8 y 0.085 rz 45 ry 90}
+ VERTEX {x -1.8 y 0.085 rz 135 ry 90}
+ CLOSE CAP
+}
+rule DIAGRID_PROFILE {8*{rz 45} VERTEX {ry 90 z 0.022} CLOSE CAP}
+rule FLOOR_RING {MOVETO {z -0.0325} LINETO(FLOOR_RING_PROFILE) {z 0.065}}
+rule FLOOR_RING_PROFILE {
+ CONTOUR {40*{rz 9} VERTEX {ry 90 z 1} CLOSE}
+ CONTOUR {40*{rz -9} VERTEX {ry 90 z 0.76} CLOSE}
+ CAP
+}
+rule OCULUS {MOVETO {z -0.065} LINETO(OCULUS_PROFILE) {z 0.13}}
+rule OCULUS_PROFILE {
+ CONTOUR {48*{rz 7.5} VERTEX {ry 90 z 1.36} CLOSE}
+ CONTOUR {48*{rz -7.5} VERTEX {ry 90 z 0.55} CLOSE}
+ CAP
+}
+rule LOWER_GLASS {MOVETO {rx -90} LINETO(LOWER_GLASS_PROFILE) {z 1.8 s 0.555555555556}}
+rule LOWER_GLASS_PROFILE {32*{rz 11.25} VERTEX {ry 90 z 1.08} CLOSE}
+rule UPPER_GLASS {MOVETO {rx -90} LINETO(UPPER_GLASS_PROFILE) {z 1.8 s 1.8}}
+rule UPPER_GLASS_PROFILE {32*{rz 11.25} VERTEX {ry 90 z 0.6} CLOSE}
+rule ENTRY {MOVETO {z -0.015} LINETO(ENTRY_PROFILE) {z 0.03}}
+rule ENTRY_PROFILE {
+ VERTEX {x -0.175 y -0.25 rz -135 ry 90}
+ VERTEX {x 0.175 y -0.25 rz -45 ry 90}
+ VERTEX {x 0.175 y 0.25 rz 45 ry 90}
+ VERTEX {x -0.175 y 0.25 rz 135 ry 90}
+ CLOSE CAP
+}
+rule RISING_STRUT {MOVETO {x 1.2 y 0.15 z 0 ry -55 rx -61.3609860064} LINETO(DIAGRID_PROFILE) {z 4.1018310561}}
+rule FALLING_STRUT {MOVETO {x 1.2 y 0.15 z 0 ry -125 rx -61.3609860064} LINETO(DIAGRID_PROFILE) {z 4.1018310561}}
+rule SCENE {ATRIUM {}}
+rule ATRIUM {
+ ATRIUM_BASE {y -.05 R .31 G .37 B .36}
+ LOWER_GLASS {y .15 R .09 G .28 B .32}
+ UPPER_GLASS {y 1.95 R .09 G .28 B .32}
+ DIAGRID {}
+ FLOORS {}
+ OCULUS {y 3.83 rx -90 R .84 G .77 B .54}
+ ENTRY {y .35 z 1.12 R .06 G .15 B .18}
+}
+rule DIAGRID {RISING_FAMILY {} FALLING_FAMILY {}}
+rule RISING_FAMILY {24*{ry 15} RISING_STRUT {R .85 G .79 B .58}}
+rule FALLING_FAMILY {24*{ry 15} FALLING_STRUT {R .68 G .57 B .37}}
+rule FLOORS {
+ FLOOR_RING {y 0.15 rx -90 s 1.2 R .63 G .64 B .51}
+ FLOOR_RING {y 0.87 rx -90 s 0.906419945696 R .63 G .64 B .51}
+ FLOOR_RING {y 1.59 rx -90 s 0.715818187065 R .63 G .64 B .51}
+ FLOOR_RING {y 2.31 rx -90 s 0.715818187065 R .63 G .64 B .51}
+ FLOOR_RING {y 3.03 rx -90 s 0.906419945696 R .63 G .64 B .51}
+ FLOOR_RING {y 3.75 rx -90 s 1.2 R .63 G .64 B .51}
+}

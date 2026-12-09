@@ -1,0 +1,42 @@
+// Fantasy: The Skyglass Citadel.
+// Construction: repeated motifs use local helpers; no external resources.
+startshape SCENE
+minsize .001
+maxiter 18000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA {FRAME {x 7 y 5.6 z 10}}
+rule TARGET {FRAME {y 1.6}}
+rule LIGHTS {LIGHT {x -5 y 8 z 7 s 0 R .98 G .87 B .7} LIGHT {x 5 y 4 z -4 s 0 R .36 G .63 B .9} LIGHT {x -3 y 1 z 4 s 0 R .25 G .35 B .5}}
+// Local reusable construction kit; all instances below are rule calls and bounded repeats.
+rule BEAD_PROFILE {12*{rz 30} VERTEX {x 1 ry 90} CLOSE CAP}
+rule PEARL {MOVETO {y -1 rx -90 s .05} LINETO(BEAD_PROFILE) {z 3 s 12} LINETO(BEAD_PROFILE) {z .7 s 1.6} LINETO(BEAD_PROFILE) {z .65} LINETO(BEAD_PROFILE) {z .45 s .63} LINETO(BEAD_PROFILE) {z .3 s .08}}
+rule ROUND {24*{rz 15} VERTEX {x 1 ry 90} CLOSE CAP}
+rule HEX {6*{rz 60} VERTEX {x .32 ry 90} CLOSE CAP}
+rule DISC {MOVETO {rx -90} LINETO(ROUND) {z .16}}
+rule COLUMN {MOVETO {rx -90 s .13} LINETO(ROUND) {z 8}}
+rule GEM {MOVETO {rx -90 s .05} LINETO(HEX) {z 2 s 20} LINETO(HEX) {z 1 s .7} LINETO(HEX) {z .6 s .01}}
+rule SPIRE {MOVETO {rx -90 s .6} 7*{} LINETO(ROUND) {z .36 s .72}}
+
+rule SCENE {
+ ROCK {y -.1 R .18 G .23 B .35}
+ DISC {s 2.45 R .25 G .43 B .38}
+ KEEP {y .16 s 1.1}
+ 5*{ry 72} TOWER {z 1.7 y .15 s .72}
+ 3*{ry 120} SATELLITE {z 3.2 y -.45 s .48}
+ 12*{ry 30} GEM {z 2.15 y -.2 s .32 R .3 G .85 B .95}
+}
+rule ROCK_PROFILE {7*{rz 51.42857} VERTEX {x 1 ry 90} CLOSE CAP}
+rule ROCK {MOVETO {rx 90 s 2.4} 5*{} LINETO(ROCK_PROFILE) {z .22 s .7}}
+rule KEEP {TOWER {s 1.25} 8*{ry 45} COLUMN {z .57 s .65 R .78 G .78 B .67}}
+rule TOWER {
+ DRUM {R .22 G .29 B .42}
+ DISC {y 1.5 s .73 R .95 G .64 B .23}
+ 8*{ry 45} WINDOW {z .56 y .75}
+ SPIRE {y 1.65 R .08 G .57 B .62}
+ GEM {y 2.25 s .17 R .95 G .64 B .23}
+}
+rule DRUM {MOVETO {rx -90 s .6 R .77 G .81 B .8} LINETO(ROUND) {z 2.5}}
+rule WINDOW {COLUMN {s .27 R .12 G .26 B .41} PEARL {y .25 s .055 R .95 G .64 B .23}}
+rule SATELLITE {ROCK {} DISC {s .8 R .13 G .68 B .59} TOWER {s .6 y .1}}

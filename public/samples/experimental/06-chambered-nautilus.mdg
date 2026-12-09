@@ -1,0 +1,30 @@
+// Experiment: A shrinking spiral of chambers, each assembled from curved ribs.
+// Bound: CHAMBER rotates 22 degrees and shrinks .93; minsize 0.08 stops recursion.
+// Static study: orbit to inspect; edit angles, scales or repeat counts to explore.
+startshape SCENE
+minsize 0.08
+maxiter 6000
+duration 8
+fps 24
+linerule ROUND
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA { FRAME {x 3 y 2.6 z 7} }
+rule TARGET { FRAME {x 0 y 1 z 0} }
+rule LIGHTS {
+  LIGHT {x -5 y 7 z 9 s 0 R 1.1 G 1.0 B .9}
+  LIGHT {x 6 y 2 z -4 s 0 R .45 G .65 B .95}
+}
+rule ROUND { 8*{rz 45} VERTEX {x .045} CLOSE CAP }
+
+rule SCENE { CHAMBER {R .88 G .59 B .29} }
+rule CHAMBER {
+  RIB_CROWN {}
+  CHAMBER {y .52 rz 22 s .93 R -.008 G .003 B .014}
+}
+rule RIB_CROWN { 12*{ry 30} RIB {} }
+rule RIB {
+  MOVETO {x .68}
+  12*{} LINETO {rz 15 y .1775}
+}

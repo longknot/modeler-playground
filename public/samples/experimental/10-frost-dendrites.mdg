@@ -1,0 +1,36 @@
+// Experiment: Sixfold snowflake built from recursive arms and paired recursive side forks.
+// Bound: ARM children shrink .62 and .42; minsize 0.07 bounds every fork.
+// Static study: orbit to inspect; edit angles, scales or repeat counts to explore.
+startshape SCENE
+minsize 0.07
+maxiter 6000
+duration 8
+fps 24
+linerule ROUND
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA { FRAME {x 0 y 0 z 9} }
+rule TARGET { FRAME {x 0 y 0 z 0} }
+rule LIGHTS {
+  LIGHT {x -5 y 7 z 9 s 0 R 1.1 G 1.0 B .9}
+  LIGHT {x 6 y 2 z -4 s 0 R .45 G .65 B .95}
+}
+rule ROUND { 8*{rz 45} VERTEX {x .045} CLOSE CAP }
+rule GEM {
+  4*{rz 90} GEM_FACE {}
+}
+rule GEM_FACE {
+  VERTEX {x .22} VERTEX {y .22} VERTEX {z .38}
+  VERTEX {y .22} VERTEX {x .22} VERTEX {z -.18 rx 180}
+}
+
+rule SCENE { 6*{rz 60} ARM {rx -90 R .55 G .8 B .98} }
+rule ARM {
+  MOVETO {}
+  LINETO {z .8}
+  GEM {s .15}
+  ARM {ry 55 s .42 R .10}
+  ARM {ry -55 s .42 G .04}
+  ARM {z .15 s .62}
+}

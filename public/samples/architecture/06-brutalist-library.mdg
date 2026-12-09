@@ -1,0 +1,116 @@
+// Architecture: Brutalist library.
+// Construction: Three concrete book stacks cantilever above a public colonnade and broad entrance stair.
+// Bound: Three stacks,twelve sun fins per stack and seven entrance steps.
+// Conceptual geometry in illustrative units; native colored panels suggest glazing.
+startshape SCENE
+minsize 0.005
+maxiter 6000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA {FRAME {x 8 y 6.2 z 10.5}}
+rule TARGET {FRAME {x 0 y 1.0 z 0}}
+rule LIGHTS {
+ LIGHT {x -5 y 8 z 7 s 0 R .98 G .90 B .78}
+ LIGHT {x 5 y 3 z -6 s 0 R .38 G .58 B .78}
+}
+rule LIBRARY_PLAZA {MOVETO {z -2.65} LINETO(LIBRARY_PLAZA_PROFILE) {z 5.3}}
+rule LIBRARY_PLAZA_PROFILE {
+ VERTEX {x -3.2 y -0.08 rz -135 ry 90}
+ VERTEX {x 3.2 y -0.08 rz -45 ry 90}
+ VERTEX {x 3.2 y 0.08 rz 45 ry 90}
+ VERTEX {x -3.2 y 0.08 rz 135 ry 90}
+ CLOSE CAP
+}
+rule STACK_BODY {MOVETO {z -0.8} LINETO(STACK_BODY_PROFILE) {z 1.6}}
+rule STACK_BODY_PROFILE {
+ VERTEX {x -1.825 y -0.32 rz -135 ry 90}
+ VERTEX {x 1.825 y -0.32 rz -45 ry 90}
+ VERTEX {x 1.825 y 0.32 rz 45 ry 90}
+ VERTEX {x -1.825 y 0.32 rz 135 ry 90}
+ CLOSE CAP
+}
+rule STACK_GLAZING {MOVETO {z -0.0125} LINETO(STACK_GLAZING_PROFILE) {z 0.025}}
+rule STACK_GLAZING_PROFILE {
+ VERTEX {x -1.63 y -0.17 rz -135 ry 90}
+ VERTEX {x 1.63 y -0.17 rz -45 ry 90}
+ VERTEX {x 1.63 y 0.17 rz 45 ry 90}
+ VERTEX {x -1.63 y 0.17 rz 135 ry 90}
+ CLOSE CAP
+}
+rule SUN_FIN {MOVETO {z -0.075} LINETO(SUN_FIN_PROFILE) {z 0.15}}
+rule SUN_FIN_PROFILE {
+ VERTEX {x -0.0275 y -0.28 rz -135 ry 90}
+ VERTEX {x 0.0275 y -0.28 rz -45 ry 90}
+ VERTEX {x 0.0275 y 0.28 rz 45 ry 90}
+ VERTEX {x -0.0275 y 0.28 rz 135 ry 90}
+ CLOSE CAP
+}
+rule STACK_CAP {MOVETO {z -0.925} LINETO(STACK_CAP_PROFILE) {z 1.85}}
+rule STACK_CAP_PROFILE {
+ VERTEX {x -1.935 y -0.05 rz -135 ry 90}
+ VERTEX {x 1.935 y -0.05 rz -45 ry 90}
+ VERTEX {x 1.935 y 0.05 rz 45 ry 90}
+ VERTEX {x -1.935 y 0.05 rz 135 ry 90}
+ CLOSE CAP
+}
+rule STEP {MOVETO {z -0.13} LINETO(STEP_PROFILE) {z 0.26}}
+rule STEP_PROFILE {
+ VERTEX {x -1.55 y -0.05 rz -135 ry 90}
+ VERTEX {x 1.55 y -0.05 rz -45 ry 90}
+ VERTEX {x 1.55 y 0.05 rz 45 ry 90}
+ VERTEX {x -1.55 y 0.05 rz 135 ry 90}
+ CLOSE CAP
+}
+rule ENTRY_LANDING {MOVETO {z -0.7} LINETO(ENTRY_LANDING_PROFILE) {z 1.4}}
+rule ENTRY_LANDING_PROFILE {
+ VERTEX {x -1.5 y -0.07 rz -135 ry 90}
+ VERTEX {x 1.5 y -0.07 rz -45 ry 90}
+ VERTEX {x 1.5 y 0.07 rz 45 ry 90}
+ VERTEX {x -1.5 y 0.07 rz 135 ry 90}
+ CLOSE CAP
+}
+rule LIBRARY_COLUMN {MOVETO {z -0.55} LINETO(LIBRARY_COLUMN_PROFILE) {z 1.1}}
+rule LIBRARY_COLUMN_PROFILE {12*{rz 30} VERTEX {ry 90 z 0.1} CLOSE CAP}
+rule READING_BENCH {MOVETO {z -0.15} LINETO(READING_BENCH_PROFILE) {z 0.3}}
+rule READING_BENCH_PROFILE {
+ VERTEX {x -0.475 y -0.065 rz -135 ry 90}
+ VERTEX {x 0.475 y -0.065 rz -45 ry 90}
+ VERTEX {x 0.475 y 0.065 rz 45 ry 90}
+ VERTEX {x -0.475 y 0.065 rz 135 ry 90}
+ CLOSE CAP
+}
+rule LIBRARY_TREE {MOVETO {rx -90} LINETO(LIBRARY_TREE_PROFILE) {z 1.1 s 0.117647058824}}
+rule LIBRARY_TREE_PROFILE {12*{rz 30} VERTEX {ry 90 z 0.34} CLOSE CAP}
+rule CORE_WALL {MOVETO {z -0.4} LINETO(CORE_WALL_PROFILE) {z 0.8}}
+rule CORE_WALL_PROFILE {
+ VERTEX {x -0.29 y -1.35 rz -135 ry 90}
+ VERTEX {x 0.29 y -1.35 rz -45 ry 90}
+ VERTEX {x 0.29 y 1.35 rz 45 ry 90}
+ VERTEX {x -0.29 y 1.35 rz 135 ry 90}
+ CLOSE CAP
+}
+rule SCENE {LIBRARY {}}
+rule LIBRARY {
+ LIBRARY_PLAZA {y -.1 R .33 G .37 B .37}
+ CORE_WALL {y 1.36 z -.40 R .47 G .48 B .44}
+ BOOK_STACK {x -.48 y 1.15 z -.22}
+ BOOK_STACK {x .42 y 1.89 z .15 ry 90}
+ BOOK_STACK {x -.12 y 2.63 z -.15}
+ COLUMNS {}
+ ENTRY_LANDING {y .50 z .75 R .64 G .63 B .55}
+ STAIRS {z 2.25}
+ READING_BENCH {x -2.3 y .27 z 1.2 R .45 G .27 B .14}
+ READING_BENCH {x 2.3 y .27 z .9 R .45 G .27 B .14}
+ LIBRARY_TREE {x -2.35 z -1.55 R .23 G .38 B .26}
+ LIBRARY_TREE {x 2.4 z -1.65 R .23 G .38 B .26}
+}
+rule BOOK_STACK {
+ STACK_BODY {R .67 G .66 B .58}
+ STACK_GLAZING {z .813 R .10 G .25 B .30}
+ FINS {}
+ STACK_CAP {y .35 R .78 G .77 B .67}
+}
+rule FINS {12*{x .277} SUN_FIN {x -1.80 z .87 R .74 G .72 B .61}}
+rule COLUMNS {4*{x .85} LIBRARY_COLUMN {x -2.125 y .52 z .22 rx -90 R .66 G .65 B .58}}
+rule STAIRS {7*{y .075 z -.24} STEP {y -.075 R .62 G .62 B .55}}

@@ -1,0 +1,79 @@
+// Sci-fi: Deep space explorer.
+// Construction: A tapered hull and mirrored swept wings carry three luminous engines and a sensor mast.
+// Bound: Four hull segments, two wings, three engines and one sensor mast.
+startshape SCENE
+minsize 0.01
+maxiter 6000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA {FRAME {x 4.9 y 3.5 z -8.2}}
+rule TARGET {FRAME {x 0 y 0 z 0.1}}
+rule LIGHTS {
+ LIGHT {x -4 y 6 z 8 s 0 R .92 G .86 B .76}
+ LIGHT {x 5 y 2 z -5 s 0 R .36 G .50 B .76}
+}
+rule HULL_PROFILE {12*{rz 30} VERTEX {ry 90 z .30} CLOSE CAP}
+rule FLAME_PROFILE {12*{rz 30} VERTEX {ry 90 z .15} CLOSE CAP}
+rule ANTENNA_PROFILE {6*{rz 60} VERTEX {ry 90 z .012} CLOSE CAP}
+rule ENGINE_COWL {MOVETO {z -0.31} LINETO(ENGINE_COWL_PROFILE) {z 0.62}}
+rule ENGINE_COWL_PROFILE {24*{rz 15} VERTEX {ry 90 z 0.22} CLOSE CAP}
+rule ENGINE_CORE {MOVETO {z -0.014} LINETO(ENGINE_CORE_PROFILE) {z 0.028}}
+rule ENGINE_CORE_PROFILE {24*{rz 15} VERTEX {ry 90 z 0.16} CLOSE CAP}
+rule COCKPIT_BOX {MOVETO {z -0.32} LINETO(COCKPIT_BOX_PROFILE) {z 0.64}}
+rule COCKPIT_BOX_PROFILE {
+ VERTEX {x -0.18 y -0.05 rz -135 ry 90}
+ VERTEX {x 0.18 y -0.05 rz -45 ry 90}
+ VERTEX {x 0.18 y 0.05 rz 45 ry 90}
+ VERTEX {x -0.18 y 0.05 rz 135 ry 90}
+ CLOSE CAP
+ BEVEL {width 0.013 depth 0.013 segments 2}
+}
+rule WING {
+ MOVETO {z -.035}
+ LINETO(WING_PROFILE) {z .07}
+}
+rule WING_PROFILE {
+ VERTEX {x .28 y -.30}
+ VERTEX {x .53 y -.65}
+ VERTEX {x 1.80 y .73}
+ VERTEX {x 1.42 y 1.04}
+ VERTEX {x .33 y .55}
+ CLOSE CAP
+}
+rule SCENE { EXPLORER {}}
+rule EXPLORER {
+ HULL {R .48 G .56 B .65}
+ WING {rx -90 R .22 G .33 B .48}
+ // Opposite pitch plus half-turn mirrors X without a negative scale.
+ WING {ry 180 rx 90 R .22 G .33 B .48}
+ COCKPIT {y .31 z .86 rx -10}
+ ENGINE {x -.78 z -.90}
+ ENGINE {x .78 z -.90}
+ ENGINE {z -1.65 s 1.15}
+ SENSOR_MAST {y .29 z .35}
+}
+rule HULL {
+ MOVETO {z -1.5}
+ LINETO(HULL_PROFILE) {z .40 s 1.2}
+ LINETO(HULL_PROFILE) {z 1.60}
+ LINETO(HULL_PROFILE) {z .8 s .65}
+ LINETO(HULL_PROFILE) {z .6 s .05}
+}
+rule COCKPIT {R .08 G .80 B 1 COCKPIT_BOX {}}
+rule ENGINE {
+ ENGINE_COWL {R .23 G .29 B .37}
+ THRUSTER {z -.33}
+}
+rule THRUSTER {
+ R .08 G .80 B 1
+ ENGINE_CORE {}
+ MOVETO {ry 180}
+ LINETO(FLAME_PROFILE) {z .44 s .17}
+}
+rule SENSOR_MAST {
+ MOVETO {rx -90}
+ LINETO(ANTENNA_PROFILE) {z .35 R .61 G .67 B .72}
+ R 1 G .60 B .12
+ BALL {s .035}
+}

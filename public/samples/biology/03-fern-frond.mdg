@@ -1,0 +1,50 @@
+// Biology: Fern frond — a stylized procedural study.
+// Construction: A curved recursive rachis carries paired recursive pinnae with filled pinnules.
+// Bound: RACHIS shrinks .90; PINNA shrinks .78; minsize .055 stops both.
+startshape SCENE
+minsize 0.055
+maxiter 6000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA { FRAME {x 1.7 y 1.8 z 5.5} }
+rule TARGET { FRAME {x 0 y 1.2 z 0} }
+rule LIGHTS {
+ LIGHT {x -4 y 6 z 8 s 0 R .85 G .79 B .68}
+ LIGHT {x 5 y 1 z -4 s 0 R .28 G .42 B .58}
+}
+rule STEM_PROFILE { 8*{rz 45} VERTEX {ry 90 z .016} CLOSE CAP }
+rule PINNA_PROFILE { 6*{rz 60} VERTEX {ry 90 z .008} CLOSE CAP }
+rule SCENE {
+ R .10 G .45 B .21
+ MOVETO {rx -90}
+ LINETO(STEM_PROFILE) {z .30}
+ RACHIS {}
+}
+rule RACHIS {
+ MOVETO {}
+ LINETO(STEM_PROFILE) {z .255 ry 2 s .99}
+ PINNA {ry 70 s .69 R .06 G .10 B .025}
+ PINNA {ry -70 s .69 R .04 G .05 B .01}
+ RACHIS {s .90}
+}
+rule PINNA {
+ MOVETO {}
+ LINETO(PINNA_PROFILE) {z .165 ry -2}
+ PINNULE {rx 90 rz 57}
+ PINNULE {rx 90 rz -57}
+ PINNA {s .78}
+}
+rule PINNULE {
+ MOVETO {}
+ LINETO(LEAF_PROFILE) {z .009}
+}
+rule LEAF_PROFILE {
+ VERTEX {}
+ VERTEX {x -.05 y .10}
+ VERTEX {x -.055 y .23}
+ VERTEX {y .34}
+ VERTEX {x .055 y .23}
+ VERTEX {x .05 y .10}
+ CLOSE CAP
+}

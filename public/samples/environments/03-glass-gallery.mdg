@@ -1,0 +1,22 @@
+// Environment: Glass gallery. Clear and tinted glass bend the studio panorama.
+// Increase Interactions to 6 or 8 for paths through multiple glass surfaces.
+// Bound: three analytic balls and two ground triangles; static and deterministic.
+startshape SCENE
+camerarule CAMERA
+cameratarget TARGET
+rule CAMERA { FRAME { y 2.5 z -9.5 } }
+rule TARGET { FRAME { y 1 } }
+rule SCENE {
+  MATERIAL { basecolor 1 1 1 metallicity 0 reflectivity 0 transmission 1 ior 1.5 glossiness 1 }
+  BALL { x 2.25 y 1 }
+  MATERIAL { basecolor 0.35 0.8 0.92 transmission 1 ior 1.33 }
+  BALL { y 1.1 s 1.1 }
+  MATERIAL { basecolor 0.85 0.27 0.08 transmission 0 ior 1.5 reflectivity 0.04 glossiness 0.75 }
+  BALL { x -2.25 y 0.8 s 0.8 }
+  MATERIAL { basecolor 0.19 0.22 0.28 transmission 0 reflectivity 0 glossiness 1 }
+  FLOOR
+}
+rule FLOOR {
+  VERTEX { x -7 z -5 } VERTEX { x 7 z 6 } VERTEX { x 7 z -5 }
+  VERTEX { x -7 z -5 } VERTEX { x -7 z 6 } VERTEX { x 7 z 6 }
+}

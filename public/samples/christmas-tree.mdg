@@ -1,0 +1,130 @@
+// A happy Christmas tree waves hello with snowy gloves and a sparkling gold star.
+// Construction: three evergreen skirts, a smiling face and two jointed branch arms.
+// Bound: finite anatomy and ornaments; absolute key helpers close an eight-second loop.
+startshape SCENE
+duration 8
+fps 24
+maxiter 6000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA { FRAME { x .35 y -7.5 z 3.5 rx 90 } }
+rule TARGET { FRAME { z 1.65 } }
+rule LIGHTS {
+  LIGHT { x -3 y -4 z 7 s 0 R .9 G .93 B 1 }
+  LIGHT { x 4 y -2 z 4 s 0 R .6 G .5 B .3 }
+}
+rule SCENE {
+  SNOW_BASE { z -.09 R .76 G .87 B .95 }
+  TREE {}
+}
+rule SNOW_BASE { MOVETO {} LINETO(BASE_PROFILE) { z .09 } }
+rule BASE_PROFILE { 64*{rz 5.625} VERTEX { x 1.9 ry 90 } CLOSE CAP }
+rule TREE : SWAY {
+  TRUNK { R .32 G .15 B .065 }
+  LOWER_TIER { z .35 R .025 G .38 B .16 }
+  MIDDLE_TIER { z 1.05 R .035 G .48 B .21 }
+  TOP_TIER { z 1.8 R .055 G .57 B .27 }
+  STAR { y -.03 z 3.13 rx 90 R 1 G .73 B .12 }
+  FACE { y -.73 z 1.52 }
+  LEFT_ARM { x -.9 z 1.25 ry -68 R .36 G .19 B .075 }
+  RIGHT_ARM { x .9 z 1.25 ry 62 R .36 G .19 B .075 }
+  DECORATIONS {}
+}
+rule TRUNK { MOVETO {} LINETO(TRUNK_PROFILE) { z .65 } }
+rule TRUNK_PROFILE { 20*{rz 18} VERTEX { x .19 ry 90 } CLOSE CAP }
+rule LOWER_TIER { 48*{rz 7.5} LOWER_TIER_SIDE {} }
+rule LOWER_TIER_SIDE {
+  VERTEX { x 1.14 ry 49.82076608 }
+  VERTEX { x 1.1302471420 y 0.1487998591 rz 7.5 ry 49.82076608 }
+  VERTEX { z 1.35 rz 3.75 ry 49.82076608 }
+  VERTEX { rx 180 }
+  VERTEX { x 1.1302471420 y 0.1487998591 rx 180 }
+  VERTEX { x 1.14 rx 180 }
+}
+rule MIDDLE_TIER { 48*{rz 7.5} MIDDLE_TIER_SIDE {} }
+rule MIDDLE_TIER_SIDE {
+  VERTEX { x 0.89 ry 53.66413543 }
+  VERTEX { x 0.8823859266 y 0.1161683111 rz 7.5 ry 53.66413543 }
+  VERTEX { z 1.21 rz 3.75 ry 53.66413543 }
+  VERTEX { rx 180 }
+  VERTEX { x 0.8823859266 y 0.1161683111 rx 180 }
+  VERTEX { x 0.89 rx 180 }
+}
+rule TOP_TIER { 48*{rz 7.5} TOP_TIER_SIDE {} }
+rule TOP_TIER_SIDE {
+  VERTEX { x 0.65 ry 61.95189425 }
+  VERTEX { x 0.6444391599 y 0.0848420249 rz 7.5 ry 61.95189425 }
+  VERTEX { z 1.22 rz 3.75 ry 61.95189425 }
+  VERTEX { rx 180 }
+  VERTEX { x 0.6444391599 y 0.0848420249 rx 180 }
+  VERTEX { x 0.65 rx 180 }
+}
+rule FACE {
+  EYE { x -.25 z .14 }
+  EYE { x .25 z .14 }
+  SMILE { z -.13 R .065 G .035 B .03 }
+  BALL { x -.45 y -.025 z -.04 s .075 R 1 G .3 B .27 }
+  BALL { x .45 y -.025 z -.04 s .075 R 1 G .3 B .27 }
+}
+rule EYE {
+  BALL { s .17 R 1 G .99 B .92 }
+  BALL { x .018 y -.14 z .005 s .085 R .025 G .035 B .045 }
+  BALL { x -.008 y -.21 z .04 s .028 R 1 G 1 B 1 }
+}
+// Individually placed beads form an upturned U-shaped smile in the front plane.
+rule SMILE {
+  BALL { x -.27 y -.065 z .035 s .038 }
+  BALL { x -.23 y -.085 z -.015 s .038 }
+  BALL { x -.18 y -.1 z -.055 s .038 }
+  BALL { x -.12 y -.11 z -.085 s .038 }
+  BALL { x -.06 y -.115 z -.1 s .038 }
+  BALL { y -.12 z -.105 s .038 }
+  BALL { x .06 y -.115 z -.1 s .038 }
+  BALL { x .12 y -.11 z -.085 s .038 }
+  BALL { x .18 y -.1 z -.055 s .038 }
+  BALL { x .23 y -.085 z -.015 s .038 }
+  BALL { x .27 y -.065 z .035 s .038 }
+}
+rule LEFT_ARM { BRANCH {} HAND { z .57 ry -28 } }
+rule RIGHT_ARM : WAVE { BRANCH {} FOREARM { z .57 ry -72 } }
+rule FOREARM { BRANCH { s .72 } HAND { z .41 } }
+rule BRANCH { BALL { s .075 } BRANCH_MESH {} BALL { z .57 s .075 } }
+rule BRANCH_MESH { MOVETO {} LINETO(BRANCH_PROFILE) { z .57 } }
+rule BRANCH_PROFILE { 12*{rz 30} VERTEX { x .055 ry 90 } CLOSE CAP }
+rule HAND {
+  BALL { s .14 R .98 G .98 B 1 }
+  CUFF { R .85 G .075 B .09 }
+  FINGER { x -.105 z .08 ry -18 }
+  FINGER { x -.035 z .11 ry -5 }
+  FINGER { x .04 z .1 ry 9 }
+  FINGER { x .105 z .065 ry 25 s .83 }
+  FINGER { x -.13 z -.025 ry -65 s .72 }
+}
+rule CUFF { MOVETO { z -.12 } LINETO(CUFF_PROFILE) { z .08 } }
+rule CUFF_PROFILE { 16*{rz 22.5} VERTEX { x .105 ry 90 } CLOSE CAP }
+rule FINGER {
+  R .98 G .98 B 1
+  FINGER_MESH {}
+  BALL { z .2 s .035 }
+}
+rule FINGER_MESH { MOVETO {} LINETO(FINGER_PROFILE) { z .2 } }
+rule FINGER_PROFILE { 10*{rz 36} VERTEX { x .035 ry 90 } CLOSE CAP }
+rule ORNAMENT { BALL { s .095 } BALL { z .1 s .025 R 1 G .8 B .22 } }
+rule DECORATIONS {
+  ORNAMENT { x -.78 y -.5 z .56 R .92 G .07 B .12 }
+  ORNAMENT { x -.35 y -.91 z .5 R 1 G .73 B .12 }
+  ORNAMENT { x .3 y -.94 z .48 R .94 G .09 B .14 }
+  ORNAMENT { x .8 y -.47 z .58 R 1 G .76 B .15 }
+  ORNAMENT { x -.64 y -.52 z 1.16 R 1 G .75 B .1 }
+  ORNAMENT { x .65 y -.5 z 1.16 R .95 G .09 B .12 }
+  ORNAMENT { x -.36 y -.47 z 2.03 R .94 G .08 B .12 }
+  ORNAMENT { x .34 y -.48 z 2.02 R 1 G .76 B .14 }
+  ORNAMENT { y -.25 z 2.58 R .95 G .1 B .13 }
+}
+// Five gold triangular rays around a filled center, facing the audience.
+rule STAR { 5*{rz 72} STAR_RAY {} BALL { s .12 } }
+rule STAR_RAY { VERTEX { x -.11 y .065 } VERTEX { x .11 y .065 } VERTEX { y .34 } }
+rule SWAY fps .5 { KEY {} KEY { ry -4 rz -2 } KEY { ry 4 rz 2 } KEY { ry -3 } KEY {} }
+rule WAVE fps 1 { KEY {} KEY { ry -20 } KEY { ry 9 } KEY { ry -24 } KEY { ry 9 } KEY { ry -24 } KEY { ry 9 } KEY { ry -12 } KEY {} }
+rule KEY { FRAME {} }

@@ -1,0 +1,50 @@
+// 08 — Rooted spirals. Every visible strand grows from repeated turtle steps.
+// ONE vertex command in the entire model: rotation generates its tube profile.
+startshape MANDALA
+maxiter 2000
+linerule ROUND
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA {FRAME {x 1 y -1.8 z 12}}
+rule TARGET {FRAME {}}
+rule LIGHTS {
+ LIGHT {x -4 y 5 z 8 s 0 R .67 G .60 B .48}
+ LIGHT {x 4 y -2 z 7 s 0 R .24 G .32 B .40}
+}
+rule ROUND {12*{rz 30} VERTEX {x .045} CLOSE CAP}
+rule EIGHT {7/7*[rz 315 H .04] FRAME {}}
+rule ROOTS * EIGHT {BOUGH {ry 90}}
+rule BOUGH {
+ MOVETO {}
+ 16*{} LINETO {z .10 rx -2 s .995}
+ // Rule calls restore the fork frame; MOVETO starts each separate strand.
+ TWIG {rx -32 s .80 R .09 G .54 B .43}
+ TWIG {rx 32 s .80 R .09 G .54 B .43}
+ MOVETO {}
+ 12*{} LINETO {z .10 rx 2 s .985}
+ CROWN {s .72 R .75 G .39 B .63}
+}
+rule TWIG {
+ MOVETO {}
+ 14*{} LINETO {z .10 rx 2 s .985}
+ CURL {rx -25}
+ CURL {rx 25}
+}
+rule CURL {
+ MOVETO {}
+ 44*{} LINETO {z .09 rx 6 s .975}
+}
+rule CROWN {
+ CURL {rx -28}
+ CURL {rx 28}
+}
+rule HEART * EIGHT {
+ CURL {ry 90 rx -25 s .33 R .91 G .64 B .28}
+}
+rule MANDALA {
+ ROOTS {R .16 G .52 B .43}
+ ROOTS {rz 2.8 s .96 z -.08 R .93 G .64 B .28}
+ HEART {rz 22.5 z .15}
+ BALL {s .14 z .17 R .88 G .54 B .26}
+}

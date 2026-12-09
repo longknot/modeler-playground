@@ -1,0 +1,57 @@
+// Sacred geometry: Flower of Life.
+// Construction: Nineteen unit circles on an axial hexagonal lattice, framed by two outer hoops.
+// Bound: Nineteen96-step circles and two finite borders.
+startshape SCENE
+minsize 0.005
+maxiter 6000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA {FRAME {x 0.45 y -0.6 z 10.3}}
+rule TARGET {FRAME {x 0 y 0 z 0}}
+rule LIGHTS {
+ LIGHT {x -4 y 6 z 8 s 0 R .95 G .85 B .68}
+ LIGHT {x 5 y -1 z 5 s 0 R .34 G .53 B .74}
+}
+rule CIRCLE {
+ MOVETO {x 1 rx -90}
+ 96*{} LINETO(CIRCLE_PROFILE) {ry -1.875 z 0.0654381656436 ry -1.875}
+}
+rule CIRCLE_PROFILE {6*{rz 60} VERTEX {ry 90 z 0.014} CLOSE}
+rule BORDER_INNER {
+ MOVETO {x 3.08 rx -90}
+ 96*{} LINETO(BORDER_INNER_PROFILE) {ry -1.875 z 0.201549550182 ry -1.875}
+}
+rule BORDER_INNER_PROFILE {6*{rz 60} VERTEX {ry 90 z 0.012} CLOSE}
+rule BORDER_OUTER {
+ MOVETO {x 3.18 rx -90}
+ 96*{} LINETO(BORDER_OUTER_PROFILE) {ry -1.875 z 0.208093366746 ry -1.875}
+}
+rule BORDER_OUTER_PROFILE {6*{rz 60} VERTEX {ry 90 z 0.024} CLOSE}
+rule SCENE {
+ FLOWER {R .87 G .65 B .29}
+ BORDER_INNER {z -.025 R .15 G .60 B .67}
+ BORDER_OUTER {z -.025 R .69 G .46 B .22}
+}
+// Unit-circle centers: (q+r/2, sqrt(3)*r/2), hex radius2.
+rule FLOWER {
+ CIRCLE {x -2 y 0} // axial -2,0
+ CIRCLE {x -1.5 y 0.866025403784} // axial -2,1
+ CIRCLE {x -1 y 1.73205080757} // axial -2,2
+ CIRCLE {x -1.5 y -0.866025403784} // axial -1,-1
+ CIRCLE {x -1 y 0} // axial -1,0
+ CIRCLE {x -0.5 y 0.866025403784} // axial -1,1
+ CIRCLE {x 0 y 1.73205080757} // axial -1,2
+ CIRCLE {x -1 y -1.73205080757} // axial 0,-2
+ CIRCLE {x -0.5 y -0.866025403784} // axial 0,-1
+ CIRCLE {x 0 y 0} // axial 0,0
+ CIRCLE {x 0.5 y 0.866025403784} // axial 0,1
+ CIRCLE {x 1 y 1.73205080757} // axial 0,2
+ CIRCLE {x 0 y -1.73205080757} // axial 1,-2
+ CIRCLE {x 0.5 y -0.866025403784} // axial 1,-1
+ CIRCLE {x 1 y 0} // axial 1,0
+ CIRCLE {x 1.5 y 0.866025403784} // axial 1,1
+ CIRCLE {x 1 y -1.73205080757} // axial 2,-2
+ CIRCLE {x 1.5 y -0.866025403784} // axial 2,-1
+ CIRCLE {x 2 y 0} // axial 2,0
+}

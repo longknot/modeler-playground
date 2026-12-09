@@ -1,0 +1,42 @@
+@font-face {
+  font-family: ModelerCodicons;
+  src: url('/icons/codicon.ttf') format('truetype');
+  font-display: block;
+}
+.ui-icon {
+  display: none;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  font: normal normal 20px/1 ModelerCodicons;
+  font-synthesis: none;
+  text-align: center;
+  text-transform: none;
+  letter-spacing: normal;
+  -webkit-font-smoothing: antialiased;
+}
+.codicon-code::before { content: '\eac4'; }
+.codicon-library::before { content: '\eb9c'; }
+.codicon-folder-opened::before { content: '\eaf7'; }
+.codicon-tools::before { content: '\eb6d'; }
+.codicon-debug-restart::before { content: '\ead2'; }
+.codicon-play::before { content: '\eb2c'; }
+.codicon-debug-pause::before { content: '\ead1'; }
+.codicon-export::before { content: '\ebac'; }
+.icons-ready .ui-icon { display: inline-block; }
+.icons-ready .icon-only .button-label,
+.icons-ready .export-verb { display: none; }
+.icons-ready .icon-only {
+  width: 40px;
+  min-width: 40px;
+  padding-inline: 0;
+}
+.icons-ready .icon-export { gap: .4rem; }
+@media (max-width: 820px) {
+  .icons-ready .icon-only { width: 44px; min-width: 44px; }
+}
+
+.codicon-menu::before { content: '\eb94'; }
+.codicon-settings::before { content: '\eb52'; }
+
+.codicon-package::before { content: '\eb29'; }

@@ -1,0 +1,36 @@
+// Biology: Diatom shell — a stylized procedural study.
+// Construction: Compound nonzero-winding pores cut a shallow circular shell; ribs frame the rim.
+// Bound: One96-sided shell,49 ten-sided pores,24 outer ribs and8 inner ribs.
+startshape SCENE
+minsize 0.015
+maxiter 6000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA { FRAME {x 2.4 y -1.7 z 5.8} }
+rule TARGET { FRAME {x 0 y 0 z 0} }
+rule LIGHTS {
+ LIGHT {x -4 y 6 z 8 s 0 R .85 G .79 B .68}
+ LIGHT {x 5 y 1 z -4 s 0 R .28 G .42 B .58}
+}
+rule RIB_PROFILE { 6*{rz 60} VERTEX {ry 90 z .018} CLOSE CAP }
+rule SCENE {
+ SHELL {R .52 G .83 B .80}
+ 24*{rz 15} RIM_RIB {R .87 G .68 B .36}
+ 8*{rz 45} INNER_RIB {rz 22.5 R .74 G .91 B .83}
+}
+rule SHELL { MOVETO {z -.06} LINETO(SHELL_PROFILE) {z .12} }
+rule SHELL_PROFILE {
+ CONTOUR {96*{rz 3.75} VERTEX {ry 90 z 1.60} CLOSE}
+ PORE {s 1.45}
+ 8*{rz 45} PORE {x .45 s 1.10}
+ 16*{rz 22.5} PORE {x .88 s 1.05}
+ 24*{rz 15} PORE {x 1.28 s .82}
+ CAP
+ BEVEL {width .008 depth .012 segments 3}
+}
+rule PORE {
+ CONTOUR {10*{rz -36} VERTEX {x .10 ry -90} CLOSE}
+}
+rule RIM_RIB {MOVETO {x 1.40 z .07 ry 90} LINETO(RIB_PROFILE) {z .18}}
+rule INNER_RIB {MOVETO {x .21 z .075 ry 90} LINETO(RIB_PROFILE) {z .48}}

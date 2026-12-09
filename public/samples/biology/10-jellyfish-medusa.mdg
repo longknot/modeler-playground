@@ -1,0 +1,73 @@
+// Biology: Jellyfish medusa — a stylized procedural study.
+// Construction: A hollow revolved bell carries radial canals, fine tentacles and twisting oral ribbons.
+// Bound: 64 revolution steps,12 canals,16 tentacles of24 steps and4 oral arms of26 steps.
+startshape SCENE
+minsize 0.015
+maxiter 6000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA { FRAME {x 2.8 y .8 z 8.5} }
+rule TARGET { FRAME {x 0 y -0.6 z 0} }
+rule LIGHTS {
+ LIGHT {x -4 y 6 z 8 s 0 R .85 G .79 B .68}
+ LIGHT {x 5 y 1 z -4 s 0 R .28 G .42 B .58}
+}
+rule CANAL_PROFILE { 6*{rz 60} VERTEX {ry 90 z .016} CLOSE CAP }
+rule TENTACLE_PROFILE { 6*{rz 60} VERTEX {ry 90 z .014} CLOSE CAP }
+rule SCENE { MEDUSA {} }
+rule MEDUSA {
+ BELL {R .22 G .66 B .75}
+ 12*{ry 30} CANAL {R .70 G .91 B .87}
+ 16*{ry 22.5} TENTACLE {x 1.12 rx 90 R .95 G .53 B .44}
+ 4*{ry 90} ORAL_ARM {x .18 rx 90 R .74 G .40 B .61}
+}
+rule CANAL {
+ // Follow the outer meridian, .015 above the shell surface.
+ MOVETO {y 1.165}
+ LINETO(CANAL_PROFILE) {z .22 y -.01}
+ LINETO(CANAL_PROFILE) {z .26 y -.07}
+ LINETO(CANAL_PROFILE) {z .24 y -.13}
+ LINETO(CANAL_PROFILE) {z .22 y -.21}
+ LINETO(CANAL_PROFILE) {z .16 y -.26}
+ LINETO(CANAL_PROFILE) {z .12 y -.29}
+ LINETO(CANAL_PROFILE) {z .01 y -.145}
+}
+rule TENTACLE {
+ MOVETO {}
+ 24*{} LINETO(TENTACLE_PROFILE) {z .12 rz 18 ry 3 rx 1 s .985}
+}
+rule ORAL_ARM {
+ MOVETO {}
+ 26*{} LINETO(RIBBON_PROFILE) {z .12 rz 22 ry 3 s .985}
+}
+rule RIBBON_PROFILE {
+ VERTEX {x -.13 y -.014 rz -135 ry 90}
+ VERTEX {x .13 y -.014 rz -45 ry 90}
+ VERTEX {x .13 y .014 rz 45 ry 90}
+ VERTEX {x -.13 y .014 rz 135 ry 90}
+ CLOSE CAP
+}
+rule BELL {
+ MOVETO {x 1}
+ 64*{} LINETO(BELL_MERIDIAN) {ry -2.8125 z 0.098135348654836 ry -2.8125}
+}
+rule BELL_MERIDIAN {
+ VERTEX {x -1 y 1.15 rz 133.69872 ry 90} // radius 0, height 1.15
+ VERTEX {x -0.78 y 1.14 rz 81.164475 ry 90} // radius 0.22, height 1.14
+ VERTEX {x -0.52 y 1.07 rz 68.244292 ry 90} // radius 0.48, height 1.07
+ VERTEX {x -0.28 y 0.94 rz 53.944646 ry 90} // radius 0.72, height 0.94
+ VERTEX {x -0.06 y 0.73 rz 38.969861 ry 90} // radius 0.94, height 0.73
+ VERTEX {x 0.1 y 0.47 rz 27.043468 ry 90} // radius 1.1, height 0.47
+ VERTEX {x 0.22 y 0.18 rz 13.21231 ry 90} // radius 1.22, height 0.18
+ VERTEX {x 0.23 y 0.035 rz -31.212718 ry 90} // radius 1.23, height 0.035
+ VERTEX {x 0.15 y 0 rz -120.01522 ry 90} // radius 1.15, height 0
+ VERTEX {x 0.13 y 0.18 rz -164.44233 ry 90} // radius 1.13, height 0.18
+ VERTEX {x 0.01 y 0.44 rz -150.20019 ry 90} // radius 1.01, height 0.44
+ VERTEX {x -0.15 y 0.67 rz -138.65655 ry 90} // radius 0.85, height 0.67
+ VERTEX {x -0.36 y 0.86 rz -124.35132 ry 90} // radius 0.64, height 0.86
+ VERTEX {x -0.6 y 0.98 rz -109.06259 ry 90} // radius 0.4, height 0.98
+ VERTEX {x -0.82 y 1.025 rz -96.575636 ry 90} // radius 0.18, height 1.025
+ VERTEX {x -1 y 1.03 rz -135.79557 ry 90} // radius 0, height 1.03
+ CLOSE
+}

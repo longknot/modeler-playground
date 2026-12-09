@@ -1,0 +1,61 @@
+// Biology: Branching coral — a stylized procedural study.
+// Construction: Three recursive sea fans stand on a low seabed, with bead-like polyps.
+// Bound: FAN_BRANCH shrinks .68/.65/.44 at every fork; minsize .06 stops the fans.
+startshape SCENE
+minsize 0.06
+maxiter 6000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA { FRAME {x 3 y 2.4 z 6.6} }
+rule TARGET { FRAME {x 0 y 0.85 z 0} }
+rule LIGHTS {
+ LIGHT {x -4 y 6 z 8 s 0 R .85 G .79 B .68}
+ LIGHT {x 5 y 1 z -4 s 0 R .28 G .42 B .58}
+}
+rule CORAL_PROFILE { 8*{rz 45} VERTEX {ry 90 z .041} CLOSE CAP }
+rule BASE_PROFILE { 64*{rz 5.625} VERTEX {ry 90 z 1.65} CLOSE CAP }
+rule POLYP {
+ VERTEX {x 0 y 0 z 0.055 }
+ VERTEX {x 0.055 y 0 z 0 ry 90}
+ VERTEX {x 0 y 0.055 z 0 rx -90}
+ VERTEX {x 0 y 0 z -0.055 ry 180}
+ VERTEX {x 0 y 0.055 z 0 rx -90}
+ VERTEX {x 0.055 y 0 z 0 ry 90}
+ VERTEX {x 0 y 0 z 0.055 }
+ VERTEX {x 0 y 0.055 z 0 rx -90}
+ VERTEX {x -0.055 y 0 z 0 ry -90}
+ VERTEX {x 0 y 0 z -0.055 ry 180}
+ VERTEX {x -0.055 y 0 z 0 ry -90}
+ VERTEX {x 0 y 0.055 z 0 rx -90}
+ VERTEX {x 0 y 0 z 0.055 }
+ VERTEX {x -0.055 y 0 z 0 ry -90}
+ VERTEX {x 0 y -0.055 z 0 rx 90}
+ VERTEX {x 0 y 0 z -0.055 ry 180}
+ VERTEX {x 0 y -0.055 z 0 rx 90}
+ VERTEX {x -0.055 y 0 z 0 ry -90}
+ VERTEX {x 0 y 0 z 0.055 }
+ VERTEX {x 0 y -0.055 z 0 rx 90}
+ VERTEX {x 0.055 y 0 z 0 ry 90}
+ VERTEX {x 0 y 0 z -0.055 ry 180}
+ VERTEX {x 0.055 y 0 z 0 ry 90}
+ VERTEX {x 0 y -0.055 z 0 rx 90}
+}
+rule SCENE {
+ SEABED {R .16 G .27 B .29}
+ FAN_BRANCH {x -.65 y .05 z -.12 rx -90 ry -8 s 1.35 R .96 G .30 B .35}
+ FAN_BRANCH {x .52 y .05 z .18 rx -90 ry 14 s 1.10 R .98 G .57 B .26}
+ FAN_BRANCH {x .25 y .05 z -.55 rx -90 ry -25 s .98 R .70 G .32 B .62}
+}
+rule SEABED {
+ MOVETO {y -.09 rx -90}
+ LINETO(BASE_PROFILE) {z .13}
+}
+rule FAN_BRANCH {
+ MOVETO {}
+ 2*{} LINETO(CORAL_PROFILE) {z .17 rx 1 s .97}
+ POLYP {R .015 G .15 B .12}
+ FAN_BRANCH {ry -34 rz 5 s .68 R -.018 G .035 B .018}
+ FAN_BRANCH {ry 34 rz -8 s .65 R -.018 G .035 B .018}
+ FAN_BRANCH {ry 4 rz 12 s .44 R -.01 G .045 B .035}
+}

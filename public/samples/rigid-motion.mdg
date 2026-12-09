@@ -1,0 +1,48 @@
+// Rigid motion: triangle helpers, beveled shells and a rotating child.
+startshape SCENE
+duration 4
+fps 24
+maxiter 300
+lightrule LIGHTS
+camerarule CAMERA
+cameratarget TARGET
+rule CAMERA { FRAME { x 2 y -4 z 3 rx 90 } }
+rule TARGET { FRAME {} }
+rule LIGHTS { LIGHT {x -2 y -3 z 4 R 1 G 1 B 1} }
+rule SCENE {
+  u .2 v .3 H .1 L .4
+  TRIANGLE { x -0.8 y -0.6 R .3 G .5 B 1 }
+  ASSEMBLY { x -0.5 rx 20 ry 10 s .8 R 1 G .5 B .2 }
+}
+rule ASSEMBLY : ORBIT {
+  12*{x .06} TRIANGLE { y -.5 s .08 }
+  SHELL { rx 15 }
+  CHILD { x .7 y .2 s .5 G .3 }
+}
+rule CHILD : HINGE { SHELL {} TRIANGLE { x -.15 y -.4 s .3 } }
+rule SHELL { MOVETO {} LINETO(SECTION) { z .4 } }
+rule TRIANGLE { VERTEX {} VERTEX { x 1 } VERTEX { y .7 } }
+rule SECTION {
+  VERTEX { x -.3 y -.25 R .03 u .1 rz 225 ry 90 }
+  VERTEX { x .3 y -.25 rz 315 ry 90 }
+  VERTEX { x .3 y .25 rz 45 ry 90 }
+  VERTEX { x -.3 y .25 rz 135 ry 90 }
+  CLOSE CAP
+  BEVEL { width .05 depth .05 segments 3 }
+}
+// Isolated key helpers author absolute poses and close the exact cycle.
+rule ORBIT fps 1 {
+  POSE_KEY {}
+  POSE_KEY {x .15 rz 90 rx 20}
+  POSE_KEY {x .15 y .1 rz 180 ry 30}
+  POSE_KEY {y .1 rz 270 rx -20}
+  POSE_KEY {}
+}
+rule HINGE fps 1 {
+  POSE_KEY {}
+  POSE_KEY {ry 70 z .1}
+  POSE_KEY {rx 45 ry 120}
+  POSE_KEY {ry -30}
+  POSE_KEY {}
+}
+rule POSE_KEY {FRAME {}}

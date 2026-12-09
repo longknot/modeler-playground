@@ -1,0 +1,45 @@
+// Bones: The Jewel Inspector.
+// Construction: named rigid modules, finite joints, constant-scale absolute key poses.
+startshape SCENE
+duration 8
+fps 24
+maxiter 6000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA {FRAME {x 5 y -7 z 5 rx 90}}
+rule TARGET {FRAME {z 1.4}}
+rule LIGHTS {LIGHT {x -4 y -5 z 8 s 0 R 1 G .88 B .72} LIGHT {x 5 y 4 z 5 s 0 R .4 G .7 B 1}}
+rule SCENE {
+ DISC {s 1.9 R .13 G .2 B .29}
+ DISC {s .65 z .15 R .8 G .5 B .2}
+ BASE {z .23 R .15 G .6 B .69}
+ PIN {x 1.25 y -.3 z .3 s .25 R .8 G .3 B .7}
+ RING {x 1.25 y -.3 z .15 s .4 R .94 G .7 B .3}
+}
+rule BASE : SWIVEL {LINK {} ELBOW {z .85 ry 35}}
+rule LINK {ROD {s .85} ARMOR {z .12} RING {s .16 ry 90 R .98 G .69 B .29} PIN {s .13 R .95 G .64 B .24}}
+rule ELBOW : BEND {LINK {} WRIST {z .85 ry 45 s .85}}
+rule WRIST : TWIST {LINK {s .65} PALM {z .55}}
+rule PALM : ROLL {DISC {s .22} FINGER {x .15 ry 35} FINGER {x -.15 ry -35}}
+rule FINGER : GRIP {ROD {s .3 R .9 G .7 B .37} TIP {z .3 ry -30}}
+rule TIP : GRIP {ROD {s .22 R .9 G .75 B .5} PIN {z .22 s .06}}
+
+rule SWIVEL fps .5 {KEY {} KEY {rz 20} KEY {rz -10} KEY {rz -20} KEY {}}
+rule BEND fps .5 {KEY {} KEY {ry -25} KEY {ry 10} KEY {ry -10} KEY {}}
+rule TWIST fps .5 {KEY {} KEY {ry 20} KEY {ry -15} KEY {ry 10} KEY {}}
+rule ROLL fps .5 {KEY {} KEY {rz 35} KEY {rz -30} KEY {rz 15} KEY {}}
+rule GRIP fps .5 {KEY {} KEY {ry -20} KEY {ry 15} KEY {ry -10} KEY {}}
+// Reusable low-poly construction; all geometry stays rigid during playback.
+rule ROD {MOVETO {} LINETO(ROUND) {z 1}}
+rule ROUND {10*{rz 36} VERTEX {x .065 ry 90} CLOSE CAP}
+rule DISC {MOVETO {} LINETO(DISC_PROFILE) {z .12}}
+rule DISC_PROFILE {32*{rz 11.25} VERTEX {x 1 ry 90} CLOSE CAP}
+rule RING {MOVETO {} LINETO(RING_PROFILE) {z .055}}
+rule RING_PROFILE {CONTOUR {40*{rz 9} VERTEX {x 1 ry 90} CLOSE} CONTOUR {40*{rz -9} VERTEX {x .9 ry -90} CLOSE} CAP}
+rule PIN {4*{rz 90} PIN_FACE {}}
+rule PIN_FACE {VERTEX {x 1 ry 90} VERTEX {y 1 rx -90} VERTEX {z 1} VERTEX {y 1 rx -90} VERTEX {x 1 ry 90} VERTEX {z -1 rx 180}}
+rule KEY {FRAME {}}
+
+rule ARMOR {MOVETO {} LINETO(ARMOR_PROFILE) {z .55}}
+rule ARMOR_PROFILE {VERTEX {x .12 y -.1 rz -45 ry 90} VERTEX {x .12 y .1 rz 45 ry 90} VERTEX {x -.12 y .1 rz 135 ry 90} VERTEX {x -.12 y -.1 rz 225 ry 90} CLOSE CAP}

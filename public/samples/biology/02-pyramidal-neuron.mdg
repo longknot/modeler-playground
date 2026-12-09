@@ -1,0 +1,69 @@
+// Biology: Pyramidal neuron — a stylized procedural study.
+// Construction: Soma and nucleus, apical/basal dendrites, a sheathed axon and terminal forks.
+// Bound: DENDRITE children shrink .62/.60; minsize .075 stops branching.
+startshape SCENE
+minsize 0.075
+maxiter 6000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA { FRAME {x 3.6 y 1.6 z 8.7} }
+rule TARGET { FRAME {x 0 y -.35 z 0} }
+rule LIGHTS {
+ LIGHT {x -4 y 6 z 8 s 0 R .85 G .79 B .68}
+ LIGHT {x 5 y 1 z -4 s 0 R .28 G .42 B .58}
+}
+rule FIBER { 8*{rz 45} VERTEX {ry 90 z .025} CLOSE CAP }
+rule SHEATH_PROFILE { 10*{rz 36} VERTEX {ry 90 z .065} CLOSE CAP }
+rule SYNAPSE {
+ VERTEX {x 0 y 0 z 0.045 }
+ VERTEX {x 0.045 y 0 z 0 ry 90}
+ VERTEX {x 0 y 0.045 z 0 rx -90}
+ VERTEX {x 0 y 0 z -0.045 ry 180}
+ VERTEX {x 0 y 0.045 z 0 rx -90}
+ VERTEX {x 0.045 y 0 z 0 ry 90}
+ VERTEX {x 0 y 0 z 0.045 }
+ VERTEX {x 0 y 0.045 z 0 rx -90}
+ VERTEX {x -0.045 y 0 z 0 ry -90}
+ VERTEX {x 0 y 0 z -0.045 ry 180}
+ VERTEX {x -0.045 y 0 z 0 ry -90}
+ VERTEX {x 0 y 0.045 z 0 rx -90}
+ VERTEX {x 0 y 0 z 0.045 }
+ VERTEX {x -0.045 y 0 z 0 ry -90}
+ VERTEX {x 0 y -0.045 z 0 rx 90}
+ VERTEX {x 0 y 0 z -0.045 ry 180}
+ VERTEX {x 0 y -0.045 z 0 rx 90}
+ VERTEX {x -0.045 y 0 z 0 ry -90}
+ VERTEX {x 0 y 0 z 0.045 }
+ VERTEX {x 0 y -0.045 z 0 rx 90}
+ VERTEX {x 0.045 y 0 z 0 ry 90}
+ VERTEX {x 0 y 0 z -0.045 ry 180}
+ VERTEX {x 0.045 y 0 z 0 ry 90}
+ VERTEX {x 0 y -0.045 z 0 rx 90}
+}
+rule SCENE {
+ BALL {s .34 R .91 G .47 B .22}
+ BALL {z .25 y .04 s .15 R .50 G .19 B .49}
+ DENDRITE {y .26 rx -90 s 1.15 R .92 G .58 B .24}
+ 5*{ry 72} DENDRITE {x .16 y -.04 rx -12 s .63 R .95 G .57 B .27}
+ AXON {y -.27 rx 90 R .13 G .62 B .67}
+}
+rule DENDRITE {
+ MOVETO {}
+ 3*{} LINETO(FIBER) {z .20 rx 2 s .97}
+ SYNAPSE {R .03 G .1 B .15}
+ DENDRITE {ry -28 rz 11 s .62}
+ DENDRITE {ry 32 rz -17 s .60}
+}
+rule AXON {
+ MOVETO {}
+ LINETO(FIBER) {z 2.0}
+ SHEATHS {z -2.0}
+ DENDRITE {s .27 ry 33}
+ DENDRITE {s .23 ry -42 rz 45}
+}
+rule SHEATHS {7*{z .24} MYELIN {}}
+rule MYELIN {
+ MOVETO {}
+ LINETO(SHEATH_PROFILE) {z .17 R .63 G .16 B -.26}
+}

@@ -1,0 +1,62 @@
+// Biology: Mushroom colony — a stylized procedural study.
+// Construction: Nested fruiting bodies combine curved stipes, revolved caps and radial gills.
+// Bound: Five fruiting bodies,64 revolution steps per cap and32 gills each.
+startshape SCENE
+minsize 0.015
+maxiter 6000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA { FRAME {x 3.7 y 3.0 z 8.0} }
+rule TARGET { FRAME {x 0 y 0.65 z 0} }
+rule LIGHTS {
+ LIGHT {x -4 y 6 z 8 s 0 R .85 G .79 B .68}
+ LIGHT {x 5 y 1 z -4 s 0 R .28 G .42 B .58}
+}
+rule STIPE_PROFILE { 12*{rz 30} VERTEX {ry 90 z .13} CLOSE CAP }
+rule MOSS_PROFILE { 64*{rz 5.625} VERTEX {ry 90 z 1.95} CLOSE CAP }
+rule SCENE {
+ MOSS {R .12 G .24 B .17}
+ MUSHROOM {x -.35 z -.35 s .92 R .73 G .25 B .16}
+ MUSHROOM {x .70 z .45 s .57 R .93 G .47 B .17}
+ MUSHROOM {x -.90 z .70 s .40 R .93 G .56 B .29}
+ MUSHROOM {x .95 z -.70 s .46 R .67 G .20 B .28}
+ MUSHROOM {x -1.10 z -.65 s .48 R .82 G .32 B .17}
+}
+rule MOSS {MOVETO {y -.08 rx -90} LINETO(MOSS_PROFILE) {z .08}}
+rule MUSHROOM {
+ STIPE {}
+ CAP_SURFACE {y .95}
+ 32*{ry 11.25} GILL {y .95}
+}
+rule STIPE {
+ MOVETO {rx -90 R .08 G .47 B .48}
+ 5*{} LINETO(STIPE_PROFILE) {z .19 rx 1 s .98}
+}
+rule GILL {
+ R .08 G .43 B .44
+ VERTEX {x .15 y -.04}
+ VERTEX {x .93 y -.045}
+ VERTEX {x .50 y -.125}
+ VERTEX {x .15 y -.04 ry 180}
+ VERTEX {x .50 y -.125 ry 180}
+ VERTEX {x .93 y -.045 ry 180}
+}
+rule CAP_SURFACE {
+ MOVETO {x 1}
+ 64*{} LINETO(CAP_MERIDIAN) {ry -2.8125 z 0.098135348654836 ry -2.8125}
+}
+rule CAP_MERIDIAN {
+ VERTEX {x -1 y 0.55 rz 133.69872 ry 90} // radius 0, height 0.55
+ VERTEX {x -0.78 y 0.54 rz 81.164475 ry 90} // radius 0.22, height 0.54
+ VERTEX {x -0.52 y 0.47 rz 67.140422 ry 90} // radius 0.48, height 0.47
+ VERTEX {x -0.25 y 0.31 rz 52.909066 ry 90} // radius 0.75, height 0.31
+ VERTEX {x -0.05 y 0.12 rz 38.362619 ry 90} // radius 0.95, height 0.12
+ VERTEX {x 0.02 y 0 rz 3.1469741 ry 90} // radius 1.02, height 0
+ VERTEX {x 0 y -0.045 rz -52.018122 ry 90} // radius 1, height -0.045
+ VERTEX {x -0.2 y -0.08 rz -86.825044 ry 90} // radius 0.8, height -0.08
+ VERTEX {x -0.6 y -0.055 rz -93.32141 ry 90} // radius 0.4, height -0.055
+ VERTEX {x -0.88 y -0.04 rz -91.533243 ry 90} // radius 0.12, height -0.04
+ VERTEX {x -1 y -0.04 rz -135 ry 90} // radius 0, height -0.04
+ CLOSE
+}

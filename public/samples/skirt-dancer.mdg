@@ -1,0 +1,491 @@
+// Skirt dancer: a girl in a pink skirt, orange trousers and yellow T-shirt.
+// Construction: AURORA-style scoped meshes, reusable six/eight-sided profiles and a joint hierarchy.
+// Purple hair is tied in a swinging ponytail with a separated tassel of five strands.
+// Bound: finite anatomy, eight-second closed tracks; no dense triangle lofts or BALL tessellation.
+startshape SCENE
+duration 8
+fps 24
+maxiter 12000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA { FRAME { x 1.15 y -3.4 z 2.0 rx 90 } }
+rule TARGET { FRAME { z .93 } }
+rule LIGHTS {
+ LIGHT { x -3 y -4 z 5 s 0 R .85 G .86 B .9 }
+ LIGHT { x 3 y -2 z 3 s 0 R .45 G .42 B .5 }
+ LIGHT { x 1 y 2 z 4 s 0 R .4 G .3 B .5 }
+}
+rule SCENE dynamic { GIRL {} }
+rule GIRL : T_GROOVE {
+ SKIRT {}
+ TROUSERS {}
+ SPINE { z .08 }
+}
+rule SKIRT { M_SKIRT { R 1 G .16 B .48 } M_WAIST { z .015 R .7 G .045 B .27 } }
+rule TROUSERS {
+ LEG_L { x -.095 rx 180 }
+ LEG_R { x .095 rx 180 }
+}
+rule SPINE : T_TORSO {
+ M_WAIST_SHIRT { R 1 G .8 B .09 }
+ CHEST { z .13 }
+}
+rule CHEST : T_TWIST {
+ TSHIRT {}
+ NECK { z .31 }
+ ARM_L { x -.205 z .23 ry -158 }
+ ARM_R { x .205 z .23 ry 158 }
+}
+rule TSHIRT { M_SHIRT { R 1 G .8 B .09 } M_COLLAR { z .295 R 1 G .62 B .04 } }
+rule NECK { M_NECK { R .72 G .46 B .31 } HEAD { z .075 } }
+rule HEAD : T_LOOK {
+ M_HEAD { R .72 G .46 B .31 }
+ EYES {} MOUTH {} NOSE {} EARS {}
+ HAIR {}
+}
+rule EYES {
+ M_EYE { x -.038 y -.079 z .145 rx 90 R .98 G .98 B 1 }
+ M_EYE { x .038 y -.079 z .145 rx 90 R .98 G .98 B 1 }
+ M_DOT { x -.037 y -.088 z .145 s .008 R .06 G .025 B .1 }
+ M_DOT { x .039 y -.088 z .145 s .008 R .06 G .025 B .1 }
+}
+rule NOSE { M_DOT { y -.087 z .108 s .018 R .76 G .49 B .34 } }
+rule EARS { M_DOT { x -.099 z .123 s .026 R .72 G .46 B .31 } M_DOT { x .099 z .123 s .026 R .72 G .46 B .31 } }
+rule MOUTH { M_SMILE { y -.082 z .069 R .55 G .09 B .19 } }
+rule HAIR {
+ M_HAIR { z .18 R .42 G .09 B .7 }
+ M_LOCK { x -.093 y .005 z .07 R .42 G .09 B .7 }
+ M_LOCK { x .093 y .005 z .07 R .42 G .09 B .7 }
+ PONY { x .09 y .06 z .23 ry 58 rx -18 }
+}
+rule PONY : T_PONY {
+ M_TIE { R 1 G .16 B .48 }
+ M_PONY { R .42 G .09 B .7 }
+ TASSEL { z .15 ry 38 }
+}
+rule TASSEL : T_FRINGE {
+ M_STRAND { x -.032 ry -12 R .42 G .09 B .7 }
+ M_STRAND { x -.016 y .016 ry -4 R .49 G .13 B .79 }
+ M_STRAND { y -.015 R .42 G .09 B .7 }
+ M_STRAND { x .016 y .016 ry 7 R .49 G .13 B .79 }
+ M_STRAND { x .032 ry 16 R .42 G .09 B .7 }
+}
+rule ARM_L : T_ARM_L { UPPER {} FOREARM_L { z .27 } }
+rule ARM_R : T_ARM_R { UPPER {} FOREARM_R { z .27 } }
+rule UPPER {
+ M_LIMB { s .27 R .72 G .46 B .31 }
+ M_SLEEVE { R 1 G .8 B .09 }
+}
+rule FOREARM_L : T_ELBOW_L { FOREARM {} WRIST_L { z .245 } }
+rule FOREARM_R : T_ELBOW_R { FOREARM {} WRIST_R { z .245 } }
+rule FOREARM { M_LIMB { s .245 R .72 G .46 B .31 } }
+rule WRIST_L : T_WRIST_L { HAND {} }
+rule WRIST_R : T_WRIST_R { HAND { rz 180 } }
+rule HAND { M_PALM { R .72 G .46 B .31 } DIGITS { R .72 G .46 B .31 } }
+rule DIGITS {
+ M_FINGER { x -.029 z .075 ry -5 s .9 }
+ M_FINGER { x -.009 z .081 }
+ M_FINGER { x .012 z .078 s .94 }
+ M_FINGER { x .03 z .068 ry 8 s .77 }
+ M_FINGER { x -.04 z .025 ry -53 s .8 }
+}
+rule LEG_L : T_HIP_L { M_TROUSER { R 1 G .35 B .04 } KNEE_L { z .42 } }
+rule LEG_R : T_HIP_R { M_TROUSER { R 1 G .35 B .04 } KNEE_R { z .42 } }
+rule KNEE_L : T_KNEE_L { M_CALF { R 1 G .35 B .04 } FOOT_L { z .42 } }
+rule KNEE_R : T_KNEE_R { M_CALF { R 1 G .35 B .04 } FOOT_R { z .42 } }
+rule FOOT_L : T_ANKLE_L { M_SHOE { rx 180 R .93 G .89 B .96 } }
+rule FOOT_R : T_ANKLE_R { M_SHOE { rx 180 R .93 G .89 B .96 } }
+
+// Mesh helpers own their pen; none changes a child joint's pivot.
+// mesh M_SKIRT begin
+rule M_SKIRT { MOVETO { z -.28 } LINETO(SKIRT_PROFILE) { z .28 s .52 } }
+// mesh M_SKIRT end
+rule SKIRT_PROFILE { 12*{rz 30} VERTEX { x .32 ry 90 } CLOSE CAP }
+// mesh M_WAIST begin
+rule M_WAIST { MOVETO {} LINETO(WAIST_PROFILE) { z .025 } }
+// mesh M_WAIST end
+rule WAIST_PROFILE { 8*{rz 45} VERTEX { x .167 ry 90 } CLOSE CAP }
+// mesh M_WAIST_SHIRT begin
+rule M_WAIST_SHIRT { MOVETO {} LINETO(WAIST_SHIRT_PROFILE) { z .17 } }
+// mesh M_WAIST_SHIRT end
+rule WAIST_SHIRT_PROFILE {
+ VERTEX { x .145 y -.06 rz -30 ry 90 } VERTEX { x .145 y .06 rz 30 ry 90 }
+ VERTEX { x .09 y .09 rz 60 ry 90 } VERTEX { x -.09 y .09 rz 120 ry 90 }
+ VERTEX { x -.145 y .06 rz 150 ry 90 } VERTEX { x -.145 y -.06 rz 210 ry 90 }
+ VERTEX { x -.09 y -.09 rz 240 ry 90 } VERTEX { x .09 y -.09 rz 300 ry 90 }
+ CLOSE CAP
+}
+// mesh M_SHIRT begin
+rule M_SHIRT { MOVETO {} LINETO(SHIRT_PROFILE) { z .3 } }
+// mesh M_SHIRT end
+rule SHIRT_PROFILE {
+ VERTEX { x .19 y -.055 rz -30 ry 90 } VERTEX { x .19 y .055 rz 30 ry 90 }
+ VERTEX { x .12 y .10 rz 60 ry 90 } VERTEX { x -.12 y .10 rz 120 ry 90 }
+ VERTEX { x -.19 y .055 rz 150 ry 90 } VERTEX { x -.19 y -.055 rz 210 ry 90 }
+ VERTEX { x -.12 y -.10 rz 240 ry 90 } VERTEX { x .12 y -.10 rz 300 ry 90 }
+ CLOSE CAP BEVEL { width .025 depth .025 segments 1 }
+}
+// mesh M_COLLAR begin
+rule M_COLLAR { MOVETO {} LINETO(COLLAR_PROFILE) { z .012 } }
+// mesh M_COLLAR end
+rule COLLAR_PROFILE { 8*{rz 45} VERTEX { x .057 ry 90 } CLOSE CAP }
+// mesh M_NECK begin
+rule M_NECK { MOVETO {} LINETO(NECK_PROFILE) { z .085 } }
+// mesh M_NECK end
+rule NECK_PROFILE { 6*{rz 60} VERTEX { x .045 ry 90 } CLOSE CAP }
+// mesh M_HEAD begin
+rule M_HEAD { MOVETO {} LINETO(HEAD_PROFILE) { z .255 } }
+// mesh M_HEAD end
+rule HEAD_PROFILE {
+ VERTEX { x .105 rz 0 ry 90 } VERTEX { x .075 y .06 rz 45 ry 90 }
+ VERTEX { y .085 rz 90 ry 90 } VERTEX { x -.075 y .06 rz 135 ry 90 }
+ VERTEX { x -.105 rz 180 ry 90 } VERTEX { x -.075 y -.06 rz 225 ry 90 }
+ VERTEX { y -.085 rz 270 ry 90 } VERTEX { x .075 y -.06 rz 315 ry 90 }
+ CLOSE CAP BEVEL { width .036 depth .04 segments 2 }
+}
+// mesh M_EYE begin
+rule M_EYE { MOVETO {} LINETO(EYE_PROFILE) { z .004 } }
+// mesh M_EYE end
+rule EYE_PROFILE {
+ VERTEX { x -.022 y -.009 rz 225 ry 90 } VERTEX { x .022 y -.009 rz 315 ry 90 }
+ VERTEX { x .022 y .009 rz 45 ry 90 } VERTEX { x -.022 y .009 rz 135 ry 90 }
+ CLOSE CAP
+}
+// mesh M_DOT begin
+rule M_DOT { 4*{rz 90} DOT_FACE {} }
+// mesh M_DOT end
+rule DOT_FACE {
+ VERTEX { x 1 ry 90 } VERTEX { y 1 rx -90 } VERTEX { z 1 }
+ VERTEX { y 1 rx -90 } VERTEX { x 1 ry 90 } VERTEX { z -1 rx 180 }
+}
+// mesh M_SMILE begin
+rule M_SMILE {
+ M_DOT { x -.03 z .006 s .006 }
+ M_DOT { x -.015 z -.003 s .006 }
+ M_DOT { z -.006 s .006 }
+ M_DOT { x .015 z -.003 s .006 }
+ M_DOT { x .03 z .006 s .006 }
+}
+// mesh M_SMILE end
+// mesh M_HAIR begin
+rule M_HAIR { MOVETO {} LINETO(HAIR_PROFILE) { z .105 } }
+// mesh M_HAIR end
+rule HAIR_PROFILE {
+ VERTEX { x .113 rz 0 ry 90 } VERTEX { x .08 y .067 rz 45 ry 90 }
+ VERTEX { y .095 rz 90 ry 90 } VERTEX { x -.08 y .067 rz 135 ry 90 }
+ VERTEX { x -.113 rz 180 ry 90 } VERTEX { x -.08 y -.067 rz 225 ry 90 }
+ VERTEX { y -.095 rz 270 ry 90 } VERTEX { x .08 y -.067 rz 315 ry 90 }
+ CLOSE CAP BEVEL { width .025 depth .025 segments 2 }
+}
+// mesh M_LOCK begin
+rule M_LOCK { MOVETO {} LINETO(LOCK_PROFILE) { z .15 } }
+// mesh M_LOCK end
+rule LOCK_PROFILE { 6*{rz 60} VERTEX { x .026 ry 90 } CLOSE CAP }
+// mesh M_TIE begin
+rule M_TIE { MOVETO {} LINETO(TIE_PROFILE) { z .035 } }
+// mesh M_TIE end
+rule TIE_PROFILE { 8*{rz 45} VERTEX { x .049 ry 90 } CLOSE CAP }
+// mesh M_PONY begin
+rule M_PONY { MOVETO {} LINETO(PONY_PROFILE) { z .15 s .8 } }
+// mesh M_PONY end
+rule PONY_PROFILE { 6*{rz 60} VERTEX { x .045 ry 90 } CLOSE CAP }
+// mesh M_STRAND begin
+rule M_STRAND { MOVETO {} LINETO(STRAND_PROFILE) { z .13 s .5 } }
+// mesh M_STRAND end
+rule STRAND_PROFILE { 4*{rz 90} VERTEX { x .011 ry 90 } CLOSE CAP }
+// mesh M_LIMB begin
+rule M_LIMB { MOVETO {} LINETO(LIMB_PROFILE) { z 1 s .78 } }
+// mesh M_LIMB end
+rule LIMB_PROFILE { 6*{rz 60} VERTEX { x .16 ry 90 } CLOSE CAP }
+// mesh M_SLEEVE begin
+rule M_SLEEVE { MOVETO { z -.025 } LINETO(SLEEVE_PROFILE) { z .155 } }
+// mesh M_SLEEVE end
+rule SLEEVE_PROFILE { 6*{rz 60} VERTEX { x .055 ry 90 } CLOSE CAP BEVEL { width .008 depth .012 segments 1 } }
+// mesh M_PALM begin
+rule M_PALM { MOVETO {} LINETO(PALM_PROFILE) { z .08 } }
+// mesh M_PALM end
+rule PALM_PROFILE {
+ VERTEX { x -.038 y -.018 rz 225 ry 90 } VERTEX { x .038 y -.018 rz 315 ry 90 }
+ VERTEX { x .038 y .018 rz 45 ry 90 } VERTEX { x -.038 y .018 rz 135 ry 90 }
+ CLOSE CAP BEVEL { width .006 depth .008 segments 1 }
+}
+// mesh M_FINGER begin
+rule M_FINGER { MOVETO {} LINETO(FINGER_PROFILE) { z .065 } }
+// mesh M_FINGER end
+rule FINGER_PROFILE { 4*{rz 90} VERTEX { x .008 ry 90 } CLOSE CAP }
+// mesh M_TROUSER begin
+rule M_TROUSER { MOVETO {} LINETO(TROUSER_PROFILE) { z .42 s .8 } }
+// mesh M_TROUSER end
+rule TROUSER_PROFILE { 8*{rz 45} VERTEX { x .074 ry 90 } CLOSE CAP }
+// mesh M_CALF begin
+rule M_CALF { MOVETO {} LINETO(CALF_PROFILE) { z .42 s .65 } }
+// mesh M_CALF end
+rule CALF_PROFILE { 8*{rz 45} VERTEX { x .06 ry 90 } CLOSE CAP }
+// mesh M_SHOE begin
+rule M_SHOE { MOVETO { z -.07 } LINETO(SHOE_PROFILE) { z .105 } }
+// mesh M_SHOE end
+rule SHOE_PROFILE {
+ VERTEX { x -.047 y -.14 rz 225 ry 90 } VERTEX { x .047 y -.14 rz 315 ry 90 }
+ VERTEX { x .047 y .04 rz 45 ry 90 } VERTEX { x -.047 y .04 rz 135 ry 90 }
+ CLOSE CAP BEVEL { width .013 depth .015 segments 1 }
+}
+
+// Absolute pose helpers keep keys from accumulating; all tracks close at 8s.
+rule KEY { FRAME {} }
+rule T_TORSO fps .5 { KEY {} KEY { ry -3 rz -4 } KEY { ry 3 rz 4 } KEY { ry -2 rz -3 } KEY {} }
+rule T_TWIST fps .5 { KEY {} KEY { rz 9 } KEY { rz -9 } KEY { rz 7 } KEY {} }
+rule T_LOOK fps .5 { KEY {} KEY { rx 5 rz -8 } KEY { rx -3 rz 6 } KEY { rx 4 rz -5 } KEY {} }
+rule T_ARM_L fps .5 { KEY { rx -12 } KEY { rx 22 ry 12 } KEY { rx -18 ry -8 } KEY { rx 18 ry 9 } KEY { rx -12 } }
+rule T_ARM_R fps .5 { KEY { rx 12 } KEY { rx -18 ry -10 } KEY { rx 25 ry 6 } KEY { rx -12 ry -12 } KEY { rx 12 } }
+rule T_ELBOW_L fps .5 { KEY { rx 45 } KEY { rx 85 } KEY { rx 35 } KEY { rx 75 } KEY { rx 45 } }
+rule T_ELBOW_R fps .5 { KEY { rx 65 } KEY { rx 35 } KEY { rx 85 } KEY { rx 40 } KEY { rx 65 } }
+rule T_WRIST_L fps .5 { KEY {} KEY { rz 18 rx 8 } KEY { rz -12 } KEY { rz 14 rx -5 } KEY {} }
+rule T_WRIST_R fps .5 { KEY {} KEY { rz -15 rx -7 } KEY { rz 18 } KEY { rz -12 rx 5 } KEY {} }
+rule T_PONY fps .5 { KEY {} KEY { rx -18 ry 22 } KEY { rx 15 ry -14 } KEY { rx -12 ry 18 } KEY {} }
+rule T_FRINGE fps .5 { KEY {} KEY { rx 22 rz -15 } KEY { rx -15 rz 12 } KEY { rx 18 rz -8 } KEY {} }
+rule T_GROOVE fps 4 {
+ KEY { x 0 z 0.892 }
+ KEY { x 0.024748737 z 0.881 }
+ KEY { x 0.035 z 0.87 }
+ KEY { x 0.024748737 z 0.881 }
+ KEY { x 0 z 0.892 }
+ KEY { x -0.024748737 z 0.881 }
+ KEY { x -0.035 z 0.87 }
+ KEY { x -0.024748737 z 0.881 }
+ KEY { x 0 z 0.892 }
+ KEY { x 0.024748737 z 0.881 }
+ KEY { x 0.035 z 0.87 }
+ KEY { x 0.024748737 z 0.881 }
+ KEY { x 0 z 0.892 }
+ KEY { x -0.024748737 z 0.881 }
+ KEY { x -0.035 z 0.87 }
+ KEY { x -0.024748737 z 0.881 }
+ KEY { x 0 z 0.892 }
+ KEY { x 0.024748737 z 0.881 }
+ KEY { x 0.035 z 0.87 }
+ KEY { x 0.024748737 z 0.881 }
+ KEY { x 0 z 0.892 }
+ KEY { x -0.024748737 z 0.881 }
+ KEY { x -0.035 z 0.87 }
+ KEY { x -0.024748737 z 0.881 }
+ KEY { x 0 z 0.892 }
+ KEY { x 0.024748737 z 0.881 }
+ KEY { x 0.035 z 0.87 }
+ KEY { x 0.024748737 z 0.881 }
+ KEY { x 0 z 0.892 }
+ KEY { x -0.024748737 z 0.881 }
+ KEY { x -0.035 z 0.87 }
+ KEY { x -0.024748737 z 0.881 }
+ KEY { x 0 z 0.892 }
+}
+rule T_HIP_L fps 4 {
+ KEY { ry -13.790125 }
+ KEY { ry -18.470114 }
+ KEY { ry -21.798317 }
+ KEY { ry -18.470114 }
+ KEY { ry -13.790125 }
+ KEY { ry -15.465752 }
+ KEY { ry -17.391201 }
+ KEY { ry -15.465752 }
+ KEY { ry -13.790125 }
+ KEY { ry -18.470114 }
+ KEY { ry -21.798317 }
+ KEY { ry -18.470114 }
+ KEY { ry -13.790125 }
+ KEY { ry -15.465752 }
+ KEY { ry -17.391201 }
+ KEY { ry -15.465752 }
+ KEY { ry -13.790125 }
+ KEY { ry -18.470114 }
+ KEY { ry -21.798317 }
+ KEY { ry -18.470114 }
+ KEY { ry -13.790125 }
+ KEY { ry -15.465752 }
+ KEY { ry -17.391201 }
+ KEY { ry -15.465752 }
+ KEY { ry -13.790125 }
+ KEY { ry -18.470114 }
+ KEY { ry -21.798317 }
+ KEY { ry -18.470114 }
+ KEY { ry -13.790125 }
+ KEY { ry -15.465752 }
+ KEY { ry -17.391201 }
+ KEY { ry -15.465752 }
+ KEY { ry -13.790125 }
+}
+rule T_KNEE_L fps 4 {
+ KEY { ry 23.399931 }
+ KEY { ry 29.216136 }
+ KEY { ry 34.306478 }
+ KEY { ry 29.216136 }
+ KEY { ry 23.399931 }
+ KEY { ry 30.18953 }
+ KEY { ry 35.498589 }
+ KEY { ry 30.18953 }
+ KEY { ry 23.399931 }
+ KEY { ry 29.216136 }
+ KEY { ry 34.306478 }
+ KEY { ry 29.216136 }
+ KEY { ry 23.399931 }
+ KEY { ry 30.18953 }
+ KEY { ry 35.498589 }
+ KEY { ry 30.18953 }
+ KEY { ry 23.399931 }
+ KEY { ry 29.216136 }
+ KEY { ry 34.306478 }
+ KEY { ry 29.216136 }
+ KEY { ry 23.399931 }
+ KEY { ry 30.18953 }
+ KEY { ry 35.498589 }
+ KEY { ry 30.18953 }
+ KEY { ry 23.399931 }
+ KEY { ry 29.216136 }
+ KEY { ry 34.306478 }
+ KEY { ry 29.216136 }
+ KEY { ry 23.399931 }
+ KEY { ry 30.18953 }
+ KEY { ry 35.498589 }
+ KEY { ry 30.18953 }
+ KEY { ry 23.399931 }
+}
+rule T_ANKLE_L fps 4 {
+ KEY { ry -9.6098065 }
+ KEY { ry -10.746022 }
+ KEY { ry -12.50816 }
+ KEY { ry -10.746022 }
+ KEY { ry -9.6098065 }
+ KEY { ry -14.723777 }
+ KEY { ry -18.107388 }
+ KEY { ry -14.723777 }
+ KEY { ry -9.6098065 }
+ KEY { ry -10.746022 }
+ KEY { ry -12.50816 }
+ KEY { ry -10.746022 }
+ KEY { ry -9.6098065 }
+ KEY { ry -14.723777 }
+ KEY { ry -18.107388 }
+ KEY { ry -14.723777 }
+ KEY { ry -9.6098065 }
+ KEY { ry -10.746022 }
+ KEY { ry -12.50816 }
+ KEY { ry -10.746022 }
+ KEY { ry -9.6098065 }
+ KEY { ry -14.723777 }
+ KEY { ry -18.107388 }
+ KEY { ry -14.723777 }
+ KEY { ry -9.6098065 }
+ KEY { ry -10.746022 }
+ KEY { ry -12.50816 }
+ KEY { ry -10.746022 }
+ KEY { ry -9.6098065 }
+ KEY { ry -14.723777 }
+ KEY { ry -18.107388 }
+ KEY { ry -14.723777 }
+ KEY { ry -9.6098065 }
+}
+rule T_HIP_R fps 4 {
+ KEY { ry -9.6098065 }
+ KEY { ry -14.723777 }
+ KEY { ry -18.107388 }
+ KEY { ry -14.723777 }
+ KEY { ry -9.6098065 }
+ KEY { ry -10.746022 }
+ KEY { ry -12.50816 }
+ KEY { ry -10.746022 }
+ KEY { ry -9.6098065 }
+ KEY { ry -14.723777 }
+ KEY { ry -18.107388 }
+ KEY { ry -14.723777 }
+ KEY { ry -9.6098065 }
+ KEY { ry -10.746022 }
+ KEY { ry -12.50816 }
+ KEY { ry -10.746022 }
+ KEY { ry -9.6098065 }
+ KEY { ry -14.723777 }
+ KEY { ry -18.107388 }
+ KEY { ry -14.723777 }
+ KEY { ry -9.6098065 }
+ KEY { ry -10.746022 }
+ KEY { ry -12.50816 }
+ KEY { ry -10.746022 }
+ KEY { ry -9.6098065 }
+ KEY { ry -14.723777 }
+ KEY { ry -18.107388 }
+ KEY { ry -14.723777 }
+ KEY { ry -9.6098065 }
+ KEY { ry -10.746022 }
+ KEY { ry -12.50816 }
+ KEY { ry -10.746022 }
+ KEY { ry -9.6098065 }
+}
+rule T_KNEE_R fps 4 {
+ KEY { ry 23.399931 }
+ KEY { ry 30.18953 }
+ KEY { ry 35.498589 }
+ KEY { ry 30.18953 }
+ KEY { ry 23.399931 }
+ KEY { ry 29.216136 }
+ KEY { ry 34.306478 }
+ KEY { ry 29.216136 }
+ KEY { ry 23.399931 }
+ KEY { ry 30.18953 }
+ KEY { ry 35.498589 }
+ KEY { ry 30.18953 }
+ KEY { ry 23.399931 }
+ KEY { ry 29.216136 }
+ KEY { ry 34.306478 }
+ KEY { ry 29.216136 }
+ KEY { ry 23.399931 }
+ KEY { ry 30.18953 }
+ KEY { ry 35.498589 }
+ KEY { ry 30.18953 }
+ KEY { ry 23.399931 }
+ KEY { ry 29.216136 }
+ KEY { ry 34.306478 }
+ KEY { ry 29.216136 }
+ KEY { ry 23.399931 }
+ KEY { ry 30.18953 }
+ KEY { ry 35.498589 }
+ KEY { ry 30.18953 }
+ KEY { ry 23.399931 }
+ KEY { ry 29.216136 }
+ KEY { ry 34.306478 }
+ KEY { ry 29.216136 }
+ KEY { ry 23.399931 }
+}
+rule T_ANKLE_R fps 4 {
+ KEY { ry -13.790125 }
+ KEY { ry -15.465752 }
+ KEY { ry -17.391201 }
+ KEY { ry -15.465752 }
+ KEY { ry -13.790125 }
+ KEY { ry -18.470114 }
+ KEY { ry -21.798317 }
+ KEY { ry -18.470114 }
+ KEY { ry -13.790125 }
+ KEY { ry -15.465752 }
+ KEY { ry -17.391201 }
+ KEY { ry -15.465752 }
+ KEY { ry -13.790125 }
+ KEY { ry -18.470114 }
+ KEY { ry -21.798317 }
+ KEY { ry -18.470114 }
+ KEY { ry -13.790125 }
+ KEY { ry -15.465752 }
+ KEY { ry -17.391201 }
+ KEY { ry -15.465752 }
+ KEY { ry -13.790125 }
+ KEY { ry -18.470114 }
+ KEY { ry -21.798317 }
+ KEY { ry -18.470114 }
+ KEY { ry -13.790125 }
+ KEY { ry -15.465752 }
+ KEY { ry -17.391201 }
+ KEY { ry -15.465752 }
+ KEY { ry -13.790125 }
+ KEY { ry -18.470114 }
+ KEY { ry -21.798317 }
+ KEY { ry -18.470114 }
+ KEY { ry -13.790125 }
+}

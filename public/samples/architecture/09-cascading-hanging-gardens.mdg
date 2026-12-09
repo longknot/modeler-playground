@@ -1,0 +1,96 @@
+// Architecture: Cascading hanging gardens.
+// Construction: Five diminishing terraces rise from a reflecting pool, with groves and corner cascades.
+// Bound: Five garden slabs,twelve tree crowns per tier and four water ribbons per tier.
+// Conceptual geometry in illustrative units; native colored panels suggest glazing.
+startshape SCENE
+minsize 0.005
+maxiter 6000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA {FRAME {x 7.7 y 6.3 z 10.5}}
+rule TARGET {FRAME {x 0 y 1.15 z 0}}
+rule LIGHTS {
+ LIGHT {x -5 y 8 z 7 s 0 R .98 G .90 B .78}
+ LIGHT {x 5 y 3 z -6 s 0 R .38 G .58 B .78}
+}
+rule GARDEN_POOL {MOVETO {z -2.85} LINETO(GARDEN_POOL_PROFILE) {z 5.7}}
+rule GARDEN_POOL_PROFILE {
+ VERTEX {x -2.85 y -0.07 rz -135 ry 90}
+ VERTEX {x 2.85 y -0.07 rz -45 ry 90}
+ VERTEX {x 2.85 y 0.07 rz 45 ry 90}
+ VERTEX {x -2.85 y 0.07 rz 135 ry 90}
+ CLOSE CAP
+}
+rule GARDEN_SLAB {MOVETO {z -1.8} LINETO(GARDEN_SLAB_PROFILE) {z 3.6}}
+rule GARDEN_SLAB_PROFILE {
+ VERTEX {x -1.8 y -0.065 rz -135 ry 90}
+ VERTEX {x 1.8 y -0.065 rz -45 ry 90}
+ VERTEX {x 1.8 y 0.065 rz 45 ry 90}
+ VERTEX {x -1.8 y 0.065 rz 135 ry 90}
+ CLOSE CAP
+}
+rule GARDEN_POD {MOVETO {z -0.8} LINETO(GARDEN_POD_PROFILE) {z 1.6}}
+rule GARDEN_POD_PROFILE {
+ VERTEX {x -0.825 y -0.215 rz -135 ry 90}
+ VERTEX {x 0.825 y -0.215 rz -45 ry 90}
+ VERTEX {x 0.825 y 0.215 rz 45 ry 90}
+ VERTEX {x -0.825 y 0.215 rz 135 ry 90}
+ CLOSE CAP
+}
+rule TIER_COLUMN {MOVETO {z -0.3} LINETO(TIER_COLUMN_PROFILE) {z 0.6}}
+rule TIER_COLUMN_PROFILE {10*{rz 36} VERTEX {ry 90 z 0.055} CLOSE CAP}
+rule TREE_BED {MOVETO {z -0.34} LINETO(TREE_BED_PROFILE) {z 0.68}}
+rule TREE_BED_PROFILE {
+ VERTEX {x -0.34 y -0.06 rz -135 ry 90}
+ VERTEX {x 0.34 y -0.06 rz -45 ry 90}
+ VERTEX {x 0.34 y 0.06 rz 45 ry 90}
+ VERTEX {x -0.34 y 0.06 rz 135 ry 90}
+ CLOSE CAP
+}
+rule TREE_TRUNK {MOVETO {z -0.115} LINETO(TREE_TRUNK_PROFILE) {z 0.23}}
+rule TREE_TRUNK_PROFILE {8*{rz 45} VERTEX {ry 90 z 0.025} CLOSE CAP}
+rule TREE_CROWN {MOVETO {rx -90} LINETO(TREE_CROWN_PROFILE) {z 0.42 s 0.15625}}
+rule TREE_CROWN_PROFILE {10*{rz 36} VERTEX {ry 90 z 0.16} CLOSE CAP}
+rule CASCADE {MOVETO {z -0.0175} LINETO(CASCADE_PROFILE) {z 0.035}}
+rule CASCADE_PROFILE {
+ VERTEX {x -0.06 y -0.315 rz -135 ry 90}
+ VERTEX {x 0.06 y -0.315 rz -45 ry 90}
+ VERTEX {x 0.06 y 0.315 rz 45 ry 90}
+ VERTEX {x -0.06 y 0.315 rz 135 ry 90}
+ CLOSE CAP
+}
+rule POOL_WALK {MOVETO {z -2.4} LINETO(POOL_WALK_PROFILE) {z 4.8}}
+rule POOL_WALK_PROFILE {
+ VERTEX {x -0.35 y -0.04 rz -135 ry 90}
+ VERTEX {x 0.35 y -0.04 rz -45 ry 90}
+ VERTEX {x 0.35 y 0.04 rz 45 ry 90}
+ VERTEX {x -0.35 y 0.04 rz 135 ry 90}
+ CLOSE CAP
+}
+rule SCENE {GARDENS {}}
+rule GARDENS {
+ GARDEN_POOL {y -.15 R .08 G .34 B .38}
+ TIERS {}
+ POOL_WALK {x 2.22 y -.02 R .60 G .54 B .39}
+}
+// Include the ground tier; subsequent scales are .82,.82^2,.82^3,.82^4.
+rule TIERS {4/4*[y 2.8 s .45212176] TIER {}}
+rule TIER {
+ GARDEN_SLAB {R .77 G .73 B .59}
+ GARDEN_POD {y .29 R .15 G .35 B .37}
+ 4*{ry 90} TIER_COLUMN {x 1.15 y .34 z -.9 rx -90 R .64 G .59 B .45}
+ GROVES {}
+ 4*{ry 90} CASCADE {x 1.64 y -.28 z 1.62 R .20 G .62 B .66}
+}
+rule GROVES {4*{ry 90} TREE_TRIO {x 1.15 y .13 z 1.15}}
+rule TREE_TRIO {
+ TREE_BED {y -.01 R .33 G .36 B .21}
+ GARDEN_TREE {x -.22}
+ GARDEN_TREE {x .22}
+ GARDEN_TREE {z -.25}
+}
+rule GARDEN_TREE {
+ TREE_TRUNK {y .1 rx -90 R .37 G .25 B .13}
+ TREE_CROWN {y .20 R .18 G .43 B .24}
+}

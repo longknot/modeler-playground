@@ -1,0 +1,12 @@
+// Imported OBJ pyramid and STL tetrahedron, plus repeated OBJ placement.
+// Colors and placement come from the DSL; source units and origin are preserved.
+startshape SCENE
+camerarule CAMERA
+cameratarget TARGET
+rule CAMERA { FRAME { x 2.8 y -4.5 z 3.2 rx 90 } }
+rule TARGET { FRAME {z .3} }
+rule SCENE {
+ MESH("Pyramid") {x -.8 R .2 G .65 B .95}
+ MESH("Facet") {x .8 s .95 R 1 G .5 B .15}
+ MESH("Pyramid") {x .8 y .9 s .4 R .7 G .3 B .9}
+}

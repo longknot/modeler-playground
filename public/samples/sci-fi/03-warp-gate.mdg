@@ -1,0 +1,99 @@
+// Sci-fi: Warp gate.
+// Construction: Segmented portal armor encloses energy hoops and a shrinking spiral field.
+// Bound: 16 gate segments,40 spiral steps and64 steps for each revolution.
+startshape SCENE
+minsize 0.01
+maxiter 6000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA {FRAME {x 4.0 y 2.8 z 7.4}}
+rule TARGET {FRAME {x 0 y 1.4 z 0}}
+rule LIGHTS {
+ LIGHT {x -4 y 6 z 8 s 0 R .92 G .86 B .76}
+ LIGHT {x 5 y 2 z -5 s 0 R .36 G .50 B .76}
+}
+rule OUTER_HOOP {MOVETO {x 1} 64*{} LINETO(OUTER_HOOP_PROFILE) {ry -2.8125 z 0.098135348654836 ry -2.8125}}
+rule OUTER_HOOP_PROFILE {
+ VERTEX {x 0.545 y 0 rz 1.72130379e-15 ry 90}
+ VERTEX {x 0.517175144 y 0.0671751442 rz 45 ry 90}
+ VERTEX {x 0.45 y 0.095 rz 90 ry 90}
+ VERTEX {x 0.382824856 y 0.0671751442 rz 135 ry 90}
+ VERTEX {x 0.355 y 1.16341446e-17 rz 180 ry 90}
+ VERTEX {x 0.382824856 y -0.0671751442 rz -135 ry 90}
+ VERTEX {x 0.45 y -0.095 rz -90 ry 90}
+ VERTEX {x 0.517175144 y -0.0671751442 rz -45 ry 90}
+ CLOSE
+}
+rule ENERGY_HOOP {MOVETO {x 1} 64*{} LINETO(ENERGY_HOOP_PROFILE) {ry -2.8125 z 0.098135348654836 ry -2.8125}}
+rule ENERGY_HOOP_PROFILE {
+ VERTEX {x 0.295 y 0 rz 1.72130379e-15 ry 90}
+ VERTEX {x 0.28767767 y 0.0176776695 rz 45 ry 90}
+ VERTEX {x 0.27 y 0.025 rz 90 ry 90}
+ VERTEX {x 0.25232233 y 0.0176776695 rz 135 ry 90}
+ VERTEX {x 0.245 y 3.061617e-18 rz 180 ry 90}
+ VERTEX {x 0.25232233 y -0.0176776695 rz -135 ry 90}
+ VERTEX {x 0.27 y -0.025 rz -90 ry 90}
+ VERTEX {x 0.28767767 y -0.0176776695 rz -45 ry 90}
+ CLOSE
+}
+rule SEGMENT_BLOCK {MOVETO {z -0.16} LINETO(SEGMENT_BLOCK_PROFILE) {z 0.32}}
+rule SEGMENT_BLOCK_PROFILE {
+ VERTEX {x -0.125 y -0.175 rz -135 ry 90}
+ VERTEX {x 0.125 y -0.175 rz -45 ry 90}
+ VERTEX {x 0.125 y 0.175 rz 45 ry 90}
+ VERTEX {x -0.125 y 0.175 rz 135 ry 90}
+ CLOSE CAP
+ BEVEL {width 0.025 depth 0.025 segments 2}
+}
+rule SEGMENT_LIGHT {MOVETO {z -0.0125} LINETO(SEGMENT_LIGHT_PROFILE) {z 0.025}}
+rule SEGMENT_LIGHT_PROFILE {
+ VERTEX {x -0.02 y -0.11 rz -135 ry 90}
+ VERTEX {x 0.02 y -0.11 rz -45 ry 90}
+ VERTEX {x 0.02 y 0.11 rz 45 ry 90}
+ VERTEX {x -0.02 y 0.11 rz 135 ry 90}
+ CLOSE CAP
+}
+rule GATE_BASE {MOVETO {z -0.525} LINETO(GATE_BASE_PROFILE) {z 1.05}}
+rule GATE_BASE_PROFILE {
+ VERTEX {x -1.825 y -0.08 rz -135 ry 90}
+ VERTEX {x 1.825 y -0.08 rz -45 ry 90}
+ VERTEX {x 1.825 y 0.08 rz 45 ry 90}
+ VERTEX {x -1.825 y 0.08 rz 135 ry 90}
+ CLOSE CAP
+ BEVEL {width 0.0208 depth 0.0208 segments 2}
+}
+rule PYLON {MOVETO {z -0.3} LINETO(PYLON_PROFILE) {z 0.6}}
+rule PYLON_PROFILE {
+ VERTEX {x -0.12 y -0.36 rz -135 ry 90}
+ VERTEX {x 0.12 y -0.36 rz -45 ry 90}
+ VERTEX {x 0.12 y 0.36 rz 45 ry 90}
+ VERTEX {x -0.12 y 0.36 rz 135 ry 90}
+ CLOSE CAP
+ BEVEL {width 0.025 depth 0.025 segments 2}
+}
+rule FIELD_PROFILE {6*{rz 60} VERTEX {ry 90 z .009} CLOSE CAP}
+rule SCENE {
+ 
+ GATE_BASE {R .18 G .23 B .29}
+ PYLON {x -1.35 y .40 R .38 G .43 B .50}
+ PYLON {x 1.35 y .40 R .38 G .43 B .50}
+ PORTAL {y 1.65}
+}
+rule PORTAL {
+ OUTER_HOOP {rx 90 R .45 G .50 B .58}
+ 16*{rz 22.5} GATE_SEGMENT {x 1.48}
+ ENERGY {z .09 rx 90}
+ FIELD {z .035 rx 90}
+}
+rule GATE_SEGMENT {
+ SEGMENT_BLOCK {R .18 G .25 B .34}
+ R .08 G .80 B 1
+ SEGMENT_LIGHT {x -.02 z .18}
+}
+rule ENERGY {R .08 G .80 B 1 ENERGY_HOOP {}}
+rule FIELD {
+ R .08 G .80 B 1
+ MOVETO {x 1.05}
+ 40*{} LINETO(FIELD_PROFILE) {ry -6 z .219509772861276 ry -6 s .955}
+}

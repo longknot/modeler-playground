@@ -1,0 +1,102 @@
+// Sci-fi: Fusion reactor.
+// Construction: Toroidal plasma is enclosed by repeated containment coils above a service base.
+// Bound: 12 coils, four supports and64 angular steps per torus.
+startshape SCENE
+minsize 0.01
+maxiter 6000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA {FRAME {x 3.6 y 2.8 z 6.6}}
+rule TARGET {FRAME {x 0 y 0.75 z 0}}
+rule LIGHTS {
+ LIGHT {x -4 y 6 z 8 s 0 R .92 G .86 B .76}
+ LIGHT {x 5 y 2 z -5 s 0 R .36 G .50 B .76}
+}
+rule PLASMA {MOVETO {x 1} 64*{} LINETO(PLASMA_PROFILE) {ry -2.8125 z 0.098135348654836 ry -2.8125}}
+rule PLASMA_PROFILE {
+ VERTEX {x 0.145 y 0 rz 3.44260758e-15 ry 90}
+ VERTEX {x 0.11131728 y 0.0813172798 rz 45 ry 90}
+ VERTEX {x 0.03 y 0.115 rz 90 ry 90}
+ VERTEX {x -0.0513172798 y 0.0813172798 rz 135 ry 90}
+ VERTEX {x -0.085 y 1.40834382e-17 rz -180 ry 90}
+ VERTEX {x -0.0513172798 y -0.0813172798 rz -135 ry 90}
+ VERTEX {x 0.03 y -0.115 rz -90 ry 90}
+ VERTEX {x 0.11131728 y -0.0813172798 rz -45 ry 90}
+ CLOSE
+}
+rule SUPPORT_HOOP {MOVETO {x 1} 64*{} LINETO(SUPPORT_HOOP_PROFILE) {ry -2.8125 z 0.098135348654836 ry -2.8125}}
+rule SUPPORT_HOOP_PROFILE {
+ VERTEX {x 0.095 y 0 rz 3.44260758e-15 ry 90}
+ VERTEX {x 0.078890873 y 0.038890873 rz 45 ry 90}
+ VERTEX {x 0.04 y 0.055 rz 90 ry 90}
+ VERTEX {x 0.00110912703 y 0.038890873 rz 135 ry 90}
+ VERTEX {x -0.015 y 6.7355574e-18 rz 180 ry 90}
+ VERTEX {x 0.00110912703 y -0.038890873 rz -135 ry 90}
+ VERTEX {x 0.04 y -0.055 rz -90 ry 90}
+ VERTEX {x 0.078890873 y -0.038890873 rz -45 ry 90}
+ CLOSE
+}
+rule COIL_HOOP {MOVETO {x 1} 48*{} LINETO(COIL_HOOP_PROFILE) {ry -3.75 z 0.130806258460286 ry -3.75}}
+rule COIL_HOOP_PROFILE {
+ VERTEX {x -0.61 y 0 rz 3.44260758e-15 ry 90}
+ VERTEX {x -0.624644661 y 0.0353553391 rz 45 ry 90}
+ VERTEX {x -0.66 y 0.05 rz 90 ry 90}
+ VERTEX {x -0.695355339 y 0.0353553391 rz 135 ry 90}
+ VERTEX {x -0.71 y 6.123234e-18 rz 180 ry 90}
+ VERTEX {x -0.695355339 y -0.0353553391 rz -135 ry 90}
+ VERTEX {x -0.66 y -0.05 rz -90 ry 90}
+ VERTEX {x -0.624644661 y -0.0353553391 rz -45 ry 90}
+ CLOSE
+}
+rule REACTOR_BASE {MOVETO {z -0.08} LINETO(REACTOR_BASE_PROFILE) {z 0.16}}
+rule REACTOR_BASE_PROFILE {64*{rz 5.625} VERTEX {ry 90 z 1.58} CLOSE CAP}
+rule FUEL_CORE {MOVETO {z -0.825} LINETO(FUEL_CORE_PROFILE) {z 1.65}}
+rule FUEL_CORE_PROFILE {24*{rz 15} VERTEX {ry 90 z 0.19} CLOSE CAP}
+rule SUPPORT_LEG {MOVETO {z -0.065} LINETO(SUPPORT_LEG_PROFILE) {z 0.13}}
+rule SUPPORT_LEG_PROFILE {
+ VERTEX {x -0.05 y -0.29 rz -135 ry 90}
+ VERTEX {x 0.05 y -0.29 rz -45 ry 90}
+ VERTEX {x 0.05 y 0.29 rz 45 ry 90}
+ VERTEX {x -0.05 y 0.29 rz 135 ry 90}
+ CLOSE CAP
+ BEVEL {width 0.013 depth 0.013 segments 2}
+}
+rule CONSOLE_BODY {MOVETO {z -0.15} LINETO(CONSOLE_BODY_PROFILE) {z 0.3}}
+rule CONSOLE_BODY_PROFILE {
+ VERTEX {x -0.25 y -0.08 rz -135 ry 90}
+ VERTEX {x 0.25 y -0.08 rz -45 ry 90}
+ VERTEX {x 0.25 y 0.08 rz 45 ry 90}
+ VERTEX {x -0.25 y 0.08 rz 135 ry 90}
+ CLOSE CAP
+ BEVEL {width 0.0208 depth 0.0208 segments 2}
+}
+rule CONSOLE_SCREEN {MOVETO {z -0.1} LINETO(CONSOLE_SCREEN_PROFILE) {z 0.2}}
+rule CONSOLE_SCREEN_PROFILE {
+ VERTEX {x -0.17 y -0.006 rz -135 ry 90}
+ VERTEX {x 0.17 y -0.006 rz -45 ry 90}
+ VERTEX {x 0.17 y 0.006 rz 45 ry 90}
+ VERTEX {x -0.17 y 0.006 rz 135 ry 90}
+ CLOSE CAP
+}
+rule SCENE { REACTOR {}}
+rule REACTOR {
+ REACTOR_BASE {y .02 rx -90 R .16 G .21 B .28}
+ FUEL_CORE {y .87 rx -90 R .41 G .48 B .57}
+ CAGE {y .88}
+ 4*{ry 90} SUPPORT_LEG {x 1.05 y .38 R .45 G .51 B .57}
+ CONSOLE {y .23 z 1.20 rx -12}
+}
+rule CAGE {
+ SUPPORT_HOOP {y .37 R .45 G .51 B .58}
+ SUPPORT_HOOP {y -.37 R .45 G .51 B .58}
+ 12*{ry 30} COIL {x 1.03}
+ ENERGY {}
+}
+rule COIL {COIL_HOOP {rx 90 R .65 G .38 B .17}}
+rule ENERGY {R .08 G .80 B 1 PLASMA {}}
+rule CONSOLE {
+ CONSOLE_BODY {R .22 G .29 B .37}
+ R .08 G .80 B 1
+ CONSOLE_SCREEN {y .085}
+}

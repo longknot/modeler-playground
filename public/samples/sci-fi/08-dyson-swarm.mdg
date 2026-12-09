@@ -1,0 +1,108 @@
+// Sci-fi: Dyson swarm.
+// Construction: A luminous star is surrounded by three inclined rings of solar collectors.
+// Bound: 20/28/36 collectors on three finite orbits;64 steps per orbit guide.
+startshape SCENE
+minsize 0.01
+maxiter 6000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA {FRAME {x 5.2 y 3.8 z 9.5}}
+rule TARGET {FRAME {x 0 y 0 z 0}}
+rule LIGHTS {
+ LIGHT {x -4 y 6 z 8 s 0 R .92 G .86 B .76}
+ LIGHT {x 5 y 2 z -5 s 0 R .36 G .50 B .76}
+}
+rule COLLECTOR_FRAME {MOVETO {z -0.0175} LINETO(COLLECTOR_FRAME_PROFILE) {z 0.035}}
+rule COLLECTOR_FRAME_PROFILE {
+ VERTEX {x -0.125 y -0.16 rz -135 ry 90}
+ VERTEX {x 0.125 y -0.16 rz -45 ry 90}
+ VERTEX {x 0.125 y 0.16 rz 45 ry 90}
+ VERTEX {x -0.125 y 0.16 rz 135 ry 90}
+ CLOSE CAP
+ BEVEL {width 0.00455 depth 0.00455 segments 2}
+}
+rule COLLECTOR_CELL {MOVETO {z -0.004} LINETO(COLLECTOR_CELL_PROFILE) {z 0.008}}
+rule COLLECTOR_CELL_PROFILE {
+ VERTEX {x -0.1025 y -0.135 rz -135 ry 90}
+ VERTEX {x 0.1025 y -0.135 rz -45 ry 90}
+ VERTEX {x 0.1025 y 0.135 rz 45 ry 90}
+ VERTEX {x -0.1025 y 0.135 rz 135 ry 90}
+ CLOSE CAP
+}
+rule GUIDE_A {MOVETO {x 1} 64*{} LINETO(GUIDE_A_PROFILE) {ry -2.8125 z 0.098135348654836 ry -2.8125}}
+rule GUIDE_A_PROFILE {
+ VERTEX {x 0.157 y 0 rz 1.72130379e-15 ry 90}
+ VERTEX {x 0.154949747 y 0.00494974747 rz 45 ry 90}
+ VERTEX {x 0.15 y 0.007 rz 90 ry 90}
+ VERTEX {x 0.145050253 y 0.00494974747 rz 135 ry 90}
+ VERTEX {x 0.143 y 8.57252759e-19 rz 180 ry 90}
+ VERTEX {x 0.145050253 y -0.00494974747 rz -135 ry 90}
+ VERTEX {x 0.15 y -0.007 rz -90 ry 90}
+ VERTEX {x 0.154949747 y -0.00494974747 rz -45 ry 90}
+ CLOSE
+}
+rule GUIDE_B {MOVETO {x 1} 64*{} LINETO(GUIDE_B_PROFILE) {ry -2.8125 z 0.098135348654836 ry -2.8125}}
+rule GUIDE_B_PROFILE {
+ VERTEX {x 0.627 y 0 rz 1.72130379e-15 ry 90}
+ VERTEX {x 0.624949747 y 0.00494974747 rz 45 ry 90}
+ VERTEX {x 0.62 y 0.007 rz 90 ry 90}
+ VERTEX {x 0.615050253 y 0.00494974747 rz 135 ry 90}
+ VERTEX {x 0.613 y 8.57252759e-19 rz 180 ry 90}
+ VERTEX {x 0.615050253 y -0.00494974747 rz -135 ry 90}
+ VERTEX {x 0.62 y -0.007 rz -90 ry 90}
+ VERTEX {x 0.624949747 y -0.00494974747 rz -45 ry 90}
+ CLOSE
+}
+rule GUIDE_C {MOVETO {x 1} 64*{} LINETO(GUIDE_C_PROFILE) {ry -2.8125 z 0.098135348654836 ry -2.8125}}
+rule GUIDE_C_PROFILE {
+ VERTEX {x 1.107 y 0 rz 1.72130379e-15 ry 90}
+ VERTEX {x 1.10494975 y 0.00494974747 rz 45 ry 90}
+ VERTEX {x 1.1 y 0.007 rz 90 ry 90}
+ VERTEX {x 1.09505025 y 0.00494974747 rz 135 ry 90}
+ VERTEX {x 1.093 y 8.57252759e-19 rz -180 ry 90}
+ VERTEX {x 1.09505025 y -0.00494974747 rz -135 ry 90}
+ VERTEX {x 1.1 y -0.007 rz -90 ry 90}
+ VERTEX {x 1.10494975 y -0.00494974747 rz -45 ry 90}
+ CLOSE
+}
+rule CORONA {MOVETO {x 1} 64*{} LINETO(CORONA_PROFILE) {ry -2.8125 z 0.098135348654836 ry -2.8125}}
+rule CORONA_PROFILE {
+ VERTEX {x -0.298 y 0 rz 3.44260758e-15 ry 90}
+ VERTEX {x -0.301514719 y 0.00848528137 rz 45 ry 90}
+ VERTEX {x -0.31 y 0.012 rz 90 ry 90}
+ VERTEX {x -0.318485281 y 0.00848528137 rz 135 ry 90}
+ VERTEX {x -0.322 y 1.46957616e-18 rz 180 ry 90}
+ VERTEX {x -0.318485281 y -0.00848528137 rz -135 ry 90}
+ VERTEX {x -0.31 y -0.012 rz -90 ry 90}
+ VERTEX {x -0.301514719 y -0.00848528137 rz -45 ry 90}
+ CLOSE
+}
+rule SCENE {
+ 
+ STAR {}
+ SWARM {}
+}
+rule STAR {
+ R 1 G .76 B .22
+ BALL {s .57}
+ CORONA {}
+ CORONA {rx 90}
+ CORONA {rz 90}
+}
+rule SWARM {
+ ORBIT_A {}
+ ORBIT_B {rx 57 rz 18}
+ ORBIT_C {rx -43 rz -25}
+}
+rule ORBIT_A {20*{ry 18} COLLECTOR {x 1.15 ry 90} GUIDE_LIGHT_A {}}
+rule ORBIT_B {28*{ry 12.8571428571429} COLLECTOR {x 1.62 ry 90} GUIDE_LIGHT_B {}}
+rule ORBIT_C {36*{ry 10} COLLECTOR {x 2.10 ry 90} GUIDE_LIGHT_C {}}
+rule COLLECTOR {
+ COLLECTOR_FRAME {R .65 G .44 B .17}
+ COLLECTOR_CELL {z .024 R .045 G .19 B .39}
+ COLLECTOR_CELL {z -.024 R .045 G .19 B .39}
+}
+rule GUIDE_LIGHT_A {R .08 G .80 B 1 GUIDE_A {}}
+rule GUIDE_LIGHT_B {R .08 G .80 B 1 GUIDE_B {}}
+rule GUIDE_LIGHT_C {R .08 G .80 B 1 GUIDE_C {}}

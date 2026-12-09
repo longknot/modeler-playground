@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>modeler-v2 · Model workspace</title>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <h1>modeler-v2</h1>
+        <p>Edit a grammar. Compile a 3D model.</p>
+      </div>
+      <div class="toolbar">
+        <div class="toolbar-group document-actions" role="group" aria-label="Document">
+          <select id="sample" aria-label="Sample model"></select>
+          <label class="file-button icon-only" title="Open .mdg or .scene.json"><span class="ui-icon codicon-folder-opened" aria-hidden="true"></span><span class="button-label">Open .mdg</span><input id="file" type="file" accept=".mdg,.json,application/json,text/plain" aria-label="Open .mdg" title="Open .mdg or .scene.json" /></label>
+        </div>
+        <div class="toolbar-group pane-switch" role="group" aria-label="Workspace pane">
+          <button id="show-editor" type="button" title="Show or hide editor" aria-controls="source-pane" aria-pressed="false" class="icon-only" aria-label="Editor"><span class="ui-icon codicon-code" aria-hidden="true"></span><span class="button-label">Editor</span></button>
+          <button id="show-gallery" type="button" title="Show or hide gallery" aria-controls="gallery-pane" aria-pressed="true" class="icon-only" aria-label="Gallery"><span class="ui-icon codicon-library" aria-hidden="true"></span><span class="button-label">Gallery</span></button>
+        </div>
+        <button id="show-assets" class="icon-only" type="button" aria-label="Assets" title="Assets" aria-controls="assets-pane" aria-pressed="false"><span class="ui-icon codicon-package" aria-hidden="true"></span><span class="button-label">Assets</span></button>
+        <div class="action-menu-container" id="action-menu-container">
+          <button id="action-menu-button" type="button" class="icon-only" aria-label="Actions" title="Actions" aria-haspopup="menu" aria-controls="action-menu" aria-expanded="false"><span class="ui-icon codicon-menu" aria-hidden="true"></span><span class="button-label">Menu</span></button>
+          <div id="action-menu" class="action-menu" role="menu" aria-label="Actions" hidden>
+        <button id="compile" class="primary" type="button" role="menuitem" title="Compile (Ctrl/⌘ + Enter)" aria-label="Compile"><span class="ui-icon codicon-tools" aria-hidden="true"></span><span class="button-label">Compile</span></button>
+          <button id="stl" type="button" role="menuitem" class="icon-export" aria-label="Export STL" title="Export STL" disabled><span class="ui-icon codicon-export" aria-hidden="true"></span><span class="button-label"><span class="export-verb">Export </span>STL</span></button>
+          <button id="png" type="button" role="menuitem" class="icon-export" aria-label="Export PNG" title="Export PNG" disabled><span class="ui-icon codicon-export" aria-hidden="true"></span><span class="button-label"><span class="export-verb">Export </span>PNG</span></button>
+            <button id="save-scene" type="button" role="menuitem" title="Download portable scene">Save scene</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="workspace" class="layout">
+      <section id="source-pane" class="editor-pane" aria-labelledby="source-heading" hidden>
+        <div class="pane-header">
+          <h2 id="source-heading">Source</h2>
+          <span id="document-name" class="document-name">Loading…</span>
+          <span id="source-state" class="badge" data-kind="muted">Loading</span>
+        </div>
+        <div id="editor"></div>
+        <div id="diagnostics" role="region" aria-label="Compile diagnostics" tabindex="0" hidden></div>
+      </section>
+
+      <section id="gallery-pane" class="editor-pane gallery-pane" aria-labelledby="gallery-heading">
+        <div class="pane-header"><h2 id="gallery-heading">Model library</h2><span id="gallery-count" class="pane-hint" role="status" aria-live="polite">0 / 0 models</span></div>
+        <div class="gallery-filters">
+          <label for="gallery-search">Search models</label>
+          <div class="gallery-search-row"><input id="gallery-search" type="search" placeholder="Name, subject, or technique…" /><button id="gallery-clear" type="button" aria-label="Clear search">Clear</button></div>
+          <label for="gallery-category">Category</label>
+          <select id="gallery-category"><option>All categories</option></select>
+        </div>
+        <div class="gallery-message"><p id="gallery-status" role="status" aria-live="polite"></p><button id="gallery-retry" type="button" hidden>Retry library</button></div>
+        <div id="gallery-grid" class="gallery-grid" aria-label="Models"></div>
+        <p id="gallery-empty" class="gallery-empty" hidden>No matching models. Try another search or category.</p>
+      </section>
+
+      <section id="assets-pane" class="editor-pane assets-pane" aria-labelledby="assets-heading" hidden>
+        <div class="pane-header"><h2 id="assets-heading">Scene assets</h2><button id="asset-save-scene" type="button">Save scene</button></div>
+        <div class="assets-content">
+          <details id="asset-scene-details"><summary>Scene details</summary>
+          <label>Title <input id="asset-title" type="text" aria-label="Scene title"></label>
+          <label>Description <textarea id="asset-description" aria-label="Scene description" rows="3"></textarea></label>
+          </details>
+          <p class="asset-persistence">Changes stay in this scene in memory. <strong>Save scene</strong> downloads a portable file; it does not overwrite the original.</p>
+          <p class="asset-help">Usage checks this file and the manifest. Modules are not checked.</p>
+          <div id="asset-inventory">
+          <section class="asset-section" aria-labelledby="asset-font-heading">
+          <h3 id="asset-font-heading">Fonts <span id="asset-font-count"></span></h3>
+          <p class="asset-help">Add several fonts with different resource names. Each can be used independently in GLYPHS.</p>
+          <ul id="asset-font-list" class="asset-list"></ul>
+          <div id="font-controls" class="asset-import" role="group" aria-label="Font import">
+          <h4 id="asset-font-mode">Add font</h4>
+          <label>Resource name <input id="asset-font-name" value="local-font" aria-label="Font resource name" maxlength="256"></label>
+          <label>Bundled font <select id="bundled-font" aria-label="Bundled font">
+            <option value="">Choose a style…</option>
+            <option value="OpenSans-Regular.ttf">Open Sans Regular</option>
+            <option value="OpenSans-Italic.ttf">Open Sans Italic</option>
+            <option value="OpenSans-Bold.ttf">Open Sans Bold</option>
+            <option value="OpenSans_Condensed-Regular.ttf">Open Sans Condensed Regular</option>
+          </select></label>
+          <label class="file-button">Choose font file<input id="font-file" type="file" accept=".ttf,.otf" aria-label="Choose font file"></label>
+          <p id="asset-font-staged" class="asset-help">Choose a bundled font or a TTF/OTF file.</p>
+          <div class="asset-actions"><button id="asset-font-commit" type="button" disabled>Add font</button><button id="asset-font-cancel" type="button" hidden>Cancel replacement</button></div>
+          <span id="font-status" role="status" aria-live="polite">No font selected</span>
+          </div></section>
+          <section class="asset-section" aria-labelledby="asset-image-heading">
+          <h3 id="asset-image-heading">Images <span id="asset-image-count"></span></h3>
+          <ul id="asset-image-list" class="asset-list"></ul>
+          <div class="asset-import" role="group" aria-label="Image import">
+          <h4 id="asset-image-mode">Add image</h4>
+          <label>Resource name <input id="asset-image-name" value="Albedo" aria-label="Image resource name" maxlength="256"></label>
+          <label class="file-button">Choose image file<input id="asset-image-file" type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg" aria-label="Choose image file"></label>
+          <p id="asset-image-staged" class="asset-help">Choose an opaque PNG/JPEG. WebGPU raster uses explicit u/v.</p>
+          <div class="asset-actions"><button id="asset-image-commit" type="button" disabled>Add image</button><button id="asset-image-cancel" type="button" hidden>Cancel replacement</button></div>
+          </div></section>
+          <section class="asset-section" aria-labelledby="asset-mesh-heading">
+          <h3 id="asset-mesh-heading">Meshes <span id="asset-mesh-count"></span></h3>
+          <ul id="asset-mesh-list" class="asset-list"></ul>
+          <div class="asset-import" role="group" aria-label="Mesh import">
+          <h4 id="asset-mesh-mode">Add mesh</h4>
+          <label>Resource name <input id="asset-mesh-name" value="Mesh" aria-label="Mesh resource name" maxlength="256"></label>
+          <label class="file-button">Choose mesh file<input id="asset-mesh-file" type="file" accept=".obj,.stl,model/obj,model/stl" aria-label="Choose mesh file"></label>
+          <p id="asset-mesh-staged" class="asset-help">Choose OBJ or STL. Source units/origin are preserved; use DSL transforms to position/scale. OBJ normals/UVs preserved; MTL is not imported.</p>
+          <div class="asset-actions"><button id="asset-mesh-commit" type="button" disabled>Add mesh</button><button id="asset-mesh-cancel" type="button" hidden>Cancel replacement</button></div>
+          </div></section>
+          <section class="asset-section" aria-labelledby="asset-environment-heading">
+          <h3 id="asset-environment-heading">Environments <span id="asset-environment-count"></span></h3>
+          <ul id="asset-environment-list" class="asset-list"></ul>
+          <label>Active environment <select id="asset-environment" aria-label="Scene environment"></select></label>
+          <label>Intensity <input id="asset-intensity" type="number" min="0" max="10" step="0.1" value="1"></label>
+          <label>Rotation ° <input id="asset-rotation" type="number" min="0" max="360" step="15" value="0"></label>
+          <div class="asset-import" role="group" aria-label="Environment import">
+          <h4 id="asset-environment-mode">Add environment</h4>
+          <label>Resource name <input id="asset-environment-name" value="SceneEnvironment" aria-label="Environment resource name" maxlength="256"></label>
+          <label class="file-button">Choose HDR file<input id="asset-environment-file" type="file" accept=".hdr" aria-label="Choose HDR file"></label>
+          <p id="asset-environment-staged" class="asset-help">Choose an HDR file. Adding it also makes it active.</p>
+          <div class="asset-actions"><button id="asset-environment-commit" type="button" disabled>Add environment</button><button id="asset-environment-cancel" type="button" hidden>Cancel replacement</button></div>
+          </div></section></div>
+          <p id="asset-status" role="status" aria-live="polite"></p>
+          <details><summary>Manifest preview</summary><textarea id="asset-manifest" readonly aria-label="Scene manifest" spellcheck="false"></textarea></details>
+        </div>
+      </section>
+
+      <section class="view-pane" aria-labelledby="preview-heading">
+        <div class="pane-header">
+          <h2 id="preview-heading">Preview</h2>
+          <select id="backend" aria-label="Rendering backend"><option value="webgl2">WebGL2</option><option value="webgpu">WebGPU</option><option value="pathtracer" title="WebGPU progressive ray tracing">Ray tracing</option></select>
+          <span id="backend-status" class="pane-hint" role="status">WebGL2</span>
+          <button id="reset-camera" type="button" title="Restore the scene's camera view" disabled class="icon-only" aria-label="Reset view"><span class="ui-icon codicon-debug-restart" aria-hidden="true"></span><span class="button-label">Reset view</span></button>
+        </div>
+        <details id="trace-controls" class="control-panel" hidden>
+          <summary id="trace-controls-summary" aria-controls="trace-control-fields">Ray-tracing controls</summary>
+        <div id="trace-control-fields" class="trace-controls">
+          <span>Environment: <span id="trace-environment-name" role="status">None</span></span>
+          <label>Intensity <input id="trace-environment-intensity" aria-label="Environment intensity" type="number" min="0" max="10" step="0.1" value="1" disabled></label>
+          <label>Rotation ° <input id="trace-environment-rotation" aria-label="Environment rotation in degrees" type="number" min="0" max="360" step="15" value="0" disabled></label>
+          <div id="trace-only-controls">
+          <label>Resolution <select id="trace-resolution" aria-label="Ray tracing resolution"><option value="canvas" selected>Canvas · 1×</option><option value="native">Canvas · native</option><option>128</option><option>256</option><option>384</option><option>512</option><option>768</option><option>1024</option></select></label>
+          <span id="trace-dimensions" role="status" aria-label="Accepted render dimensions"></span>
+          <label>Samples <select id="trace-samples" aria-label="Ray tracing samples"><option>8</option><option>16</option><option>64</option><option selected>128</option><option>256</option></select></label>
+          <label>Lighting <select id="trace-lighting" aria-label="Ray tracing lighting"><option value="preview">Preview compatible</option><option value="physical">Scene intensities</option></select></label>
+          <label>Interactions <select id="trace-interactions" aria-label="Surface interactions"><option selected>3</option><option>4</option><option>6</option><option>8</option></select></label>
+          <label title="Artistic override: removes glass Fresnel reflections and grazing-angle reflection boost; preserves authored mirror strength and total internal reflection."><input id="trace-suppress-fresnel" type="checkbox"> Suppress Fresnel</label>
+          <label>Mirror light <select id="trace-reflections" aria-label="Reflection light sampling"><option value="ordinary">Ordinary</option><option value="targeted-replacement">Targeted replacement</option><option value="photon-mapping">Photon mapping</option></select></label>
+          <label>Candidates <select id="trace-mirror-candidates" aria-label="Reflection candidates" disabled><option value="0">0 (off)</option><option selected>1</option><option>2</option><option>4</option><option>8</option></select></label>
+          <label title="Removes reflected LIGHT paths without a registered replacement; may darken the result"><input id="trace-suppress-untargeted" type="checkbox" checked disabled> Suppress untargeted</label>
+          <label title="Removes LIGHT paths through multiple mirrors after diffuse scattering; may darken the result"><input id="trace-suppress-chains" type="checkbox" checked disabled> Suppress chains</label>
+          <label>Photons <select id="trace-photons" aria-label="Photon launches" disabled><option>16384</option><option selected>65536</option><option>262144</option></select></label>
+          <label>Gather radius <select id="trace-photon-radius" aria-label="Photon gather radius" disabled><option>0.1</option><option selected>0.2</option><option>0.4</option></select></label>
+          <label>Mirror depth <select id="trace-photon-depth" aria-label="Photon mirror depth" disabled><option>1</option><option>2</option><option>3</option><option selected>4</option></select></label>
+          <label>Indirect <select id="trace-indirect" aria-label="Indirect lighting mode"><option value="stochastic">Stochastic</option><option value="bvh-normal-maps">BVH normal maps</option></select></label>
+          <label>Normal grid <select id="trace-normal-grid" aria-label="BVH normal map resolution" disabled><option>4</option><option selected>8</option></select></label>
+          <label><input id="trace-isolate" type="checkbox"> Indirect only</label>
+          <span id="trace-cache" aria-label="Indirect lighting cache"></span>
+          <span id="trace-progress" aria-label="Ray tracing progress"></span>
+          <p>Diffuse lighting, soft shadows and ideal mirrors. BVH maps approximate indirect light on diffuse triangles; mirrors and balls retain stochastic tracing. Targeted replacement samples reflected spherical LIGHTs; suppression can remove energy. Photon mapping gathers smoothed light from ideal mirrors; its radius can blur or leak detail. Quality changes restart the view.</p>
+          </div>
+          <p id="raster-environment-note" hidden>WebGPU environment lighting uses approximations: no shadows or reflections of other scene objects; glass refracts the panorama at each visible surface.</p>
+        </div>
+        </details>
+        <div id="view">
+          <canvas id="canvas" role="img" aria-label="Rendered model" title="Left drag to rotate · Right drag to pan · Scroll to zoom"></canvas>
+          <p id="preview-note" class="preview-note" hidden></p>
+          <div id="scene-parameter-controls" class="scene-parameter-controls" hidden>
+            <button id="scene-parameters-button" class="icon-only" type="button" aria-label="Parameters" title="Parameters" aria-controls="parameter-panel" aria-expanded="false"><span class="ui-icon codicon-settings" aria-hidden="true"></span><span class="button-label">Parameters</span></button>
+            <section id="parameter-panel" class="parameter-panel" role="region" aria-labelledby="parameter-panel-heading" hidden>
+              <h3 id="parameter-panel-heading">Parameters</h3>
+              <div id="presets" class="presets"></div>
+              <div id="params" class="params"></div>
+            </section>
+          </div>
+        </div>
+        <div class="playback" aria-label="Playback">
+          <button id="play" type="button" disabled class="icon-only" aria-label="Play" title="Play"><span id="play-icon" class="ui-icon codicon-play" aria-hidden="true"></span><span id="play-label" class="button-label">Play</span></button>
+          <input id="timeline" type="range" min="0" max="1" step="0.01" value="0" aria-label="Timeline" disabled />
+          <span id="time" class="playback-time">0.00 / 0.00s</span>
+        </div>
+      </section>
+    </main>
+    <footer id="status" class="status" role="status" aria-live="polite" aria-atomic="true" data-kind="muted">Loading sample…</footer>
+  </body>
+</html>

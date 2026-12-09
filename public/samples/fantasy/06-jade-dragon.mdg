@@ -1,0 +1,59 @@
+// Fantasy: The Jade Cloud Dragon.
+// Construction: repeated motifs use local helpers; no external resources.
+startshape SCENE
+minsize .001
+maxiter 18000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA {FRAME {x 7 y 5 z -9}}
+rule TARGET {FRAME {x .1 y 1.8 z -1}}
+rule LIGHTS {LIGHT {x -5 y 8 z 7 s 0 R .98 G .87 B .7} LIGHT {x 5 y 4 z -4 s 0 R .36 G .63 B .9} LIGHT {x -3 y 1 z 4 s 0 R .25 G .35 B .5}}
+// Tendrils-inspired tube growth, made finite and composed as a Chinese dragon.
+rule BEAD {8*{rz 45} VERTEX {x 1 ry 90} CLOSE CAP}
+rule PEARL {MOVETO {y -.8 rx -90 s .1} LINETO(BEAD) {z 2 s 8} LINETO(BEAD) {z 1 s .1}}
+rule TUBE {10*{rz 36} VERTEX {x .27 ry 90} CLOSE CAP}
+rule FINE {8*{rz 45} VERTEX {x .045 ry 90} CLOSE CAP}
+rule HORN {MOVETO {} 10*{} LINETO(FINE) {z .13 s .87 rx -7}}
+rule WHISKER {MOVETO {} 24*{} LINETO(FINE) {z .13 s .95 rx 7 ry 2}}
+rule MANE {MOVETO {} 8*{} LINETO(FINE) {z .12 s .8 rx 8}}
+
+rule SCENE {
+ DRAGON {x -1.5 y 2.15 z -1 ry 65 rz -12 R .12 G .64 B .44}
+ CLOUD {x -1.7 y .05 z -.6 s 1.15}
+ CLOUD {x 1.35 y -1.2 z .3 s .55}
+ CLOUD {x -.1 y -.15 z 1.5 s .7}
+ BALL {x 2.3 y 2.7 z 1.6 s .24 R 1 G .75 B .32}
+}
+rule DRAGON {
+ HEAD {s 1.5}
+ LEGS {x 1.05 z 1.9 ry 60 s 1.1}
+ LEGS {x 2.7 z .7 ry 150 s .95}
+ 42*{z .25 ry 6 rx 1 s .98} BODY_STEP {}
+}
+rule LEGS {
+ LEG {x .23 rx 60 ry 35 s .8}
+ LEG {x -.23 rx 60 ry -35 s .8}
+}
+rule BODY_STEP {
+ MOVETO {z -.27}
+ LINETO(TUBE) {z .27}
+ MANE {y .26 rx -85 R .76 G .17 B .2}
+ PEARL {y -.2 s .1 R .95 G .65 B .24}
+}
+rule HEAD {
+ BALL {s .44}
+ BALL {z -.38 y -.08 s .31 R .16 G .57 B .4}
+ BALL {z -.62 y -.1 s .22 R .23 G .62 B .45}
+ 2*{ry 180} EYE {x .32 y .18 z -.15}
+ HORN {x .23 y .3 z .1 rx -65 s 1.6 R .96 G .77 B .43}
+ HORN {x -.23 y .3 z .1 rx -65 s 1.6 R .96 G .77 B .43}
+ WHISKER {x .23 z -.52 ry 100 rz 25 s .55 R 1 G .72 B .38}
+ WHISKER {x -.23 z -.52 ry -100 rz -25 s .55 R 1 G .72 B .38}
+ 5*{rz 72} MANE {x .3 z .2 rx -80 R .82 G .2 B .23}
+}
+rule EYE {BALL {s .105 R 1 G .8 B .22} BALL {z -.07 s .05 R .05 G .055 B .045}}
+rule LIMB {10*{rz 36} VERTEX {x .1 ry 90} CLOSE CAP}
+rule LEG {MOVETO {} 5*{} LINETO(LIMB) {z .2 s .96 rx 7} PEARL {s .15 R .98 G .79 B .47} 3*{ry 35} CLAW {ry -70 s 2 R .98 G .79 B .47}}
+rule CLAW {MOVETO {} 5*{} LINETO(FINE) {z .075 s .75 rx 12}}
+rule CLOUD {R .57 G .73 B .82 BALL {s .65} BALL {x .55 y -.12 s .5} BALL {x -.5 y -.08 s .48} BALL {z .45 s .47}}

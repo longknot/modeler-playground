@@ -1,0 +1,40 @@
+// WebGPU ray-tracing sample. Drag to orbit; scroll to zoom.
+startshape SCENE
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+maxiter 500
+rule CAMERA { FRAME { x 4.5 y 3.2 z 6.5 } }
+rule TARGET { FRAME { y 0.8 } }
+rule FACE {
+ VERTEX { x -1 y -1 }
+ VERTEX { x 1 y -1 }
+ VERTEX { x 1 y 1 }
+ VERTEX { x -1 y -1 }
+ VERTEX { x 1 y 1 }
+ VERTEX { x -1 y 1 }
+}
+rule BOX {
+ FACE {z 1} FACE {z -1 ry 180}
+ FACE {y 1 rx -90} FACE {y -1 rx 90}
+ FACE {x 1 ry 90} FACE {x -1 ry -90}
+}
+
+// BALLs are exact analytic spheres in this backend; they are diffuse here.
+rule LIGHTS { LIGHT {x -3 y 5 z 4 R 80 G 75 B 65} }
+rule SCENE {
+ MATERIAL { glossiness 1 basecolor 0.65 0.65 0.65}
+ FACE {s 3.3 rx -90}
+ MATERIAL { glossiness 1 basecolor 0.8 0.14 0.06 }
+ BALL {x -1.5 y 0.55 z -0.8 s 0.55}
+ MATERIAL { glossiness 1 basecolor 0.06 0.35 0.85 }
+ BALL {x 0.0 y 0.55 z -0.8 s 0.55}
+ MATERIAL { glossiness 1 basecolor 0.08 0.65 0.28 }
+ BALL {x 1.5 y 0.55 z -0.8 s 0.55}
+ MATERIAL { glossiness 1 basecolor 0.85 0.6 0.08 }
+ BALL {x -1.5 y 0.55 z 0.8 s 0.55}
+ MATERIAL { glossiness 1 basecolor 0.55 0.12 0.7 }
+ BALL {x 0.0 y 0.55 z 0.8 s 0.55}
+ MATERIAL { glossiness 1 basecolor 0.08 0.65 0.7 }
+ BALL {x 1.5 y 0.55 z 0.8 s 0.55}
+}

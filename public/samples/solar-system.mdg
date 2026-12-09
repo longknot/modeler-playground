@@ -1,0 +1,43 @@
+// Stylized solar system: two planets with independent spins and orbiting moons.
+// Meshes are generated once; nested ':' tracks update shared renderer bones.
+// Put each satellite beside its planet's SPIN branch so it does not inherit spin.
+startshape SCENE
+duration 12
+fps 24
+maxiter 400
+lightrule LIGHTS
+isosurface BODY {
+  xyz -1 1 18
+  function { 0.7 - x*x - 2*y*y - 3*z*z }
+}
+rule SCENE {
+  H 1 s 0.9
+  BODY { s 0.5 R 1 G 0.7 B 0.1 }
+  PLANET_A { R 0.1 G 0.5 B 1 }
+  PLANET_B { R 1 G 0.3 B 0.1 }
+}
+rule PLANET_A : ORBIT_A { A_POSITION { x 1.8 } }
+rule A_POSITION {
+  A_SPIN { s 0.35 }
+  A_MOON {}
+}
+rule A_SPIN : SPIN { BODY {} }
+rule A_MOON : MOON_ORBIT { A_MOON_SPIN { x 0.7 s 0.16 } }
+rule A_MOON_SPIN : SPIN { BODY {} }
+rule PLANET_B : ORBIT_B { B_POSITION { x 3.2 } }
+rule B_POSITION {
+  B_SPIN { s 0.4 }
+  B_MOON {}
+}
+rule B_SPIN : SPIN { BODY {} }
+rule B_MOON : MOON_ORBIT { B_MOON_SPIN { x 0.8 s 0.18 } }
+rule B_MOON_SPIN : SPIN { BODY {} }
+rule ORBIT_A fps 6 { FRAME {} 72*{rz 5} FRAME {} }
+rule ORBIT_B fps 6 { FRAME { rx 20 } 72*{rz 2.5} FRAME {} }
+rule MOON_ORBIT fps 12 { FRAME {} 144*{ry 10} FRAME {} }
+rule SPIN fps 24 { FRAME {} 288*{ry 10} FRAME {} }
+
+rule LIGHTS {
+  LIGHT { x -4 y 5 z 8 R 0.8 G 0.8 B 0.8 }
+  LIGHT { x 5 y -2 z 4 R 0.35 G 0.4 B 0.5 }
+}
