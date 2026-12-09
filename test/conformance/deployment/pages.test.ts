@@ -63,7 +63,7 @@ it('[GOV-R005] validates sibling checkouts before building and smoke-testing the
   const checkouts = steps.filter((step: { uses?: string }) => step.uses?.startsWith('actions/checkout@'));
   expect(checkouts[0].with.path).toBe('webapp');
   expect(checkouts[1].with).toMatchObject({ repository: 'longknot/modeler', path: 'modeler-v2' });
-  expect(steps.find((step: { uses?: string }) => step.uses?.startsWith('actions/setup-node@')).with['node-version']).toBe(22);
+  expect(steps.find((step: { uses?: string }) => step.uses?.startsWith('actions/setup-node@')).with['node-version']).toBe(24);
   const commands = steps.filter((step: { run?: string }) => step.run).map((step: { run: string; 'working-directory'?: string }) => [step.run, step['working-directory']]);
   expect(commands).toContainEqual(['npm ci', 'modeler-v2']);
   expect(commands).toContainEqual(['npm ci', 'webapp']);
@@ -78,6 +78,34 @@ it('[GOV-R005] validates sibling checkouts before building and smoke-testing the
   const artifact = steps.find((step: { uses?: string }) => step.uses?.startsWith('actions/upload-pages-artifact@'));
   expect(artifact.with.path).toBe('webapp/dist');
   expect(steps.indexOf(artifact)).toBeGreaterThan(steps.indexOf(smoke));
+});
+
+it('[GOV-R005] selects Node24 action runtimes and local development types in both repositories', () => {
+  const pages = workflow();
+  const library = parse(read('../modeler-v2/.github/workflows/ci.yml'));
+  const expected: Record<string, string> = {
+    'actions/checkout': 'v6',
+    'actions/setup-node': 'v6',
+    'actions/configure-pages': 'v6',
+    'actions/upload-pages-artifact': 'v5',
+    'actions/deploy-pages': 'v5',
+  };
+  for (const config of [pages, library]) {
+    for (const job of Object.values(config.jobs) as { steps: { uses?: string; with?: Record<string, unknown> }[] }[]) {
+      for (const step of job.steps) {
+        if (!step.uses) continue;
+        const [action, version] = step.uses.split('@');
+        if (!action || !version) throw Error(`Unversioned action: ${step.uses}`);
+        expect(version, action).toBe(expected[action]);
+        if (action === 'actions/setup-node') expect(step.with?.['node-version']).toBe(24);
+      }
+    }
+    expect(JSON.stringify(config)).not.toMatch(/FORCE_JAVASCRIPT_ACTIONS_TO_NODE24|ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION/);
+  }
+  for (const root of ['', '../modeler-v2/']) {
+    expect(read(`${root}.nvmrc`).trim()).toBe('24');
+    expect(JSON.parse(read(`${root}package.json`)).devDependencies['@types/node']).toMatch(/^\^24\./);
+  }
 });
 
 it('[GOV-R006] deploys successful main builds only and scopes Pages credentials to deployment', () => {

@@ -6,7 +6,7 @@ compile diagnostics, parameter/preset controls when declared, and STL/PNG export
 
 ### Run
 
-Use Node.js 22.6 or newer. Keep the two repositories as siblings with these
+Use Node.js 24 (the version selected by `.nvmrc` and CI). Keep the two repositories as siblings with these
 checkout names; the playground uses the library source and verification tooling.
 
 ```sh
@@ -38,7 +38,7 @@ embedded as PNG data URIs; external PNG/JPEG/WebP/GIF resources also work. Brows
 loads metadata/images only, with no background model compilation or HDR/font loads.
 Missing previews keep usable cards; catalog/metadata errors offer **Retry library**.
 
-Regenerate thumbnails explicitly with `npm run gallery:generate` (Node.js 22.6+ and
+Regenerate thumbnails explicitly with `npm run gallery:generate` (Node.js 24 and
 the native browser harness described below). It builds first, renders every sample
 at time zero and builds the updated assets. Ray-traced previews use 128 pixels,
 8 samples and 3 interactions. `gallery-provenance.json` records source/dependency
