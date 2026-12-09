@@ -36,6 +36,26 @@ it.each(['/', '/modeler-playground/'])(
   },
 );
 
+it.each(['/', '/modeler-playground/'])(
+  '[RND-R174] resolves relative runtime assets from the document mount %s with query links',
+  async (mount) => {
+    vi.stubEnv('BASE_URL', './');
+    const { bundledURL } = await import('../../../src/bundled-url.js');
+    const documentURL = `https://example.test${mount}?sample=meshes/imported-meshes.scene.json`;
+    for (const asset of ['samples/gallery.json', 'samples/meshes/imported-meshes.scene.json', 'fonts/open-sans/OpenSans-Bold.ttf', 'icons/codicon.ttf']) {
+      const url = bundledURL(asset);
+      expect(url).toBe(`./${asset}`);
+      expect(new URL(url, documentURL).pathname).toBe(`${mount}${asset}`);
+    }
+  },
+);
+
+it('[RND-R174] builds portable relative URLs independently of deployment flags', async () => {
+  vi.stubEnv('GITHUB_PAGES', 'true');
+  const { default: config } = await import('../../../vite.config.js');
+  expect(config.base).toBe('./');
+});
+
 it('[RND-R174] keeps every shipped manifest dependency inside the hosting prefix', () => {
   const catalog = JSON.parse(read('public/samples/gallery.json'));
   for (const base of ['/', '/modeler-playground/']) {
@@ -73,7 +93,8 @@ it('[GOV-R005] validates sibling checkouts before building and smoke-testing the
   expect(commands).toContainEqual(['npm run check', 'webapp']);
   expect(commands).toContainEqual(['npm run traceability:workspace', 'modeler-v2']);
   const pageBuild = steps.find((step: { run?: string }) => step.run === 'npm run build');
-  expect(pageBuild).toMatchObject({ 'working-directory': 'webapp', env: { GITHUB_PAGES: 'true' } });
+  expect(pageBuild).toMatchObject({ 'working-directory': 'webapp' });
+  expect(JSON.stringify(config)).not.toContain('GITHUB_PAGES');
   const smoke = steps.find((step: { run?: string }) => step.run === 'npm run test:pages');
   expect(smoke).toMatchObject({ 'working-directory': 'webapp', env: { MODELER_BROWSER: 'swiftshader' } });
   expect(steps.indexOf(smoke)).toBeGreaterThan(steps.indexOf(pageBuild));
@@ -139,7 +160,7 @@ it('[GOV-R008] documents a reproducible checkout, local Pages preview and owner 
     'git clone https://github.com/longknot/modeler.git modeler-v2',
     'git clone https://github.com/longknot/modeler-playground.git webapp',
     'npm ci', 'npm run check', 'npm run traceability:workspace',
-    'MODELER_REF', 'Settings', 'GitHub Actions', 'GITHUB_PAGES=true npm run build',
+    'MODELER_REF', 'Settings', 'GitHub Actions', 'npm run build', 'custom domain', 'same build',
     '/modeler-playground/', 'npm run test:pages', 'npm run preview',
     'library changes first',
   ]) expect(readme).toContain(text);

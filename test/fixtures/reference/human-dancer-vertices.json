@@ -1,0 +1,32 @@
+{
+  "sourceRepository": "longknot/modeler-playground",
+  "sourceCommit": "68932234218119d894afe64be22d81db44d30312",
+  "sourcePath": "public/samples/human-dancer.mdg",
+  "sourceSHA256": "78e80e0b4cb064b3fd6214b3b69ed8f4fef8b94a194c3a01abdb6c4fd7bc17a1",
+  "samples": [
+    {
+      "time": 0,
+      "vertices": 29688
+    },
+    {
+      "time": 0.5,
+      "vertices": 29688
+    },
+    {
+      "time": 2,
+      "vertices": 29688
+    },
+    {
+      "time": 4,
+      "vertices": 29688
+    },
+    {
+      "time": 6,
+      "vertices": 29688
+    },
+    {
+      "time": 8,
+      "vertices": 29688
+    }
+  ]
+}

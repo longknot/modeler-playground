@@ -29,10 +29,17 @@ it('[GEO-R067] authors the requested outfit, face, hands and tied purple tassel'
 
 it('[GEO-R068] reduces actual vertices by at least 60 percent at every comparison pose', () => {
   const text = source();
-  const previous = read('public/samples/human-dancer.mdg');
-  for (const t of [0, 0.5, 2, 4, 6, 8]) {
+  const previous = JSON.parse(read('test/fixtures/reference/human-dancer-vertices.json')) as {
+    sourceCommit: string;
+    sourceSHA256: string;
+    samples: { time: number; vertices: number }[];
+  };
+  expect(previous.sourceCommit).toBe('68932234218119d894afe64be22d81db44d30312');
+  expect(previous.sourceSHA256).toBe('78e80e0b4cb064b3fd6214b3b69ed8f4fef8b94a194c3a01abdb6c4fd7bc17a1');
+  expect(previous.samples.map(sample => sample.time)).toEqual([0, .5, 2, 4, 6, 8]);
+  for (const { time: t, vertices: baseline } of previous.samples) {
+    expect(baseline).toBe(29688);
     const mesh = geometry(text, t);
-    const baseline = geometry(previous, t).positions.length / 4;
     const vertices = mesh.positions.length / 4;
     expect(vertices).toBeGreaterThan(0);
     expect(vertices).toBeLessThanOrEqual(6000);

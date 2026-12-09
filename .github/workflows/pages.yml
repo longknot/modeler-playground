@@ -62,8 +62,6 @@ jobs:
       - name: Build Pages site
         run: npm run build
         working-directory: webapp
-        env:
-          GITHUB_PAGES: 'true'
 
       - name: Install software smoke-test browser
         run: npx playwright install --with-deps chromium

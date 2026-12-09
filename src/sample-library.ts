@@ -8,7 +8,6 @@ export const SAMPLES = [
   'primitives.mdg',
   'sphere.mdg',
   'christmas-tree.mdg',
-  'human-dancer.mdg',
   'skirt-dancer.mdg',
   'breathing-ring.mdg',
   'rigid-motion.mdg',

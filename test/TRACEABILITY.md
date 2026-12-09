@@ -43,17 +43,17 @@
 | GEO-R060 | 0540-architecture-scenes.md | Verified | webapp | `webapp/test/conformance/geometry/architecture-scenes.test.ts` |
 | GEO-R063 | 0670-christmas-tree-scene.md | Verified | webapp | `webapp/test/conformance/geometry/christmas-tree.test.ts` |
 | GEO-R064 | 0670-christmas-tree-scene.md | Verified | webapp | `webapp/test/conformance/geometry/christmas-tree.test.ts` |
-| GEO-R065 | 0680-human-dancer.md | Verified | webapp | `webapp/test/conformance/geometry/human-dancer.test.ts` |
-| GEO-R066 | 0680-human-dancer.md | Verified | webapp | `webapp/test/conformance/geometry/human-dancer.test.ts` |
-| GEO-R067 | 0690-skirt-dancer.md | Verified | webapp | `webapp/test/conformance/geometry/skirt-dancer.test.ts` |
-| GEO-R068 | 0690-skirt-dancer.md | Verified | webapp | `webapp/test/conformance/geometry/skirt-dancer.test.ts` |
-| GEO-R069 | 0690-skirt-dancer.md | Verified | webapp | `webapp/test/conformance/geometry/skirt-dancer.test.ts` |
+| GEO-R065 | 0680-human-dancer.md | Superseded | webapp | — |
+| GEO-R066 | 0680-human-dancer.md | Superseded | webapp | — |
+| GEO-R067 | 0690-skirt-dancer.md | Approved | webapp | `webapp/test/conformance/geometry/skirt-dancer.test.ts` |
+| GEO-R068 | 0690-skirt-dancer.md | Approved | webapp | `webapp/test/conformance/geometry/skirt-dancer.test.ts` |
+| GEO-R069 | 0690-skirt-dancer.md | Approved | webapp | `webapp/test/conformance/geometry/skirt-dancer.test.ts` |
 | GEO-R070 | 0770-fantasy-scenes.md | Verified | webapp | `webapp/test/conformance/geometry/fantasy-scenes.test.ts` |
 | GEO-R071 | 0770-fantasy-scenes.md | Verified | webapp | `webapp/test/conformance/geometry/fantasy-scenes.test.ts` |
-| GOV-R005 | 0800-playground-pages.md | Verified | webapp | `webapp/test/conformance/deployment/pages.test.ts` |
-| GOV-R006 | 0800-playground-pages.md | Verified | webapp | `webapp/test/conformance/deployment/pages.test.ts` |
-| GOV-R007 | 0800-playground-pages.md | Verified | webapp | `webapp/test/conformance/deployment/pages.test.ts` |
-| GOV-R008 | 0800-playground-pages.md | Verified | webapp | `webapp/test/conformance/deployment/pages.test.ts` |
+| GOV-R005 | 0800-playground-pages.md | Approved | webapp | `webapp/test/conformance/deployment/pages.test.ts` |
+| GOV-R006 | 0800-playground-pages.md | Approved | webapp | `webapp/test/conformance/deployment/pages.test.ts` |
+| GOV-R007 | 0800-playground-pages.md | Approved | webapp | `webapp/test/conformance/deployment/pages.test.ts` |
+| GOV-R008 | 0800-playground-pages.md | Approved | webapp | `webapp/test/conformance/deployment/pages.test.ts` |
 | MSH-R005 | 0760-mesh-assets.md | Verified | modeler-v2 | `webapp/test/browser.test.mjs`<br>External ownership; not audited |
 | MSH-R006 | 0760-mesh-assets.md | Verified | modeler-v2 | `webapp/test/browser.test.mjs`<br>External ownership; not audited |
 | MSH-R007 | 0760-mesh-assets.md | Verified | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/meshes/scene.test.ts` |
@@ -103,14 +103,14 @@
 | RND-R136 | 0650-webgpu-raster-environments.md | Verified | modeler-v2 | `webapp/test/conformance/webgpu/environment.test.ts`<br>External ownership; not audited |
 | RND-R137 | 0650-webgpu-raster-environments.md | Verified | modeler-v2 | `webapp/test/conformance/webgpu/environment.test.ts`<br>External ownership; not audited |
 | RND-R138 | 0650-webgpu-raster-environments.md | Verified | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/webgpu/environment.test.ts` |
-| RND-R139 | 0660-webapp-scene-gallery.md | Verified | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/scene/gallery.test.ts` |
-| RND-R140 | 0660-webapp-scene-gallery.md | Verified | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/scene/gallery.test.ts` |
-| RND-R141 | 0660-webapp-scene-gallery.md | Verified | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/scene/gallery.test.ts` |
-| RND-R142 | 0660-webapp-scene-gallery.md | Verified | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/scene/gallery.test.ts` |
-| RND-R143 | 0660-webapp-scene-gallery.md | Verified | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/scene/gallery.test.ts` |
+| RND-R139 | 0660-webapp-scene-gallery.md | Approved | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/scene/gallery.test.ts` |
+| RND-R140 | 0660-webapp-scene-gallery.md | Approved | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/scene/gallery.test.ts` |
+| RND-R141 | 0660-webapp-scene-gallery.md | Approved | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/scene/gallery.test.ts` |
+| RND-R142 | 0660-webapp-scene-gallery.md | Approved | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/scene/gallery.test.ts` |
+| RND-R143 | 0660-webapp-scene-gallery.md | Approved | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/scene/gallery.test.ts` |
 | RND-R144 | 0670-christmas-tree-scene.md | Verified | webapp | `webapp/test/conformance/geometry/christmas-tree.test.ts` |
-| RND-R145 | 0680-human-dancer.md | Verified | webapp | `webapp/test/conformance/geometry/human-dancer.test.ts` |
-| RND-R146 | 0690-skirt-dancer.md | Verified | webapp | `webapp/test/conformance/geometry/skirt-dancer.test.ts` |
+| RND-R145 | 0680-human-dancer.md | Superseded | webapp | — |
+| RND-R146 | 0690-skirt-dancer.md | Approved | webapp | `webapp/test/conformance/geometry/skirt-dancer.test.ts` |
 | RND-R147 | 0700-webapp-icon-toolbar.md | Verified | webapp | `webapp/test/conformance/browser-harness/icon-toolbar.test.ts` |
 | RND-R148 | 0700-webapp-icon-toolbar.md | Verified | webapp | `webapp/test/conformance/browser-harness/icon-toolbar.test.ts` |
 | RND-R149 | 0700-webapp-icon-toolbar.md | Verified | webapp | `webapp/test/conformance/browser-harness/icon-toolbar.test.ts` |
@@ -138,4 +138,4 @@
 | RND-R171 | 0750-assets-panel-usability.md | Verified | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/browser-harness/assets-usability.test.ts` |
 | RND-R172 | 0770-fantasy-scenes.md | Verified | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/geometry/fantasy-scenes.test.ts` |
 | RND-R173 | 0780-bone-explorations.md | Verified | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/animation/bone-explorations.test.ts` |
-| RND-R174 | 0800-playground-pages.md | Verified | webapp | `webapp/test/conformance/deployment/pages.test.ts` |
+| RND-R174 | 0800-playground-pages.md | Approved | webapp | `webapp/test/conformance/deployment/pages.test.ts` |

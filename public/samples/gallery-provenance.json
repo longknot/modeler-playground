@@ -948,14 +948,6 @@
       "width": 192,
       "height": 192
     },
-    "human-dancer.mdg": {
-      "sourceSHA256": "78e80e0b4cb064b3fd6214b3b69ed8f4fef8b94a194c3a01abdb6c4fd7bc17a1",
-      "dependencies": {},
-      "renderer": "webgl2",
-      "time": 0,
-      "width": 192,
-      "height": 192
-    },
     "skirt-dancer.mdg": {
       "sourceSHA256": "3e6ecbacea158334fa1882454f4dbd82bc9a6b39708b99af36b3326264a20046",
       "dependencies": {},

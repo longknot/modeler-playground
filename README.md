@@ -102,7 +102,8 @@ the locked browser installer does not support. Node.js remains version 24.
 The workflow checks pull requests and main pushes by installing both lockfiles,
 running `npm run check` in each repository, and running library
 `npm run traceability:workspace`. It then builds the Pages site and runs
-`npm run test:pages` using explicitly selected software rendering. This smoke
+`npm run test:pages` using explicitly selected software rendering. The same build
+is served at both `/` and `/modeler-playground/` by that smoke command. This smoke
 checks deployed paths and loading, not native GPU conformance. Existing native
 browser suites keep their separate opt-in gates.
 
@@ -112,9 +113,16 @@ variable `MODELER_REF` to a matching library commit SHA or release tag. The defa
 workflow assumes the library repository is public.
 
 After pushing, enable **Settings → Pages → Build and deployment → Source → GitHub
-Actions**. Successful main pushes or manual workflow runs on main deploy to:
+Actions**. Successful main pushes or manual workflow runs on main deploy to the
+custom domain configured in Pages settings, or the default project URL:
 
 https://longknot.github.io/modeler-playground/
+
+The build uses relative JavaScript, CSS and bundled-resource URLs. The same build
+works at a custom domain's `/` and at `/modeler-playground/`; no hostname or
+repository prefix is baked into the output. `GITHUB_PAGES` no longer switches the
+base path, and no per-domain build variable or CNAME file is needed for this Actions
+workflow. Configure the custom domain and DNS in GitHub/DNS settings.
 
 After changing the workflow, push it to main and start a new run on main. Re-running
 an older failed run retains that run's original commit and workflow definition.
@@ -124,20 +132,24 @@ Only the deployment job receives Pages write permissions. A library-only push
 does not trigger the playground workflow; run it manually or push a playground
 change after updating the library revision.
 
-To preview the production path locally (POSIX shell), from `webapp`:
+To build, validate both production mounts and preview locally, from `webapp`:
 
 ```sh
-GITHUB_PAGES=true npm run build
+npm run build
 MODELER_BROWSER=swiftshader npm run test:pages
-GITHUB_PAGES=true npm run preview
+npm run preview
 ```
 
-Open the printed origin followed by `/modeler-playground/`. For a query-selected
-model, try `/modeler-playground/?sample=meshes/imported-meshes.scene.json`.
+Open the printed preview URL at `/`. For a query-selected model, try
+`/?sample=meshes/imported-meshes.scene.json`. To restrict smoke validation to one
+mount, use `npm run test:pages -- /` or
+`npm run test:pages -- /modeler-playground/`. Both mounts use the same dist files.
 The smoke command needs a Playwright Chromium installation; install it with
 `npx playwright install chromium` (Linux CI uses `--with-deps`). Native testing
 can instead use the existing default browser harness. `npm run dev` and ordinary
 `npm run build` keep root hosting at `/`.
+
+Human Dancer has been retired from the bundled gallery. Skirt Dancer remains available.
 
 ### Status
 

@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
@@ -43,6 +44,19 @@ it('[RND-R139] ships one validated manifest and rendered PNG with source provena
     expect(data.getUint32(16)).toBe(192);
     expect(data.getUint32(20)).toBe(192);
     expect(image.value.byteLength).toBeGreaterThan(200);
+  }
+});
+
+it('[RND-R139] omits the owner-retired Human Dancer from shipped gallery artifacts', async () => {
+  const { SAMPLES } = await import('../../../src/sample-library.js');
+  const root = new URL('../../../', import.meta.url);
+  expect(SAMPLES).not.toContain('human-dancer.mdg');
+  const catalog = JSON.parse(await readFile(new URL('public/samples/gallery.json', root), 'utf8'));
+  expect(catalog.entries.some((entry: { sample: string }) => entry.sample === 'human-dancer.mdg')).toBe(false);
+  const provenance = JSON.parse(await readFile(new URL('public/samples/gallery-provenance.json', root), 'utf8'));
+  expect(Object.hasOwn(provenance.entries, 'human-dancer.mdg')).toBe(false);
+  for (const file of ['public/samples/human-dancer.mdg', 'public/samples/human-dancer.scene.json', 'scripts/generate-human-dancer.py']) {
+    expect(existsSync(new URL(file, root)), file).toBe(false);
   }
 });
 

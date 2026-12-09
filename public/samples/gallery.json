@@ -14,10 +14,6 @@
       "manifest": "./christmas-tree.scene.json"
     },
     {
-      "sample": "human-dancer.mdg",
-      "manifest": "./human-dancer.scene.json"
-    },
-    {
       "sample": "skirt-dancer.mdg",
       "manifest": "./skirt-dancer.scene.json"
     },

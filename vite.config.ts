@@ -2,7 +2,7 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-  base: process.env.GITHUB_PAGES === 'true' ? '/modeler-playground/' : '/',
+  base: './',
   resolve: {
     alias: {
       '@modeler/scene': fileURLToPath(new URL('../modeler-v2/src/scene/index.ts', import.meta.url)),
