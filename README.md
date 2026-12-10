@@ -124,6 +124,28 @@ repository prefix is baked into the output. `GITHUB_PAGES` no longer switches th
 base path, and no per-domain build variable or CNAME file is needed for this Actions
 workflow. Configure the custom domain and DNS in GitHub/DNS settings.
 
+The Pages workflow also copies the checked library's UMD bundle and source map
+into `dist/lib/` after the site build and before smoke verification/upload.
+On the custom domain, the standalone endpoint is
+`https://modeler.longknot.com/lib/modeler.umd.js`; project hosting uses
+`/modeler-playground/lib/modeler.umd.js`. Load it as a classic script:
+
+```html
+<script src="https://modeler.longknot.com/lib/modeler.umd.js"></script>
+<script>
+  const view = Modeler.createModeler({ element: document.querySelector('canvas') });
+  // Use view.compile(source); call view.dispose() when finished.
+</script>
+```
+
+Supply a canvas element before this example. The endpoint is mutable: each
+playground deployment includes the library revision selected by `MODELER_REF`
+(or library main). The `.cjs.map` filename is preserved for the bundle's existing
+source-map reference. The smoke checks the bundle/map over HTTP and uses an
+isolated page to compile/render a minimal model through WebGL2 at both mounts.
+This software test does not establish cross-origin/CSP compatibility in other
+hosts; test the deployed URL in the intended consuming application separately.
+
 After changing the workflow, push it to main and start a new run on main. Re-running
 an older failed run retains that run's original commit and workflow definition.
 
@@ -135,7 +157,11 @@ change after updating the library revision.
 To build, validate both production mounts and preview locally, from `webapp`:
 
 ```sh
+(cd ../modeler-v2 && npm run build)
 npm run build
+mkdir -p dist/lib
+cp ../modeler-v2/dist/modeler.umd.cjs dist/lib/modeler.umd.js
+cp ../modeler-v2/dist/modeler.umd.cjs.map dist/lib/modeler.umd.cjs.map
 MODELER_BROWSER=swiftshader npm run test:pages
 npm run preview
 ```

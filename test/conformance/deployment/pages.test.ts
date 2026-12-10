@@ -165,3 +165,31 @@ it('[GOV-R008] documents a reproducible checkout, local Pages preview and owner 
     'library changes first',
   ]) expect(readme).toContain(text);
 });
+
+
+it('[GOV-R009] includes the checked standalone UMD bundle and its map before Pages verification and upload', () => {
+  const steps = workflow().jobs.build.steps;
+  const copy = steps.find((step: { name?: string }) => step.name === 'Include standalone Modeler library');
+  expect(copy).toBeDefined();
+  expect(copy['working-directory']).toBe('webapp');
+  expect(copy.run.trim().split('\n').map((line: string) => line.trim())).toEqual([
+    'mkdir -p dist/lib',
+    'cp ../modeler-v2/dist/modeler.umd.cjs dist/lib/modeler.umd.js',
+    'cp ../modeler-v2/dist/modeler.umd.cjs.map dist/lib/modeler.umd.cjs.map',
+  ]);
+  const index = steps.indexOf(copy);
+  expect(index).toBeGreaterThan(steps.findIndex((step: { run?: string }) => step.run === 'npm run build'));
+  expect(index).toBeLessThan(steps.findIndex((step: { run?: string }) => step.run === 'npm run test:pages'));
+  expect(index).toBeLessThan(steps.findIndex((step: { uses?: string }) => step.uses?.startsWith('actions/upload-pages-artifact@')));
+});
+
+it('[GOV-R009] documents standalone classic-script loading and reproducible local publication', () => {
+  const readme = read('README.md');
+  for (const text of [
+    'https://modeler.longknot.com/lib/modeler.umd.js',
+    '<script src=', 'Modeler.createModeler', 'MODELER_REF',
+    'cp ../modeler-v2/dist/modeler.umd.cjs dist/lib/modeler.umd.js',
+    'cp ../modeler-v2/dist/modeler.umd.cjs.map dist/lib/modeler.umd.cjs.map',
+    'mutable',
+  ]) expect(readme).toContain(text);
+});

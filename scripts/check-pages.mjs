@@ -41,12 +41,13 @@ async function checkPages(base) {
   const home = `${origin}${base}`;
   const verified = new Set();
   const kinds = new Set();
-  async function get(url) {
+  async function get(url, contentType) {
     const parsed = new URL(url, home);
     assert.equal(parsed.origin, origin, `Unexpected external asset: ${url}`);
     assert.ok(parsed.pathname.startsWith(base), `Asset escaped deployment base: ${url}`);
     const response = await fetch(parsed);
     assert.equal(response.status, 200, `Missing built asset: ${parsed.href}`);
+    if (contentType) assert.match(response.headers.get('content-type') ?? '', contentType);
     const bytes = new Uint8Array(await response.arrayBuffer());
     assert.ok(bytes.length > 0, `Empty asset: ${parsed.href}`);
     verified.add(parsed.href);
@@ -54,6 +55,14 @@ async function checkPages(base) {
   }
   let session;
   try {
+    // GOV-R009: verify the exact checked bundle and its original-named map.
+    for (const [published, original] of [
+      ['modeler.umd.js', 'modeler.umd.cjs'],
+      ['modeler.umd.cjs.map', 'modeler.umd.cjs.map'],
+    ]) {
+      const bytes = await get(`${home}lib/${published}`, published.endsWith('.js') ? /^(?:text|application)\/javascript\b/i : undefined);
+      assert.deepEqual(bytes, new Uint8Array(await readFile(new URL(`../../modeler-v2/dist/${original}`, import.meta.url))), `Standalone asset differs from checked library: ${published}`);
+    }
     const html = new TextDecoder().decode(await get(home));
     for (const match of html.matchAll(/<([a-z][\w-]*)\b[^>]*?\b(?:src|href)="([^"#]+)"/gi)) {
       // Navigation anchors are checked through real activation below; audit every embedded asset.
@@ -76,6 +85,45 @@ async function checkPages(base) {
     session = await launchTestBrowser();
     const context = await session.browser.newContext({ viewport: { width: 1280, height: 900 } });
     await session.prepareContext(context);
+    // GOV-R009: a blank document has no playground imports or Modeler global.
+    const standalone = await context.newPage();
+    const standaloneErrors = [];
+    standalone.on('pageerror', error => standaloneErrors.push(error.message));
+    await standalone.setContent('<canvas width="128" height="128"></canvas>');
+    assert.equal(await standalone.evaluate(() => typeof globalThis.Modeler), 'undefined');
+    await standalone.addScriptTag({ url: `${home}lib/modeler.umd.js` });
+    const standaloneResult = await standalone.evaluate(() => {
+      if (typeof globalThis.Modeler?.createModeler !== 'function') throw Error('Missing Modeler.createModeler');
+      const canvas = document.querySelector('canvas');
+      const view = Modeler.createModeler({ element: canvas });
+      try {
+        const result = view.compile(`startshape SCENE
+rule SCENE {
+  LINETO { x 0.5 y 0.5 R 1 G 0.4 B 0.1 }
+  LINETO { x 0.5 y -0.5 R 1 G 0.4 B 0.1 }
+  LINETO { x -0.5 y -0.5 R 1 G 0.4 B 0.1 }
+  LINETO { x -0.5 y 0.5 R 1 G 0.4 B 0.1 }
+  LINETO { x 0.5 y 0.5 R 1 G 0.4 B 0.1 }
+}`);
+        if (!result.ok) throw Error(JSON.stringify(result.diagnostics));
+        const gl = canvas.getContext('webgl2');
+        if (!gl) throw Error('WebGL2 unavailable');
+        const pixels = new Uint8Array(canvas.width * canvas.height * 4);
+        gl.readPixels(0, 0, canvas.width, canvas.height, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+        // Orange geometry must differ from the neutral clear color.
+        let geometryPixels = 0;
+        for (let i = 0; i < pixels.length; i += 4) {
+          if (pixels[i] > 30 && pixels[i] > pixels[i + 1] * 1.5 && pixels[i] > pixels[i + 2] * 2) geometryPixels++;
+        }
+        return { geometryPixels, glError: gl.getError() };
+      } finally {
+        view.dispose();
+      }
+    });
+    assert.ok(standaloneResult.geometryPixels > 20, `Standalone UMD rendered no visible geometry: ${JSON.stringify(standaloneResult)}`);
+    assert.equal(standaloneResult.glError, 0);
+    assert.deepEqual(standaloneErrors, []);
+    await standalone.close();
     const page = await context.newPage();
     page.setDefaultTimeout(45000);
     const errors = [];
@@ -169,7 +217,7 @@ async function checkPages(base) {
     await fallback.screenshot({path: `/tmp/webapp-links-${base === '/' ? 'root' : 'project'}-fallback.png`});
     await fallback.close();
     assert.deepEqual(errors, []);
-    console.log(`[pages] ${base}: ${catalog.entries.length} manifests and ${verified.size} built URLs verified; query sample, gallery, font import and icons passed (${session.mode}).`);
+    console.log(`[pages] ${base}: ${catalog.entries.length} manifests and ${verified.size} built URLs verified; standalone UMD compile/render, query sample, gallery, font import and icons passed (${session.mode}).`);
   } finally {
     try { await session?.close(); }
     finally {

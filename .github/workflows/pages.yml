@@ -63,6 +63,13 @@ jobs:
         run: npm run build
         working-directory: webapp
 
+      - name: Include standalone Modeler library
+        working-directory: webapp
+        run: |
+          mkdir -p dist/lib
+          cp ../modeler-v2/dist/modeler.umd.cjs dist/lib/modeler.umd.js
+          cp ../modeler-v2/dist/modeler.umd.cjs.map dist/lib/modeler.umd.cjs.map
+
       - name: Install software smoke-test browser
         run: npx playwright install --with-deps chromium
         working-directory: webapp

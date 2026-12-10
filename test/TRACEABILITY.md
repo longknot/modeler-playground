@@ -50,10 +50,11 @@
 | GEO-R069 | 0690-skirt-dancer.md | Verified | webapp | `webapp/test/conformance/geometry/skirt-dancer.test.ts` |
 | GEO-R070 | 0770-fantasy-scenes.md | Verified | webapp | `webapp/test/conformance/geometry/fantasy-scenes.test.ts` |
 | GEO-R071 | 0770-fantasy-scenes.md | Verified | webapp | `webapp/test/conformance/geometry/fantasy-scenes.test.ts` |
-| GOV-R005 | 0800-playground-pages.md | Verified | webapp | `webapp/test/conformance/deployment/pages.test.ts` |
-| GOV-R006 | 0800-playground-pages.md | Verified | webapp | `webapp/test/conformance/deployment/pages.test.ts` |
-| GOV-R007 | 0800-playground-pages.md | Verified | webapp | `webapp/test/conformance/deployment/pages.test.ts` |
-| GOV-R008 | 0800-playground-pages.md | Verified | webapp | `webapp/test/conformance/deployment/pages.test.ts` |
+| GOV-R005 | 0800-playground-pages.md | Implemented | webapp | `webapp/test/conformance/deployment/pages.test.ts` |
+| GOV-R006 | 0800-playground-pages.md | Implemented | webapp | `webapp/test/conformance/deployment/pages.test.ts` |
+| GOV-R007 | 0800-playground-pages.md | Implemented | webapp | `webapp/test/conformance/deployment/pages.test.ts` |
+| GOV-R008 | 0800-playground-pages.md | Implemented | webapp | `webapp/test/conformance/deployment/pages.test.ts` |
+| GOV-R009 | 0800-playground-pages.md | Implemented | webapp | `webapp/test/conformance/deployment/pages.test.ts` |
 | MSH-R005 | 0760-mesh-assets.md | Verified | modeler-v2 | `webapp/test/browser.test.mjs`<br>External ownership; not audited |
 | MSH-R006 | 0760-mesh-assets.md | Verified | modeler-v2 | `webapp/test/browser.test.mjs`<br>External ownership; not audited |
 | MSH-R007 | 0760-mesh-assets.md | Verified | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/meshes/scene.test.ts` |
@@ -138,4 +139,4 @@
 | RND-R171 | 0750-assets-panel-usability.md | Verified | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/browser-harness/assets-usability.test.ts` |
 | RND-R172 | 0770-fantasy-scenes.md | Verified | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/geometry/fantasy-scenes.test.ts` |
 | RND-R173 | 0780-bone-explorations.md | Verified | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/animation/bone-explorations.test.ts` |
-| RND-R174 | 0800-playground-pages.md | Verified | webapp | `webapp/test/conformance/deployment/pages.test.ts` |
+| RND-R174 | 0800-playground-pages.md | Implemented | webapp | `webapp/test/conformance/deployment/pages.test.ts` |
