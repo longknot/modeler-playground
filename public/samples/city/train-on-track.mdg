@@ -1,0 +1,354 @@
+// The little railway. Two complete circuits in forty seconds.
+// Every vehicle has its own tangent frame; wheels share a rolling track.
+startshape SCENE
+duration 40
+fps 24
+maxiter 60000
+minsize .001
+camerarule CAMERA
+cameratarget TARGET
+lightrule STUDIO
+rule CAMERA { FRAME {x 10 y 9 z 14} }
+rule TARGET { FRAME {y .45} }
+rule STUDIO { KEY {} FILL {} RIM {} }
+rule KEY { R 1 G .95 B .85 LIGHT {x 3 y 4 z 5} }
+rule FILL { R .4 G .5 B .7 LIGHT {x -4 y 2 z 3} }
+rule RIM { R .7 G .8 B 1 LIGHT {x 0 y 3 z -5} }
+
+rule SCENE {
+  GROUND {R .17 G .32 B .24}
+  TRACK {}
+  RAILWAY {ry -75}
+  TREE {x -2.7 z -1.7 s 1.15}
+  TREE {x -1.3 z -2.5 s .8}
+  TREE {x -3.1 z -.15 s .72}
+  PLATFORM {x .4 y .06 z -.3 R .58 G .52 B .4}
+  STATION {x .4 z -.3}
+}
+rule RAILWAY : TRAVEL {
+  LOCOMOTIVE {x 6}
+  FIRST_COACH {ry 33 x 6}
+  SECOND_COACH {ry 65 x 6}
+}
+rule FIRST_COACH {
+  COACH {}
+  COACH_BODY {y .82 z -1.35 R .13 G .37 B .38}
+}
+rule SECOND_COACH {
+  COACH {}
+  COACH_BODY {y .82 z -1.35 R .55 G .13 B .12}
+}
+rule TRAVEL fps 8 { FRAME {} 320*{ry -2.25} FRAME {} }
+rule ROLL fps 6 { FRAME {} 240*{rx 48} FRAME {} }
+
+rule TRACK {
+  96*{ry 3.75} TIE_AT {}
+  INNER_RAIL {R .48 G .53 B .55}
+  OUTER_RAIL {R .48 G .53 B .55}
+}
+rule TIE_AT { SLEEPER {x 5.13 y .05 ry 90 R .28 G .18 B .115} }
+rule INNER_RAIL { MOVETO {x 5.48 y .19} 192*{} LINETO(RAIL_SECTION) {ry -.9375 z .179325 ry -.9375} }
+rule OUTER_RAIL { MOVETO {x 6.52 y .19} 192*{} LINETO(RAIL_SECTION) {ry -.9375 z .213359 ry -.9375} }
+
+rule LOCOMOTIVE {
+  CHASSIS {y .65 R .09 G .105 B .12}
+  ENGINE_WHEELS {}
+  BOILER {y 1.22 z -.38 R .63 G .085 B .09}
+  BOILER_BAND {y 1.22 z -.19 R .88 G .59 B .18}
+  BOILER_BAND {y 1.22 z 1.03 R .88 G .59 B .18}
+  FRONT_DISC {y 1.22 z 1.43 R .075 G .085 B .095}
+  LAMP {y 1.67 z 1.52 R 1 G .83 B .35}
+  CAB {y .82 z -1.22 R .56 G .07 B .075}
+  CAB_WINDOWS {z -.91}
+  CAB_ROOF {y 2.12 z -1.32 R .08 G .105 B .12}
+  CHIMNEY {y 1.57 z .96 rx -90 R .09 G .105 B .12}
+  CHIMNEY_RIM {y 2.27 z .96 rx -90 R .86 G .57 B .19}
+  DOME {y 1.62 z .1 rx -90 R .86 G .57 B .19}
+  PILOT {y .49 z 1.38 R .6 G .08 B .075}
+  BUFFER_BEAM {y .68 z -1.51 R .65 G .08 B .08}
+  SMOKE {y 2.42 z .96}
+}
+rule CAB_WINDOWS {
+  CAB_WINDOW {x .583 y 1.63 ry 90 R .32 G .64 B .71}
+  CAB_WINDOW {x -.583 y 1.63 ry -90 R .32 G .64 B .71}
+  REAR_WINDOW {y 1.61 z -.32 ry 180 R .32 G .64 B .71}
+}
+rule ENGINE_WHEELS {
+  AXLE_PAIR {y .59 z -.89}
+  AXLE_PAIR {y .59 z .02}
+  AXLE_PAIR {y .59 z .93}
+}
+rule AXLE_PAIR {
+  SPINNING_WHEEL {x .53}
+  SPINNING_WHEEL {x -.53 ry 180}
+}
+rule SPINNING_WHEEL : ROLL { WHEEL {} }
+rule WHEEL {
+  TIRE {ry 90 R .08 G .09 B .1}
+  WHEEL_FACE {x .095 ry 90 R .67 G .13 B .12}
+  8*{rx 45} SPOKE_AT {}
+  HUB {x .114 ry 90 R .9 G .63 B .23}
+}
+rule SPOKE_AT { SPOKE {x .113 y .055 rx -90 R .9 G .63 B .23} }
+
+rule COACH {
+  CHASSIS {y .65 R .09 G .105 B .12}
+  COACH_BELT {y 1.24 z -1.36 R .88 G .72 B .38}
+  COACH_ROOF {y 2 z -1.47 R .09 G .12 B .14}
+  COACH_SIDE_WINDOWS {x .588 y 1.65 ry 90}
+  COACH_SIDE_WINDOWS {x -.588 y 1.65 ry -90}
+  AXLE_PAIR {y .59 z -.94}
+  AXLE_PAIR {y .59 z .94}
+  COUPLER {y .62 z 1.48 R .13 G .14 B .15}
+  COUPLER {y .62 z -1.69 R .13 G .14 B .15}
+}
+rule COACH_SIDE_WINDOWS {
+  WINDOW_STRIP {R .85 G .73 B .48}
+  4*{x .56} COACH_WINDOW {x -1.4 R .31 G .61 B .67}
+}
+
+rule SMOKE {
+  BALL {y .03 s .17 R .76 G .8 B .79}
+  BALL {y .38 z -.18 s .23 R .76 G .8 B .79}
+  BALL {y .76 z -.45 s .3 R .76 G .8 B .79}
+  BALL {y 1.14 z -.8 s .36 R .76 G .8 B .79}
+}
+rule TREE {
+  TRUNK {y .04 rx -90 R .33 G .2 B .12}
+  FOLIAGE {y .58 rx -90 R .13 G .38 B .24}
+  FOLIAGE {y 1.12 rx -90 s .77 R .17 G .45 B .28}
+  FOLIAGE {y 1.57 rx -90 s .52 R .23 G .51 B .31}
+}
+rule STATION {
+  HOUSE {y .3 z -.53 R .83 G .68 B .44}
+  STATION_ROOF {y 1.63 z -.66 R .55 G .18 B .12}
+  DOOR {x -.39 y .32 z .54 R .22 G .33 B .32}
+  STATION_WINDOW {x .42 y .97 z .54 R .31 G .61 B .67}
+}
+
+rule RAIL_SECTION {
+ VERTEX {x -0.0375 y -0.065 rz -135 ry 90}
+ VERTEX {x 0.0375 y -0.065 rz -45 ry 90}
+ VERTEX {x 0.0375 y 0.065 rz 45 ry 90}
+ VERTEX {x -0.0375 y 0.065 rz 135 ry 90}
+ CLOSE CAP
+}
+
+rule SLEEPER_SECTION {
+ VERTEX {x -0.085 y -0.05 rz -135 ry 90}
+ VERTEX {x 0.085 y -0.05 rz -45 ry 90}
+ VERTEX {x 0.085 y 0.05 rz 45 ry 90}
+ VERTEX {x -0.085 y 0.05 rz 135 ry 90}
+ CLOSE CAP
+}
+rule SLEEPER { MOVETO {} LINETO(SLEEPER_SECTION) {z 1.74} }
+
+rule CHASSIS_SECTION {
+ VERTEX {x -0.59 y -0.095 rz -135 ry 90}
+ VERTEX {x 0.59 y -0.095 rz -45 ry 90}
+ VERTEX {x 0.59 y 0.095 rz 45 ry 90}
+ VERTEX {x -0.59 y 0.095 rz 135 ry 90}
+ CLOSE CAP
+}
+rule CHASSIS { MOVETO {z -1.475} LINETO(CHASSIS_SECTION) {z 2.95} }
+
+rule CAB_SECTION {
+ VERTEX {x -0.58 y -0.65 rz -135 ry 90}
+ VERTEX {x 0.58 y -0.65 rz -45 ry 90}
+ VERTEX {x 0.58 y 0.65 rz 45 ry 90}
+ VERTEX {x -0.58 y 0.65 rz 135 ry 90}
+ CLOSE CAP
+}
+rule CAB { MOVETO {y .65} LINETO(CAB_SECTION) {z 0.84} }
+
+rule CAB_WINDOW_SECTION {
+ VERTEX {x -0.26 y -0.23 rz -135 ry 90}
+ VERTEX {x 0.26 y -0.23 rz -45 ry 90}
+ VERTEX {x 0.26 y 0.23 rz 45 ry 90}
+ VERTEX {x -0.26 y 0.23 rz 135 ry 90}
+ CLOSE CAP
+}
+rule CAB_WINDOW { MOVETO {} LINETO(CAB_WINDOW_SECTION) {z 0.015} }
+
+rule REAR_WINDOW_SECTION {
+ VERTEX {x -0.35 y -0.225 rz -135 ry 90}
+ VERTEX {x 0.35 y -0.225 rz -45 ry 90}
+ VERTEX {x 0.35 y 0.225 rz 45 ry 90}
+ VERTEX {x -0.35 y 0.225 rz 135 ry 90}
+ CLOSE CAP
+}
+rule REAR_WINDOW { MOVETO {} LINETO(REAR_WINDOW_SECTION) {z 0.012} }
+
+rule CAB_ROOF_SECTION {
+ VERTEX {x -0.695 y -0.07 rz -135 ry 90}
+ VERTEX {x 0.695 y -0.07 rz -45 ry 90}
+ VERTEX {x 0.695 y 0.07 rz 45 ry 90}
+ VERTEX {x -0.695 y 0.07 rz 135 ry 90}
+ CLOSE CAP
+}
+rule CAB_ROOF { MOVETO {} LINETO(CAB_ROOF_SECTION) {z 1.13} }
+
+rule PILOT_SECTION {
+ VERTEX {x -0.625 y -0.125 rz -135 ry 90}
+ VERTEX {x 0.625 y -0.125 rz -45 ry 90}
+ VERTEX {x 0.625 y 0.125 rz 45 ry 90}
+ VERTEX {x -0.625 y 0.125 rz 135 ry 90}
+ CLOSE CAP
+}
+rule PILOT { MOVETO {} LINETO(PILOT_SECTION) {z 0.23} }
+
+rule BUFFER_BEAM_SECTION {
+ VERTEX {x -0.62 y -0.11 rz -135 ry 90}
+ VERTEX {x 0.62 y -0.11 rz -45 ry 90}
+ VERTEX {x 0.62 y 0.11 rz 45 ry 90}
+ VERTEX {x -0.62 y 0.11 rz 135 ry 90}
+ CLOSE CAP
+}
+rule BUFFER_BEAM { MOVETO {} LINETO(BUFFER_BEAM_SECTION) {z 0.13} }
+
+rule COACH_BODY_SECTION {
+ VERTEX {x -0.585 y -0.58 rz -135 ry 90}
+ VERTEX {x 0.585 y -0.58 rz -45 ry 90}
+ VERTEX {x 0.585 y 0.58 rz 45 ry 90}
+ VERTEX {x -0.585 y 0.58 rz 135 ry 90}
+ CLOSE CAP
+}
+rule COACH_BODY { MOVETO {y .58} LINETO(COACH_BODY_SECTION) {z 2.7} }
+
+rule COACH_BELT_SECTION {
+ VERTEX {x -0.5975 y -0.05 rz -135 ry 90}
+ VERTEX {x 0.5975 y -0.05 rz -45 ry 90}
+ VERTEX {x 0.5975 y 0.05 rz 45 ry 90}
+ VERTEX {x -0.5975 y 0.05 rz 135 ry 90}
+ CLOSE CAP
+}
+rule COACH_BELT { MOVETO {} LINETO(COACH_BELT_SECTION) {z 2.72} }
+
+rule WINDOW_STRIP_SECTION {
+ VERTEX {x -1.04 y -0.285 rz -135 ry 90}
+ VERTEX {x 1.04 y -0.285 rz -45 ry 90}
+ VERTEX {x 1.04 y 0.285 rz 45 ry 90}
+ VERTEX {x -1.04 y 0.285 rz 135 ry 90}
+ CLOSE CAP
+}
+rule WINDOW_STRIP { MOVETO {} LINETO(WINDOW_STRIP_SECTION) {z 0.012} }
+
+rule COACH_WINDOW_SECTION {
+ VERTEX {x -0.21 y -0.21 rz -135 ry 90}
+ VERTEX {x 0.21 y -0.21 rz -45 ry 90}
+ VERTEX {x 0.21 y 0.21 rz 45 ry 90}
+ VERTEX {x -0.21 y 0.21 rz 135 ry 90}
+ CLOSE CAP
+}
+rule COACH_WINDOW { MOVETO {} LINETO(COACH_WINDOW_SECTION) {z 0.025} }
+
+rule COUPLER_SECTION {
+ VERTEX {x -0.07 y -0.06 rz -135 ry 90}
+ VERTEX {x 0.07 y -0.06 rz -45 ry 90}
+ VERTEX {x 0.07 y 0.06 rz 45 ry 90}
+ VERTEX {x -0.07 y 0.06 rz 135 ry 90}
+ CLOSE CAP
+}
+rule COUPLER { MOVETO {} LINETO(COUPLER_SECTION) {z 0.25} }
+
+rule SPOKE_SECTION {
+ VERTEX {x -0.0275 y -0.014 rz -135 ry 90}
+ VERTEX {x 0.0275 y -0.014 rz -45 ry 90}
+ VERTEX {x 0.0275 y 0.014 rz 45 ry 90}
+ VERTEX {x -0.0275 y 0.014 rz 135 ry 90}
+ CLOSE CAP
+}
+rule SPOKE { MOVETO {} LINETO(SPOKE_SECTION) {z 0.27} }
+
+rule PLATFORM_SECTION {
+ VERTEX {x -1.65 y -0.125 rz -135 ry 90}
+ VERTEX {x 1.65 y -0.125 rz -45 ry 90}
+ VERTEX {x 1.65 y 0.125 rz 45 ry 90}
+ VERTEX {x -1.65 y 0.125 rz 135 ry 90}
+ CLOSE CAP
+}
+rule PLATFORM { MOVETO {} LINETO(PLATFORM_SECTION) {z 2.45} }
+
+rule HOUSE_SECTION {
+ VERTEX {x -1.06 y -0.675 rz -135 ry 90}
+ VERTEX {x 1.06 y -0.675 rz -45 ry 90}
+ VERTEX {x 1.06 y 0.675 rz 45 ry 90}
+ VERTEX {x -1.06 y 0.675 rz 135 ry 90}
+ CLOSE CAP
+}
+rule HOUSE { MOVETO {y .675} LINETO(HOUSE_SECTION) {z 1.05} }
+
+rule DOOR_SECTION {
+ VERTEX {x -0.245 y -0.475 rz -135 ry 90}
+ VERTEX {x 0.245 y -0.475 rz -45 ry 90}
+ VERTEX {x 0.245 y 0.475 rz 45 ry 90}
+ VERTEX {x -0.245 y 0.475 rz 135 ry 90}
+ CLOSE CAP
+}
+rule DOOR { MOVETO {} LINETO(DOOR_SECTION) {z 0.018} }
+
+rule STATION_WINDOW_SECTION {
+ VERTEX {x -0.28 y -0.25 rz -135 ry 90}
+ VERTEX {x 0.28 y -0.25 rz -45 ry 90}
+ VERTEX {x 0.28 y 0.25 rz 45 ry 90}
+ VERTEX {x -0.28 y 0.25 rz 135 ry 90}
+ CLOSE CAP
+}
+rule STATION_WINDOW { MOVETO {} LINETO(STATION_WINDOW_SECTION) {z 0.018} }
+
+rule BOILER_SECTION { 32*{rz 11.25} VERTEX {x 0.46 ry 90} CLOSE CAP }
+rule BOILER { MOVETO {} LINETO(BOILER_SECTION) {z 1.8} }
+
+rule BOILER_BAND_SECTION { 32*{rz 11.25} VERTEX {x 0.477 ry 90} CLOSE CAP }
+rule BOILER_BAND { MOVETO {} LINETO(BOILER_BAND_SECTION) {z 0.065} }
+
+rule FRONT_DISC_SECTION { 32*{rz 11.25} VERTEX {x 0.463 ry 90} CLOSE CAP }
+rule FRONT_DISC { MOVETO {} LINETO(FRONT_DISC_SECTION) {z 0.065} }
+
+rule LAMP_SECTION { 32*{rz 11.25} VERTEX {x 0.135 ry 90} CLOSE CAP }
+rule LAMP { MOVETO {} LINETO(LAMP_SECTION) {z 0.12} }
+
+rule CHIMNEY_SECTION { 20*{rz 18} VERTEX {x 0.14 ry 90} CLOSE CAP }
+rule CHIMNEY { MOVETO {} LINETO(CHIMNEY_SECTION) {z 0.73} }
+
+rule CHIMNEY_RIM_SECTION { 24*{rz 15} VERTEX {x 0.21 ry 90} CLOSE CAP }
+rule CHIMNEY_RIM { MOVETO {} LINETO(CHIMNEY_RIM_SECTION) {z 0.13} }
+
+rule DOME_SECTION { 24*{rz 15} VERTEX {x 0.2 ry 90} CLOSE CAP }
+rule DOME { MOVETO {} LINETO(DOME_SECTION) {z 0.3} }
+
+rule TIRE_SECTION { 32*{rz 11.25} VERTEX {x 0.36 ry 90} CLOSE CAP }
+rule TIRE { MOVETO {} LINETO(TIRE_SECTION) {z 0.15} }
+
+rule WHEEL_FACE_SECTION { 32*{rz 11.25} VERTEX {x 0.287 ry 90} CLOSE CAP }
+rule WHEEL_FACE { MOVETO {} LINETO(WHEEL_FACE_SECTION) {z 0.065} }
+
+rule HUB_SECTION { 16*{rz 22.5} VERTEX {x 0.085 ry 90} CLOSE CAP }
+rule HUB { MOVETO {} LINETO(HUB_SECTION) {z 0.08} }
+
+rule GROUND_SECTION { 128*{rz 2.8125} VERTEX {x 7.4 ry 90} CLOSE CAP }
+rule GROUND { MOVETO {y -.22 rx -90} LINETO(GROUND_SECTION) {z 0.22} }
+
+rule TRUNK_SECTION { 12*{rz 30} VERTEX {x 0.13 ry 90} CLOSE CAP }
+rule TRUNK { MOVETO {} LINETO(TRUNK_SECTION) {z 1.03} }
+
+rule FOLIAGE_SECTION { 12*{rz 30} VERTEX {x .64 ry 90} CLOSE CAP }
+rule FOLIAGE { MOVETO {} LINETO(FOLIAGE_SECTION) {z .96 s .025} }
+rule ROOF_SECTION {
+ VERTEX {x -.71 y 0 rz 180 ry 90}
+ VERTEX {x -.71 y .12 rz 150 ry 90}
+ VERTEX {x -.5 y .31 rz 120 ry 90}
+ VERTEX {y .41 rz 90 ry 90}
+ VERTEX {x .5 y .31 rz 60 ry 90}
+ VERTEX {x .71 y .12 rz 30 ry 90}
+ VERTEX {x .71 y 0 ry 90}
+ CLOSE CAP
+}
+rule COACH_ROOF { MOVETO {} LINETO(ROOF_SECTION) {z 2.94} }
+rule HOUSE_ROOF_SECTION {
+ VERTEX {x -1.26 rz 150 ry 90}
+ VERTEX {y .6 rz 90 ry 90}
+ VERTEX {x 1.26 rz 30 ry 90}
+ CLOSE CAP
+}
+rule STATION_ROOF { MOVETO {} LINETO(HOUSE_ROOF_SECTION) {z 1.32} }

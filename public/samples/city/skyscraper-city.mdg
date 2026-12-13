@@ -1,0 +1,498 @@
+// Pocket metropolis: twelve towers around a landscaped central square.
+// Floor modules, window rows and street furniture share bounded reusable rules.
+startshape SCENE
+maxiter 150000
+minsize .001
+camerarule CAMERA
+cameratarget TARGET
+lightrule STUDIO
+rule CAMERA {FRAME {x 21 y 18 z 25}}
+rule TARGET {FRAME {y 3.5}}
+rule STUDIO {KEY {} FILL {} RIM {}}
+rule KEY {R 1 G .95 B .85 LIGHT {x 3 y 4 z 5}}
+rule FILL {R .4 G .5 B .7 LIGHT {x -4 y 2 z 3}}
+rule RIM {R .7 G .8 B 1 LIGHT {x 0 y 3 z -5}}
+rule SCENE {
+ CITY_BASE {y -.38 R .16 G .2 B .23}
+ STREETS {}
+ CITY_BLOCKS {}
+ SPIRE_TOWER {z -5.5 y .17}
+ TERRACED_TOWER {x -6 z -5.5 y .17}
+ ROUND_TOWER {x 6 z -5.5 y .17}
+ TWIN_TOWERS {x -6 y .17}
+ SLOPE_TOWER {x 6 y .17}
+ GLASS_TOWER {x -6.7 z 5.3 y .17 s .72}
+ STONE_TOWER {x -4.7 z 5.9 y .17 s .49}
+ STONE_TOWER {x -.85 z 5.7 y .17 s .52}
+ GLASS_TOWER {x 1 z 5.2 y .17 s .49}
+ HELIPAD_TOWER {x 6.6 z 5.5 y .17 s .75}
+ GLASS_TOWER {x 4.65 z 5.3 y .17 s .48}
+ CENTRAL_PARK {y .18}
+ TRAFFIC {}
+ STREET_TREES {}
+}
+rule CITY_BLOCKS {
+ BLOCK_ROW {z -5.5}
+ BLOCK_ROW {}
+ BLOCK_ROW {z 5.5}
+}
+rule BLOCK_ROW {3*{x 6} SIDEWALK {x -12 R .48 G .49 B .46}}
+rule STREETS {
+ LONG_ROAD {x -9 y .012 R .105 G .13 B .155}
+ LONG_ROAD {x -3 y .012 R .105 G .13 B .155}
+ LONG_ROAD {x 3 y .012 R .105 G .13 B .155}
+ LONG_ROAD {x 9 y .012 R .105 G .13 B .155}
+ CROSS_ROAD {z -8.25 y .013 R .105 G .13 B .155}
+ CROSS_ROAD {z -2.75 y .013 R .105 G .13 B .155}
+ CROSS_ROAD {z 2.75 y .013 R .105 G .13 B .155}
+ CROSS_ROAD {z 8.25 y .013 R .105 G .13 B .155}
+ LONG_MARKS {x -9} LONG_MARKS {x -3}
+ LONG_MARKS {x 3} LONG_MARKS {x 9}
+ CROSS_MARKS {z -8.25} CROSS_MARKS {z -2.75}
+ CROSS_MARKS {z 2.75} CROSS_MARKS {z 8.25}
+ CROSSING {x -3 z -2.75} CROSSING {x 3 z -2.75}
+ CROSSING {x -3 z 2.75} CROSSING {x 3 z 2.75}
+}
+rule LONG_MARKS {18*{z 1} LANE_DASH {z -9.5 y .058 R .8 G .73 B .43}}
+rule CROSS_MARKS {LONG_MARKS {ry 90}}
+rule CROSSING {
+ CROSSWALK {z .88} CROSSWALK {z -.88}
+ CROSSWALK {x .88 ry 90} CROSSWALK {x -.88 ry 90}
+ STREET_LIGHT {x .83 z .95}
+ STREET_LIGHT {x -.83 z -.95 ry 180}
+}
+rule CROSSWALK {5*{x .2} CROSS_STRIPE {x -.6 y .065 R .83 G .83 B .73}}
+
+rule GLASS_TOWER {
+ PODIUM {R .23 G .29 B .32}
+ GLASS_STACK {}
+ ROOF {y 8.5 R .32 G .41 B .44}
+ HVAC {y 8.66 z -.35 R .4 G .46 B .47}
+ LOBBY {y .14 z 1.15 R .36 G .63 B .66}
+}
+rule GLASS_STACK {24*{y .34} GLASS_LEVEL {}}
+rule GLASS_LEVEL {
+ FLOOR_CORE {R .095 G .27 B .36}
+ FLOOR_BAND {y .3 R .4 G .51 B .57}
+ FACADE_WINDOWS {}
+}
+rule FACADE_WINDOWS {
+ WINDOW_ROW {z .937}
+ WINDOW_ROW {z -.937 ry 180}
+ WINDOW_ROW {x 1.057 ry 90 s .88}
+ WINDOW_ROW {x -1.057 ry -90 s .88}
+}
+rule WINDOW_ROW {
+ WINDOW {x -.72 y .145 R .18 G .48 B .57}
+ WINDOW {x -.24 y .145 R .75 G .65 B .35}
+ WINDOW {x .24 y .145 R .14 G .39 B .5}
+ WINDOW {x .72 y .145 R .26 G .53 B .59}
+}
+rule STONE_TOWER {
+ PODIUM {R .49 G .38 B .28}
+ STONE_STACK {}
+ ROOF {y 7.82 R .54 G .46 B .34}
+ HVAC {y 7.96 R .28 G .33 B .34}
+}
+rule STONE_STACK {22*{y .34} STONE_LEVEL {}}
+rule STONE_LEVEL {
+ FLOOR_CORE {R .61 G .49 B .33}
+ FACADE_WINDOWS {}
+}
+rule SPIRE_TOWER {
+ PODIUM {s 1.32 R .3 G .36 B .39}
+ LANDMARK_STACK {}
+ LANDMARK_CROWN {y 8.98}
+}
+rule LANDMARK_STACK {24*{y .36} CHAMFER_LEVEL {}}
+rule CHAMFER_LEVEL {
+ CHAMFER_CORE {R .12 G .36 B .43}
+ CHAMFER_BAND {y .315 R .5 G .63 B .65}
+ CHAMFER_WINDOWS {}
+}
+rule CHAMFER_WINDOWS {
+ LANDMARK_ROW {z 1.26}
+ LANDMARK_ROW {z -1.26 ry 180}
+ LANDMARK_ROW {x 1.26 ry 90}
+ LANDMARK_ROW {x -1.26 ry -90}
+}
+rule LANDMARK_ROW {5*{x .39} LANDMARK_WINDOW {x -1.17 y .16 R .29 G .58 B .64}}
+rule LANDMARK_CROWN {
+ CROWN_STACK {s .73}
+ CROWN_TAPER {y 1.57 R .42 G .56 B .59}
+ ANTENNA {y 2.68 R .65 G .69 B .66}
+ BALL {y 3.55 s .065 R .9 G .27 B .15}
+}
+rule CROWN_STACK {6*{y .36} CHAMFER_LEVEL {}}
+rule CROWN_TAPER {MOVETO {rx -90 s .73} LINETO(CHAMFER_SECTION) {z 1.5 s .035}}
+rule TERRACED_TOWER {
+ STONE_TOWER {}
+ STONE_TOWER {y 7.82 s .34}
+ STONE_TOWER {x 1.52 z .8 s .49}
+}
+rule ROUND_TOWER {
+ ROUND_PODIUM {R .27 G .35 B .36}
+ ROUND_STACK {}
+ ROUND_ROOF {y 9.18 R .43 G .58 B .61}
+ ROUND_CROWN {y 9.35 R .21 G .39 B .44}
+ ANTENNA {y 10.1 R .59 G .64 B .64}
+}
+rule ROUND_STACK {27*{y .33} ROUND_LEVEL {}}
+rule ROUND_LEVEL {
+ ROUND_CORE {R .1 G .32 B .41}
+ ROUND_BAND {y .29 R .42 G .57 B .61}
+ 16*{ry 22.5} ROUND_WINDOW_AT {}
+}
+rule ROUND_WINDOW_AT {LANDMARK_WINDOW {z 1.165 y .145 R .3 G .6 B .66}}
+rule TWIN_TOWERS {
+ GLASS_TOWER {x -.95 s .67}
+ GLASS_TOWER {x 1 z -.32 s .82}
+ SKYBRIDGE {y 3.55 z -.15 R .16 G .43 B .48}
+}
+rule SLOPE_TOWER {
+ GLASS_TOWER {s .88}
+ SLOPE_ROOF {y 7.62 R .5 G .59 B .6}
+}
+rule SLOPE_ROOF {MOVETO {z -.83} LINETO(SLOPE_PROFILE) {z 1.66}}
+rule HELIPAD_TOWER {
+ STONE_TOWER {}
+ HELIPAD {y 7.97 R .15 G .3 B .27}
+ HELIPAD_H {y 8.015}
+}
+rule HELIPAD_H {
+ H_STROKE {x -.27 R .9 G .86 B .66}
+ H_STROKE {x .27 R .9 G .86 B .66}
+ H_CROSS {R .9 G .86 B .66}
+}
+
+rule CENTRAL_PARK {
+ LAWN {R .18 G .36 B .25}
+ PARK_WALK {y .045 R .68 G .62 B .48}
+ PARK_WALK {y .047 ry 90 R .68 G .62 B .48}
+ FOUNTAIN {}
+ PARK_TREE {x -1.45 z -1.2}
+ PARK_TREE {x 1.45 z -1.2}
+ PARK_TREE {x -1.45 z 1.2}
+ PARK_TREE {x 1.45 z 1.2}
+ BENCH {x -.92 z .8 ry 90}
+ BENCH {x .92 z -.8 ry 90}
+}
+rule FOUNTAIN {
+ FOUNTAIN_BOWL {y .05 R .58 G .61 B .56}
+ WATER {y .19 R .16 G .54 B .65}
+ WATER_JET {y .22 R .38 G .74 B .79}
+ BALL {y .83 s .1 R .48 G .79 B .82}
+}
+rule PARK_TREE {
+ TREE_TRUNK {R .32 G .21 B .13}
+ BALL {y .81 s .43 R .2 G .44 B .27}
+ BALL {y 1.12 s .32 R .26 G .51 B .29}
+}
+rule STREET_TREES {
+ TREE_ROW {z 7.6} TREE_ROW {z -7.6}
+}
+rule TREE_ROW {8*{x 2.2} PARK_TREE {x -9.9 s .62 y .15}}
+rule BENCH {
+ BENCH_SEAT {y .35 R .51 G .31 B .17}
+ BENCH_BACK {y .4 z -.16 R .51 G .31 B .17}
+ BENCH_LEG {x -.32 y .05 R .21 G .26 B .25}
+ BENCH_LEG {x .32 y .05 R .21 G .26 B .25}
+}
+rule STREET_LIGHT {
+ LIGHT_POLE {y .08 R .28 G .33 B .34}
+ LIGHT_HEAD {y 1.12 x .12 R .84 G .76 B .45}
+}
+rule TRAFFIC {
+ CAR {x -3.27 z 5.2 R .77 G .26 B .12}
+ CAR {x 3.27 z .9 ry 180 R .2 G .5 B .61}
+ CAR {x -.8 z 2.48 ry 90 R .88 G .71 B .25}
+ CAR {x -7 z -3.02 ry 90 R .73 G .73 B .61}
+ CAR {x 9.27 z -4 R .31 G .47 B .35}
+}
+rule CAR {
+ CAR_BODY {y .12}
+ CAR_CAB {y .28 R -.1 G .1 B .15}
+}
+
+rule CITY_BASE_SECTION {
+ VERTEX {x -10.25 y -9.5 rz -135 ry 90}
+ VERTEX {x 10.25 y -9.5 rz -45 ry 90}
+ VERTEX {x 10.25 y 9.5 rz 45 ry 90}
+ VERTEX {x -10.25 y 9.5 rz 135 ry 90}
+ CLOSE CAP
+}
+rule CITY_BASE {MOVETO {rx -90} LINETO(CITY_BASE_SECTION) {z 0.38}}
+
+rule SIDEWALK_SECTION {
+ VERTEX {x -2.325 y -2.175 rz -135 ry 90}
+ VERTEX {x 2.325 y -2.175 rz -45 ry 90}
+ VERTEX {x 2.325 y 2.175 rz 45 ry 90}
+ VERTEX {x -2.325 y 2.175 rz 135 ry 90}
+ CLOSE CAP
+}
+rule SIDEWALK {MOVETO {rx -90} LINETO(SIDEWALK_SECTION) {z 0.17}}
+
+rule LONG_ROAD_SECTION {
+ VERTEX {x -0.625 y -9.15 rz -135 ry 90}
+ VERTEX {x 0.625 y -9.15 rz -45 ry 90}
+ VERTEX {x 0.625 y 9.15 rz 45 ry 90}
+ VERTEX {x -0.625 y 9.15 rz 135 ry 90}
+ CLOSE CAP
+}
+rule LONG_ROAD {MOVETO {rx -90} LINETO(LONG_ROAD_SECTION) {z 0.04}}
+
+rule CROSS_ROAD_SECTION {
+ VERTEX {x -9.65 y -0.625 rz -135 ry 90}
+ VERTEX {x 9.65 y -0.625 rz -45 ry 90}
+ VERTEX {x 9.65 y 0.625 rz 45 ry 90}
+ VERTEX {x -9.65 y 0.625 rz 135 ry 90}
+ CLOSE CAP
+}
+rule CROSS_ROAD {MOVETO {rx -90} LINETO(CROSS_ROAD_SECTION) {z 0.04}}
+
+rule LANE_DASH_SECTION {
+ VERTEX {x -0.0275 y -0.215 rz -135 ry 90}
+ VERTEX {x 0.0275 y -0.215 rz -45 ry 90}
+ VERTEX {x 0.0275 y 0.215 rz 45 ry 90}
+ VERTEX {x -0.0275 y 0.215 rz 135 ry 90}
+ CLOSE CAP
+}
+rule LANE_DASH {MOVETO {rx -90} LINETO(LANE_DASH_SECTION) {z 0.009}}
+
+rule CROSS_STRIPE_SECTION {
+ VERTEX {x -0.055 y -0.37 rz -135 ry 90}
+ VERTEX {x 0.055 y -0.37 rz -45 ry 90}
+ VERTEX {x 0.055 y 0.37 rz 45 ry 90}
+ VERTEX {x -0.055 y 0.37 rz 135 ry 90}
+ CLOSE CAP
+}
+rule CROSS_STRIPE {MOVETO {rx -90} LINETO(CROSS_STRIPE_SECTION) {z 0.008}}
+
+rule PODIUM_SECTION {
+ VERTEX {x -1.275 y -1.2 rz -135 ry 90}
+ VERTEX {x 1.275 y -1.2 rz -45 ry 90}
+ VERTEX {x 1.275 y 1.2 rz 45 ry 90}
+ VERTEX {x -1.275 y 1.2 rz 135 ry 90}
+ CLOSE CAP
+}
+rule PODIUM {MOVETO {rx -90} LINETO(PODIUM_SECTION) {z 0.4}}
+
+rule FLOOR_CORE_SECTION {
+ VERTEX {x -1.05 y -0.925 rz -135 ry 90}
+ VERTEX {x 1.05 y -0.925 rz -45 ry 90}
+ VERTEX {x 1.05 y 0.925 rz 45 ry 90}
+ VERTEX {x -1.05 y 0.925 rz 135 ry 90}
+ CLOSE CAP
+}
+rule FLOOR_CORE {MOVETO {rx -90} LINETO(FLOOR_CORE_SECTION) {z 0.3}}
+
+rule FLOOR_BAND_SECTION {
+ VERTEX {x -1.075 y -0.95 rz -135 ry 90}
+ VERTEX {x 1.075 y -0.95 rz -45 ry 90}
+ VERTEX {x 1.075 y 0.95 rz 45 ry 90}
+ VERTEX {x -1.075 y 0.95 rz 135 ry 90}
+ CLOSE CAP
+}
+rule FLOOR_BAND {MOVETO {rx -90} LINETO(FLOOR_BAND_SECTION) {z 0.04}}
+
+rule ROOF_SECTION {
+ VERTEX {x -1.115 y -0.995 rz -135 ry 90}
+ VERTEX {x 1.115 y -0.995 rz -45 ry 90}
+ VERTEX {x 1.115 y 0.995 rz 45 ry 90}
+ VERTEX {x -1.115 y 0.995 rz 135 ry 90}
+ CLOSE CAP
+}
+rule ROOF {MOVETO {rx -90} LINETO(ROOF_SECTION) {z 0.16}}
+
+rule HVAC_SECTION {
+ VERTEX {x -0.335 y -0.33 rz -135 ry 90}
+ VERTEX {x 0.335 y -0.33 rz -45 ry 90}
+ VERTEX {x 0.335 y 0.33 rz 45 ry 90}
+ VERTEX {x -0.335 y 0.33 rz 135 ry 90}
+ CLOSE CAP
+}
+rule HVAC {MOVETO {rx -90} LINETO(HVAC_SECTION) {z 0.28}}
+
+rule LOBBY_SECTION {
+ VERTEX {x -0.75 y -0.115 rz -135 ry 90}
+ VERTEX {x 0.75 y -0.115 rz -45 ry 90}
+ VERTEX {x 0.75 y 0.115 rz 45 ry 90}
+ VERTEX {x -0.75 y 0.115 rz 135 ry 90}
+ CLOSE CAP
+}
+rule LOBBY {MOVETO {} LINETO(LOBBY_SECTION) {z 0.03}}
+
+rule WINDOW_SECTION {
+ VERTEX {x -0.155 y -0.1 rz -135 ry 90}
+ VERTEX {x 0.155 y -0.1 rz -45 ry 90}
+ VERTEX {x 0.155 y 0.1 rz 45 ry 90}
+ VERTEX {x -0.155 y 0.1 rz 135 ry 90}
+ CLOSE CAP
+}
+rule WINDOW {MOVETO {} LINETO(WINDOW_SECTION) {z 0.014}}
+
+rule LANDMARK_WINDOW_SECTION {
+ VERTEX {x -0.115 y -0.115 rz -135 ry 90}
+ VERTEX {x 0.115 y -0.115 rz -45 ry 90}
+ VERTEX {x 0.115 y 0.115 rz 45 ry 90}
+ VERTEX {x -0.115 y 0.115 rz 135 ry 90}
+ CLOSE CAP
+}
+rule LANDMARK_WINDOW {MOVETO {} LINETO(LANDMARK_WINDOW_SECTION) {z 0.014}}
+
+rule CHAMFER_SECTION {
+ VERTEX {x -1.02 y -1.25 rz -112.5 ry 90}
+ VERTEX {x 1.02 y -1.25 rz -67.5 ry 90}
+ VERTEX {x 1.25 y -1.02 rz -22.5 ry 90}
+ VERTEX {x 1.25 y 1.02 rz 22.5 ry 90}
+ VERTEX {x 1.02 y 1.25 rz 67.5 ry 90}
+ VERTEX {x -1.02 y 1.25 rz 112.5 ry 90}
+ VERTEX {x -1.25 y 1.02 rz 157.5 ry 90}
+ VERTEX {x -1.25 y -1.02 rz -157.5 ry 90}
+ CLOSE CAP
+}
+rule CHAMFER_CORE {MOVETO {rx -90} LINETO(CHAMFER_SECTION) {z .315}}
+rule CHAMFER_BAND {MOVETO {rx -90 s 1.025} LINETO(CHAMFER_SECTION) {z .04390244}}
+
+rule ANTENNA_SECTION {12*{rz 30} VERTEX {x 0.035 ry 90} CLOSE CAP}
+rule ANTENNA {MOVETO {rx -90} LINETO(ANTENNA_SECTION) {z 0.85}}
+
+rule ROUND_PODIUM_SECTION {32*{rz 11.25} VERTEX {x 1.48 ry 90} CLOSE CAP}
+rule ROUND_PODIUM {MOVETO {rx -90} LINETO(ROUND_PODIUM_SECTION) {z 0.4}}
+
+rule ROUND_CORE_SECTION {32*{rz 11.25} VERTEX {x 1.16 ry 90} CLOSE CAP}
+rule ROUND_CORE {MOVETO {rx -90} LINETO(ROUND_CORE_SECTION) {z 0.29}}
+
+rule ROUND_BAND_SECTION {32*{rz 11.25} VERTEX {x 1.2 ry 90} CLOSE CAP}
+rule ROUND_BAND {MOVETO {rx -90} LINETO(ROUND_BAND_SECTION) {z 0.04}}
+
+rule ROUND_ROOF_SECTION {32*{rz 11.25} VERTEX {x 1.28 ry 90} CLOSE CAP}
+rule ROUND_ROOF {MOVETO {rx -90} LINETO(ROUND_ROOF_SECTION) {z 0.17}}
+
+rule ROUND_CROWN_SECTION {32*{rz 11.25} VERTEX {x 0.68 ry 90} CLOSE CAP}
+rule ROUND_CROWN {MOVETO {rx -90} LINETO(ROUND_CROWN_SECTION) {z 0.74}}
+
+rule SKYBRIDGE_SECTION {
+ VERTEX {x -1.05 y -0.275 rz -135 ry 90}
+ VERTEX {x 1.05 y -0.275 rz -45 ry 90}
+ VERTEX {x 1.05 y 0.275 rz 45 ry 90}
+ VERTEX {x -1.05 y 0.275 rz 135 ry 90}
+ CLOSE CAP
+}
+rule SKYBRIDGE {MOVETO {rx -90} LINETO(SKYBRIDGE_SECTION) {z 0.44}}
+
+rule SLOPE_PROFILE {
+ VERTEX {x -0.99 y 0 rz -135 ry 90}
+ VERTEX {x 0.99 y 0 rz -45 ry 90}
+ VERTEX {x 0.99 y 1.28 rz 58.3980406 ry 90}
+ VERTEX {x -0.99 y 0.28 rz 148.3980406 ry 90}
+ CLOSE CAP
+}
+
+rule HELIPAD_SECTION {40*{rz 9} VERTEX {x 0.85 ry 90} CLOSE CAP}
+rule HELIPAD {MOVETO {rx -90} LINETO(HELIPAD_SECTION) {z 0.035}}
+
+rule H_STROKE_SECTION {
+ VERTEX {x -0.05 y -0.38 rz -135 ry 90}
+ VERTEX {x 0.05 y -0.38 rz -45 ry 90}
+ VERTEX {x 0.05 y 0.38 rz 45 ry 90}
+ VERTEX {x -0.05 y 0.38 rz 135 ry 90}
+ CLOSE CAP
+}
+rule H_STROKE {MOVETO {rx -90} LINETO(H_STROKE_SECTION) {z 0.012}}
+
+rule H_CROSS_SECTION {
+ VERTEX {x -0.275 y -0.05 rz -135 ry 90}
+ VERTEX {x 0.275 y -0.05 rz -45 ry 90}
+ VERTEX {x 0.275 y 0.05 rz 45 ry 90}
+ VERTEX {x -0.275 y 0.05 rz 135 ry 90}
+ CLOSE CAP
+}
+rule H_CROSS {MOVETO {rx -90} LINETO(H_CROSS_SECTION) {z 0.012}}
+
+rule LAWN_SECTION {
+ VERTEX {x -2.11 y -1.99 rz -135 ry 90}
+ VERTEX {x 2.11 y -1.99 rz -45 ry 90}
+ VERTEX {x 2.11 y 1.99 rz 45 ry 90}
+ VERTEX {x -2.11 y 1.99 rz 135 ry 90}
+ CLOSE CAP
+}
+rule LAWN {MOVETO {rx -90} LINETO(LAWN_SECTION) {z 0.045}}
+
+rule PARK_WALK_SECTION {
+ VERTEX {x -0.325 y -1.99 rz -135 ry 90}
+ VERTEX {x 0.325 y -1.99 rz -45 ry 90}
+ VERTEX {x 0.325 y 1.99 rz 45 ry 90}
+ VERTEX {x -0.325 y 1.99 rz 135 ry 90}
+ CLOSE CAP
+}
+rule PARK_WALK {MOVETO {rx -90} LINETO(PARK_WALK_SECTION) {z 0.025}}
+
+rule FOUNTAIN_BOWL_SECTION {40*{rz 9} VERTEX {x 0.76 ry 90} CLOSE CAP}
+rule FOUNTAIN_BOWL {MOVETO {rx -90} LINETO(FOUNTAIN_BOWL_SECTION) {z 0.14}}
+
+rule WATER_SECTION {40*{rz 9} VERTEX {x 0.63 ry 90} CLOSE CAP}
+rule WATER {MOVETO {rx -90} LINETO(WATER_SECTION) {z 0.022}}
+
+rule WATER_JET_SECTION {12*{rz 30} VERTEX {x 0.047 ry 90} CLOSE CAP}
+rule WATER_JET {MOVETO {rx -90} LINETO(WATER_JET_SECTION) {z 0.54}}
+
+rule TREE_TRUNK_SECTION {10*{rz 36} VERTEX {x 0.065 ry 90} CLOSE CAP}
+rule TREE_TRUNK {MOVETO {rx -90} LINETO(TREE_TRUNK_SECTION) {z 0.8}}
+
+rule BENCH_SEAT_SECTION {
+ VERTEX {x -0.425 y -0.175 rz -135 ry 90}
+ VERTEX {x 0.425 y -0.175 rz -45 ry 90}
+ VERTEX {x 0.425 y 0.175 rz 45 ry 90}
+ VERTEX {x -0.425 y 0.175 rz 135 ry 90}
+ CLOSE CAP
+}
+rule BENCH_SEAT {MOVETO {rx -90} LINETO(BENCH_SEAT_SECTION) {z 0.08}}
+
+rule BENCH_BACK_SECTION {
+ VERTEX {x -0.425 y -0.03 rz -135 ry 90}
+ VERTEX {x 0.425 y -0.03 rz -45 ry 90}
+ VERTEX {x 0.425 y 0.03 rz 45 ry 90}
+ VERTEX {x -0.425 y 0.03 rz 135 ry 90}
+ CLOSE CAP
+}
+rule BENCH_BACK {MOVETO {rx -90} LINETO(BENCH_BACK_SECTION) {z 0.36}}
+
+rule BENCH_LEG_SECTION {
+ VERTEX {x -0.0325 y -0.135 rz -135 ry 90}
+ VERTEX {x 0.0325 y -0.135 rz -45 ry 90}
+ VERTEX {x 0.0325 y 0.135 rz 45 ry 90}
+ VERTEX {x -0.0325 y 0.135 rz 135 ry 90}
+ CLOSE CAP
+}
+rule BENCH_LEG {MOVETO {rx -90} LINETO(BENCH_LEG_SECTION) {z 0.3}}
+
+rule LIGHT_POLE_SECTION {10*{rz 36} VERTEX {x 0.026 ry 90} CLOSE CAP}
+rule LIGHT_POLE {MOVETO {rx -90} LINETO(LIGHT_POLE_SECTION) {z 1.08}}
+
+rule LIGHT_HEAD_SECTION {
+ VERTEX {x -0.16 y -0.075 rz -135 ry 90}
+ VERTEX {x 0.16 y -0.075 rz -45 ry 90}
+ VERTEX {x 0.16 y 0.075 rz 45 ry 90}
+ VERTEX {x -0.16 y 0.075 rz 135 ry 90}
+ CLOSE CAP
+}
+rule LIGHT_HEAD {MOVETO {rx -90} LINETO(LIGHT_HEAD_SECTION) {z 0.07}}
+
+rule CAR_BODY_SECTION {
+ VERTEX {x -0.17 y -0.365 rz -135 ry 90}
+ VERTEX {x 0.17 y -0.365 rz -45 ry 90}
+ VERTEX {x 0.17 y 0.365 rz 45 ry 90}
+ VERTEX {x -0.17 y 0.365 rz 135 ry 90}
+ CLOSE CAP
+}
+rule CAR_BODY {MOVETO {rx -90} LINETO(CAR_BODY_SECTION) {z 0.17}}
+
+rule CAR_CAB_SECTION {
+ VERTEX {x -0.14 y -0.195 rz -135 ry 90}
+ VERTEX {x 0.14 y -0.195 rz -45 ry 90}
+ VERTEX {x 0.14 y 0.195 rz 45 ry 90}
+ VERTEX {x -0.14 y 0.195 rz 135 ry 90}
+ CLOSE CAP
+}
+rule CAR_CAB {MOVETO {rx -90} LINETO(CAR_CAB_SECTION) {z 0.15}}

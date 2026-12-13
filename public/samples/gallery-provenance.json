@@ -147,7 +147,7 @@
       "height": 192
     },
     "rollercoaster.mdg": {
-      "sourceSHA256": "76596d7e445ded6daa5800fb5385e0010840910afe6db334afa517ae9849dc91",
+      "sourceSHA256": "3d1c44ff85d3969e0212c9526cc97077c426dff04c68dba5a914d618254e6a62",
       "dependencies": {},
       "renderer": "webgl2",
       "time": 0,
@@ -1078,6 +1078,30 @@
     },
     "bones/10-pendulum-mobile.mdg": {
       "sourceSHA256": "a6415aae80c0b145e12f9641b062e10ddcf131640b2f9857bbc750ccf5509aeb",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "city/bus-on-road.mdg": {
+      "sourceSHA256": "014bade14dd5d63f7d4141ac6c17a0242fff6e8441d139306a5398847d97bdd6",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "city/skyscraper-city.mdg": {
+      "sourceSHA256": "dc2810cd4612f88f826e8a73c11d4fda46b7ec41b9588d6cc83b81023706078f",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "city/train-on-track.mdg": {
+      "sourceSHA256": "7d7e766cdae6c0516d64bb7bff4e6442c59b3b366b892be4d4a43e4810d09535",
       "dependencies": {},
       "renderer": "webgl2",
       "time": 0,

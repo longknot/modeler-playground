@@ -102,6 +102,18 @@
       "manifest": "./rollercoaster-pov.scene.json"
     },
     {
+      "sample": "city/bus-on-road.mdg",
+      "manifest": "./city/bus-on-road.scene.json"
+    },
+    {
+      "sample": "city/skyscraper-city.mdg",
+      "manifest": "./city/skyscraper-city.scene.json"
+    },
+    {
+      "sample": "city/train-on-track.mdg",
+      "manifest": "./city/train-on-track.scene.json"
+    },
+    {
       "sample": "color-tints.mdg",
       "manifest": "./color-tints.scene.json"
     },
