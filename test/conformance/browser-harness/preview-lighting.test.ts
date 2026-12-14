@@ -167,7 +167,7 @@ it.skipIf(process.env.MODELER_PREVIEW_LIGHTING_BROWSER !== '1')(
   async () => {
     const result = await promisify(execFile)(
       process.execPath,
-      ['--test', '--test-name-pattern=shared preview lighting', 'test/browser.test.mjs'],
+      ['scripts/test-browser.mjs', '--test-name-pattern=shared preview lighting'],
       { cwd: new URL('../../../', import.meta.url), timeout: 240000 },
     );
     expect(result.stdout).toContain('# fail 0');

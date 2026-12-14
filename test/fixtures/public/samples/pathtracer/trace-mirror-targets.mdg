@@ -1,0 +1,36 @@
+// Planar and analytic-sphere mirrors for targeted reflection comparisons.
+startshape SCENE
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+maxiter 500
+rule CAMERA { FRAME { x 3 y 2.8 z 7 } }
+rule TARGET { FRAME { y 0.9 } }
+rule FACE {
+ VERTEX { x -1 y -1 }
+ VERTEX { x 1 y -1 }
+ VERTEX { x 1 y 1 }
+ VERTEX { x -1 y -1 }
+ VERTEX { x 1 y 1 }
+ VERTEX { x -1 y 1 }
+}
+rule BOX {
+ FACE {z 1} FACE {z -1 ry 180}
+ FACE {y 1 rx -90} FACE {y -1 rx 90}
+ FACE {x 1 ry 90} FACE {x -1 ry -90}
+}
+
+// Compare Mirror light: Ordinary / Targeted replacement, optionally Indirect only.
+// Finite LIGHT and explicit mirror materials are needed; suppression is biased.
+rule LIGHTS { LIGHT { x 0.6 y 2.8 z 0.8 s 0.3 R 40 G 38 B 32 } }
+rule SCENE {
+ MATERIAL { glossiness 1 basecolor 0.12 0.3 0.55 reflectivity 0 metallicity 0 }
+ FACE { s 3 rx -90 }
+ MATERIAL { glossiness 1 basecolor 1 1 1 reflectivity 1 }
+ FACE { z -2 y 1.4 s 1.4 }
+ FACE { x -2 y 1.4 ry 90 s 1.4 }
+ MATERIAL { glossiness 1 basecolor 0.95 0.6 0.15 metallicity 1 }
+ BALL { x 1.3 y 0.7 z -0.4 s 0.7 }
+ MATERIAL { glossiness 1 basecolor 0.8 0.12 0.04 reflectivity 0 metallicity 0 }
+ BOX { x -0.3 y 0.5 z 0.1 s 0.5 ry 15 }
+}

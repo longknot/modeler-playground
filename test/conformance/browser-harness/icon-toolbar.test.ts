@@ -29,7 +29,7 @@ it.skipIf(process.env.MODELER_ICON_TOOLBAR_BROWSER !== '1')(
   async () => {
     const result = await promisify(execFile)(
       process.execPath,
-      ['--test', '--test-name-pattern=icon toolbar', 'test/browser.test.mjs'],
+      ['scripts/test-browser.mjs', '--test-name-pattern=icon toolbar'],
       { cwd: new URL('../../../', import.meta.url), timeout: 300000 },
     );
     expect(result.stdout).toContain('# fail 0');

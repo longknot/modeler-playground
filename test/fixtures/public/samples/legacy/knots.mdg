@@ -1,0 +1,75 @@
+// Knots: synchronized X/Y/Z rotation tracks drive additive tube extrusion.
+// Choose a parameter preset to explore ten legacy frequency combinations.
+// Frequencies are total revolutions, not per-step angles.
+// Scene scale is reduced for the current camera.
+// The complete path is static; self-crossings and open ends are intentional.
+maxiter 10001
+preset p_5_16_18 { X= 5, Y= 16, Z= 18, steps= 2000 }
+preset p_5_85_1 { X= 5, Y= 85, Z= 1, steps= 2000 }
+preset p_63_33_20 { X= 63, Y= 33, Z= 20, steps= 4000 }
+preset p_56_9_75 { X= 56, Y= 9, Z= 75, steps= 4000 }
+preset p_71_24_39 { X= 71, Y= 24, Z= 39, steps= 4000 }
+preset p_93_15_67 { X= 93, Y= 15, Z= 67, steps= 4000 }
+preset p_16_80_73 { X= 16, Y= 80, Z= 73, steps= 4000 }
+preset p_64_16_73 { X= 64, Y= 16, Z= 73, steps= 4000 }
+preset p_64_32_91 { X= 64, Y= 32, Z= 91, steps= 4000 }
+preset p_59_15_84 { X= 59, Y= 15, Z= 84, steps= 4000 }
+param int X = 16 [1,100]
+param int Y = 80 [1,100]
+param int Z = 73 [1,100]
+param float radius = 0.4 [0,2]
+param float step_size = 1 [0,10]
+param int steps = 4000 [1,10000]
+param float color = 0 [0,1]
+
+minsize 0.0015
+duration 60
+
+background .025 .035 .055 1
+center
+
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+
+angle orbits
+
+rule CAMERA {
+  FRAME{x 1 y -1 z 9}
+
+}
+
+rule TARGET {FRAME{x -.69 y .16}}
+rule LIGHTS {
+ LIGHT {x -3 y 4 z 6 R 1 G .9 B .75}
+ LIGHT {x 4 y -2 z 3 R .4 G .6 B .9}
+}
+
+startshape START
+linerule LINE
+
+rule LINE {
+  5*{rz .2} VERTEX{x $radius ry .25 H $color}
+  CLOSE
+}
+
+rule START{
+  NEWLINE{}
+  RING{s .08 R .85 G .48 B .15}
+}
+
+rule RING * ZPATH : YPATH : XPATH {
+  ALINETO{z $step_size}
+}
+
+rule XPATH {
+  $steps/$steps*[rx $X] FRAME{}
+}
+
+rule YPATH {
+  $steps/$steps*[ry $Y] FRAME{}
+}
+
+rule ZPATH {
+  $steps/$steps*[rz $Z] FRAME{}
+}

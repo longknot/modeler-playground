@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "test": "npm run check && node --test test/browser.test.mjs",
+    "test": "npm run check && npm run test:browser",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test:tracer-adapter": "node test/tracer-adapter.test.mjs",
@@ -14,7 +14,8 @@
     "test:conformance": "vitest run",
     "typecheck:tests": "tsc -p tsconfig.test.json",
     "check": "npm run build && npm run typecheck:tests && npm run traceability && npm run test:conformance && npm run test:tracer-adapter",
-    "test:pages": "node scripts/check-pages.mjs"
+    "test:pages": "node scripts/check-pages.mjs",
+    "test:browser": "node scripts/test-browser.mjs"
   },
   "devDependencies": {
     "@types/node": "^24.19.4",

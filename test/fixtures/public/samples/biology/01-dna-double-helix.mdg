@@ -1,0 +1,60 @@
+// Biology: DNA double helix — a stylized procedural study.
+// Construction: Two helical tubes surround paired colored rungs and phosphate beads.
+// Bound: Each backbone has60 steps;30 base pairs repeat every24 degrees.
+startshape SCENE
+minsize 0.015
+maxiter 6000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA { FRAME {x 3.2 y 1.5 z 8.5} }
+rule TARGET { FRAME {x 0 y 0 z 0} }
+rule LIGHTS {
+ LIGHT {x -4 y 6 z 8 s 0 R .85 G .79 B .68}
+ LIGHT {x 5 y 1 z -4 s 0 R .28 G .42 B .58}
+}
+rule BACKBONE_PROFILE { 10*{rz 36} VERTEX {ry 90 z .047} CLOSE CAP }
+rule RUNG_PROFILE { 8*{rz 45} VERTEX {ry 90 z .027} CLOSE CAP }
+rule PHOSPHATE {
+ VERTEX {x 0 y 0 z 0.068 }
+ VERTEX {x 0.068 y 0 z 0 ry 90}
+ VERTEX {x 0 y 0.068 z 0 rx -90}
+ VERTEX {x 0 y 0 z -0.068 ry 180}
+ VERTEX {x 0 y 0.068 z 0 rx -90}
+ VERTEX {x 0.068 y 0 z 0 ry 90}
+ VERTEX {x 0 y 0 z 0.068 }
+ VERTEX {x 0 y 0.068 z 0 rx -90}
+ VERTEX {x -0.068 y 0 z 0 ry -90}
+ VERTEX {x 0 y 0 z -0.068 ry 180}
+ VERTEX {x -0.068 y 0 z 0 ry -90}
+ VERTEX {x 0 y 0.068 z 0 rx -90}
+ VERTEX {x 0 y 0 z 0.068 }
+ VERTEX {x -0.068 y 0 z 0 ry -90}
+ VERTEX {x 0 y -0.068 z 0 rx 90}
+ VERTEX {x 0 y 0 z -0.068 ry 180}
+ VERTEX {x 0 y -0.068 z 0 rx 90}
+ VERTEX {x -0.068 y 0 z 0 ry -90}
+ VERTEX {x 0 y 0 z 0.068 }
+ VERTEX {x 0 y -0.068 z 0 rx 90}
+ VERTEX {x 0.068 y 0 z 0 ry 90}
+ VERTEX {x 0 y 0 z -0.068 ry 180}
+ VERTEX {x 0.068 y 0 z 0 ry 90}
+ VERTEX {x 0 y -0.068 z 0 rx 90}
+}
+rule SCENE { HELIX {} }
+rule HELIX {
+ BACKBONE {R .045 G .66 B .76}
+ BACKBONE {ry 180 R .98 G .36 B .16}
+ 30*{ry -24 y .15} BASE_PAIR {y -2.25}
+}
+rule BACKBONE {
+ MOVETO {x .72 y -2.25}
+ 60*{} LINETO(BACKBONE_PROFILE) {ry -6 z .150520987105421 y .075 ry -6}
+}
+rule BASE_PAIR {
+ HALF_PAIR {x -.72 ry 90 R .93 G .68 B .19}
+ HALF_PAIR {ry 90 R .48 G .28 B .79}
+ PHOSPHATE {x .72 R .08 G .81 B .86}
+ PHOSPHATE {x -.72 R 1 G .48 B .26}
+}
+rule HALF_PAIR { MOVETO {} LINETO(RUNG_PROFILE) {z .72} }

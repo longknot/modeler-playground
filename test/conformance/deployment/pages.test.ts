@@ -21,7 +21,7 @@ it.each(['/', '/modeler-playground/'])(
       `${base}fonts/open-sans/OpenSans-Bold.ttf`,
     );
     const manifestURL = new URL(bundledURL('samples/meshes/imported-meshes.scene.json'), 'https://example.test/');
-    const parsed = parseSceneManifest(read('public/samples/meshes/imported-meshes.scene.json'));
+    const parsed = parseSceneManifest(read('test/fixtures/public/samples/meshes/imported-meshes.scene.json'));
     if (!parsed.ok) throw Error('Invalid shipped manifest');
     expect(new URL(parsed.value.source, manifestURL).pathname).toBe(
       `${base}samples/meshes/imported-meshes.mdg`,
@@ -54,24 +54,6 @@ it('[RND-R174] builds portable relative URLs independently of deployment flags',
   vi.stubEnv('GITHUB_PAGES', 'true');
   const { default: config } = await import('../../../vite.config.js');
   expect(config.base).toBe('./');
-});
-
-it('[RND-R174] keeps every shipped manifest dependency inside the hosting prefix', () => {
-  const catalog = JSON.parse(read('public/samples/gallery.json'));
-  for (const base of ['/', '/modeler-playground/']) {
-    const catalogURL = new URL(`${base}samples/gallery.json`, 'https://example.test/');
-    for (const entry of catalog.entries) {
-      const manifestURL = new URL(entry.manifest, catalogURL);
-      const manifest = JSON.parse(read(`public/samples/${entry.manifest}`));
-      const uris: string[] = [manifest.source, ...Object.values(manifest.resources ?? {}).map(resource => (resource as { uri: string }).uri)];
-      for (const uri of uris) {
-        if (uri.startsWith('data:')) continue;
-        const resolved = new URL(uri, manifestURL);
-        expect(resolved.origin).toBe(catalogURL.origin);
-        expect(resolved.pathname.startsWith(base), `${entry.sample}: ${uri}`).toBe(true);
-      }
-    }
-  }
 });
 
 it('[GOV-R005] validates sibling checkouts before building and smoke-testing the Pages artifact', () => {

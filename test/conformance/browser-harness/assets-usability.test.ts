@@ -80,7 +80,7 @@ it('[RND-R171] preserves multiple named fonts and environments through portable 
     ),
   );
   const hdr = new Uint8Array(
-    await readFile(new URL('../../../public/samples/environments/studio.hdr', import.meta.url)),
+    await readFile(new URL('../../fixtures/public/samples/environments/studio.hdr', import.meta.url)),
   );
   const saved = await portableManifest(
     {
@@ -117,9 +117,8 @@ it.skipIf(process.env.MODELER_ASSETS_USABILITY_BROWSER !== '1')(
     const result = await promisify(execFile)(
       process.execPath,
       [
-        '--test',
+                'scripts/test-browser.mjs',
         '--test-name-pattern=scene asset usability|scene asset manager',
-        'test/browser.test.mjs',
       ],
       { cwd: new URL('../../../', import.meta.url), timeout: 540000 },
     );

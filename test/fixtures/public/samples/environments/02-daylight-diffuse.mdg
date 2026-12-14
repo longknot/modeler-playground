@@ -1,0 +1,22 @@
+// Environment: Daylight diffuse. Matte terracotta, sage and blue under warm sun/cool sky.
+// Rotate the environment to move the broad sun and its soft shadows.
+// Bound: three analytic balls and two ground triangles; static and deterministic.
+startshape SCENE
+camerarule CAMERA
+cameratarget TARGET
+rule CAMERA { FRAME { y 3 z -9 } }
+rule TARGET { FRAME { y 0.8 } }
+rule SCENE {
+  MATERIAL { basecolor 0.8 0.23 0.09 metallicity 0 reflectivity 0 glossiness 1 }
+  BALL { x 2.2 y 0.85 s 0.85 }
+  MATERIAL { basecolor 0.22 0.52 0.3 }
+  BALL { y 1.05 s 1.05 }
+  MATERIAL { basecolor 0.12 0.3 0.72 }
+  BALL { x -2.3 y 0.7 s 0.7 }
+  MATERIAL { basecolor 0.48 0.43 0.34 }
+  FLOOR
+}
+rule FLOOR {
+  VERTEX { x -8 z -6 } VERTEX { x 8 z 7 } VERTEX { x 8 z -6 }
+  VERTEX { x -8 z -6 } VERTEX { x -8 z 7 } VERTEX { x 8 z 7 }
+}

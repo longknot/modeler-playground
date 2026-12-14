@@ -18,14 +18,6 @@
       "width": 192,
       "height": 192
     },
-    "animation.mdg": {
-      "sourceSHA256": "0097989a7c19266fef5b8209b32c11f4e618618184eb15a5a35b2d6b5b169433",
-      "dependencies": {},
-      "renderer": "webgl2",
-      "time": 0,
-      "width": 192,
-      "height": 192
-    },
     "breathing-ring.mdg": {
       "sourceSHA256": "46b2167e927da325990f9bffb20f262fba0ebd02a742c5573c0655e396efd543",
       "dependencies": {},
@@ -93,16 +85,6 @@
     "ring.mdg": {
       "sourceSHA256": "b76637a4bd2b0ba728e06a93607f29be84a68766e5849eefc8c873517ee97068",
       "dependencies": {},
-      "renderer": "webgl2",
-      "time": 0,
-      "width": 192,
-      "height": 192
-    },
-    "glyph-profile.mdg": {
-      "sourceSHA256": "023997e975cd14161b573b8828484bf4f19c660924f7b87b993049ffccd81c0e",
-      "dependencies": {
-        "../fonts/open-sans/OpenSans-Bold.ttf": "5f4c6f0c6beae94863a099a7a538059c480f91587f1abffc06552e9fa3a44f40"
-      },
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
@@ -1101,7 +1083,7 @@
       "height": 192
     },
     "city/train-on-track.mdg": {
-      "sourceSHA256": "7d7e766cdae6c0516d64bb7bff4e6442c59b3b366b892be4d4a43e4810d09535",
+      "sourceSHA256": "4e5aa00193ad8cef5c40939292c9abcfbec6ae4b7f34e26726c72d14f17c94d9",
       "dependencies": {},
       "renderer": "webgl2",
       "time": 0,

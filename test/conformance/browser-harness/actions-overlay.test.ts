@@ -7,7 +7,7 @@ it.skipIf(process.env.MODELER_ACTIONS_OVERLAY_BROWSER !== '1')(
   async () => {
     const result = await promisify(execFile)(
       process.execPath,
-      ['--test', '--test-name-pattern=actions overlay', 'test/browser.test.mjs'],
+      ['scripts/test-browser.mjs', '--test-name-pattern=actions overlay'],
       { cwd: new URL('../../../', import.meta.url), timeout: 240000 },
     );
     expect(result.stdout).toContain('# fail 0');

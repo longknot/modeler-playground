@@ -1,0 +1,22 @@
+// Environment: Studio metals. Left: chrome; centre: glossy gold; right: rough silver.
+// The HDR panorama supplies every reflection and all illumination.
+// Bound: three analytic balls and two ground triangles; static and deterministic.
+startshape SCENE
+camerarule CAMERA
+cameratarget TARGET
+rule CAMERA { FRAME { y 2.7 z -9.5 } }
+rule TARGET { FRAME { y 1 } }
+rule SCENE {
+  MATERIAL { basecolor 0.96 0.97 1 metallicity 1 reflectivity 1 glossiness 1 }
+  BALL { x 2.25 y 1 }
+  MATERIAL { basecolor 0.95 0.59 0.18 metallicity 1 reflectivity 1 glossiness 0.65 }
+  BALL { y 1 }
+  MATERIAL { basecolor 0.72 0.8 0.9 metallicity 1 reflectivity 1 glossiness 0.25 }
+  BALL { x -2.25 y 1 }
+  MATERIAL { basecolor 0.16 0.18 0.22 metallicity 0 reflectivity 0 glossiness 1 }
+  FLOOR
+}
+rule FLOOR {
+  VERTEX { x -7 z -5 } VERTEX { x 7 z 6 } VERTEX { x 7 z -5 }
+  VERTEX { x -7 z -5 } VERTEX { x -7 z 6 } VERTEX { x 7 z 6 }
+}

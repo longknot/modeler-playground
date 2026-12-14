@@ -1,0 +1,93 @@
+// A stylized flower: stem -> bloom -> staggered rings -> reusable capped petals.
+// Petals and leaves are thin filled profiles, tilted as whole shapes in 3D.
+// Edit the 12 repeats / 30-degree turn together; inner ring is staggered by 15.
+startshape SCENE
+maxiter 1000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA { FRAME {x 1.5 y 3.4 z 10.5} }
+rule TARGET { FRAME {x -.25 y 2.5} }
+rule LIGHTS {
+ LIGHT {x -3 y 6 z 6 s 0 R 1.1 G .95 B .86}
+ LIGHT {x 4 y 1 z 4 s 0 R .45 G .6 B .9}
+}
+rule SCENE { PLANT {} }
+rule PLANT {
+ R .05 G .34 B .12
+ MOVETO {rx -90}
+ // Direct line repeats advance the turtle. Leaf helper calls remain isolated.
+ 4*{} LINETO(STEM_PROFILE) {z .18 ry -1.5}
+ LEAF {rx 90 rz -60 s .63}
+ 4*{} LINETO(STEM_PROFILE) {z .18 ry -1.5}
+ LEAF {rx 90 rz 65 s .72}
+ 6*{} LINETO(STEM_PROFILE) {z .18 ry 1.5}
+ 6*{} LINETO(STEM_PROFILE) {z .18}
+ // The net stem yaw is -3 degrees; undo it and the initial stem pitch.
+ // BLOOM is attached to this exact final turtle position.
+ BLOOM {ry 3 rx 90}
+}
+rule BLOOM {
+ R -.05 G -.34 B -.12
+ OUTER_RING {R .86 G .21 B .45}
+ INNER_RING {rz 15 z .06 R .98 G .38 B .57}
+ CENTER {R .94 G .58 B .08}
+}
+rule OUTER_RING {12*{rz 30} PETAL {rx -13}}
+rule INNER_RING {12*{rz 30} PETAL {s .76 rx 14}}
+rule PETAL {
+ MOVETO {}
+ LINETO(PETAL_PROFILE) {z .018}
+}
+// Emit the outline in perimeter order; CAP fills both ends, CLOSE joins edges.
+rule PETAL_PROFILE {
+ VERTEX {y .12}
+ VERTEX {x -.12 y .30}
+ VERTEX {x -.30 y .65}
+ VERTEX {x -.45 y 1.08}
+ VERTEX {x -.39 y 1.38}
+ VERTEX {x -.20 y 1.62}
+ VERTEX {y 1.72}
+ VERTEX {x .20 y 1.62}
+ VERTEX {x .39 y 1.38}
+ VERTEX {x .45 y 1.08}
+ VERTEX {x .30 y .65}
+ VERTEX {x .12 y .30}
+ CLOSE
+ CAP
+}
+rule CENTER {
+ BALL {s .32}
+ POLLEN_RING {R -.20 G -.18 B -.06}
+}
+rule POLLEN_RING {20*{rz 18} POLLEN {x .20 z .27}}
+rule POLLEN {BALL {s .035}}
+rule STEM_PROFILE {
+ 10*{rz 36} VERTEX {ry 90 z .032}
+ CLOSE
+ CAP
+}
+rule LEAF {
+ MOVETO {}
+ LINETO(LEAF_PROFILE) {z .018}
+ MIDRIB {z .026 rx -90}
+}
+rule LEAF_PROFILE {
+ VERTEX {}
+ VERTEX {x -.25 y .35}
+ VERTEX {x -.35 y .8}
+ VERTEX {y 1.5}
+ VERTEX {x .35 y .8}
+ VERTEX {x .25 y .35}
+ CLOSE
+ CAP
+}
+rule MIDRIB {
+ MOVETO {}
+ LINETO(VEIN_PROFILE) {z 1.4 R .16 G .15 B .02}
+}
+rule VEIN_PROFILE {
+ 6*{rz 60} VERTEX {ry 90 z .012}
+ CLOSE
+ CAP
+}

@@ -13,6 +13,9 @@ const requested = process.argv.slice(2);
 if (requested.some(sample => !SAMPLES.includes(sample))) throw Error('Unknown sample requested');
 const selected = catalog.entries.filter(item => !requested.length || requested.includes(item.sample));
 const provenance = requested.length ? JSON.parse(await readFile(new URL('gallery-provenance.json', root), 'utf8')) : { version: 1, generator: 'scripts/generate-gallery.mjs', entries: {} };
+// Registry removals retire provenance too, including during selected regeneration.
+for (const sample of Object.keys(provenance.entries))
+  if (!SAMPLES.includes(sample)) delete provenance.entries[sample];
 for (const item of selected) {
   const url = new URL(item.manifest, root); let manifest;
   try { manifest = JSON.parse(await readFile(url, 'utf8')); } catch { manifest = { version: 1, source: './' + sampleSourcePath(item.sample).split('/').at(-1) }; }

@@ -7,7 +7,7 @@ it.skipIf(process.env.MODELER_EDITOR_BROWSER !== '1')(
   async () => {
     const result = await promisify(execFile)(
       process.execPath,
-      ['--test', '--test-name-pattern=CodeMirror tools', 'test/browser.test.mjs'],
+      ['scripts/test-browser.mjs', '--test-name-pattern=CodeMirror tools'],
       { cwd: new URL('../../../', import.meta.url), timeout: 120000 },
     );
     expect(result.stdout).toContain('# fail 0');
@@ -20,7 +20,7 @@ it.skipIf(process.env.MODELER_EDITOR_BROWSER !== '1')(
   async () => {
     const result = await promisify(execFile)(
       process.execPath,
-      ['--test', '--test-name-pattern=editor visibility', 'test/browser.test.mjs'],
+      ['scripts/test-browser.mjs', '--test-name-pattern=editor visibility'],
       { cwd: new URL('../../../', import.meta.url), timeout: 120000 },
     );
     expect(result.stdout).toContain('# fail 0');

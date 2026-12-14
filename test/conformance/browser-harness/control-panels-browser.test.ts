@@ -8,9 +8,8 @@ it.skipIf(process.env.MODELER_CONTROL_PANELS_BROWSER !== '1')(
     const result = await promisify(execFile)(
       process.execPath,
       [
-        '--test',
+                'scripts/test-browser.mjs',
         '--test-name-pattern=control panel disclosures|ray tracing startup defaults',
-        'test/browser.test.mjs',
       ],
       { cwd: new URL('../../../', import.meta.url), timeout: 180000 },
     );

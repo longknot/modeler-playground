@@ -9,7 +9,7 @@ it.skipIf(process.env.MODELER_RASTER_ENVIRONMENT_BROWSER !== '1')(
   async () => {
     const result = await promisify(execFile)(
       process.execPath,
-      ['--test', '--test-name-pattern=WebGPU raster environment', 'test/browser.test.mjs'],
+      ['scripts/test-browser.mjs', '--test-name-pattern=WebGPU raster environment'],
       { cwd: new URL('../../../', import.meta.url), timeout: 180000 },
     );
     expect(result.stdout).toContain('# fail 0');

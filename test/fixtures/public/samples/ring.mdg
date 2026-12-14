@@ -1,0 +1,25 @@
+// A circular profile swept along a circular path: a ring.
+// The profile has 16 points; the centerline has 72 segments.
+startshape SCENE
+background 0.04 0.06 0.1 1
+linerule RING_PROFILE
+
+rule RING_PROFILE {
+  // `z` places each point radially; `ry 90` turns its +Z normal outward.
+  16*{rz 22.5} VERTEX { ry 90 z 0.28 }
+  CLOSE
+}
+
+rule RING_CENTERLINE {
+  MOVETO { x 1.2 rx -90 }
+  72*{} LINETO { ry -2.5 z 0.104686 ry -2.5 }
+}
+
+rule RING {
+  R 0.95 G 0.65 B 0.2
+  RING_CENTERLINE {}
+}
+
+rule SCENE {
+  RING { rx -55 rz 20 }
+}

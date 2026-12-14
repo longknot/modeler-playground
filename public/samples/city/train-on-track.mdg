@@ -15,7 +15,8 @@ rule KEY { R 1 G .95 B .85 LIGHT {x 3 y 4 z 5} }
 rule FILL { R .4 G .5 B .7 LIGHT {x -4 y 2 z 3} }
 rule RIM { R .7 G .8 B 1 LIGHT {x 0 y 3 z -5} }
 
-rule SCENE {
+// Explicit dynamic ownership for this scene under the strict retention contract.
+rule SCENE dynamic {
   GROUND {R .17 G .32 B .24}
   TRACK {}
   RAILWAY {ry -75}

@@ -1,0 +1,76 @@
+// Architecture: Spiral terrace tower.
+// Construction: Nine rotated living floors wind around a core, with open guard rings and planted balconies.
+// Bound: Nine slabs,eight balustrade posts and two planted boxes per floor.
+// Conceptual geometry in illustrative units; native colored panels suggest glazing.
+startshape SCENE
+minsize 0.005
+maxiter 6000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA {FRAME {x 6.6 y 5.1 z 8.8}}
+rule TARGET {FRAME {x 0 y 1.9 z 0}}
+rule LIGHTS {
+ LIGHT {x -5 y 8 z 7 s 0 R .98 G .90 B .78}
+ LIGHT {x 5 y 3 z -6 s 0 R .38 G .58 B .78}
+}
+rule TOWER_BASE {MOVETO {z -0.09} LINETO(TOWER_BASE_PROFILE) {z 0.18}}
+rule TOWER_BASE_PROFILE {48*{rz 7.5} VERTEX {ry 90 z 1.65} CLOSE CAP}
+rule CORE {MOVETO {z -2.125} LINETO(CORE_PROFILE) {z 4.25}}
+rule CORE_PROFILE {24*{rz 15} VERTEX {ry 90 z 0.38} CLOSE CAP}
+rule FLOOR_SLAB {MOVETO {z -0.06} LINETO(FLOOR_SLAB_PROFILE) {z 0.12}}
+rule FLOOR_SLAB_PROFILE {32*{rz 11.25} VERTEX {ry 90 z 1.25} CLOSE CAP}
+rule GLASS_ROOM {MOVETO {z -0.58} LINETO(GLASS_ROOM_PROFILE) {z 1.16}}
+rule GLASS_ROOM_PROFILE {
+ VERTEX {x -0.71 y -0.16 rz -135 ry 90}
+ VERTEX {x 0.71 y -0.16 rz -45 ry 90}
+ VERTEX {x 0.71 y 0.16 rz 45 ry 90}
+ VERTEX {x -0.71 y 0.16 rz 135 ry 90}
+ CLOSE CAP
+}
+rule BALUSTRADE_POST {MOVETO {z -0.17} LINETO(BALUSTRADE_POST_PROFILE) {z 0.34}}
+rule BALUSTRADE_POST_PROFILE {8*{rz 45} VERTEX {ry 90 z 0.018} CLOSE CAP}
+rule GUARD_RING {MOVETO {z -0.0125} LINETO(GUARD_RING_PROFILE) {z 0.025}}
+rule GUARD_RING_PROFILE {
+ CONTOUR {32*{rz 11.25} VERTEX {ry 90 z 1.17} CLOSE}
+ CONTOUR {32*{rz -11.25} VERTEX {ry 90 z 1.145} CLOSE}
+ CAP
+}
+rule PLANTER {MOVETO {z -0.125} LINETO(PLANTER_PROFILE) {z 0.25}}
+rule PLANTER_PROFILE {
+ VERTEX {x -0.19 y -0.075 rz -135 ry 90}
+ VERTEX {x 0.19 y -0.075 rz -45 ry 90}
+ VERTEX {x 0.19 y 0.075 rz 45 ry 90}
+ VERTEX {x -0.19 y 0.075 rz 135 ry 90}
+ CLOSE CAP
+}
+rule SHRUB {MOVETO {rx -90} LINETO(SHRUB_PROFILE) {z 0.26 s 0.529411764706}}
+rule SHRUB_PROFILE {8*{rz 45} VERTEX {ry 90 z 0.17} CLOSE CAP}
+rule ENTRY_DOOR {MOVETO {z -0.0125} LINETO(ENTRY_DOOR_PROFILE) {z 0.025}}
+rule ENTRY_DOOR_PROFILE {
+ VERTEX {x -0.135 y -0.195 rz -135 ry 90}
+ VERTEX {x 0.135 y -0.195 rz -45 ry 90}
+ VERTEX {x 0.135 y 0.195 rz 45 ry 90}
+ VERTEX {x -0.135 y 0.195 rz 135 ry 90}
+ CLOSE CAP
+}
+rule SCENE {TERRACE_TOWER {}}
+rule TERRACE_TOWER {
+ TOWER_BASE {rx -90 R .28 G .33 B .34}
+ CORE {y 2.12 rx -90 R .69 G .61 B .44}
+ FLOORS {y .18}
+ ENTRY_DOOR {y .3 z .39 R .06 G .18 B .22}
+}
+rule FLOORS {9*{y .46 ry 14} FLOOR_MODULE {y -.46}}
+rule FLOOR_MODULE {
+ FLOOR_SLAB {rx -90 R .79 G .80 B .71}
+ GLASS_ROOM {y .22 R .12 G .37 B .43}
+ 8*{ry 45} BALUSTRADE_POST {y .24 z 1.15 rx -90 R .86 G .69 B .39}
+ GUARD_RING {y .41 rx -90 R .86 G .69 B .39}
+ PLANTED_BOX {x .88 y .13 z .35}
+ PLANTED_BOX {x -.88 y .13 z -.35}
+}
+rule PLANTED_BOX {
+ PLANTER {R .61 G .38 B .24}
+ SHRUB {y .08 R .17 G .43 B .24}
+}

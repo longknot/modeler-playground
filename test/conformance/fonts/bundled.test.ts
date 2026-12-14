@@ -9,7 +9,7 @@ it('[RND-R087] bundled Open Sans styles carry license and compile capped text de
   const license = readFileSync(new URL('fonts/open-sans/OFL.txt', base), 'utf8');
   expect(license).toContain('SIL OPEN FONT LICENSE');
   expect(license).toContain('Open Sans Project Authors');
-  const source = readFileSync(new URL('samples/extruded-text.mdg', base), 'utf8');
+  const source = readFileSync(new URL('../../fixtures/public/samples/extruded-text.mdg', import.meta.url), 'utf8');
   const signatures = new Set<string>();
   for (const file of [
     'OpenSans-Regular.ttf',

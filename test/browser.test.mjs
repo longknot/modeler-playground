@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { after, before, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { preview } from 'vite';
+import { SAMPLES } from './fixtures/sample-library.ts';
 import { launchTestBrowser, withCleanup } from '../../modeler-v2/scripts/browser-session.mjs';
 
 // Wrapper UI checks are separate from the library's requirement-tagged suite.
@@ -13,7 +14,8 @@ let baseURL;
 
 before(async () => {
   server = await preview({
-    configFile: fileURLToPath(new URL('../vite.config.ts', import.meta.url)),
+    configFile: fileURLToPath(new URL('../vite.browser-tests.config.ts', import.meta.url)),
+    build: { outDir: process.env.MODELER_BROWSER_TEST_DIST ?? 'test-dist' },
     logLevel: 'silent',
     preview: { host: '127.0.0.1', port: 0, open: false },
   });
@@ -78,6 +80,7 @@ async function fillTraceField(page, selector, value) {
 }
 
 async function selectSample(page, name) {
+  name = name.startsWith('trace-') ? `pathtracer/${name}` : name;
   await page.selectOption('#sample', name);
   try {
     await page.waitForFunction(
@@ -463,7 +466,7 @@ test('animation sample plays, pauses, and seeks with the timeline', async () => 
   const session = await openPage();
   const { page } = session;
   try {
-    await page.locator('#file').setInputFiles({name:'animation.mdg',mimeType:'text/plain',buffer:await readFile(new URL('../public/samples/animation.mdg',import.meta.url))});
+    await page.locator('#file').setInputFiles({name:'animation.mdg',mimeType:'text/plain',buffer:await readFile(new URL('./fixtures/public/samples/animation.mdg',import.meta.url))});
     await page.waitForFunction(
       () =>
         document.querySelector('#editor').value.includes('Animated orbit demo') &&
@@ -707,10 +710,10 @@ test('tendrils sample has seeded branching tubes and a full camera orbit on both
       if (backend === 'webgpu' && !(await requireWebGPU(page, t))) return;
       await page.selectOption('#backend', backend);
       await waitForState(page, 'Compiled');
-      await page.selectOption('#sample', 'tendrils.mdg');
+      await page.selectOption('#sample', 'legacy/tendrils.mdg');
       await page.waitForFunction(
         () =>
-          document.querySelector('#document-name').textContent === 'tendrils.mdg' &&
+          document.querySelector('#document-name').textContent === 'legacy/tendrils.mdg' &&
           document.querySelector('#source-state').textContent === 'Compiled',
       );
       assert.equal(await page.locator('#time').textContent(), '0.00 / 16.00s');
@@ -1050,7 +1053,7 @@ test(
     const { page, errors } = app;
     try {
       if (!(await requireWebGPU(page, t))) return;
-      await page.selectOption('#sample', 'trace-shadows.mdg');
+      await page.selectOption('#sample', 'pathtracer/trace-shadows.mdg');
       await page.waitForFunction(
         () =>
           document.querySelector('#backend').value === 'pathtracer' &&
@@ -1228,7 +1231,7 @@ test(
       await selectTraceOption(page, '#trace-resolution', '128');
       await selectTraceOption(page, '#trace-samples', '8');
       await waitForState(page, 'Compiled');
-      await selectSample(page, 'tendrils.mdg');
+      await selectSample(page, 'legacy/tendrils.mdg');
       await page.waitForFunction(
         () => document.querySelector('#trace-progress').dataset.complete === 'true',
       );
@@ -1295,7 +1298,7 @@ test(
       await page.locator('#trace-isolate').uncheck();
       await waitForState(page, 'Compiled');
       const started = Date.now();
-      await selectSample(page, 'tendrils.mdg');
+      await selectSample(page, 'legacy/tendrils.mdg');
       await page.waitForFunction(
         () => document.querySelector('#trace-progress').dataset.complete === 'true',
       );
@@ -2123,7 +2126,7 @@ test('[RND-R128] editor visibility preserves workflow and expands preview across
     await toggle.click();
     assert.equal(await page.locator('#diagnostics').isVisible(), true);
     assert.equal(await page.locator('#diagnostics').textContent(), diagnostics);
-    await page.locator('#file').setInputFiles({name:'animation.mdg',mimeType:'text/plain',buffer:await readFile(new URL('../public/samples/animation.mdg',import.meta.url))});
+    await page.locator('#file').setInputFiles({name:'animation.mdg',mimeType:'text/plain',buffer:await readFile(new URL('./fixtures/public/samples/animation.mdg',import.meta.url))});
     await waitForState(page,'Compiled');
     await page.click('#play');
     await toggle.click();
@@ -2536,30 +2539,6 @@ test('[RND-R095] continuation track sample renders connected modular pieces',asy
  }finally{await app.close();}
 });
 
-test('[RND-R098] modular rollercoaster observer and POV render, seek and open by URL',async()=>{
- const app=await openPage();const {page,errors}=app;page.setDefaultTimeout(30000);
- try{
-  await selectSample(page,'rollercoaster.mdg');
-  assert.equal(await page.locator('#timeline').getAttribute('max'),'32');
-  assert.equal(await page.locator('#play').isEnabled(),true);
-  const overview=await page.locator('#canvas').screenshot();
-  const bounds=await coloredBounds(page,overview);assert.ok(bounds.colored>500);
-  assert.ok(bounds.width>150 && bounds.height>80);
-  await page.locator('#canvas').screenshot({path:'/tmp/rollercoaster-observer-native.png'});
-  await selectSample(page,'rollercoaster-pov.mdg');
-  const first=await page.locator('#canvas').screenshot();
-  assert.ok((await coloredBounds(page,first)).colored>500);
-  await page.locator('#canvas').screenshot({path:'/tmp/rollercoaster-pov-start-native.png'});
-  await page.locator('#timeline').evaluate(e=>{e.value='8';e.dispatchEvent(new Event('input',{bubbles:true}));});
-  await page.waitForFunction(()=>document.querySelector('#time').textContent.startsWith('8.00'));
-  const later=await page.locator('#canvas').screenshot();assert.equal(first.equals(later),false);
-  await page.locator('#canvas').screenshot({path:'/tmp/rollercoaster-pov-8-native.png'});
-  await page.goto(`${baseURL}/?sample=rollercoaster-pov.mdg`);
-  await page.waitForFunction(()=>document.querySelector('#document-name').textContent==='rollercoaster-pov.mdg'&&document.querySelector('#source-state').textContent==='Compiled');
-  assert.deepEqual(errors,[]);
- }finally{await app.close();}
-});
-
 test('[RND-R103] [RND-R104] glass sample renders with targeted replacement and Fresnel toggle', { timeout: 180000 }, async (t) => {
   const app = await openPage();
   const { page } = app;
@@ -2637,204 +2616,6 @@ test('right drag pans the canvas and PNG while reset restores the authored view'
     assert.deepEqual(app.errors, []);
   } finally { await app.close(); }
 });
-
-test('[RND-R114] biology gallery opens all ten specimens from selector and direct URLs', {timeout:180000}, async()=>{
- const files=[
-  '01-dna-double-helix','02-pyramidal-neuron','03-fern-frond',
-  '04-branching-coral','05-mushroom-colony','06-sunflower-phyllotaxis',
-  '07-diatom-shell','08-virus-capsid','09-mycelium-network','10-jellyfish-medusa',
- ];
- const session=await openPage();const {page,errors}=session;
- page.setDefaultTimeout(25000);
- try {
-  for(const file of files) {
-   const sample=`biology/${file}.mdg`;
-   await selectSample(page,sample);
-   const image=await page.locator('#canvas').screenshot({path:`/tmp/biology-${file}.png`});
-   assert.ok((await coloredBounds(page,image)).colored>300,`${file} renders a visible specimen`);
-   assert.equal(await page.locator('#stl').isEnabled(),true);
-   await page.goto(`${baseURL}/?sample=${sample}`);
-   await page.waitForFunction(name=>document.querySelector('#document-name').textContent===name&&document.querySelector('#source-state').textContent==='Compiled',sample);
-   assert.equal(await page.locator('#sample').inputValue(),sample);
-   console.log(`biology preview ${file}`);
-  }
-  assert.deepEqual(errors,[]);
- } finally {await session.close();}
-});
-
-test('[RND-R115] sci-fi gallery opens all ten scenes from selector and direct URLs', {timeout:180000}, async()=>{
- const files=[
-  '01-orbital-ring-station','02-deep-space-explorer','03-warp-gate',
-  '04-neon-megacity','05-fusion-reactor','06-survey-mech',
-  '07-lunar-outpost','08-dyson-swarm','09-quantum-computer','10-holographic-star-map',
- ];
- const session=await openPage();const {page,errors}=session;
- page.setDefaultTimeout(25000);
- try {
-  for(const file of files) {
-   const sample=`sci-fi/${file}.mdg`;
-   await selectSample(page,sample);
-   assert.equal(await page.locator('#backend').inputValue(),'webgl2');
-   const image=await page.locator('#canvas').screenshot({path:`/tmp/sci-fi-${file}.png`});
-   assert.ok((await coloredBounds(page,image)).colored>300,`${file} renders a visible model`);
-   assert.equal(await page.locator('#stl').isEnabled(),true);
-   await page.goto(`${baseURL}/?sample=${sample}`);
-   await page.waitForFunction(name=>document.querySelector('#document-name').textContent===name&&document.querySelector('#source-state').textContent==='Compiled',sample);
-   assert.equal(await page.locator('#sample').inputValue(),sample);
-   console.log(`sci-fi preview ${file}`);
-  }
-  assert.deepEqual(errors,[]);
- } finally {await session.close();}
-});
-
-
-test('[RND-R116] sacred-geometry gallery opens all ten scenes from selector and direct URLs', {timeout:240000}, async()=>{
- const files=[
-  '01-seed-of-life','02-flower-of-life','03-vesica-piscis','04-metatrons-cube',
-  '05-merkaba-star-tetrahedron','06-platonic-solids','07-golden-spiral',
-  '08-toroidal-weave','09-sierpinski-tetrahedron','10-yantra-inspired-relief',
- ];
- const session=await openPage();const {page,errors}=session;
- page.setDefaultTimeout(25000);
- try {
-  for(const file of files) {
-   const sample=`sacred-geometry/${file}.mdg`;
-   await selectSample(page,sample);
-   assert.equal(await page.locator('#backend').inputValue(),'webgl2');
-   const image=await page.locator('#canvas').screenshot({path:`/tmp/sacred-geometry-${file}.png`});
-   assert.ok((await coloredBounds(page,image)).colored>300,`${file} renders a visible model`);
-   assert.equal(await page.locator('#stl').isEnabled(),true);
-   await page.goto(`${baseURL}/?sample=${sample}`);
-   await page.waitForFunction(name=>document.querySelector('#document-name').textContent===name&&document.querySelector('#source-state').textContent==='Compiled',sample);
-   assert.equal(await page.locator('#sample').inputValue(),sample);
-   console.log(`sacred-geometry preview ${file}`);
-  }
-  assert.deepEqual(errors,[]);
- } finally {await session.close();}
-});
-
-
-test('[RND-R117] chemistry gallery opens all ten scenes from selector and direct URLs', {timeout:240000}, async()=>{
- const files=[
-  '01-water-hydrogen-bonds',
-  '02-methane-tetrahedron',
-  '03-benzene-ring',
-  '04-ethanol',
-  '05-buckminsterfullerene',
-  '06-diamond-cubic',
-  '07-graphene-sheet',
-  '08-sodium-chloride',
-  '09-silicon-carbide',
-  '10-hexaamminecobalt',
- ];
- const session=await openPage();const {page,errors}=session;
- page.setDefaultTimeout(25000);
- try {
-  for(const file of files) {
-   const sample=`chemistry/${file}.mdg`;
-   await selectSample(page,sample);
-   assert.equal(await page.locator('#backend').inputValue(),'webgl2');
-   const image=await page.locator('#canvas').screenshot({path:`/tmp/chemistry-${file}.png`});
-   assert.ok((await coloredBounds(page,image)).colored>300,`${file} renders a visible model`);
-   assert.equal(await page.locator('#stl').isEnabled(),true);
-   await page.goto(`${baseURL}/?sample=${sample}`);
-   await page.waitForFunction(name=>document.querySelector('#document-name').textContent===name&&document.querySelector('#source-state').textContent==='Compiled',sample);
-   assert.equal(await page.locator('#sample').inputValue(),sample);
-   console.log(`chemistry preview ${file}`);
-  }
-  assert.deepEqual(errors,[]);
- } finally {await session.close();}
-});
-
-
-
-test('[RND-R118] compact samples open all five scenes from selector and direct URLs', {timeout:240000}, async()=>{
- const files=[
-  'mandala/06-silken-orbits','mandala/07-moonwater-lotus',
-  'chemistry/03-benzene-ring','chemistry/07-graphene-sheet','chemistry/08-sodium-chloride',
- ];
- const session=await openPage();const {page,errors}=session;
- page.setDefaultTimeout(25000);
- try {
-  for(const file of files) {
-   const sample=`${file}.mdg`;
-   await selectSample(page,sample);
-   assert.equal(await page.locator('#backend').inputValue(),'webgl2');
-   const image=await page.locator('#canvas').screenshot({path:`/tmp/compact-${process.env.COMPACT_PHASE ?? "after"}-${file.replaceAll("/", "-")}.png`});
-   assert.ok((await coloredBounds(page,image)).colored>300,`${file} renders a visible model`);
-   assert.equal(await page.locator('#stl').isEnabled(),true);
-   await page.goto(`${baseURL}/?sample=${sample}`);
-   await page.waitForFunction(name=>document.querySelector('#document-name').textContent===name&&document.querySelector('#source-state').textContent==='Compiled',sample);
-   assert.equal(await page.locator('#sample').inputValue(),sample);
-   console.log(`compact preview ${file}`);
-  }
-  assert.deepEqual(errors,[]);
- } finally {await session.close();}
-});
-
-
-
-test('[RND-R119] second compact samples open all five scenes from selector and direct URLs', {timeout:240000}, async()=>{
- const files=[
-  'chemistry/06-diamond-cubic',
-  'chemistry/09-silicon-carbide',
-  'sacred-geometry/04-metatrons-cube',
-  'sci-fi/10-holographic-star-map',
-  'sacred-geometry/10-yantra-inspired-relief',
- ];
- const session=await openPage();const {page,errors}=session;
- page.setDefaultTimeout(25000);
- try {
-  for(const file of files) {
-   const sample=`${file}.mdg`;
-   await selectSample(page,sample);
-   assert.equal(await page.locator('#backend').inputValue(),'webgl2');
-   const image=await page.locator('#canvas').screenshot({path:`/tmp/compact2-${process.env.COMPACT2_PHASE ?? "after"}-${file.replaceAll("/", "-")}.png`});
-   assert.ok((await coloredBounds(page,image)).colored>300,`${file} renders a visible model`);
-   assert.equal(await page.locator('#stl').isEnabled(),true);
-   await page.goto(`${baseURL}/?sample=${sample}`);
-   await page.waitForFunction(name=>document.querySelector('#document-name').textContent===name&&document.querySelector('#source-state').textContent==='Compiled',sample);
-   assert.equal(await page.locator('#sample').inputValue(),sample);
-   console.log(`compact2 preview ${file}`);
-  }
-  assert.deepEqual(errors,[]);
- } finally {await session.close();}
-});
-
-
-
-test('[RND-R120] architecture gallery opens all ten scenes from selector and direct URLs', {timeout:240000}, async()=>{
- const files=[
-  '01-spiral-terrace-tower',
-  '02-desert-courtyard-riad',
-  '03-cliffside-dwellings',
-  '04-lotus-pavilion',
-  '05-suspension-footbridge',
-  '06-brutalist-library',
-  '07-bamboo-canopy-market',
-  '08-tidal-observatory',
-  '09-cascading-hanging-gardens',
-  '10-hyperboloid-atrium',
- ];
- const session=await openPage();const {page,errors}=session;
- page.setDefaultTimeout(25000);
- try {
-  for(const file of files) {
-   const sample=`architecture/${file}.mdg`;
-   await selectSample(page,sample);
-   assert.equal(await page.locator('#backend').inputValue(),'webgl2');
-   const image=await page.locator('#canvas').screenshot({path:`/tmp/architecture-${file}.png`});
-   assert.ok((await coloredBounds(page,image)).colored>300,`${file} renders a visible model`);
-   assert.equal(await page.locator('#stl').isEnabled(),true);
-   await page.goto(`${baseURL}/?sample=${sample}`);
-   await page.waitForFunction(name=>document.querySelector('#document-name').textContent===name&&document.querySelector('#source-state').textContent==='Compiled',sample);
-   assert.equal(await page.locator('#sample').inputValue(),sample);
-   console.log(`architecture preview ${file}`);
-  }
-  assert.deepEqual(errors,[]);
- } finally {await session.close();}
-});
-
 
 for (const variant of [
   { name: 'translation', fixture: 'anim-translation-groups.mdg', requirement: 'ANIM-R034' },
@@ -2918,79 +2699,6 @@ test(`[${variant.requirement}] retained ${variant.name} groups animate and captu
 
 }
 
-for (const name of ['01-mechanical-centipede', '02-kinetic-canopy', '03-clockwork-aviary', '04-aurora-humanoid']) {
-  test(`[RND-R124] nested bones ${name} animates public scene on both raster backends`, async (t) => {
-    const session = await openPage();
-    const { page } = session;
-    try {
-      await page.evaluate(() => {
-        window.nestedUploads = { gl: 0, gpu: 0 };
-        const original = WebGL2RenderingContext.prototype.bufferData;
-        WebGL2RenderingContext.prototype.bufferData = function (...args) {
-          window.nestedUploads.gl++;
-          return original.apply(this, args);
-        };
-        if (typeof GPUQueue !== 'undefined') {
-          const original = GPUQueue.prototype.writeBuffer;
-          GPUQueue.prototype.writeBuffer = function (buffer, ...args) {
-            if (buffer.usage & GPUBufferUsage.VERTEX) window.nestedUploads.gpu++;
-            return original.call(this, buffer, ...args);
-          };
-        }
-      });
-      const download = async (id) => {
-        const event = page.waitForEvent('download');
-        await clickAction(page, id);
-        return readFile(await browserSession.downloadPath(await event));
-      };
-      const seek = async (time) => page.locator('#timeline').evaluate((element, value) => {
-        element.value = String(value);
-        element.dispatchEvent(new Event('input', { bubbles: true }));
-      }, time);
-      let expectedSTL;
-      for (const backend of ['webgl2', 'webgpu']) {
-        if (backend === 'webgpu' && !(await requireWebGPU(page, t))) return;
-        await page.selectOption('#backend', backend);
-        await waitForState(page, 'Compiled');
-        await selectSample(page, `bones/${name}.mdg`);
-        const uploads = await page.evaluate(() => ({ ...window.nestedUploads }));
-        const firstSTL = await download('#stl');
-        const initial = await page.locator('#canvas').screenshot();
-        await seek(1.35);
-        const changed = await download('#stl');
-        assert.notDeepEqual(changed, firstSTL);
-        if (expectedSTL) assert.deepEqual(changed, expectedSTL);
-        else expectedSTL = changed;
-        assert.notDeepEqual(await page.locator('#canvas').screenshot(), initial);
-        for (const [width, height] of [[1440, 900], [1100, 1200]]) {
-          await page.setViewportSize({ width, height });
-          const image = await page.locator('#canvas').screenshot({ path: `/tmp/bones-${name}-${backend}-${width}.png` });
-          const bounds = await coloredBounds(page, image);
-          assert.ok(bounds.colored > 1000, `${name}/${backend} visible ${width}x${height}`);
-          assert.ok(bounds.inset > 5, `${name}/${backend} has an uncropped silhouette`);
-        }
-        assert.ok((await coloredBounds(page, await download('#png'))).colored > 1000);
-        if (name === '04-aurora-humanoid') {
-          await seek(2);
-          const greeting = await page.locator('#canvas').screenshot({ path: `/tmp/bones-${name}-${backend}-greeting.png` });
-          const bounds = await coloredBounds(page, greeting);
-          assert.ok(bounds.inset > 5 && bounds.colored > 1000, 'raised hand stays framed');
-        }
-        await seek(8);
-        assert.deepEqual(await download('#stl'), firstSTL);
-        await seek(0);
-        await page.locator('#play').click();
-        await page.waitForFunction(() => document.querySelector('#time').textContent !== '0.00 / 8.00s');
-        await page.locator('#play').click();
-        assert.deepEqual(await page.evaluate(() => ({ ...window.nestedUploads })), uploads, 'seek/play/resize/capture retain geometry');
-      }
-      await page.goto(`${baseURL}/?sample=bones/${name}.mdg`);
-      await page.waitForFunction(value => document.querySelector('#document-name').textContent === value && document.querySelector('#source-state').textContent === 'Compiled', `bones/${name}.mdg`);
-      assert.deepEqual(session.errors, []);
-    } finally { await session.close(); }
-  });
-}
-
 test('[RND-R139] [RND-R140] [RND-R141] [RND-R143] scene gallery browses thumbnails and preserves editor and responsive panes', { timeout: 120000 }, async () => {
   const app = await openPage({}, async page => {
     await page.addInitScript(() => {
@@ -3010,7 +2718,7 @@ test('[RND-R139] [RND-R140] [RND-R141] [RND-R143] scene gallery browses thumbnai
     await page.locator('#show-assets').click();
     await page.locator('#show-gallery').click();
     await page.waitForFunction(() => document.querySelector('#gallery-pane').dataset.loaded === 'true');
-    const count = await page.locator('.gallery-card').count(); assert.ok(count > 100);
+    const count = await page.locator('.gallery-card').count(); assert.ok(count === SAMPLES.length);
     assert.equal(await page.locator('#source-pane').isVisible(), false);
     assert.equal(await page.locator('#show-gallery').getAttribute('aria-pressed'), 'true');
     assert.deepEqual(requests.filter(p => /\.(mdg|hdr|ttf|otf)$/.test(p)), [], 'browsing never loads models or dependencies');
@@ -3019,7 +2727,7 @@ test('[RND-R139] [RND-R140] [RND-R141] [RND-R143] scene gallery browses thumbnai
     assert.match(await page.locator('#gallery-count').textContent(), new RegExp(`1 / ${count}`));
     await page.selectOption('#gallery-category', 'Architecture'); assert.equal(await page.locator('.gallery-card:visible').count(), 0);
     assert.equal(await page.locator('#gallery-empty').isVisible(), true);
-    await page.locator('#gallery-clear').click(); assert.equal(await page.locator('.gallery-card:visible').count(), 10);
+    await page.locator('#gallery-clear').click(); assert.equal(await page.locator('.gallery-card:visible').count(), SAMPLES.filter(n => n.startsWith('architecture/')).length);
     const thumb = await page.locator('.gallery-card:visible .gallery-thumbnail').first().boundingBox();
     assert.ok(thumb.height > 100 && Math.abs(thumb.width - thumb.height) < 2, 'desktop previews retain a full square');
     await page.screenshot({ path: '/tmp/scene-gallery-desktop.png' });
@@ -3050,7 +2758,7 @@ test('[RND-R139] [RND-R140] [RND-R141] [RND-R143] scene gallery browses thumbnai
     assert.equal(await page.locator('.gallery-card[aria-current=true]').getAttribute('data-sample'), 'sphere.mdg');
     assert.equal(await page.locator('#sample').inputValue(), 'sphere.mdg');
     assert.equal(new URL(page.url()).searchParams.get('sample'), 'sphere.mdg');
-    await page.locator('#file').setInputFiles({name:'animation.mdg',mimeType:'text/plain',buffer:await readFile(new URL('../public/samples/animation.mdg',import.meta.url))});
+    await page.locator('#file').setInputFiles({name:'animation.mdg',mimeType:'text/plain',buffer:await readFile(new URL('./fixtures/public/samples/animation.mdg',import.meta.url))});
     await waitForState(page,'Compiled'); await page.locator('#play').click();
     await page.waitForFunction(() => document.querySelector('#timeline').value > 0);
     const before = await page.locator('#timeline').inputValue();
@@ -3145,7 +2853,7 @@ test('[RND-R141] scene gallery is the default on fresh loads, reloads and direct
   try {
     await page.goto(baseURL); await defaults();
     await page.waitForFunction(() => document.querySelector('#gallery-pane').dataset.loaded === 'true');
-    assert.ok(await page.locator('.gallery-card').count() > 100, 'startup loads the library automatically');
+    assert.ok(await page.locator('.gallery-card').count() === SAMPLES.length, 'startup loads the library automatically');
     assert.equal(await page.locator('#gallery-retry').isVisible(), false, 'all startup catalog entries load without warnings');
     assert.match(await page.locator('#gallery-status').textContent(), /Choose a model/);
     assert.equal(await page.locator('#document-name').textContent(), 'primitives.mdg');
@@ -3335,7 +3043,7 @@ test('icon toolbar playback updates symbols and preserves nodes', async () => {
   const { page } = session;
   try {
     await page.waitForSelector('html.icons-ready');
-    await page.locator('#file').setInputFiles({name:'animation.mdg',mimeType:'text/plain',buffer:await readFile(new URL('../public/samples/animation.mdg',import.meta.url))});
+    await page.locator('#file').setInputFiles({name:'animation.mdg',mimeType:'text/plain',buffer:await readFile(new URL('./fixtures/public/samples/animation.mdg',import.meta.url))});
     await waitForState(page,'Compiled');
     await page.evaluate(() => { window.iconButton = document.querySelector('#play'); window.iconNode = document.querySelector('#play .ui-icon'); });
     const check = async (label, glyph) => {
@@ -3737,7 +3445,7 @@ test('scene asset manager edits named resources and saves portable scenes for re
   await page.click('#asset-font-cancel');await page.locator('#asset-font-name').fill('GalleryPreview');await page.selectOption('#bundled-font','OpenSans-Regular.ttf');
   assert.equal(await page.locator('#asset-font-commit').isDisabled(),true);assert.match(await page.locator('#asset-font-staged').textContent(),/already exists/);
   assert.equal((await manifest()).resources.GalleryPreview.kind,'image');
-  await importAssetFile(page,'environment',fileURLToPath(new URL('../public/samples/environments/studio.hdr',import.meta.url)));
+  await importAssetFile(page,'environment',fileURLToPath(new URL('./fixtures/public/samples/environments/studio.hdr',import.meta.url)));
   await page.waitForFunction(()=>JSON.parse(document.querySelector('#asset-manifest').value).render?.environment?.resource==='SceneEnvironment');
   await waitForState(page,'Compiled');
   await page.locator('#asset-intensity').fill('0.5');await page.locator('#asset-intensity').dispatchEvent('change');
@@ -3812,7 +3520,7 @@ test('[RND-R164] [RND-R165] [RND-R166] material textures render, export, roundtr
    const counts=[0,0,0,0];for(let i=0;i<pixels.length;i+=4){const[r,g,b]=pixels.slice(i,i+3);if(r>g*1.6&&r>b*1.6&&r>40)counts[0]++;if(g>r*1.4&&g>b*1.4&&g>40)counts[1]++;if(b>r*1.4&&b>g*1.4&&b>40)counts[2]++;if(r>80&&g>80&&b<Math.min(r,g)*.65)counts[3]++;}return counts;
   },[...png]);assert.ok(colorCounts.every(n=>n>500),`quadrant colors: ${colorCounts}`);
   const pending=page.waitForEvent('download');await clickAction(page,'#save-scene');const bytes=await readFile(await browserSession.downloadPath(await pending));const saved=JSON.parse(bytes.toString());
-  assert.ok(saved.resources.Quadrants.uri.startsWith('data:application/octet-stream;base64,'));assert.deepEqual([...Buffer.from(saved.resources.Quadrants.uri.split(',')[1],'base64').subarray(0,8)],[137,80,78,71,13,10,26,10]);assert.deepEqual(Buffer.from(saved.resources.Tiles.uri.split(',')[1],'base64'),await readFile(new URL('../public/samples/textures/tiles.png',import.meta.url)));
+  assert.ok(saved.resources.Quadrants.uri.startsWith('data:application/octet-stream;base64,'));assert.deepEqual([...Buffer.from(saved.resources.Quadrants.uri.split(',')[1],'base64').subarray(0,8)],[137,80,78,71,13,10,26,10]);assert.deepEqual(Buffer.from(saved.resources.Tiles.uri.split(',')[1],'base64'),await readFile(new URL('./fixtures/public/samples/textures/tiles.png',import.meta.url)));
   await selectSample(page,'sphere.mdg');await page.locator('#file').setInputFiles({name:'texture-roundtrip.scene.json',mimeType:'application/json',buffer:bytes});await waitForState(page,'Compiled');
   for(const backend of ['webgl2','pathtracer']){
    await page.selectOption('#backend',backend);await waitForState(page,'Failed');assert.match(await page.locator('#status').textContent(),/RND-E006.*texture|texture.*RND-E006/i);
@@ -3822,9 +3530,9 @@ test('[RND-R164] [RND-R165] [RND-R166] material textures render, export, roundtr
   await page.click('#show-assets');await page.locator('#asset-image-name').fill('Quadrants');
   await importAssetFile(page,'image',{name:'bad.png',mimeType:'image/png',buffer:Buffer.from('bad')});
   await page.waitForFunction(()=>document.querySelector('#asset-status').textContent.includes('error'));
-  await importAssetFile(page,'image',fileURLToPath(new URL('../public/samples/textures/tiles.png',import.meta.url)));
+  await importAssetFile(page,'image',fileURLToPath(new URL('./fixtures/public/samples/textures/tiles.png',import.meta.url)));
   await page.waitForFunction(()=>document.querySelector('#asset-status').textContent.startsWith('Replaced Quadrants'));
-  const replacedImage=await page.locator('#asset-manifest').evaluate(el=>JSON.parse(el.value).resources.Quadrants.uri);assert.deepEqual(Buffer.from(replacedImage.split(',')[1],'base64'),await readFile(new URL('../public/samples/textures/tiles.png',import.meta.url)));
+  const replacedImage=await page.locator('#asset-manifest').evaluate(el=>JSON.parse(el.value).resources.Quadrants.uri);assert.deepEqual(Buffer.from(replacedImage.split(',')[1],'base64'),await readFile(new URL('./fixtures/public/samples/textures/tiles.png',import.meta.url)));
   await waitForState(page,'Compiled');
   // New plain source cannot reuse a previous manifest's decoded image.
   await page.locator('#file').setInputFiles({name:'missing.mdg',mimeType:'text/plain',buffer:Buffer.from('startshape S\nrule S { MATERIAL {texture "Quadrants"} VERTEX {} VERTEX {x 1} VERTEX {y 1} }')});
@@ -3868,7 +3576,7 @@ test('[RND-R166] image assets reject alpha, supersede stale decodes and compile 
   const generated=await page.evaluate(()=>{const c=document.createElement('canvas');c.width=c.height=8;const ctx=c.getContext('2d');const alpha=c.toDataURL();ctx.fillStyle='#22cc88';ctx.fillRect(0,0,8,8);return {alpha,jpeg:c.toDataURL('image/jpeg')};});
   await importAssetFile(page,'image',{name:'alpha.png',mimeType:'image/png',buffer:Buffer.from(generated.alpha.split(',')[1],'base64')});await page.waitForFunction(()=>document.querySelector('#asset-status').textContent.includes('opaque'));
   await page.evaluate(()=>{const original=window.createImageBitmap.bind(window);window.holdImageDecode=true;window.createImageBitmap=async(...args)=>{const bitmap=await original(...args);if(window.holdImageDecode){window.holdImageDecode=false;window.decodeWaiting=true;await new Promise(resolve=>window.releaseImageDecode=resolve);}return bitmap;};});
-  await importAssetFile(page,'image',fileURLToPath(new URL('../public/samples/textures/quadrants.png',import.meta.url)));await page.waitForFunction(()=>window.decodeWaiting);
+  await importAssetFile(page,'image',fileURLToPath(new URL('./fixtures/public/samples/textures/quadrants.png',import.meta.url)));await page.waitForFunction(()=>window.decodeWaiting);
   const jpeg=Buffer.from(generated.jpeg.split(',')[1],'base64');
   await importAssetFile(page,'image',{name:'replacement.jpg',mimeType:'image/jpeg',buffer:jpeg});
   await page.waitForFunction(()=>Object.hasOwn(JSON.parse(document.querySelector('#asset-manifest').value).resources,'constructor'));
@@ -3911,16 +3619,16 @@ test('[RND-R168] [RND-R169] [RND-R170] [RND-R171] scene asset usability supports
   await page.evaluate(()=>{const original=FontFace.prototype.load;FontFace.prototype.load=async function(){const font=await original.call(this);window.fontPreviewWaiting=true;await new Promise(resolve=>window.releaseFontPreview=()=>{window.fontPreviewReleased=true;resolve();});return font;};});
   await heading.locator('summary').click();await page.waitForFunction(()=>window.fontPreviewWaiting);
   await page.click('#show-editor');await page.locator('#editor .cm-content').fill(source+'\nrule UNUSED_FONT {GLYPHS("Heading", "Hi", .002)}');await page.click('#show-assets');assert.equal(await page.getByRole('button',{name:'Remove Heading',exact:true}).isDisabled(),true);assert.match(await heading.textContent(),/Model font/);await page.evaluate(()=>window.releaseFontPreview());await page.waitForFunction(()=>window.fontPreviewReleased);assert.equal(await page.evaluate(()=>[...document.fonts].filter(f=>f.family.startsWith('SceneAssetPreview')).length),0,'stale preview cannot install a font face');
-  await page.locator('#asset-image-name').fill('Tiles');await page.locator('#asset-image-file').setInputFiles(fileURLToPath(new URL('../public/samples/textures/tiles.png',import.meta.url)));assert.equal(Object.hasOwn((await manifest()).resources,'Tiles'),false);await page.click('#asset-image-commit');await page.waitForFunction(()=>JSON.parse(document.querySelector('#asset-manifest').value).resources.Tiles);
+  await page.locator('#asset-image-name').fill('Tiles');await page.locator('#asset-image-file').setInputFiles(fileURLToPath(new URL('./fixtures/public/samples/textures/tiles.png',import.meta.url)));assert.equal(Object.hasOwn((await manifest()).resources,'Tiles'),false);await page.click('#asset-image-commit');await page.waitForFunction(()=>JSON.parse(document.querySelector('#asset-manifest').value).resources.Tiles);
   const image=page.locator('[data-resource="Tiles"]');await image.locator('summary').click();await image.locator('[data-ready="true"]').waitFor();assert.match(await image.textContent(),/64 × 64 px/);assert.equal(await image.locator('canvas').count(),1);
-  await page.locator('#asset-image-name').fill('DuplicateTiles');await page.locator('#asset-image-file').setInputFiles({name:'copy.png',mimeType:'image/png',buffer:await readFile(new URL('../public/samples/textures/tiles.png',import.meta.url))});await page.click('#asset-image-commit');await page.waitForFunction(()=>JSON.parse(document.querySelector('#asset-manifest').value).resources.DuplicateTiles);
+  await page.locator('#asset-image-name').fill('DuplicateTiles');await page.locator('#asset-image-file').setInputFiles({name:'copy.png',mimeType:'image/png',buffer:await readFile(new URL('./fixtures/public/samples/textures/tiles.png',import.meta.url))});await page.click('#asset-image-commit');await page.waitForFunction(()=>JSON.parse(document.querySelector('#asset-manifest').value).resources.DuplicateTiles);
   assert.equal(await page.locator('[data-resource="Tiles"] .asset-origin').textContent(),'tiles.png');assert.equal(await page.locator('[data-resource="DuplicateTiles"] .asset-origin').textContent(),'copy.png');await page.getByRole('button',{name:'Remove DuplicateTiles',exact:true}).click();await page.waitForFunction(()=>!Object.hasOwn(JSON.parse(document.querySelector('#asset-manifest').value).resources,'DuplicateTiles'));
   for(const name of ['SkyA','SkyB']){
-   await page.locator('#asset-environment-name').fill(name);await page.locator('#asset-environment-file').setInputFiles(fileURLToPath(new URL('../public/samples/environments/studio.hdr',import.meta.url)));assert.equal(Object.hasOwn((await manifest()).resources,name),false);await page.click('#asset-environment-commit');await page.waitForFunction(name=>JSON.parse(document.querySelector('#asset-manifest').value).render?.environment?.resource===name,name);await waitForState(page,'Compiled');
+   await page.locator('#asset-environment-name').fill(name);await page.locator('#asset-environment-file').setInputFiles(fileURLToPath(new URL('./fixtures/public/samples/environments/studio.hdr',import.meta.url)));assert.equal(Object.hasOwn((await manifest()).resources,name),false);await page.click('#asset-environment-commit');await page.waitForFunction(name=>JSON.parse(document.querySelector('#asset-manifest').value).render?.environment?.resource===name,name);await waitForState(page,'Compiled');
   }
   await page.locator('#asset-intensity').fill('0.6');await page.locator('#asset-intensity').dispatchEvent('change');await page.waitForFunction(()=>JSON.parse(document.querySelector('#asset-manifest').value).render.environment.intensity===.6);
-  await page.getByRole('button',{name:'Replace SkyB',exact:true}).click();await page.locator('#asset-environment-file').setInputFiles(fileURLToPath(new URL('../public/samples/environments/daylight.hdr',import.meta.url)));await page.click('#asset-environment-commit');await page.waitForFunction(()=>document.querySelector('#asset-status').textContent.startsWith('Replaced SkyB'));assert.equal((await manifest()).render.environment.intensity,.6);
-  await page.getByRole('button',{name:'Replace SkyA',exact:true}).click();await page.locator('#asset-environment-file').setInputFiles(fileURLToPath(new URL('../public/samples/environments/daylight.hdr',import.meta.url)));await page.click('#asset-environment-commit');await page.waitForFunction(()=>document.querySelector('#asset-status').textContent.startsWith('Replaced SkyA'));assert.equal((await manifest()).render.environment.resource,'SkyB');
+  await page.getByRole('button',{name:'Replace SkyB',exact:true}).click();await page.locator('#asset-environment-file').setInputFiles(fileURLToPath(new URL('./fixtures/public/samples/environments/daylight.hdr',import.meta.url)));await page.click('#asset-environment-commit');await page.waitForFunction(()=>document.querySelector('#asset-status').textContent.startsWith('Replaced SkyB'));assert.equal((await manifest()).render.environment.intensity,.6);
+  await page.getByRole('button',{name:'Replace SkyA',exact:true}).click();await page.locator('#asset-environment-file').setInputFiles(fileURLToPath(new URL('./fixtures/public/samples/environments/daylight.hdr',import.meta.url)));await page.click('#asset-environment-commit');await page.waitForFunction(()=>document.querySelector('#asset-status').textContent.startsWith('Replaced SkyA'));assert.equal((await manifest()).render.environment.resource,'SkyB');
   await page.locator('[data-resource="SkyA"] summary').click();await page.locator('[data-resource="SkyA"] [data-ready="true"]').waitFor();assert.match(await page.locator('[data-resource="SkyA"]').textContent(),/HDR · .* px/);
   const pending=page.waitForEvent('download');await page.click('#asset-save-scene');const bytes=await readFile(await browserSession.downloadPath(await pending));const saved=JSON.parse(bytes.toString());for(const name of ['Heading','Body','Tiles','SkyA','SkyB'])assert.ok(saved.resources[name].uri.startsWith('data:'));
   await selectSample(page,'sphere.mdg');await page.locator('#file').setInputFiles({name:'multi-assets.scene.json',mimeType:'application/json',buffer:bytes});await waitForState(page,'Compiled');assert.equal(await page.locator('#asset-font-count').textContent(),'(2)');assert.equal(await page.locator('#asset-environment-count').textContent(),'(2)');
@@ -3983,7 +3691,7 @@ test('[MSH-R007] Assets stage, preview, replace, guard races and portably reopen
  try{
   await selectSample(page,'meshes/imported-meshes.scene.json');await page.click('#show-assets');
   const manifest=()=>page.locator('#asset-manifest').evaluate(el=>JSON.parse(el.value));
-  const meshFile=(name)=>fileURLToPath(new URL(`../public/samples/meshes/${name}`,import.meta.url));
+  const meshFile=(name)=>fileURLToPath(new URL(`./fixtures/public/samples/meshes/${name}`,import.meta.url));
   assert.equal(await page.locator('#asset-mesh-count').textContent(),'(2)');
   const pyramid=page.locator('[data-resource="Pyramid"]');await pyramid.locator('summary').click();await pyramid.locator('[data-ready="true"]').waitFor();assert.match(await pyramid.textContent(),/OBJ · 6 triangles.*UVs supplied/);assert.equal(await pyramid.locator('canvas').count(),1);assert.equal(await page.getByRole('button',{name:'Remove Pyramid',exact:true}).isDisabled(),true);
   const source=await page.locator('#editor').evaluate(el=>el.value);await page.getByRole('button',{name:'Copy reference for Pyramid',exact:true}).click();assert.equal(await pyramid.locator('textarea').inputValue(),'MESH("Pyramid") { R .8 G .8 B .8 }');assert.equal(await page.locator('#editor').evaluate(el=>el.value),source);
@@ -4007,12 +3715,12 @@ test('[MSH-R005] OBJ UVs feed material textures and STL without UVs gives a reco
  const app=await openPage();const {page}=app;
  try{
   if(!(await requireWebGPU(page,t)))return;
-  await selectSample(page,'textures/material-quads.scene.json');await page.click('#show-assets');await page.locator('#asset-mesh-name').fill('Panel');await importAssetFile(page,'mesh',fileURLToPath(new URL('../public/samples/meshes/uv-panel.obj',import.meta.url)));await page.waitForFunction(()=>JSON.parse(document.querySelector('#asset-manifest').value).resources.Panel);
+  await selectSample(page,'textures/material-quads.scene.json');await page.click('#show-assets');await page.locator('#asset-mesh-name').fill('Panel');await importAssetFile(page,'mesh',fileURLToPath(new URL('./fixtures/public/samples/meshes/uv-panel.obj',import.meta.url)));await page.waitForFunction(()=>JSON.parse(document.querySelector('#asset-manifest').value).resources.Panel);
   const source='startshape S\ncamerarule CAMERA\ncameratarget TARGET\nrule CAMERA {FRAME {z 4}}\nrule TARGET {FRAME {}}\nrule S {MATERIAL {basecolor 1 1 1 reflectivity 0 texture "Quadrants" wrap "clamp" filter "nearest"} MESH("Panel")}';
   await page.click('#show-editor');await page.locator('#editor .cm-content').fill(source);await clickAction(page,'#compile');await waitForState(page,'Compiled');
   const event=page.waitForEvent('download');await clickAction(page,'#png');const png=await readFile(await browserSession.downloadPath(await event));const counts=await page.evaluate(async bytes=>{const bitmap=await createImageBitmap(new Blob([new Uint8Array(bytes)]));const c=new OffscreenCanvas(bitmap.width,bitmap.height);const ctx=c.getContext('2d');ctx.drawImage(bitmap,0,0);bitmap.close();const p=ctx.getImageData(0,0,c.width,c.height).data;const n=[0,0,0,0];for(let i=0;i<p.length;i+=4){const[r,g,b]=p.slice(i,i+3);if(r>g*1.6&&r>b*1.6&&r>40)n[0]++;if(g>r*1.4&&g>b*1.4&&g>40)n[1]++;if(b>r*1.4&&b>g*1.4&&b>40)n[2]++;if(r>80&&g>80&&b<Math.min(r,g)*.65)n[3]++;}return n;},[...png]);assert.ok(counts.every(n=>n>500),`textured OBJ quadrants: ${counts}`);await page.screenshot({path:'/tmp/mesh-assets-textured-obj.png'});
-  await page.click('#show-assets');await page.getByRole('button',{name:'Replace Panel',exact:true}).click();await page.locator('#asset-mesh-file').setInputFiles(fileURLToPath(new URL('../public/samples/meshes/tetrahedron.stl',import.meta.url)));await page.click('#asset-mesh-commit');await waitForState(page,'Failed');assert.match(await page.locator('#diagnostics').textContent(),/MSH-E004/);
-  await page.getByRole('button',{name:'Replace Panel',exact:true}).click();await page.locator('#asset-mesh-file').setInputFiles(fileURLToPath(new URL('../public/samples/meshes/uv-panel.obj',import.meta.url)));await page.click('#asset-mesh-commit');await waitForState(page,'Compiled');assert.deepEqual(app.errors,[]);
+  await page.click('#show-assets');await page.getByRole('button',{name:'Replace Panel',exact:true}).click();await page.locator('#asset-mesh-file').setInputFiles(fileURLToPath(new URL('./fixtures/public/samples/meshes/tetrahedron.stl',import.meta.url)));await page.click('#asset-mesh-commit');await waitForState(page,'Failed');assert.match(await page.locator('#diagnostics').textContent(),/MSH-E004/);
+  await page.getByRole('button',{name:'Replace Panel',exact:true}).click();await page.locator('#asset-mesh-file').setInputFiles(fileURLToPath(new URL('./fixtures/public/samples/meshes/uv-panel.obj',import.meta.url)));await page.click('#asset-mesh-commit');await waitForState(page,'Compiled');assert.deepEqual(app.errors,[]);
  }finally{await app.close();}
 });
 
@@ -4025,86 +3733,4 @@ test('[RND-R166] [MSH-R007] newly opened textured MDG reports missing images aft
   await waitForState(page,'Failed');assert.match(await page.locator('#status').textContent(),/Missing image resource MissingImage/);assert.equal(await page.locator('#asset-mesh-count').textContent(),'(0)');assert.equal(await page.locator('#png').isDisabled(),true);assert.deepEqual(app.errors,[]);
  }finally{await app.close();}
 });
-
-test('[RND-R172] fantasy gallery exposes six original scenes and opens the Chinese dragon', {timeout:120000}, async()=>{
- const app=await openPage();const {page}=app;
- try{
-  await page.click('#show-gallery');await page.waitForFunction(()=>document.querySelector('#gallery-pane').dataset.loaded==='true');await page.selectOption('#gallery-category','Fantasy');
-  assert.equal(await page.locator('.gallery-card:visible').count(),6);
-  for(const title of ['The Skyglass Citadel','The Moonweaver Gate','The Amethyst Reliquary','The Lanterncap Hamlet','The Astral Cartographer','The Jade Cloud Dragon'])assert.ok((await page.locator('.gallery-card:visible .gallery-title').allTextContents()).includes(title));
-  await page.locator('.gallery-card[data-sample="fantasy/06-jade-dragon.mdg"]').click();await page.waitForFunction(()=>document.querySelector('#document-name').textContent==='fantasy/06-jade-dragon.mdg'&&document.querySelector('#source-state').textContent==='Compiled');
-  const pending=page.waitForEvent('download');await clickAction(page,'#stl');const stl=await readFile(await browserSession.downloadPath(await pending));const count=stl.readUInt32LE(80);assert.ok(count>=100&&count<=60000);
-  console.log('Fantasy dragon triangles',count);await page.screenshot({path:'/tmp/fantasy-gallery-ui.png'});assert.deepEqual(app.errors,[]);
- }finally{await app.close();}
-});
-
-for (const name of ['05-orbital-orrery', '06-clockwork-manta', '07-mechanical-lotus', '08-robotic-gripper', '09-concertina', '10-pendulum-mobile']) {
-  test(`[RND-R173] bone exploration ${name} animates public scene on both raster backends`, {timeout:180000}, async (t) => {
-    const session = await openPage();
-    const { page } = session;
-    try {
-      await page.evaluate(() => {
-        window.nestedUploads = { gl: 0, gpu: 0 };
-        const original = WebGL2RenderingContext.prototype.bufferData;
-        WebGL2RenderingContext.prototype.bufferData = function (...args) {
-          window.nestedUploads.gl++;
-          return original.apply(this, args);
-        };
-        if (typeof GPUQueue !== 'undefined') {
-          const original = GPUQueue.prototype.writeBuffer;
-          GPUQueue.prototype.writeBuffer = function (buffer, ...args) {
-            if (buffer.usage & GPUBufferUsage.VERTEX) window.nestedUploads.gpu++;
-            return original.call(this, buffer, ...args);
-          };
-        }
-      });
-      const download = async (id) => {
-        const event = page.waitForEvent('download');
-        await clickAction(page, id);
-        return readFile(await browserSession.downloadPath(await event));
-      };
-      const seek = async (time) => page.locator('#timeline').evaluate((element, value) => {
-        element.value = String(value);
-        element.dispatchEvent(new Event('input', { bubbles: true }));
-      }, time);
-      let expectedSTL;
-      for (const backend of ['webgl2', 'webgpu']) {
-        if (backend === 'webgpu' && !(await requireWebGPU(page, t))) return;
-        await page.selectOption('#backend', backend);
-        await waitForState(page, 'Compiled');
-        await selectSample(page, `bones/${name}.mdg`);
-        if(name==='05-orbital-orrery'&&backend==='webgl2'){
-          await page.click('#show-gallery');await page.waitForFunction(()=>document.querySelector('#gallery-pane').dataset.loaded==='true');await page.selectOption('#gallery-category','Bones');assert.equal(await page.locator('.gallery-card:visible').count(),10);await page.click('#show-editor');
-        }
-        const uploads = await page.evaluate(() => ({ ...window.nestedUploads }));
-        const firstSTL = await download('#stl');
-        const initial = await page.locator('#canvas').screenshot({path:`/tmp/bones-${name}-${backend}-start.png`});
-        await seek(1.35);
-        const changed = await download('#stl');
-        assert.notDeepEqual(changed, firstSTL);
-        if (expectedSTL) assert.deepEqual(changed, expectedSTL);
-        else expectedSTL = changed;
-        assert.notDeepEqual(await page.locator('#canvas').screenshot(), initial);
-        for (const [width, height] of [[1440, 900], [1100, 1200]]) {
-          await page.setViewportSize({ width, height });
-          const image = await page.locator('#canvas').screenshot({ path: `/tmp/bones-${name}-${backend}-${width}.png` });
-          const bounds = await coloredBounds(page, image);
-          assert.ok(bounds.colored > 1000, `${name}/${backend} visible ${width}x${height}`);
-          assert.ok(bounds.inset > 5, `${name}/${backend} has an uncropped silhouette`);
-        }
-        assert.ok((await coloredBounds(page, await download('#png'))).colored > 1000);
-        await seek(8);
-        assert.deepEqual(await download('#stl'), firstSTL);
-        await seek(0);
-        await page.locator('#play').click();
-        await page.waitForFunction(() => document.querySelector('#time').textContent !== '0.00 / 8.00s');
-        await page.locator('#play').click();
-        assert.deepEqual(await page.evaluate(() => ({ ...window.nestedUploads })), uploads, 'seek/play/resize/capture retain geometry');
-      }
-      await page.goto(`${baseURL}/?sample=bones/${name}.mdg`);
-      await page.waitForFunction(value => document.querySelector('#document-name').textContent === value && document.querySelector('#source-state').textContent === 'Compiled', `bones/${name}.mdg`);
-      assert.deepEqual(session.errors, []);
-    } finally { await session.close(); }
-  });
-}
 

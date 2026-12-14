@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "sample": "primitives.mdg",
+      "manifest": "./primitives.scene.json"
+    },
+    {
+      "sample": "sphere.mdg",
+      "manifest": "./sphere.scene.json"
+    },
+    {
+      "sample": "ring.mdg",
+      "manifest": "./ring.scene.json"
+    },
+    {
+      "sample": "breathing-ring.mdg",
+      "manifest": "./breathing-ring.scene.json"
+    },
+    {
+      "sample": "solar-system.mdg",
+      "manifest": "./solar-system.scene.json"
+    },
+    {
+      "sample": "rigid-motion.mdg",
+      "manifest": "./rigid-motion.scene.json"
+    },
+    {
+      "sample": "bone-table-256.mdg",
+      "manifest": "./bone-table-256.scene.json"
+    },
+    {
+      "sample": "extruded-text.mdg",
+      "manifest": "./extruded-text.scene.json"
+    },
+    {
+      "sample": "text-cutout-circle.mdg",
+      "manifest": "./text-cutout-circle.scene.json"
+    },
+    {
+      "sample": "two-rail-text.mdg",
+      "manifest": "./two-rail-text.scene.json"
+    },
+    {
+      "sample": "continuation-track.mdg",
+      "manifest": "./continuation-track.scene.json"
+    },
+    {
+      "sample": "color-tints.mdg",
+      "manifest": "./color-tints.scene.json"
+    },
+    {
+      "sample": "legacy/tendrils.mdg",
+      "manifest": "./legacy/tendrils.scene.json"
+    },
+    {
+      "sample": "legacy/knots.mdg",
+      "manifest": "./legacy/knots.scene.json"
+    },
+    {
+      "sample": "experimental/flower.mdg",
+      "manifest": "./experimental/flower.scene.json"
+    },
+    {
+      "sample": "biology/01-dna-double-helix.mdg",
+      "manifest": "./biology/01-dna-double-helix.scene.json"
+    },
+    {
+      "sample": "architecture/01-spiral-terrace-tower.mdg",
+      "manifest": "./architecture/01-spiral-terrace-tower.scene.json"
+    },
+    {
+      "sample": "pathtracer/trace-balls.mdg",
+      "manifest": "./pathtracer/trace-balls.scene.json"
+    },
+    {
+      "sample": "pathtracer/trace-emission.mdg",
+      "manifest": "./pathtracer/trace-emission.scene.json"
+    },
+    {
+      "sample": "pathtracer/trace-glass.mdg",
+      "manifest": "./pathtracer/trace-glass.scene.json"
+    },
+    {
+      "sample": "pathtracer/trace-glossiness.mdg",
+      "manifest": "./pathtracer/trace-glossiness.scene.json"
+    },
+    {
+      "sample": "pathtracer/trace-materials.mdg",
+      "manifest": "./pathtracer/trace-materials.scene.json"
+    },
+    {
+      "sample": "pathtracer/trace-metallic-tendrils.mdg",
+      "manifest": "./pathtracer/trace-metallic-tendrils.scene.json"
+    },
+    {
+      "sample": "pathtracer/trace-mirror-spheres-64.mdg",
+      "manifest": "./pathtracer/trace-mirror-spheres-64.scene.json"
+    },
+    {
+      "sample": "pathtracer/trace-mirror-targets.mdg",
+      "manifest": "./pathtracer/trace-mirror-targets.scene.json"
+    },
+    {
+      "sample": "pathtracer/trace-normal-maps.mdg",
+      "manifest": "./pathtracer/trace-normal-maps.scene.json"
+    },
+    {
+      "sample": "pathtracer/trace-shadows.mdg",
+      "manifest": "./pathtracer/trace-shadows.scene.json"
+    },
+    {
+      "sample": "pathtracer/trace-tendrils-mirrors.mdg",
+      "manifest": "./pathtracer/trace-tendrils-mirrors.scene.json"
+    },
+    {
+      "sample": "environments/01-studio-metals.scene.json",
+      "manifest": "./environments/01-studio-metals.scene.json"
+    },
+    {
+      "sample": "environments/02-daylight-diffuse.scene.json",
+      "manifest": "./environments/02-daylight-diffuse.scene.json"
+    },
+    {
+      "sample": "environments/03-glass-gallery.scene.json",
+      "manifest": "./environments/03-glass-gallery.scene.json"
+    },
+    {
+      "sample": "textures/material-quads.scene.json",
+      "manifest": "./textures/material-quads.scene.json"
+    },
+    {
+      "sample": "textures/uv-ribbon.scene.json",
+      "manifest": "./textures/uv-ribbon.scene.json"
+    },
+    {
+      "sample": "meshes/imported-meshes.scene.json",
+      "manifest": "./meshes/imported-meshes.scene.json"
+    }
+  ]
+}

@@ -7,7 +7,7 @@ it.skipIf(process.env.MODELER_TINT_BROWSER !== '1')(
   async () => {
     const result = await promisify(execFile)(
       process.execPath,
-      ['--test', '--test-name-pattern=native color tints sample', 'test/browser.test.mjs'],
+      ['scripts/test-browser.mjs', '--test-name-pattern=native color tints sample'],
       { cwd: new URL('../../../', import.meta.url), timeout: 180000 },
     );
     expect(result.stdout).toContain('pass 1');

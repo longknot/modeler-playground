@@ -1,0 +1,34 @@
+// Two authored rails bend complete letter outlines and their counters.
+// Selecting this sample loads Open Sans Bold. u marks matching rail stations.
+startshape TEXT
+maxiter 4000
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+rule CAMERA { FRAME {x .3 y 1 z 6} }
+rule TARGET { FRAME {y 2.5} }
+rule LIGHTS {
+ LIGHT {x -3 y 5 z 6 R 1 G .95 B .8}
+ LIGHT {x 4 y 1 z 5 R .3 G .5 B .8}
+}
+rule TEXT {
+ R .2 G .7 B .65
+ MOVETO {z -.12}
+ LINETO(LETTERS) {z .24}
+}
+rule LETTERS {
+ RAILWARP(LOWER,UPPER) {
+  UVRECT(-.15,-.1,3.8,.85)
+  GLYPHS("local-font","MODEL",.002)
+ }
+ CAP
+}
+// Include-zero repeats emit 33 points from u=0 through u=1.
+rule LOWER {
+ FRAME {rz 30}
+ 32/32*[rz -60 u 1] VERTEX {y 2}
+}
+rule UPPER {
+ FRAME {rz 30}
+ 32/32*[rz -60 u 1] VERTEX {y 3.3}
+}

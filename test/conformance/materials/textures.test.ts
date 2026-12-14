@@ -21,7 +21,7 @@ it('[RND-R166] discovers conservative parsed dependencies and keeps invalid sour
 
 it('[RND-R164] ships textured multi-material quads and an explicit-UV swept ribbon', async () => {
   const { readFile } = await import('node:fs/promises');
-  const root = new URL('../../../public/samples/textures/', import.meta.url);
+  const root = new URL('../../fixtures/public/samples/textures/', import.meta.url);
   for (const name of ['material-quads', 'uv-ribbon']) {
     const text = await readFile(new URL(`${name}.mdg`, root), 'utf8');
     const g = geometry(text);
@@ -44,9 +44,8 @@ it.skipIf(process.env.MODELER_MATERIAL_TEXTURE_BROWSER !== '1')(
     const result = await promisify(execFile)(
       process.execPath,
       [
-        '--test',
+                'scripts/test-browser.mjs',
         '--test-name-pattern=material textures render|explicit UV orientation|image assets reject alpha',
-        'test/browser.test.mjs',
       ],
       {
         cwd: fileURLToPath(new URL('../../../', import.meta.url)),

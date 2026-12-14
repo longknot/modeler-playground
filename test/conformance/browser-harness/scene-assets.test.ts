@@ -65,7 +65,7 @@ it.skipIf(process.env.MODELER_SCENE_ASSETS_BROWSER !== '1')(
   async () => {
     const result = await promisify(execFile)(
       process.execPath,
-      ['--test', '--test-name-pattern=scene asset manager', 'test/browser.test.mjs'],
+      ['scripts/test-browser.mjs', '--test-name-pattern=scene asset manager'],
       { cwd: new URL('../../../', import.meta.url), timeout: 240000 },
     );
     expect(result.stdout).toContain('# fail 0');

@@ -14,7 +14,7 @@ import { fakeBackend } from '../../../../modeler-v2/test/conformance/api/helpers
 
 const root = new URL('../../../', import.meta.url);
 
-const folder = new URL('public/samples/environments/', root);
+const folder = new URL('test/fixtures/public/samples/environments/', root);
 
 const names = ['01-studio-metals', '02-daylight-diffuse', '03-glass-gallery'];
 
@@ -102,7 +102,7 @@ for (const name of names) {
     } finally {
       model.dispose();
     }
-    const catalog = await readFile(new URL('src/sample-library.ts', root), 'utf8');
+    const catalog = await readFile(new URL('test/fixtures/sample-library.ts', root), 'utf8');
     expect(catalog).toContain(`${name}.scene.json`);
   });
 }
@@ -131,7 +131,7 @@ it.skipIf(process.env.MODELER_ENVIRONMENT_DEMOS_BROWSER !== '1')(
   async () => {
     const result = await promisify(execFile)(
       process.execPath,
-      ['--test', '--test-name-pattern=environment demos', 'test/browser.test.mjs'],
+      ['scripts/test-browser.mjs', '--test-name-pattern=environment demos'],
       { cwd: root, timeout: 240000 },
     );
     expect(result.stdout).toContain('# fail 0');

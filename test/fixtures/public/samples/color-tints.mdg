@@ -1,0 +1,18 @@
+// Native tint: H is hue rotation in turns; L moves lightness toward black/white.
+// Zero is identity. u/v are independent weights and no longer affect color.
+// This sample supplies its own lights; no studio-light configuration is required.
+startshape COLORS
+lightrule LIGHTS
+rule LIGHTS {
+  LIGHT { x -3 y 4 z 5 s 0 R .8 G .8 B .8 }
+  LIGHT { x 3 y -1 z 3 s 0 R .3 G .3 B .3 }
+}
+rule COLORS {
+  R 1
+  BALL { x -1.2 y .7 s .45 }
+  BALL { y .7 s .45 H .3333333333333333 }
+  BALL { x 1.2 y .7 s .45 H .6666666666666667 }
+  BALL { x -1.2 y -.7 s .45 L -.6 }
+  BALL { y -.7 s .45 L .4 }
+  BALL { x 1.2 y -.7 s .45 L 1 }
+}

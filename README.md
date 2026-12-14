@@ -215,7 +215,21 @@ Install dependencies in both this checkout and sibling `../modeler-v2`.
 `npm run check` builds the wrapper, typechecks its conformance tests, validates
 owned requirements and runs tracer-adapter and CPU tests of controls, portable documents, gallery,
 bundled assets and actual shipped samples. Engine behavior remains covered by
-isolated library fixtures; sample acceptance belongs here.
+isolated library fixtures; sample acceptance belongs here. Under SPEC-0830,
+artwork names, rule structure and category counts are editable content. Live
+checks enumerate `src/sample-library.ts`, validate source/dependency provenance,
+rendered thumbnails and resources, and compile every current entry. After editing
+samples, regenerate their gallery assets with `npm run gallery:generate`. For
+selected entries, run `npm run build`, then `node scripts/generate-gallery.mjs <sample>`,
+then `npm run build` again. Removing entries also requires updating the registry, catalog and
+provenance; unused files are not treated as selectable samples.
+
+Feature tests use frozen inputs in `test/fixtures/`; library regressions live in
+`../modeler-v2/test/fixtures/`. Do not refresh fixtures just because gallery art
+changes. `npm run test:browser -- --test-name-pattern=...` builds production
+application code with the fixture catalog/assets into `test-dist/`, then runs
+native feature checks. Production `npm run build`, gallery generation and Pages
+checks still use the live gallery and `dist/`.
 
 `npm run traceability` validates `.test.ts` and `.test.mjs` evidence against the
 shared library specification registry and writes `test/TRACEABILITY.md`.
@@ -346,10 +360,10 @@ unsupported-material error; choose an existing raster sample to recover. WebGPU
 startup/device failure is shown without automatic fallback. Backend switching
 uses a fresh canvas and cancels obsolete initialization/progress polling.
 
-Focused browser checks can be run after `npm run build`:
+Focused browser checks build their isolated fixture app automatically:
 
 ```sh
-REQUIRE_WEBGPU=1 node --test --test-name-pattern='ray tracing' test/browser.test.mjs
+REQUIRE_WEBGPU=1 npm run test:browser -- --test-name-pattern='ray tracing'
 ```
 
 Tests cover material admission, each scene's rendered image, completed-sample

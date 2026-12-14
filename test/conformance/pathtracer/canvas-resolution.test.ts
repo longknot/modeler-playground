@@ -18,7 +18,7 @@ it.skipIf(process.env.MODELER_CANVAS_BROWSER !== '1')(
   async () => {
     const result = await promisify(execFile)(
       process.execPath,
-      ['--test', '--test-name-pattern=canvas-sized ray tracing', 'test/browser.test.mjs'],
+      ['scripts/test-browser.mjs', '--test-name-pattern=canvas-sized ray tracing'],
       { cwd: new URL('../../../', import.meta.url), timeout: 180000 },
     );
     expect(result.stdout).toContain('pass 1');

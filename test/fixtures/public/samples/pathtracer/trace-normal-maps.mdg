@@ -1,0 +1,36 @@
+// WebGPU ray-tracing sample. Drag to orbit; scroll to zoom.
+startshape SCENE
+camerarule CAMERA
+cameratarget TARGET
+lightrule LIGHTS
+maxiter 500
+rule CAMERA { FRAME { x 4.5 y 3.2 z 6.5 } }
+rule TARGET { FRAME { y 0.8 } }
+rule FACE {
+ VERTEX { x -1 y -1 }
+ VERTEX { x 1 y -1 }
+ VERTEX { x 1 y 1 }
+ VERTEX { x -1 y -1 }
+ VERTEX { x 1 y 1 }
+ VERTEX { x -1 y 1 }
+}
+rule BOX {
+ FACE {z 1} FACE {z -1 ry 180}
+ FACE {y 1 rx -90} FACE {y -1 rx 90}
+ FACE {x 1 ry 90} FACE {x -1 ry -90}
+}
+
+// Compare Stochastic / BVH normal maps with Indirect only enabled.
+// Explicit zero reflectivity makes these triangle surfaces eligible.
+// Spherical light power is inverse-square; choose tracing-appropriate powers.
+rule LIGHTS { LIGHT { x -2 y 4 z 3 R 60 G 56 B 50 } }
+rule SCENE {
+ MATERIAL { glossiness 1 basecolor 0.68 0.7 0.73 reflectivity 0 }
+ FACE {s 3.2 rx -90}
+ MATERIAL { glossiness 1 basecolor 0.08 0.35 0.8 }
+ BOX {x -1 y 0.6 s 0.6 ry 18}
+ MATERIAL { glossiness 1 basecolor 0.9 0.25 0.055 }
+ BALL {x 0.8 y 0.8 s 0.8}
+ MATERIAL { glossiness 1 basecolor 0.12 0.65 0.25 }
+ BOX {x 0.1 y 0.3 z 1.5 s 0.3}
+}
