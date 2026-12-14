@@ -1,4 +1,4 @@
-// Run: node --import ./modeler-v2/node_modules/tsx/dist/loader.mjs webapp/public/samples/mandala/check-stochastic.ts [sample-basename]
+// Run: node --import ./modeler-v2/node_modules/tsx/dist/loader.mjs modeler-playground/public/samples/mandala/check-stochastic.ts [sample-basename]
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';

@@ -1,4 +1,4 @@
-// Run from workspace root: node webapp/public/samples/mandala/render.mjs
+// Run from workspace root: node modeler-playground/public/samples/mandala/render.mjs
 // Authoring utility only; does not run in the application.
 import {readFile,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';

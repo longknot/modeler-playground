@@ -20,7 +20,7 @@ jobs:
       - name: Check out playground
         uses: actions/checkout@v6
         with:
-          path: webapp
+          path: modeler-playground
           persist-credentials: false
 
       - name: Check out library
@@ -37,7 +37,7 @@ jobs:
           cache: npm
           cache-dependency-path: |
             modeler-v2/package-lock.json
-            webapp/package-lock.json
+            modeler-playground/package-lock.json
 
       - name: Install library dependencies
         run: npm ci
@@ -45,7 +45,7 @@ jobs:
 
       - name: Install playground dependencies
         run: npm ci
-        working-directory: webapp
+        working-directory: modeler-playground
 
       - name: Check library
         run: npm run check
@@ -53,7 +53,7 @@ jobs:
 
       - name: Check playground
         run: npm run check
-        working-directory: webapp
+        working-directory: modeler-playground
 
       - name: Audit both test owners
         run: npm run traceability:workspace
@@ -61,10 +61,10 @@ jobs:
 
       - name: Build Pages site
         run: npm run build
-        working-directory: webapp
+        working-directory: modeler-playground
 
       - name: Include standalone Modeler library
-        working-directory: webapp
+        working-directory: modeler-playground
         run: |
           mkdir -p dist/lib
           cp ../modeler-v2/dist/modeler.umd.cjs dist/lib/modeler.umd.js
@@ -72,11 +72,11 @@ jobs:
 
       - name: Install software smoke-test browser
         run: npx playwright install --with-deps chromium
-        working-directory: webapp
+        working-directory: modeler-playground
 
       - name: Verify Pages asset loading
         run: npm run test:pages
-        working-directory: webapp
+        working-directory: modeler-playground
         env:
           MODELER_BROWSER: swiftshader
 
@@ -84,7 +84,7 @@ jobs:
         if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
         uses: actions/upload-pages-artifact@v5
         with:
-          path: webapp/dist
+          path: modeler-playground/dist
 
   deploy:
     needs: build

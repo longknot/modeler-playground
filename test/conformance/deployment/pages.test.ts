@@ -65,23 +65,27 @@ it('[GOV-R005] validates sibling checkouts before building and smoke-testing the
   expect(JSON.stringify(config.jobs.build)).not.toContain('PLAYWRIGHT_HOST_PLATFORM_OVERRIDE');
   const steps = config.jobs.build.steps;
   const checkouts = steps.filter((step: { uses?: string }) => step.uses?.startsWith('actions/checkout@'));
-  expect(checkouts[0].with.path).toBe('webapp');
+  expect(checkouts[0].with.path).toBe('modeler-playground');
   expect(checkouts[1].with).toMatchObject({ repository: 'longknot/modeler', path: 'modeler-v2' });
   expect(steps.find((step: { uses?: string }) => step.uses?.startsWith('actions/setup-node@')).with['node-version']).toBe(24);
+  const setup = steps.find((step: { uses?: string }) => step.uses?.startsWith('actions/setup-node@'));
+  expect(setup.with['cache-dependency-path'].trim().split('\n')).toEqual([
+    'modeler-v2/package-lock.json', 'modeler-playground/package-lock.json',
+  ]);
   const commands = steps.filter((step: { run?: string }) => step.run).map((step: { run: string; 'working-directory'?: string }) => [step.run, step['working-directory']]);
   expect(commands).toContainEqual(['npm ci', 'modeler-v2']);
-  expect(commands).toContainEqual(['npm ci', 'webapp']);
+  expect(commands).toContainEqual(['npm ci', 'modeler-playground']);
   expect(commands).toContainEqual(['npm run check', 'modeler-v2']);
-  expect(commands).toContainEqual(['npm run check', 'webapp']);
+  expect(commands).toContainEqual(['npm run check', 'modeler-playground']);
   expect(commands).toContainEqual(['npm run traceability:workspace', 'modeler-v2']);
   const pageBuild = steps.find((step: { run?: string }) => step.run === 'npm run build');
-  expect(pageBuild).toMatchObject({ 'working-directory': 'webapp' });
+  expect(pageBuild).toMatchObject({ 'working-directory': 'modeler-playground' });
   expect(JSON.stringify(config)).not.toContain('GITHUB_PAGES');
   const smoke = steps.find((step: { run?: string }) => step.run === 'npm run test:pages');
-  expect(smoke).toMatchObject({ 'working-directory': 'webapp', env: { MODELER_BROWSER: 'swiftshader' } });
+  expect(smoke).toMatchObject({ 'working-directory': 'modeler-playground', env: { MODELER_BROWSER: 'swiftshader' } });
   expect(steps.indexOf(smoke)).toBeGreaterThan(steps.indexOf(pageBuild));
   const artifact = steps.find((step: { uses?: string }) => step.uses?.startsWith('actions/upload-pages-artifact@'));
-  expect(artifact.with.path).toBe('webapp/dist');
+  expect(artifact.with.path).toBe('modeler-playground/dist');
   expect(steps.indexOf(artifact)).toBeGreaterThan(steps.indexOf(smoke));
 });
 
@@ -140,7 +144,7 @@ it('[GOV-R008] documents a reproducible checkout, local Pages preview and owner 
   const readme = read('README.md').replace(/\s+/g, ' ');
   for (const text of [
     'git clone https://github.com/longknot/modeler.git modeler-v2',
-    'git clone https://github.com/longknot/modeler-playground.git webapp',
+    'git clone https://github.com/longknot/modeler-playground.git modeler-playground',
     'npm ci', 'npm run check', 'npm run traceability:workspace',
     'MODELER_REF', 'Settings', 'GitHub Actions', 'npm run build', 'custom domain', 'same build',
     '/modeler-playground/', 'npm run test:pages', 'npm run preview',
@@ -153,7 +157,7 @@ it('[GOV-R009] includes the checked standalone UMD bundle and its map before Pag
   const steps = workflow().jobs.build.steps;
   const copy = steps.find((step: { name?: string }) => step.name === 'Include standalone Modeler library');
   expect(copy).toBeDefined();
-  expect(copy['working-directory']).toBe('webapp');
+  expect(copy['working-directory']).toBe('modeler-playground');
   expect(copy.run.trim().split('\n').map((line: string) => line.trim())).toEqual([
     'mkdir -p dist/lib',
     'cp ../modeler-v2/dist/modeler.umd.cjs dist/lib/modeler.umd.js',

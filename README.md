@@ -11,10 +11,10 @@ checkout names; the playground uses the library source and verification tooling.
 
 ```sh
 git clone https://github.com/longknot/modeler.git modeler-v2
-git clone https://github.com/longknot/modeler-playground.git webapp
+git clone https://github.com/longknot/modeler-playground.git modeler-playground
 cd modeler-v2
 npm ci
-cd ../webapp
+cd ../modeler-playground
 npm ci
 npm run dev
 ```
@@ -154,7 +154,7 @@ Only the deployment job receives Pages write permissions. A library-only push
 does not trigger the playground workflow; run it manually or push a playground
 change after updating the library revision.
 
-To build, validate both production mounts and preview locally, from `webapp`:
+To build, validate both production mounts and preview locally, from `modeler-playground`:
 
 ```sh
 (cd ../modeler-v2 && npm run build)
@@ -470,7 +470,7 @@ its shape or colors: the original four triangles shared mixed BVH leaves with
 BALLs and produced zero eligible normal-map clusters. The tiled scene produces
 58 clusters and registers all64 spheres as reflection targets.
 
-Run the reproducible diagnostic from `webapp/`:
+Run the reproducible diagnostic from `modeler-playground/`:
 
 ```sh
 node test/mirror-spheres-assessment.mjs

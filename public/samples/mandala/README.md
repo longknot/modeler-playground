@@ -49,7 +49,7 @@ extruded with LINETO and CAP, not flattened triangles or baked vertex arrays.
 
 ## Capture and validation
 
-`node webapp/public/samples/mandala/render.mjs NAME...` from the workspace root
+`node modeler-playground/public/samples/mandala/render.mjs NAME...` from the workspace root
 uses the actual engine source through the native Chrome/NVIDIA harness. Names
 omit `.mdg`. No new engine feature or dependency is needed. The utility compiles,
 compares STL bytes after seek(0), and exports a scene PNG. Raster captures1024²;
@@ -79,7 +79,7 @@ elliptical rather than the former circular-arc description. The tessellation,
 ring holes and shallow capped relief remain unchanged. See
 [the compaction report](../COMPACTION.md) for constructions and before/after counts.
 Both are native raster scenes, with matching 1024-square scene-only previews.
-Re-render with `node webapp/public/samples/mandala/render.mjs 06-silken-orbits 07-moonwater-lotus`.
+Re-render with `node modeler-playground/public/samples/mandala/render.mjs 06-silken-orbits 07-moonwater-lotus`.
 The bundled PNGs and renders.json retain their original capture/source hashes.
 They document the pre-compaction sources; SPEC0520 records the new source parity
 and before/after WebGL2 comparisons without relabeling those historical captures.
@@ -108,7 +108,7 @@ s .98 for taper; ROUND x .052 for strand thickness. The complete program is
 65 lines. PNGs use the same scene-only1024-square native raster capture.
 
 ```sh
-node webapp/public/samples/mandala/render.mjs 08-rooted-spirals 09-branching-arabesque
+node modeler-playground/public/samples/mandala/render.mjs 08-rooted-spirals 09-branching-arabesque
 ```
 
 ## Fourth series: stochastic botanical growth
@@ -134,8 +134,8 @@ supports other seeds: check-stochastic.ts verifies exact repeated seed-0 command
 geometry, and different geometry for seeds 1 and 7, for each of these scenes.
 
 ```sh
-node webapp/public/samples/mandala/render.mjs 10-wild-canopy 11-feral-rosette
-node --import ./modeler-v2/node_modules/tsx/dist/loader.mjs webapp/public/samples/mandala/check-stochastic.ts 11-feral-rosette
+node modeler-playground/public/samples/mandala/render.mjs 10-wild-canopy 11-feral-rosette
+node --import ./modeler-v2/node_modules/tsx/dist/loader.mjs modeler-playground/public/samples/mandala/check-stochastic.ts 11-feral-rosette
 ```
 
 Edit alternative weights after GROW / BRANCH_GROW / SHOOT / FLOWER to adjust the

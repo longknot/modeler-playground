@@ -9,13 +9,13 @@
 | ANIM-R043 | 0600-nested-bone-scenes.md | Superseded | webapp | — |
 | ANIM-R044 | 0780-bone-explorations.md | Superseded | webapp | — |
 | ANIM-R045 | 0780-bone-explorations.md | Superseded | webapp | — |
-| CAM-R026 | 0170-scene-camera-interaction.md | Verified | modeler-v2 | `webapp/test/browser.test.mjs`<br>External ownership; not audited |
-| CAM-R028 | 0170-scene-camera-interaction.md | Verified | modeler-v2 | `webapp/test/browser.test.mjs`<br>External ownership; not audited |
-| CAM-R032 | 0170-scene-camera-interaction.md | Verified | modeler-v2 | `webapp/test/browser.test.mjs`<br>External ownership; not audited |
-| CAM-R033 | 0170-scene-camera-interaction.md | Verified | modeler-v2 | `webapp/test/browser.test.mjs`<br>External ownership; not audited |
-| CAM-R034 | 0180-quaternion-orbit.md | Verified | modeler-v2 | `webapp/test/browser.test.mjs`<br>External ownership; not audited |
-| CAM-R035 | 0180-quaternion-orbit.md | Verified | modeler-v2 | `webapp/test/browser.test.mjs`<br>External ownership; not audited |
-| CAM-R041 | 0170-scene-camera-interaction.md | Verified | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/browser-harness/reset-view.test.ts` |
+| CAM-R026 | 0170-scene-camera-interaction.md | Verified | modeler-v2 | `modeler-playground/test/browser.test.mjs`<br>External ownership; not audited |
+| CAM-R028 | 0170-scene-camera-interaction.md | Verified | modeler-v2 | `modeler-playground/test/browser.test.mjs`<br>External ownership; not audited |
+| CAM-R032 | 0170-scene-camera-interaction.md | Verified | modeler-v2 | `modeler-playground/test/browser.test.mjs`<br>External ownership; not audited |
+| CAM-R033 | 0170-scene-camera-interaction.md | Verified | modeler-v2 | `modeler-playground/test/browser.test.mjs`<br>External ownership; not audited |
+| CAM-R034 | 0180-quaternion-orbit.md | Verified | modeler-v2 | `modeler-playground/test/browser.test.mjs`<br>External ownership; not audited |
+| CAM-R035 | 0180-quaternion-orbit.md | Verified | modeler-v2 | `modeler-playground/test/browser.test.mjs`<br>External ownership; not audited |
+| CAM-R041 | 0170-scene-camera-interaction.md | Verified | webapp | `modeler-playground/test/browser.test.mjs`<br>`modeler-playground/test/conformance/browser-harness/reset-view.test.ts` |
 | GEO-R031 | 0380-recursive-experiments.md | Superseded | webapp | — |
 | GEO-R032 | 0380-recursive-experiments.md | Superseded | webapp | — |
 | GEO-R033 | 0390-lathe-vase.md | Superseded | webapp | — |
@@ -44,42 +44,42 @@
 | GEO-R069 | 0690-skirt-dancer.md | Superseded | webapp | — |
 | GEO-R070 | 0770-fantasy-scenes.md | Superseded | webapp | — |
 | GEO-R071 | 0770-fantasy-scenes.md | Superseded | webapp | — |
-| GOV-R005 | 0800-playground-pages.md | Verified | webapp | `webapp/test/conformance/deployment/pages.test.ts` |
-| GOV-R006 | 0800-playground-pages.md | Verified | webapp | `webapp/test/conformance/deployment/pages.test.ts` |
-| GOV-R007 | 0800-playground-pages.md | Verified | webapp | `webapp/test/conformance/deployment/pages.test.ts` |
-| GOV-R008 | 0800-playground-pages.md | Verified | webapp | `webapp/test/conformance/deployment/pages.test.ts` |
-| GOV-R009 | 0800-playground-pages.md | Verified | webapp | `webapp/test/conformance/deployment/pages.test.ts` |
-| GOV-R010 | 0830-gallery-test-isolation.md | Verified | webapp | `webapp/test/conformance/governance/sample-isolation.test.ts` |
-| MSH-R005 | 0760-mesh-assets.md | Verified | modeler-v2 | `webapp/test/browser.test.mjs`<br>External ownership; not audited |
-| MSH-R006 | 0760-mesh-assets.md | Verified | modeler-v2 | `webapp/test/browser.test.mjs`<br>External ownership; not audited |
-| MSH-R007 | 0760-mesh-assets.md | Verified | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/meshes/scene.test.ts` |
-| RND-R070 | 0260-photon-mapping.md | Verified | modeler-v2 | `webapp/test/browser.test.mjs`<br>External ownership; not audited |
-| RND-R073 | 0260-photon-mapping.md | Verified | modeler-v2 | `webapp/test/browser.test.mjs`<br>External ownership; not audited |
-| RND-R079 | 0280-codemirror-editor.md | Implemented | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/browser-harness/editor-browser.test.ts`<br>`webapp/test/conformance/browser-harness/editor.test.ts` |
-| RND-R080 | 0280-codemirror-editor.md | Implemented | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/browser-harness/editor-browser.test.ts` |
-| RND-R081 | 0280-codemirror-editor.md | Implemented | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/browser-harness/editor-browser.test.ts` |
-| RND-R085 | 0290-glossiness.md | Verified | modeler-v2 | `webapp/test/browser.test.mjs`<br>External ownership; not audited |
-| RND-R086 | 0310-font-profile-resources.md | Verified | webapp | `webapp/test/conformance/fonts/wrapper.test.ts` |
-| RND-R087 | 0310-font-profile-resources.md | Verified | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/fonts/bundled.test.ts`<br>`webapp/test/conformance/fonts/wrapper.test.ts` |
-| RND-R088 | 0190-webgpu-path-tracer.md | Verified | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/pathtracer/canvas-resolution.test.ts` |
-| RND-R092 | 0320-native-color-tints.md | Verified | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/render/color-tints-browser.test.ts`<br>`webapp/test/conformance/render/color-tints.test.ts` |
-| RND-R093 | 0840-retired-sample-contracts.md | Superseded | webapp | `webapp/test/browser.test.mjs` |
-| RND-R094 | 0840-retired-sample-contracts.md | Superseded | webapp | `webapp/test/browser.test.mjs` |
-| RND-R095 | 0840-retired-sample-contracts.md | Superseded | webapp | `webapp/test/browser.test.mjs` |
+| GOV-R005 | 0800-playground-pages.md | Verified | webapp | `modeler-playground/test/conformance/deployment/pages.test.ts` |
+| GOV-R006 | 0800-playground-pages.md | Verified | webapp | `modeler-playground/test/conformance/deployment/pages.test.ts` |
+| GOV-R007 | 0800-playground-pages.md | Verified | webapp | `modeler-playground/test/conformance/deployment/pages.test.ts` |
+| GOV-R008 | 0800-playground-pages.md | Verified | webapp | `modeler-playground/test/conformance/deployment/pages.test.ts` |
+| GOV-R009 | 0800-playground-pages.md | Verified | webapp | `modeler-playground/test/conformance/deployment/pages.test.ts` |
+| GOV-R010 | 0830-gallery-test-isolation.md | Verified | webapp | `modeler-playground/test/conformance/governance/sample-isolation.test.ts` |
+| MSH-R005 | 0760-mesh-assets.md | Verified | modeler-v2 | `modeler-playground/test/browser.test.mjs`<br>External ownership; not audited |
+| MSH-R006 | 0760-mesh-assets.md | Verified | modeler-v2 | `modeler-playground/test/browser.test.mjs`<br>External ownership; not audited |
+| MSH-R007 | 0760-mesh-assets.md | Verified | webapp | `modeler-playground/test/browser.test.mjs`<br>`modeler-playground/test/conformance/meshes/scene.test.ts` |
+| RND-R070 | 0260-photon-mapping.md | Verified | modeler-v2 | `modeler-playground/test/browser.test.mjs`<br>External ownership; not audited |
+| RND-R073 | 0260-photon-mapping.md | Verified | modeler-v2 | `modeler-playground/test/browser.test.mjs`<br>External ownership; not audited |
+| RND-R079 | 0280-codemirror-editor.md | Implemented | webapp | `modeler-playground/test/browser.test.mjs`<br>`modeler-playground/test/conformance/browser-harness/editor-browser.test.ts`<br>`modeler-playground/test/conformance/browser-harness/editor.test.ts` |
+| RND-R080 | 0280-codemirror-editor.md | Implemented | webapp | `modeler-playground/test/browser.test.mjs`<br>`modeler-playground/test/conformance/browser-harness/editor-browser.test.ts` |
+| RND-R081 | 0280-codemirror-editor.md | Implemented | webapp | `modeler-playground/test/browser.test.mjs`<br>`modeler-playground/test/conformance/browser-harness/editor-browser.test.ts` |
+| RND-R085 | 0290-glossiness.md | Verified | modeler-v2 | `modeler-playground/test/browser.test.mjs`<br>External ownership; not audited |
+| RND-R086 | 0310-font-profile-resources.md | Verified | webapp | `modeler-playground/test/conformance/fonts/wrapper.test.ts` |
+| RND-R087 | 0310-font-profile-resources.md | Verified | webapp | `modeler-playground/test/browser.test.mjs`<br>`modeler-playground/test/conformance/fonts/bundled.test.ts`<br>`modeler-playground/test/conformance/fonts/wrapper.test.ts` |
+| RND-R088 | 0190-webgpu-path-tracer.md | Verified | webapp | `modeler-playground/test/browser.test.mjs`<br>`modeler-playground/test/conformance/pathtracer/canvas-resolution.test.ts` |
+| RND-R092 | 0320-native-color-tints.md | Verified | webapp | `modeler-playground/test/browser.test.mjs`<br>`modeler-playground/test/conformance/render/color-tints-browser.test.ts`<br>`modeler-playground/test/conformance/render/color-tints.test.ts` |
+| RND-R093 | 0840-retired-sample-contracts.md | Superseded | webapp | `modeler-playground/test/browser.test.mjs` |
+| RND-R094 | 0840-retired-sample-contracts.md | Superseded | webapp | `modeler-playground/test/browser.test.mjs` |
+| RND-R095 | 0840-retired-sample-contracts.md | Superseded | webapp | `modeler-playground/test/browser.test.mjs` |
 | RND-R096 | 0360-modular-rollercoaster.md | Superseded | webapp | — |
 | RND-R097 | 0360-modular-rollercoaster.md | Superseded | webapp | — |
 | RND-R098 | 0360-modular-rollercoaster.md | Superseded | webapp | — |
-| RND-R103 | 0370-smooth-refraction.md | Verified | modeler-v2 | `webapp/test/browser.test.mjs`<br>External ownership; not audited |
-| RND-R104 | 0370-smooth-refraction.md | Verified | modeler-v2 | `webapp/test/browser.test.mjs`<br>External ownership; not audited |
+| RND-R103 | 0370-smooth-refraction.md | Verified | modeler-v2 | `modeler-playground/test/browser.test.mjs`<br>External ownership; not audited |
+| RND-R104 | 0370-smooth-refraction.md | Verified | modeler-v2 | `modeler-playground/test/browser.test.mjs`<br>External ownership; not audited |
 | RND-R105 | 0380-recursive-experiments.md | Superseded | webapp | — |
 | RND-R106 | 0390-lathe-vase.md | Superseded | webapp | — |
 | RND-R107 | 0400-maple-leaf.md | Superseded | webapp | — |
 | RND-R108 | 0410-flower-scene.md | Superseded | webapp | — |
 | RND-R109 | 0840-retired-sample-contracts.md | Superseded | webapp | — |
-| RND-R110 | 0840-retired-sample-contracts.md | Superseded | webapp | `webapp/test/browser.test.mjs` |
-| RND-R111 | 0840-retired-sample-contracts.md | Superseded | webapp | `webapp/test/browser.test.mjs` |
-| RND-R112 | 0840-retired-sample-contracts.md | Superseded | webapp | `webapp/test/browser.test.mjs` |
-| RND-R113 | 0840-retired-sample-contracts.md | Superseded | webapp | `webapp/test/browser.test.mjs` |
+| RND-R110 | 0840-retired-sample-contracts.md | Superseded | webapp | `modeler-playground/test/browser.test.mjs` |
+| RND-R111 | 0840-retired-sample-contracts.md | Superseded | webapp | `modeler-playground/test/browser.test.mjs` |
+| RND-R112 | 0840-retired-sample-contracts.md | Superseded | webapp | `modeler-playground/test/browser.test.mjs` |
+| RND-R113 | 0840-retired-sample-contracts.md | Superseded | webapp | `modeler-playground/test/browser.test.mjs` |
 | RND-R114 | 0480-biology-scenes.md | Superseded | webapp | — |
 | RND-R115 | 0490-sci-fi-scenes.md | Superseded | webapp | — |
 | RND-R116 | 0500-sacred-geometry-scenes.md | Superseded | webapp | — |
@@ -88,50 +88,50 @@
 | RND-R119 | 0530-compact-sample-models-second.md | Superseded | webapp | — |
 | RND-R120 | 0540-architecture-scenes.md | Superseded | webapp | — |
 | RND-R124 | 0600-nested-bone-scenes.md | Superseded | webapp | — |
-| RND-R128 | 0280-codemirror-editor.md | Implemented | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/browser-harness/editor-browser.test.ts` |
-| RND-R129 | 0840-retired-sample-contracts.md | Superseded | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/scene/environment-demos.test.ts` |
-| RND-R130 | 0630-environment-demo-scenes.md | Verified | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/scene/environment-demos.test.ts` |
-| RND-R131 | 0630-environment-demo-scenes.md | Verified | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/scene/environment-demos.test.ts` |
-| RND-R132 | 0640-webapp-control-panels.md | Verified | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/browser-harness/control-panels-browser.test.ts` |
-| RND-R133 | 0640-webapp-control-panels.md | Verified | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/browser-harness/control-panels-browser.test.ts` |
-| RND-R134 | 0650-webgpu-raster-environments.md | Verified | modeler-v2 | `webapp/test/conformance/webgpu/environment.test.ts`<br>External ownership; not audited |
-| RND-R136 | 0650-webgpu-raster-environments.md | Verified | modeler-v2 | `webapp/test/conformance/webgpu/environment.test.ts`<br>External ownership; not audited |
-| RND-R137 | 0650-webgpu-raster-environments.md | Verified | modeler-v2 | `webapp/test/conformance/webgpu/environment.test.ts`<br>External ownership; not audited |
-| RND-R138 | 0650-webgpu-raster-environments.md | Verified | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/webgpu/environment.test.ts` |
-| RND-R139 | 0660-webapp-scene-gallery.md | Verified | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/scene/gallery.test.ts` |
-| RND-R140 | 0660-webapp-scene-gallery.md | Verified | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/scene/gallery-data.test.ts`<br>`webapp/test/conformance/scene/gallery.test.ts` |
-| RND-R141 | 0660-webapp-scene-gallery.md | Verified | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/scene/gallery.test.ts` |
-| RND-R142 | 0660-webapp-scene-gallery.md | Verified | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/scene/gallery.test.ts` |
-| RND-R143 | 0660-webapp-scene-gallery.md | Verified | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/scene/gallery-data.test.ts`<br>`webapp/test/conformance/scene/gallery.test.ts` |
+| RND-R128 | 0280-codemirror-editor.md | Implemented | webapp | `modeler-playground/test/browser.test.mjs`<br>`modeler-playground/test/conformance/browser-harness/editor-browser.test.ts` |
+| RND-R129 | 0840-retired-sample-contracts.md | Superseded | webapp | `modeler-playground/test/browser.test.mjs`<br>`modeler-playground/test/conformance/scene/environment-demos.test.ts` |
+| RND-R130 | 0630-environment-demo-scenes.md | Verified | webapp | `modeler-playground/test/browser.test.mjs`<br>`modeler-playground/test/conformance/scene/environment-demos.test.ts` |
+| RND-R131 | 0630-environment-demo-scenes.md | Verified | webapp | `modeler-playground/test/browser.test.mjs`<br>`modeler-playground/test/conformance/scene/environment-demos.test.ts` |
+| RND-R132 | 0640-webapp-control-panels.md | Verified | webapp | `modeler-playground/test/browser.test.mjs`<br>`modeler-playground/test/conformance/browser-harness/control-panels-browser.test.ts` |
+| RND-R133 | 0640-webapp-control-panels.md | Verified | webapp | `modeler-playground/test/browser.test.mjs`<br>`modeler-playground/test/conformance/browser-harness/control-panels-browser.test.ts` |
+| RND-R134 | 0650-webgpu-raster-environments.md | Verified | modeler-v2 | `modeler-playground/test/conformance/webgpu/environment.test.ts`<br>External ownership; not audited |
+| RND-R136 | 0650-webgpu-raster-environments.md | Verified | modeler-v2 | `modeler-playground/test/conformance/webgpu/environment.test.ts`<br>External ownership; not audited |
+| RND-R137 | 0650-webgpu-raster-environments.md | Verified | modeler-v2 | `modeler-playground/test/conformance/webgpu/environment.test.ts`<br>External ownership; not audited |
+| RND-R138 | 0650-webgpu-raster-environments.md | Verified | webapp | `modeler-playground/test/browser.test.mjs`<br>`modeler-playground/test/conformance/webgpu/environment.test.ts` |
+| RND-R139 | 0660-webapp-scene-gallery.md | Verified | webapp | `modeler-playground/test/browser.test.mjs`<br>`modeler-playground/test/conformance/scene/gallery.test.ts` |
+| RND-R140 | 0660-webapp-scene-gallery.md | Verified | webapp | `modeler-playground/test/browser.test.mjs`<br>`modeler-playground/test/conformance/scene/gallery-data.test.ts`<br>`modeler-playground/test/conformance/scene/gallery.test.ts` |
+| RND-R141 | 0660-webapp-scene-gallery.md | Verified | webapp | `modeler-playground/test/browser.test.mjs`<br>`modeler-playground/test/conformance/scene/gallery.test.ts` |
+| RND-R142 | 0660-webapp-scene-gallery.md | Verified | webapp | `modeler-playground/test/browser.test.mjs`<br>`modeler-playground/test/conformance/scene/gallery.test.ts` |
+| RND-R143 | 0660-webapp-scene-gallery.md | Verified | webapp | `modeler-playground/test/browser.test.mjs`<br>`modeler-playground/test/conformance/scene/gallery-data.test.ts`<br>`modeler-playground/test/conformance/scene/gallery.test.ts` |
 | RND-R144 | 0670-christmas-tree-scene.md | Superseded | webapp | — |
 | RND-R145 | 0680-human-dancer.md | Superseded | webapp | — |
 | RND-R146 | 0690-skirt-dancer.md | Superseded | webapp | — |
-| RND-R147 | 0700-webapp-icon-toolbar.md | Verified | webapp | `webapp/test/conformance/browser-harness/icon-toolbar.test.ts` |
-| RND-R148 | 0700-webapp-icon-toolbar.md | Verified | webapp | `webapp/test/conformance/browser-harness/icon-toolbar.test.ts` |
-| RND-R149 | 0700-webapp-icon-toolbar.md | Verified | webapp | `webapp/test/conformance/browser-harness/icon-toolbar.test.ts` |
-| RND-R150 | 0700-webapp-icon-toolbar.md | Verified | webapp | `webapp/test/conformance/browser-harness/icon-toolbar.test.ts` |
-| RND-R151 | 0710-webapp-actions-and-scene-overlay.md | Verified | webapp | `webapp/test/conformance/browser-harness/actions-overlay.test.ts` |
-| RND-R152 | 0710-webapp-actions-and-scene-overlay.md | Verified | webapp | `webapp/test/conformance/browser-harness/actions-overlay.test.ts` |
-| RND-R153 | 0710-webapp-actions-and-scene-overlay.md | Verified | webapp | `webapp/test/conformance/browser-harness/actions-overlay.test.ts` |
-| RND-R154 | 0710-webapp-actions-and-scene-overlay.md | Verified | webapp | `webapp/test/conformance/browser-harness/actions-overlay.test.ts` |
-| RND-R155 | 0710-webapp-actions-and-scene-overlay.md | Verified | webapp | `webapp/test/conformance/browser-harness/actions-overlay.test.ts` |
-| RND-R156 | 0720-shared-preview-lighting.md | Verified | webapp | `webapp/test/conformance/browser-harness/preview-lighting.test.ts` |
-| RND-R157 | 0720-shared-preview-lighting.md | Verified | webapp | `webapp/test/conformance/browser-harness/preview-lighting.test.ts` |
-| RND-R158 | 0720-shared-preview-lighting.md | Verified | webapp | `webapp/test/conformance/browser-harness/preview-lighting.test.ts` |
-| RND-R159 | 0720-shared-preview-lighting.md | Verified | webapp | `webapp/test/conformance/browser-harness/preview-lighting.test.ts` |
-| RND-R160 | 0730-webapp-scene-assets.md | Verified | webapp | `webapp/test/conformance/browser-harness/scene-assets.test.ts` |
-| RND-R161 | 0730-webapp-scene-assets.md | Verified | webapp | `webapp/test/conformance/browser-harness/scene-assets.test.ts` |
-| RND-R162 | 0730-webapp-scene-assets.md | Verified | webapp | `webapp/test/conformance/browser-harness/scene-assets.test.ts` |
-| RND-R163 | 0730-webapp-scene-assets.md | Verified | webapp | `webapp/test/conformance/browser-harness/scene-assets.test.ts` |
-| RND-R164 | 0740-material-basecolor-textures.md | Verified | modeler-v2 | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/materials/textures.test.ts`<br>External ownership; not audited |
-| RND-R165 | 0740-material-basecolor-textures.md | Verified | modeler-v2 | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/materials/textures.test.ts`<br>External ownership; not audited |
-| RND-R166 | 0740-material-basecolor-textures.md | Verified | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/materials/textures.test.ts` |
-| RND-R167 | 0740-material-basecolor-textures.md | Verified | modeler-v2 | `webapp/test/conformance/materials/textures.test.ts`<br>External ownership; not audited |
-| RND-R168 | 0750-assets-panel-usability.md | Verified | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/browser-harness/assets-usability.test.ts` |
-| RND-R169 | 0750-assets-panel-usability.md | Verified | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/browser-harness/assets-usability.test.ts` |
-| RND-R170 | 0750-assets-panel-usability.md | Verified | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/browser-harness/assets-usability.test.ts` |
-| RND-R171 | 0750-assets-panel-usability.md | Verified | webapp | `webapp/test/browser.test.mjs`<br>`webapp/test/conformance/browser-harness/assets-usability.test.ts` |
+| RND-R147 | 0700-webapp-icon-toolbar.md | Verified | webapp | `modeler-playground/test/conformance/browser-harness/icon-toolbar.test.ts` |
+| RND-R148 | 0700-webapp-icon-toolbar.md | Verified | webapp | `modeler-playground/test/conformance/browser-harness/icon-toolbar.test.ts` |
+| RND-R149 | 0700-webapp-icon-toolbar.md | Verified | webapp | `modeler-playground/test/conformance/browser-harness/icon-toolbar.test.ts` |
+| RND-R150 | 0700-webapp-icon-toolbar.md | Verified | webapp | `modeler-playground/test/conformance/browser-harness/icon-toolbar.test.ts` |
+| RND-R151 | 0710-webapp-actions-and-scene-overlay.md | Verified | webapp | `modeler-playground/test/conformance/browser-harness/actions-overlay.test.ts` |
+| RND-R152 | 0710-webapp-actions-and-scene-overlay.md | Verified | webapp | `modeler-playground/test/conformance/browser-harness/actions-overlay.test.ts` |
+| RND-R153 | 0710-webapp-actions-and-scene-overlay.md | Verified | webapp | `modeler-playground/test/conformance/browser-harness/actions-overlay.test.ts` |
+| RND-R154 | 0710-webapp-actions-and-scene-overlay.md | Verified | webapp | `modeler-playground/test/conformance/browser-harness/actions-overlay.test.ts` |
+| RND-R155 | 0710-webapp-actions-and-scene-overlay.md | Verified | webapp | `modeler-playground/test/conformance/browser-harness/actions-overlay.test.ts` |
+| RND-R156 | 0720-shared-preview-lighting.md | Verified | webapp | `modeler-playground/test/conformance/browser-harness/preview-lighting.test.ts` |
+| RND-R157 | 0720-shared-preview-lighting.md | Verified | webapp | `modeler-playground/test/conformance/browser-harness/preview-lighting.test.ts` |
+| RND-R158 | 0720-shared-preview-lighting.md | Verified | webapp | `modeler-playground/test/conformance/browser-harness/preview-lighting.test.ts` |
+| RND-R159 | 0720-shared-preview-lighting.md | Verified | webapp | `modeler-playground/test/conformance/browser-harness/preview-lighting.test.ts` |
+| RND-R160 | 0730-webapp-scene-assets.md | Verified | webapp | `modeler-playground/test/conformance/browser-harness/scene-assets.test.ts` |
+| RND-R161 | 0730-webapp-scene-assets.md | Verified | webapp | `modeler-playground/test/conformance/browser-harness/scene-assets.test.ts` |
+| RND-R162 | 0730-webapp-scene-assets.md | Verified | webapp | `modeler-playground/test/conformance/browser-harness/scene-assets.test.ts` |
+| RND-R163 | 0730-webapp-scene-assets.md | Verified | webapp | `modeler-playground/test/conformance/browser-harness/scene-assets.test.ts` |
+| RND-R164 | 0740-material-basecolor-textures.md | Verified | modeler-v2 | `modeler-playground/test/browser.test.mjs`<br>`modeler-playground/test/conformance/materials/textures.test.ts`<br>External ownership; not audited |
+| RND-R165 | 0740-material-basecolor-textures.md | Verified | modeler-v2 | `modeler-playground/test/browser.test.mjs`<br>`modeler-playground/test/conformance/materials/textures.test.ts`<br>External ownership; not audited |
+| RND-R166 | 0740-material-basecolor-textures.md | Verified | webapp | `modeler-playground/test/browser.test.mjs`<br>`modeler-playground/test/conformance/materials/textures.test.ts` |
+| RND-R167 | 0740-material-basecolor-textures.md | Verified | modeler-v2 | `modeler-playground/test/conformance/materials/textures.test.ts`<br>External ownership; not audited |
+| RND-R168 | 0750-assets-panel-usability.md | Verified | webapp | `modeler-playground/test/browser.test.mjs`<br>`modeler-playground/test/conformance/browser-harness/assets-usability.test.ts` |
+| RND-R169 | 0750-assets-panel-usability.md | Verified | webapp | `modeler-playground/test/browser.test.mjs`<br>`modeler-playground/test/conformance/browser-harness/assets-usability.test.ts` |
+| RND-R170 | 0750-assets-panel-usability.md | Verified | webapp | `modeler-playground/test/browser.test.mjs`<br>`modeler-playground/test/conformance/browser-harness/assets-usability.test.ts` |
+| RND-R171 | 0750-assets-panel-usability.md | Verified | webapp | `modeler-playground/test/browser.test.mjs`<br>`modeler-playground/test/conformance/browser-harness/assets-usability.test.ts` |
 | RND-R172 | 0770-fantasy-scenes.md | Superseded | webapp | — |
 | RND-R173 | 0780-bone-explorations.md | Superseded | webapp | — |
-| RND-R174 | 0800-playground-pages.md | Verified | webapp | `webapp/test/conformance/deployment/pages.test.ts`<br>`webapp/test/conformance/scene/gallery.test.ts` |
-| RND-R176 | 0830-gallery-test-isolation.md | Verified | webapp | `webapp/test/conformance/scene/sample-compilation.test.ts` |
+| RND-R174 | 0800-playground-pages.md | Verified | webapp | `modeler-playground/test/conformance/deployment/pages.test.ts`<br>`modeler-playground/test/conformance/scene/gallery.test.ts` |
+| RND-R176 | 0830-gallery-test-isolation.md | Verified | webapp | `modeler-playground/test/conformance/scene/sample-compilation.test.ts` |
