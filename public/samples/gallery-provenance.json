@@ -1097,6 +1097,14 @@
       "time": 0,
       "width": 192,
       "height": 192
+    },
+    "city/international-airport.mdg": {
+      "sourceSHA256": "b33961fde1c9eef163c1e7e815349c36f16f3305a933b99c61d5172a2741ec5a",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
     }
   }
 }

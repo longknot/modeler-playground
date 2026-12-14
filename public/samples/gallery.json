@@ -110,6 +110,10 @@
       "manifest": "./city/canal-city.scene.json"
     },
     {
+      "sample": "city/international-airport.mdg",
+      "manifest": "./city/international-airport.scene.json"
+    },
+    {
       "sample": "city/skyscraper-city.mdg",
       "manifest": "./city/skyscraper-city.scene.json"
     },
