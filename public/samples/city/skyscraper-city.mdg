@@ -1,18 +1,22 @@
 // Pocket metropolis: twelve towers around a landscaped central square.
 // Floor modules, window rows and street furniture share bounded reusable rules.
 startshape SCENE
+duration 25
+fps 8
 maxiter 150000
 minsize .001
 camerarule CAMERA
 cameratarget TARGET
 lightrule STUDIO
-rule CAMERA {FRAME {x 21 y 18 z 25}}
-rule TARGET {FRAME {y 3.5}}
-rule STUDIO {KEY {} FILL {} RIM {}}
+rule CAMERA {FRAME {s .5 x 21 y 18 z 25}}
+rule TARGET {FRAME {s .5 y 3.5}}
+rule STUDIO {KEY {s .5} FILL {s .5} RIM {s .5}}
 rule KEY {R 1 G .95 B .85 LIGHT {x 3 y 4 z 5}}
 rule FILL {R .4 G .5 B .7 LIGHT {x -4 y 2 z 3}}
 rule RIM {R .7 G .8 B 1 LIGHT {x 0 y 3 z -5}}
-rule SCENE {
+// Half-scale city and camera keep the outer streets within rigid animation bounds.
+rule SCENE {CITY {s .5}}
+rule CITY {
  CITY_BASE {y -.38 R .16 G .2 B .23}
  STREETS {}
  CITY_BLOCKS {}
@@ -202,16 +206,61 @@ rule STREET_LIGHT {
  LIGHT_POLE {y .08 R .28 G .33 B .34}
  LIGHT_HEAD {y 1.12 x .12 R .84 G .76 B .45}
 }
+// Each car keeps to the right of the dashed line around its own block.
+// Different starting points spread the turns across the playback cycle.
 rule TRAFFIC {
- CAR {x -3.27 z 5.2 R .77 G .26 B .12}
- CAR {x 3.27 z .9 ry 180 R .2 G .5 B .61}
- CAR {x -.8 z 2.48 ry 90 R .88 G .71 B .25}
- CAR {x -7 z -3.02 ry 90 R .73 G .73 B .61}
- CAR {x 9.27 z -4 R .31 G .47 B .35}
+ AVENUE_CAR {x -6 z 5.5 R .77 G .26 B .12}
+ BEND_CAR {x 6 ry 180 R .2 G .5 B .61}
+ CROSS_STREET_CAR {R .88 G .71 B .25}
+ AVENUE_CAR {x -6 z -5.5 ry 180 R .73 G .73 B .61}
+ CROSS_STREET_CAR {x 6 z 5.5 ry 180 R .31 G .47 B .35}
 }
+rule AVENUE_CAR : AVENUE_ROUTE {CAR {}}
+rule CROSS_STREET_CAR : CROSS_ROUTE {CAR {}}
+rule BEND_CAR : BEND_ROUTE {CAR {}}
+
+// Two laps of 100 intervals each. POSE captures a local FRAME without
+// moving the parent origin. Rotate each half-lap to get the opposite side.
+rule AVENUE_ROUTE {
+ POSE {x 2.72}
+ 4*{ry 180} AVENUE_HALF {ry 180}
+}
+rule CROSS_ROUTE {
+ POSE {z 2.47 ry -90}
+ 4*{ry 180} CROSS_HALF {ry 180}
+}
+rule BEND_ROUTE {
+ POSE {x 2.72 z 1.8}
+ 4*{ry 180} BEND_HALF {ry 180}
+}
+rule AVENUE_HALF {APPROACH {} SOUTH_TURN {} WEST_TURN {}}
+rule CROSS_HALF {WEST_TURN {} APPROACH {ry 180} SOUTH_TURN {ry 180}}
+rule BEND_HALF {SOUTH_TURN {} WEST_TURN {} APPROACH {ry 180}}
+
+rule APPROACH {9*{z .2} POSE {x 2.72}}
+rule SOUTH_TURN {
+ CORNER {x 2.05 z 1.8}
+ 10*{x -.205} POSE {x 2.05 z 2.47 ry -90}
+}
+rule HALF_STREET {10*{x -.205} POSE {z 2.47 ry -90}}
+rule WEST_TURN {
+ HALF_STREET {}
+ CORNER {x -2.05 z 1.8 ry -90}
+ 9*{z -.2} POSE {x -2.72 z 1.8 ry 180}
+}
+// Rotate the offset and heading together along a quarter circle.
+rule CORNER {6*{ry -15} POSE {x .67}}
+rule POSE {FRAME {}}
+
 rule CAR {
  CAR_BODY {y .12}
- CAR_CAB {y .28 R -.1 G .1 B .15}
+ CAR_CAB {y .28 z -.045 R -.1 G .1 B .15}
+ AXLE {z .235}
+ AXLE {z -.235}
+}
+rule AXLE {
+ BALL {x .13 y .14 s .08 R -.85 G -.85 B -.85}
+ BALL {x -.13 y .14 s .08 R -.85 G -.85 B -.85}
 }
 
 rule CITY_BASE_SECTION {

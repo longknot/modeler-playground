@@ -1075,7 +1075,7 @@
       "height": 192
     },
     "city/skyscraper-city.mdg": {
-      "sourceSHA256": "dc2810cd4612f88f826e8a73c11d4fda46b7ec41b9588d6cc83b81023706078f",
+      "sourceSHA256": "076a1a544f5442555dcb8294830364cb5d6f77b0f52831c00a05f4a9195d99ac",
       "dependencies": {},
       "renderer": "webgl2",
       "time": 0,
