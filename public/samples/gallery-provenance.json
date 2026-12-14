@@ -1089,6 +1089,14 @@
       "time": 0,
       "width": 192,
       "height": 192
+    },
+    "city/canal-city.mdg": {
+      "sourceSHA256": "8f6440b7a7a9d6d4ce7532ce328ec450afd5fc1f40d6a95de6c2917e339a9523",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
     }
   }
 }

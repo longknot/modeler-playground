@@ -32,6 +32,7 @@ export const SAMPLES = [
   'rollercoaster.mdg',
   'rollercoaster-pov.mdg',
   'city/bus-on-road.mdg',
+  'city/canal-city.mdg',
   'city/skyscraper-city.mdg',
   'city/train-on-track.mdg',
   'color-tints.mdg',

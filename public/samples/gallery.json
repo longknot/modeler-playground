@@ -106,6 +106,10 @@
       "manifest": "./city/bus-on-road.scene.json"
     },
     {
+      "sample": "city/canal-city.mdg",
+      "manifest": "./city/canal-city.scene.json"
+    },
+    {
       "sample": "city/skyscraper-city.mdg",
       "manifest": "./city/skyscraper-city.scene.json"
     },
