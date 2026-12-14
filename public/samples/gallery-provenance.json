@@ -1105,6 +1105,14 @@
       "time": 0,
       "width": 192,
       "height": 192
+    },
+    "city/industrial-harbor.mdg": {
+      "sourceSHA256": "a0b3a5da723116ca2cc371423ea8515d9a5dd0c588e45c64a58fdf54d6c88fec",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
     }
   }
 }

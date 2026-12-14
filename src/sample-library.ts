@@ -33,6 +33,7 @@ export const SAMPLES = [
   'rollercoaster-pov.mdg',
   'city/bus-on-road.mdg',
   'city/canal-city.mdg',
+  'city/industrial-harbor.mdg',
   'city/international-airport.mdg',
   'city/skyscraper-city.mdg',
   'city/train-on-track.mdg',

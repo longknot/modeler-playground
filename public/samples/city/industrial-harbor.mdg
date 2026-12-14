@@ -1,0 +1,1653 @@
+// Industrial Harbor • Two ship-to-shore cranes share a one-way freight loop.
+// East is +x. Water is y = 0, the quay top is y = .62.
+// Five two-unit bays run between the bridge and forecastle.
+startshape DIORAMA
+duration 36
+fps 4
+minsize .0001
+maxiter 180000
+camerarule CAMERA
+cameratarget FOCUS
+lightrule AFTERNOON
+rule CAMERA {FRAME {s .5 x 16 y 23 z 36}}
+rule FOCUS {FRAME {s .5 x -.52 y 1.32}}
+rule AFTERNOON {
+ LIGHT {s .5 x -22 y 31 z 42 R .996 G .842 B .686}
+ LIGHT {s .5 x 43 y 13 z 18 R .478 G .61 B .71}
+ LIGHT {s .5 x 24 y 28 z -33 R .345 G .365 B .393}
+ LIGHT {s .5 x -24 y 11 z -51 R .338 G .385 B .419}
+}
+rule DIORAMA {HARBOR {s .5}}
+rule HARBOR {
+ BASIN {}
+ WHARF {}
+ YARD {}
+ SHIP {z 1.65}
+ GANTRY {x -3}
+ GANTRY {x 3}
+ WEST_BERTH {}
+ EAST_BERTH {}
+ LIGHTHOUSE {x 10.77 z 3.65}
+ PILOT {}
+ TUG {}
+}
+
+// Each container has one continuous track. Its bottom follows the spreader
+// through the lift, then follows the trailer exactly from 10 to 26 seconds.
+// The east crane runs four seconds ahead so the trucks leave in road order.
+// KEY keeps each FRAME relative to the enclosing track origin.
+rule KEY {FRAME {}}
+rule WEST_BERTH {
+ WEST_DOLLY {x -3}
+ WEST_LOAD {}
+ WEST_TRUCK {}
+}
+rule EAST_BERTH {
+ EAST_DOLLY {x 3}
+ EAST_LOAD {}
+ EAST_TRUCK {}
+}
+rule WEST_DOLLY : WEST_TRAVERSE {
+ CARRIAGE {}
+ WEST_LIFT {}
+ WEST_MID {y 3.376667 s .33333333}
+ WEST_LOWER {y 1.688333 s .66666667}
+}
+rule EAST_DOLLY : EAST_TRAVERSE {
+ CARRIAGE {}
+ EAST_LIFT {}
+ EAST_MID {y 3.376667 s .33333333}
+ EAST_LOWER {y 1.688333 s .66666667}
+}
+// Four overlapping lengths per cable. Reuse the hoist motion at one
+// and two thirds of its travel, restoring the wire gauge at each step.
+rule WEST_MID : WEST_HOIST {FALLS {y .935 s 3}}
+rule WEST_LOWER : WEST_HOIST {FALLS {y .935 s 1.5}}
+rule EAST_MID : EAST_HOIST {FALLS {y .935 s 3}}
+rule EAST_LOWER : EAST_HOIST {FALLS {y .935 s 1.5}}
+rule WEST_LIFT : WEST_HOIST {SPREADER {}}
+rule EAST_LIFT : EAST_HOIST {SPREADER {}}
+rule WEST_LOAD : WEST_TRANSFER {CONTAINER {R .986 G .215 B .057}}
+rule EAST_LOAD : EAST_TRANSFER {CONTAINER {R 1 G .68 B .046}}
+rule WEST_TRUCK : WEST_ROAD {HAULER {} TRACTOR {R .97 G .44 B .047}}
+rule EAST_TRUCK : EAST_ROAD {HAULER {} TRACTOR {R .09 G .581 B .591}}
+
+// A complete circuit has 64 intervals. Each bend occupies nine intervals.
+// Both truck bodies and their cargo use these same turns and straight runs.
+rule WEST_LAP {
+ WEST_OUT {}
+ RETURN_BEND {x 6.3 y 1.07 z -3.5}
+ BACK_STRAIGHT {}
+ RETURN_BEND {x -6.3 y 1.07 z -3.5 ry 180}
+ 6*{x .55} KEY {x -6.3 y 1.07 z -2}
+}
+rule EAST_LAP {
+ EAST_OUT {}
+ RETURN_BEND {x 6.3 y 1.07 z -3.5}
+ BACK_STRAIGHT {}
+ RETURN_BEND {x -6.3 y 1.07 z -3.5 ry 180}
+ 17*{x .547058824} KEY {x -6.3 y 1.07 z -2}
+}
+rule RETURN_BEND {9*{ry 20} KEY {z 1.5}}
+rule BACK_STRAIGHT {23*{x -.547826087} KEY {x 6.3 y 1.07 z -5 ry 180}}
+rule WEST_OUT {17*{x .547058824} KEY {x -3 y 1.07 z -2}}
+rule EAST_OUT {6*{x .55} KEY {x 3 y 1.07 z -2}}
+
+// West berth at x = -3.
+
+rule WEST_TRAVERSE fps 2 {
+ 7*{} KEY {z 2.5}
+ KEY {z 2.19856}
+ KEY {z 1.375}
+ KEY {z .25}
+ KEY {z -.875}
+ KEY {z -1.69856}
+ 49*{} KEY {z -2}
+ KEY {z -1.69856}
+ KEY {z -.875}
+ KEY {z .25}
+ KEY {z 1.375}
+ KEY {z 2.19856}
+ 7*{} KEY {z 2.5}
+}
+
+rule WEST_HOIST fps 2 {
+ 3*{} KEY {y 2}
+ KEY {y 2.3134}
+ KEY {y 3.07}
+ KEY {y 3.8266}
+ 7*{} KEY {y 4.14}
+ KEY {y 3.69041}
+ KEY {y 2.605}
+ KEY {y 1.51959}
+ 2*{} KEY {y 1.07}
+ KEY {y 1.51959}
+ KEY {y 2.605}
+ KEY {y 3.69041}
+ 31*{} KEY {y 4.14}
+ KEY {y 3.69041}
+ KEY {y 2.605}
+ KEY {y 1.51959}
+ 2*{} KEY {y 1.07}
+ KEY {y 1.51959}
+ KEY {y 2.605}
+ KEY {y 3.69041}
+ 7*{} KEY {y 4.14}
+ KEY {y 3.8266}
+ KEY {y 3.07}
+ KEY {y 2.3134}
+ 3*{} KEY {y 2}
+}
+
+rule WEST_TRANSFER {
+ 5*{} KEY {x -3 y 2 z 2.5}
+ KEY {x -3 y 2.1567 z 2.5}
+ KEY {x -3 y 2.3134 z 2.5}
+ KEY {x -3 y 2.6917 z 2.5}
+ KEY {x -3 y 3.07 z 2.5}
+ KEY {x -3 y 3.4483 z 2.5}
+ KEY {x -3 y 3.8266 z 2.5}
+ KEY {x -3 y 3.9833 z 2.5}
+ KEY {x -3 y 4.14 z 2.5}
+ KEY {x -3 y 4.14 z 2.34928}
+ KEY {x -3 y 4.14 z 2.19856}
+ KEY {x -3 y 4.14 z 1.78678}
+ KEY {x -3 y 4.14 z 1.375}
+ KEY {x -3 y 4.14 z .8125}
+ KEY {x -3 y 4.14 z .25}
+ KEY {x -3 y 4.14 z -.3125}
+ KEY {x -3 y 4.14 z -.875}
+ KEY {x -3 y 4.14 z -1.28678}
+ KEY {x -3 y 4.14 z -1.69856}
+ KEY {x -3 y 4.14 z -1.84928}
+ KEY {x -3 y 4.14 z -2}
+ KEY {x -3 y 3.9152 z -2}
+ KEY {x -3 y 3.69041 z -2}
+ KEY {x -3 y 3.1477 z -2}
+ KEY {x -3 y 2.605 z -2}
+ KEY {x -3 y 2.0623 z -2}
+ KEY {x -3 y 1.51959 z -2}
+ KEY {x -3 y 1.2948 z -2}
+ 9*{} KEY {x -3 y 1.07 z -2}
+ WEST_LAP {}
+ 8*{} KEY {x -3 y 1.07 z -2}
+ KEY {x -3 y 1.2948 z -2}
+ KEY {x -3 y 1.51959 z -2}
+ KEY {x -3 y 2.0623 z -2}
+ KEY {x -3 y 2.605 z -2}
+ KEY {x -3 y 3.1477 z -2}
+ KEY {x -3 y 3.69041 z -2}
+ KEY {x -3 y 3.9152 z -2}
+ KEY {x -3 y 4.14 z -2}
+ KEY {x -3 y 4.14 z -1.84928}
+ KEY {x -3 y 4.14 z -1.69856}
+ KEY {x -3 y 4.14 z -1.28678}
+ KEY {x -3 y 4.14 z -.875}
+ KEY {x -3 y 4.14 z -.3125}
+ KEY {x -3 y 4.14 z .25}
+ KEY {x -3 y 4.14 z .8125}
+ KEY {x -3 y 4.14 z 1.375}
+ KEY {x -3 y 4.14 z 1.78678}
+ KEY {x -3 y 4.14 z 2.19856}
+ KEY {x -3 y 4.14 z 2.34928}
+ KEY {x -3 y 4.14 z 2.5}
+ KEY {x -3 y 3.9833 z 2.5}
+ KEY {x -3 y 3.8266 z 2.5}
+ KEY {x -3 y 3.4483 z 2.5}
+ KEY {x -3 y 3.07 z 2.5}
+ KEY {x -3 y 2.6917 z 2.5}
+ KEY {x -3 y 2.3134 z 2.5}
+ KEY {x -3 y 2.1567 z 2.5}
+ 5*{} KEY {x -3 y 2 z 2.5}
+}
+
+rule WEST_ROAD {
+ 41*{} KEY {x -3 y 1.07 z -2}
+ WEST_LAP {}
+ 40*{} KEY {x -3 y 1.07 z -2}
+}
+
+// East berth at x = 3.
+
+rule EAST_TRAVERSE fps 2 {
+ KEY {z 1.375}
+ KEY {z .25}
+ KEY {z -.875}
+ KEY {z -1.69856}
+ 49*{} KEY {z -2}
+ KEY {z -1.69856}
+ KEY {z -.875}
+ KEY {z .25}
+ KEY {z 1.375}
+ KEY {z 2.19856}
+ 13*{} KEY {z 2.5}
+ KEY {z 2.19856}
+ KEY {z 1.375}
+}
+
+rule EAST_HOIST fps 2 {
+ 5*{} KEY {y 4.14}
+ KEY {y 3.69041}
+ KEY {y 2.605}
+ KEY {y 1.51959}
+ 2*{} KEY {y 1.07}
+ KEY {y 1.51959}
+ KEY {y 2.605}
+ KEY {y 3.69041}
+ 31*{} KEY {y 4.14}
+ KEY {y 3.69041}
+ KEY {y 2.605}
+ KEY {y 1.51959}
+ 2*{} KEY {y 1.07}
+ KEY {y 1.51959}
+ KEY {y 2.605}
+ KEY {y 3.69041}
+ 7*{} KEY {y 4.14}
+ KEY {y 3.8266}
+ KEY {y 3.07}
+ KEY {y 2.3134}
+ 5*{} KEY {y 2}
+ KEY {y 2.3134}
+ KEY {y 3.07}
+ KEY {y 3.8266}
+ 3*{} KEY {y 4.14}
+}
+
+rule EAST_TRANSFER {
+ KEY {x 3 y 4.14 z 1.375}
+ KEY {x 3 y 4.14 z .8125}
+ KEY {x 3 y 4.14 z .25}
+ KEY {x 3 y 4.14 z -.3125}
+ KEY {x 3 y 4.14 z -.875}
+ KEY {x 3 y 4.14 z -1.28678}
+ KEY {x 3 y 4.14 z -1.69856}
+ KEY {x 3 y 4.14 z -1.84928}
+ KEY {x 3 y 4.14 z -2}
+ KEY {x 3 y 3.9152 z -2}
+ KEY {x 3 y 3.69041 z -2}
+ KEY {x 3 y 3.1477 z -2}
+ KEY {x 3 y 2.605 z -2}
+ KEY {x 3 y 2.0623 z -2}
+ KEY {x 3 y 1.51959 z -2}
+ KEY {x 3 y 1.2948 z -2}
+ 9*{} KEY {x 3 y 1.07 z -2}
+ EAST_LAP {}
+ 8*{} KEY {x 3 y 1.07 z -2}
+ KEY {x 3 y 1.2948 z -2}
+ KEY {x 3 y 1.51959 z -2}
+ KEY {x 3 y 2.0623 z -2}
+ KEY {x 3 y 2.605 z -2}
+ KEY {x 3 y 3.1477 z -2}
+ KEY {x 3 y 3.69041 z -2}
+ KEY {x 3 y 3.9152 z -2}
+ KEY {x 3 y 4.14 z -2}
+ KEY {x 3 y 4.14 z -1.84928}
+ KEY {x 3 y 4.14 z -1.69856}
+ KEY {x 3 y 4.14 z -1.28678}
+ KEY {x 3 y 4.14 z -.875}
+ KEY {x 3 y 4.14 z -.3125}
+ KEY {x 3 y 4.14 z .25}
+ KEY {x 3 y 4.14 z .8125}
+ KEY {x 3 y 4.14 z 1.375}
+ KEY {x 3 y 4.14 z 1.78678}
+ KEY {x 3 y 4.14 z 2.19856}
+ KEY {x 3 y 4.14 z 2.34928}
+ KEY {x 3 y 4.14 z 2.5}
+ KEY {x 3 y 3.9833 z 2.5}
+ KEY {x 3 y 3.8266 z 2.5}
+ KEY {x 3 y 3.4483 z 2.5}
+ KEY {x 3 y 3.07 z 2.5}
+ KEY {x 3 y 2.6917 z 2.5}
+ KEY {x 3 y 2.3134 z 2.5}
+ KEY {x 3 y 2.1567 z 2.5}
+ 9*{} KEY {x 3 y 2 z 2.5}
+ KEY {x 3 y 2.1567 z 2.5}
+ KEY {x 3 y 2.3134 z 2.5}
+ KEY {x 3 y 2.6917 z 2.5}
+ KEY {x 3 y 3.07 z 2.5}
+ KEY {x 3 y 3.4483 z 2.5}
+ KEY {x 3 y 3.8266 z 2.5}
+ KEY {x 3 y 3.9833 z 2.5}
+ KEY {x 3 y 4.14 z 2.5}
+ KEY {x 3 y 4.14 z 2.34928}
+ KEY {x 3 y 4.14 z 2.19856}
+ KEY {x 3 y 4.14 z 1.78678}
+ KEY {x 3 y 4.14 z 1.375}
+}
+
+rule EAST_ROAD {
+ 25*{} KEY {x 3 y 1.07 z -2}
+ EAST_LAP {}
+ 56*{} KEY {x 3 y 1.07 z -2}
+}
+
+// The spreader sits on the box at .78 above its floor.
+rule FALLS {2*{ry 180} PAIR {R .098 G .141 B .18}}
+rule PAIR {2*{z .54} WIRE {x .77 z -.81 y .515}}
+rule WIRE {MOVETO {y -.515 rx -90} LINETO(THREAD) {z 1.03}}
+rule THREAD {6*{rz 60} VERTEX {x .018 ry 90} CLOSE CAP}
+rule SPREADER {
+ FALLS {y .935}
+ HEADBLOCK {y .864 R .078 G .135 B .172}
+ 2*{ry 180} LOCKS {}
+}
+rule LOCKS {
+ SHOE {x .777 y .857 R .997 G .631 B .04}
+ 3*{x .36} WARNING {x -.72 y .874 z .329 rz -23 R 1 G .697 B .043}
+}
+rule CARRIAGE {
+ FALLS {y 5.065}
+ TROLLEY {y 5.984 R .196 G .237 B .265}
+ 2*{ry 180} SHEAVE {x .827 y 5.979 R .985 G .588 B .04}
+}
+
+// Containers stand on their local floor. Ribbed sides, paired doors and
+// locking bars are shared by the stacks, lorries and suspended loads.
+rule CONTAINER {
+ BOX_BODY {y .395}
+ 2*{ry 180} FLUTES {}
+ 2*{ry 180} END_DOORS {}
+}
+rule FLUTES {
+ 9*{x .212} RIB {x -1.06 y .39 z .377}
+}
+rule END_DOORS {
+ DOORS {}
+ 2*{z .238} LATCH {x .965 y .384 z -.357 R .743 G .756 B .701}
+}
+rule STACK_RED {CONTAINER {R .864 G .131 B .063}}
+rule STACK_BLUE {CONTAINER {R .065 G .32 B .587}}
+rule STACK_GOLD {CONTAINER {R .991 G .571 B .052}}
+rule STACK_JADE {CONTAINER {R .036 G .495 B .482}}
+rule STACK_WHITE {CONTAINER {R .891 G .891 B .798}}
+rule STACK_WINE {CONTAINER {R .503 G .066 B .077}}
+rule DOORS {2*{z .372} DOOR {x .945 y .394 z -.558}}
+
+// The flatbed origin is the center of the cargo floor, .45 above the road.
+rule HAULER {
+ TRAILER {y -.078 R .131 G .193 B .247}
+ REAR_AXLES {}
+ AXLE {x .735}
+ AXLE {x 1.4}
+ HITCH {x 1.207 y -.137 R .138 G .201 B .225}
+}
+rule AXLE {
+ TIRE {y -.28 R .051 G .065 B .077}
+ HUB {y -.28 R .673 G .736 B .745}
+}
+rule TRACTOR {
+ CAB {x 1.347 y .172}
+ WINDSHIELD {x 1.393 y .35 R .039 G .192 B .279}
+ VISOR {x 1.375 y .524 R .95 G .971 B .918}
+ GRILLE {x 1.663 y .008 R .098 G .164 B .199}
+}
+rule REAR_AXLES {3*{x .305} AXLE {x -1.037}}
+
+// Rail-mounted gantries. Each portal straddles the quay lane. The twin
+// trusses carry the trolley clear of the third tier of containers.
+rule GANTRY {
+ PORTALS {}
+ JIBS {}
+ GUYS {}
+ PYLONS {}
+ TIE_BAR {y 9.001 z -.54 R 1 G .316 B .046}
+ WALKWAY {y 6.767 z -.886 R .995 G .658 B .097}
+ MACHINE_ROOM {y 6.918 z -5.15}
+ TIPS {}
+ CONTROL_CAB {x 1.416 y 5.636 z .172}
+ SUPPORT {x 1.177 y 6.065 z .142 R .948 G .318 B .042}
+}
+rule PORTAL {
+ 2*{ry 180} FOOT {}
+ SILL {y 3.64 R .926 G .237 B .044}
+ CROSSBEAM {y 6.691 R .956 G .248 B .036}
+}
+rule FOOT {
+ BOGIE {x 1.372 y .977 R .171 G .219 B .275}
+ ROLLERS {}
+ LEG {x 1.246 y 3.793 rz 3 R .979 G .273 B .029}
+ KNEE {x 1.36 y 1.609 rz 3 R .983 G .583 B .064}
+}
+rule JIB {
+ RAIL {z -.91 y 6.006 R .956 G .286 B .031}
+ TOP_RAIL {z -.91 y 6.668 R .976 G .317 B .038}
+ 8*{z 1.12} TRUSS {y 6.334 z -6.374}
+}
+rule TRUSS {
+ BRACE {z -.28 rx -42.438 R .994 G .411 B .057}
+ BRACE {z .28 rx 42.438 R .994 G .411 B .057}
+}
+rule END_BAND {
+ NOSE {R 1 G .37 B .025}
+ BANDS {}
+ SIGNAL {y .456 z .312 R 1 G .058 B .018}
+}
+rule KINGPOST {
+ PEAK {y 7.813 R .975 G .273 B .041}
+ STRIPE {y 8.756 R .985 G .928 B .868}
+ STRIPE {y 8.354 R .985 G .928 B .868}
+ SIGNAL {y 9.216 R .997 G .068 B .052}
+}
+rule MACHINE_ROOM {
+ COUNTERWEIGHT {R .89 G .286 B .047}
+ COVER {y .505 R .991 G .887 B .727}
+ 4*{z .174} VENT {z -.45 y .087 x .93 R .257 G .234 B .236}
+}
+rule CONTROL_CAB {
+ OPERATOR {R .972 G .534 B .052}
+ PANES {y -.014 R .072 G .305 B .393}
+ VISOR {y .387 s 1.15 R 1 G .925 B .802}
+}
+rule PORTALS {2*{z 2.9} PORTAL {z -6.34}}
+rule JIBS {2*{x 1.1} JIB {x -1.65}}
+rule GUYS {2*{x 1.1} STAYS {x -1.65}}
+rule PYLONS {2*{x 1.1} KINGPOST {x -1.65 z -.54}}
+rule TIPS {2*{x 1.1} END_BAND {x -1.65 z 3.776 y 6.343}}
+rule ROLLERS {3*{x .304} ROLLER {x .764 y .803 R .071 G .113 B .153}}
+rule BANDS {2*{z .323} BAND {z -.485 R .995 G .949 B .819}}
+
+rule STAYS {
+ HEAD_STAY {y 7.862 z 1.503 rx 29.1189 R .173 G .245 B .31}
+ INNER_STAY {y 7.4715 z .661 rx 31.8981 R .173 G .245 B .31}
+ BACK_STAY {y 7.8625 z -2.4665 rx -30.5597 R .173 G .245 B .31}
+ AFT_BRACE {y 7.46 z -1.626 rx -34.2705 R .173 G .245 B .31}
+}
+
+// Moored feeder. The waterline, rubbing strake and raised forecastle
+// follow the same swept bow. The two empty top slots face the viewer.
+rule SHIP {
+ KEEL {y .104 R .737 G .097 B .061}
+ FREEBOARD {y .657 R .044 G .132 B .238}
+ SHEER {y 1.103 R .985 G .581 B .064}
+ DECK {y 1.18 R .449 G .513 B .517}
+ FORECASTLE {x 5.216}
+ BRIDGE {x -7.102 y 1.22}
+ STOWAGE {y 1.22}
+ SIDE_RAIL {}
+ SIDE_RAIL {x -1.64 ry 180}
+ BOW_MARK {x 4.65 z 1.44 y .768 ry 10}
+ DRAFT_MARKS {x -7.57 z 1.532 y .68}
+ STRIPES {x -5.86 z 1.543 y .671}
+}
+rule STRIPES {
+ 3*{x .266} CHEVRON {x -.524 rz -28 R .931 G .945 B .892}
+}
+rule DRAFT_MARKS {5*{y .122} TICK {y -.369 R .928 G .945 B .934}}
+rule BOW_MARK {
+ FAIRLEAD {R .949 G .91 B .772}
+ PORT {z .036 R .052 G .088 B .156}
+}
+rule SIDE_RAIL {
+ STAKES {}
+ HANDRAIL {x -.82 z 1.49 y 1.485 R .96 G .924 B .82}
+}
+rule FORECASTLE {
+ FOREDECK {y 1.338 R .074 G .211 B .319}
+ FORETRIM {y 1.494 R .933 G .871 B .729}
+ MAST {x .265 y 2.337 R .964 G .909 B .814}
+ YARDARM {x .265 y 2.687 R .964 G .909 B .814}
+ PENNANT {x -.021 y 3.027 R .908 G .128 B .075}
+ 2*{z 1.115} CAPSTAN {x -.42 y 1.68 z -1.6725 R .176 G .232 B .267}
+}
+rule BRIDGE {
+ HOUSE {y .912 R .932 G .898 B .805}
+ LEVELS {}
+ BRIDGE_WING {y 1.85 R .96 G .967 B .91}
+ WHEELHOUSE {y 2.117 R .077 G .244 B .3}
+ PILOT_ROOF {y 2.379 R .981 G .971 B .863}
+ PILOT_STILES {x .74 y 2.114}
+ PILOT_STILES {x -.74 y 2.114}
+ PILLARS {}
+ STACK_BASE {x -.479 y 2.87 z -.541 R .922 G .236 B .081}
+ STACK_CAP {x -.479 y 3.364 z -.541 R .133 G .198 B .229}
+ ANTENNA {x .265 y 3.037 z .129 R .994 G .889 B .72}
+ SCANNER {x .265 y 3.677 z .129}
+}
+rule SCANNER : SWEEP {RADAR {R .97 G .94 B .827}}
+rule SWEEP {KEY {} 144*{ry 30} KEY {}}
+rule PILOT_STILES {6*{z .47} PILOT_PILLAR {y 0 z -1.645 R .989 G .931 B .846}}
+rule FLOOR {
+ SILL_TRIM {R .935 G .954 B .897}
+ 2*{ry 180} BRIDGE_PORTS {}
+}
+rule BRIDGE_PORTS {
+ WINDOWS {}
+ 5*{z .358} WINDOW {x .836 y .206 z -1.074 ry 90 R .067 G .236 B .322}
+}
+rule STAKES {21*{x .5} STAKE {x -6.32 y 1.35 z 1.49 R .904 G .887 B .768}}
+rule LEVELS {3*{y .451} FLOOR {y -.362}}
+rule PILLARS {3*{x .655} PILOT_PILLAR {x -1.31 y 2.114 z 1.177 R .98 G .952 B .87}}
+rule WINDOWS {4*{x .347} WINDOW {x -.8675 y .206 z .988 R .073 G .238 B .322}}
+
+rule STOWAGE {
+ STACK_RED {x -5 z -.85}
+ STACK_JADE {x -5 y .78 z -.85}
+ STACK_BLUE {x -3 z -.85}
+ STACK_GOLD {x -3 y .78 z -.85}
+ STACK_JADE {x -1 z -.85}
+ STACK_WHITE {x -1 y .78 z -.85}
+ STACK_RED {x 1 z -.85}
+ STACK_WINE {x 1 y .78 z -.85}
+ STACK_BLUE {x 3 z -.85}
+ STACK_JADE {x 3 y .78 z -.85}
+ STACK_GOLD {x -5}
+ STACK_WHITE {x -5 y .78}
+ STACK_BLUE {x -5 y 1.56}
+ STACK_JADE {x -3}
+ STACK_RED {x -3 y .78}
+ STACK_BLUE {x -1}
+ STACK_GOLD {x -1 y .78}
+ STACK_RED {x -1 y 1.56}
+ STACK_JADE {x 1}
+ STACK_GOLD {x 1 y .78}
+ STACK_WINE {x 3}
+ STACK_RED {x 3 y .78}
+ STACK_JADE {x -5 z .85}
+ STACK_RED {x -5 y .78 z .85}
+ STACK_BLUE {x -3 z .85}
+ STACK_WHITE {x -1 z .85}
+ STACK_JADE {x -1 y .78 z .85}
+ STACK_RED {x 1 z .85}
+ STACK_BLUE {x 1 y .78 z .85}
+ STACK_WHITE {x 3 z .85}
+}
+
+// Quay with rails for the ship-to-shore cranes. The two painted bends
+// share their radii and centers with the trailer routes.
+rule WHARF {
+ FOUNDATION {y .242 z -4.354 R .185 G .237 B .269}
+ APRON {y .539 z -4.354 R .482 G .519 B .52}
+ EDGE {y .584 z -.272 R .791 G .788 B .709}
+ CRANE_RAILS {}
+ PIERS {}
+ HAZARD_STRIPES {}
+ ASPHALT {y .62 z -3.5}
+}
+rule PIER {
+ FENDER {y .287 z .129 R .073 G .1 B .119}
+ CLEAT {y .724 z -.018 R .15 G .209 B .266}
+ BOLLARD_CAP {y .84 z -.018 R .989 G .681 B .059}
+}
+rule ASPHALT {
+ ROAD {y .002 R .233 G .28 B .314}
+ 2*{ry 180} BEND_MARKINGS {}
+ MEDIAN {y .017 R .619 G .639 B .613}
+}
+rule BEND_MARKINGS {
+ ROUNDABOUT {x 6.3 y .002 R .233 G .28 B .314}
+ ISLAND {x 6.3 y .017 R .619 G .639 B .613}
+ DASHES {}
+ ROUND_DASHES {x 6.3 y .016}
+ 2*{z 1.74} LANE {z -1.113 y .016 R .997 G .694 B .155}
+}
+rule ROUND_DASHES {6*{ry 30} DASH {ry -15 z 1.5 s .92 R .96 G .914 B .788}}
+rule CRANE_RAILS {2*{z 2.9} CRANE_RAIL {z -6.34 y .637 R .206 G .241 B .295}}
+rule PIERS {15*{x 1.63} PIER {x -13.1 z -.26}}
+rule HAZARD_STRIPES {31*{x .802} STRIPE_EDGE {x -12.834 y .625 z -.31 R 1 G .637 B .052}}
+rule DASHES {15*{x .84} DASH {x -6.72 y .016 z 1.5 R .958 G .915 B .794}}
+
+// Broken bands of reflected color along the hull. The glints and the two
+// foamy wakes sit a few thousandths above the surface.
+rule BASIN {
+ PLINTH {y -.531 R .048 G .138 B .211}
+ PINSTRIPE {y -.312 R .911 G .541 B .089}
+ WATER {y -.143 R .045 G .445 B .551}
+ HULL_SHADE {z 1.646 y .005 R .021 G .253 B .354}
+ REFLECTIONS {}
+ RIPPLES {}
+ STARBOARD {x -11.04 z 2.945}
+ PORT_BUOY {x 8.286 z 2.256}
+}
+rule REFLECTIONS {
+ STREAK {x -7 z 3.45 R .543 G .717 B .699}
+ STREAK {x -5.38 z 3.43 R .094 G .435 B .46}
+ STREAK {x -3.485 z 3.45 R .496 G .394 B .343}
+ STREAK {x -1.246 z 3.42 R .386 G .645 B .617}
+ STREAK {x .508 z 3.436 R .068 G .394 B .546}
+ STREAK {x 2.645 z 3.414 R .543 G .412 B .298}
+ STREAK {x 4.366 z 3.343 s .762 R .391 G .671 B .637}
+ STREAK {x 10.655 z 4.963 s .755 R .331 G .569 B .533}
+}
+rule STREAK {
+ GLINT {y .009 s 2.46}
+ GLINT {x .357 y .012 z .116 s 1.62}
+ GLINT {x .573 y .011 z .244 s .746}
+ GLINT {x -.276 y .014 z .388 s 1.335}
+ GLINT {x .44 y .013 z .522 s .532}
+}
+rule WAVE {
+ GLINT {y .013 s 1.12 R .337 G .727 B .764}
+ GLINT {x .248 y .012 z .159 s .578 R .659 G .865 B .813}
+ GLINT {x -.246 y .014 z .279 s .308 R .813 G .913 B .843}
+}
+rule STARBOARD {BUOY {R .157 G .818 B .528}}
+rule PORT_BUOY {BUOY {R .971 G .142 B .078}}
+rule BUOY {
+ FLOAT {y .118}
+ STEM {y .327}
+ COLLAR {y .449 R .989 G .971 B .863}
+ SIGNAL {y .661}
+}
+
+rule RIPPLES {
+ WAVE {x -11.53 z .17 s 1.088}
+ WAVE {x -10.16 z .733 s .771}
+ WAVE {x 7.17 z .715 s .784}
+ WAVE {x 8.85 z .513 s 1.226}
+ WAVE {x 10.72 z .251 s .432}
+ WAVE {x 11.876 z .234 s .428}
+ WAVE {x -11 z 1.399 s .507}
+ WAVE {x -9.455 z 1.183 s .674}
+ WAVE {x 7.436 z 1.374 s 1.192}
+ WAVE {x 9.631 z 1.131 s .983}
+ WAVE {x 11.077 z 1.692 s 1.058}
+ WAVE {x -11.736 z 2.304 s .534}
+ WAVE {x -9.792 z 2.436 s .402}
+ WAVE {x 6.148 z 2.811 s 1.086}
+ WAVE {x 7.239 z 2.71 s .984}
+ WAVE {x 9.17 z 2.822 s .747}
+ WAVE {x -10.277 z 3.109 s .719}
+ WAVE {x -8.886 z 3.356 s 1.126}
+ WAVE {x 5.384 z 3.085 s 1.169}
+ WAVE {x 6.66 z 3.302 s .419}
+ WAVE {x 8.153 z 3.462 s 1.184}
+ WAVE {x -11.676 z 4.474 s 1.06}
+ WAVE {x -9.637 z 4.368 s .754}
+ WAVE {x -7.87 z 4.108 s 1.183}
+ WAVE {x -6.33 z 4.453 s .517}
+ WAVE {x -4.589 z 4.212 s .882}
+ WAVE {x -3.08 z 4.527 s 1.255}
+ WAVE {x -1.662 z 4.361 s .89}
+ WAVE {x .326 z 4.531 s .453}
+ WAVE {x 1.4 z 4.696 s .741}
+ WAVE {x 3.825 z 4.711 s 1.186}
+ WAVE {x 5.483 z 4.619 s .524}
+ WAVE {x 7.659 z 4.378 s .835}
+ WAVE {x 8.714 z 4.29 s .831}
+ WAVE {x -11.01 z 5.424 s .925}
+ WAVE {x -8.525 z 5.682 s 1.01}
+ WAVE {x -6.824 z 5.739 s 1.113}
+ WAVE {x -5.22 z 5.459 s .982}
+ WAVE {x -3.264 z 5.717 s .463}
+ WAVE {x -1.17 z 5.656 s .812}
+ WAVE {x .375 z 5.32 s .659}
+ WAVE {x 2.197 z 5.716 s .997}
+ WAVE {x 4.117 z 5.57 s 1.211}
+ WAVE {x 5.303 z 5.609 s .411}
+ WAVE {x 6.724 z 5.637 s .858}
+ WAVE {x 8.6 z 5.726 s .958}
+ WAVE {x 10.225 z 5.71 s .449}
+ WAVE {x 11.775 z 5.666 s .599}
+ WAVE {x -11.54 z 6.348 s 1.08}
+ WAVE {x -10.178 z 6.764 s 1.261}
+ WAVE {x -7.1 z 6.47 s 1.256}
+ WAVE {x -5.692 z 6.668 s 1.016}
+ WAVE {x -4.357 z 6.768 s 1.152}
+ WAVE {x -2.14 z 6.293 s .958}
+ WAVE {x -.457 z 6.629 s .988}
+ WAVE {x 1.554 z 6.475 s 1.263}
+ WAVE {x 3.434 z 6.378 s 1.144}
+ WAVE {x 5.617 z 6.378 s .486}
+ WAVE {x 7.971 z 6.313 s 1.206}
+ WAVE {x 9.981 z 6.273 s .657}
+ WAVE {x 11.426 z 6.719 s .674}
+ WAVE {x -11.716 z 8.091 s 1.15}
+ WAVE {x -9.917 z 7.786 s 1.023}
+ WAVE {x -8.279 z 8.025 s 1.014}
+ WAVE {x -6.788 z 8.089 s .676}
+ WAVE {x -4.229 z 7.86 s .611}
+ WAVE {x -2.836 z 7.521 s 1.062}
+ WAVE {x -.7 z 7.702 s .408}
+ WAVE {x .98 z 7.854 s 1.043}
+ WAVE {x 2.753 z 7.547 s .679}
+ WAVE {x 3.55 z 8.06 s .924}
+ WAVE {x 5.68 z 7.546 s 1.078}
+ WAVE {x 7.169 z 7.658 s .756}
+ WAVE {x 9.388 z 8.116 s 1.278}
+ WAVE {x 10.782 z 7.539 s .454}
+ WAVE {x 11.87 z 7.933 s .765}
+}
+
+// Two laps around the outer channel. Each half-lap has 58 straight
+// intervals and 14 around the end buoy. Both bows point along local +z.
+rule TUG {HARBOR_TUG {x -.589 z 5.88}}
+rule PILOT {PILOT_CUTTER {x -.589 z 5.88 ry 180}}
+rule HARBOR_TUG : TUG_PATH {TOWBOAT {}}
+rule PILOT_CUTTER : PILOT_PATH {CUTTER {s .846}}
+rule TUG_PATH fps 8 {
+ KEY {x -2.34 z 1.23 ry 90}
+ 4*{ry 180} TUG_HALF {ry 180}
+}
+rule PILOT_PATH fps 8 {
+ KEY {x -5.2 z 1.23 ry 90}
+ 4*{ry 180} PILOT_HALF {ry 180}
+}
+rule TUG_HALF {
+ LONG_REACH {}
+ ROUND_BUOY {x 7.54}
+ 20*{x -.26} KEY {x 7.54 z -1.23 ry -90}
+}
+rule PILOT_HALF {
+ FULL_REACH {}
+ ROUND_BUOY {x 7.54}
+ 9*{x -.26} KEY {x 7.54 z -1.23 ry -90}
+}
+rule LONG_REACH {38*{x .26} KEY {x -2.34 z 1.23 ry 90}}
+rule FULL_REACH {49*{x .26} KEY {x -5.2 z 1.23 ry 90}}
+rule ROUND_BUOY {14*{ry 12.857142857} KEY {z 1.23 ry 90}}
+rule TOWBOAT {
+ TUG_HULL {y .317 R .921 G .173 B .077}
+ RUBBING_STRIP {}
+ TOW_CABIN {z .255}
+ 2*{ry 180} TIRES {}
+ WINCH {y .692 z -.747 R .969 G .666 B .182}
+ FUNNELS {}
+}
+rule TIRES {4*{z .473} BUFFER {x .56 y .44 z -1.213 ry 90 R .061 G .109 B .142}}
+rule FUNNELS {2*{x .664} SMOKESTACK {x -.996 y .864 z -.451}}
+rule SMOKESTACK {
+ EXHAUST {R .994 G .576 B .045}
+ EXHAUST_TIP {y .239 R .069 G .112 B .146}
+}
+rule TOW_CABIN {
+ DOGHOUSE {y .848 R .979 G .851 B .646}
+ WINDSCREEN {y 1.097 R .059 G .262 B .31}
+ SUNROOF {y 1.324 R 1 G .957 B .845}
+ BOAT_MAST {y 1.608 R .992 G .937 B .758}
+ BOAT_LIGHT {y 1.875 R 1 G .277 B .058}
+}
+rule CUTTER {
+ TUG_HULL {y .317 R .985 G .646 B .041}
+ RUBBING_STRIP {}
+ TOW_CABIN {z -.161}
+ LIFE_RAFT {y .668 z .719 R .992 G .391 B .094}
+}
+rule RUBBING_STRIP {
+ TUG_SHADE {y .023 R .026 G .319 B .388}
+ TUG_FOOT {y .107 R .047 G .116 B .184}
+ TUG_BELT {y .502 R .053 G .118 B .161}
+ TUG_DECK {y .57 R .921 G .879 B .717}
+ WAKE {x .469 z -1.022 ry -30}
+ WAKE {x -.469 z -1.022 ry 30}
+ BOW_WAVE {x .535 y .04 z .848 ry -26 R .952 G .986 B .901}
+ BOW_WAVE {x -.535 y .04 z .848 ry 26 R .952 G .986 B .901}
+}
+rule WAKE {
+ FOAM {y .042 z -.259 R .892 G .958 B .903}
+ FOAM {y .034 z -.476 s .46 R .398 G .795 B .769}
+}
+
+// Landside skyline, from the boiler house on the west end to the tank
+// farm on the east. Storage inside the loop leaves both crane legs free.
+rule YARD {
+ FACTORY {x -10.776 y .62 z -6.007}
+ DEPOT {x -5.974 y .62 z -7.281}
+ ELEVATORS {x -.695 y .62 z -7.311}
+ DEPOT {x 5.94 y .62 z -7.281}
+ TANK_FARM {x 10.833 y .62 z -5.554}
+ MARSHALLING {}
+ FLOODLIGHT {x -9.766 y .62 z -2.189 ry -22}
+ FLOODLIGHT {x 9.593 y .62 z -1.087 ry 27}
+}
+rule FACTORY {
+ WORKS {y 1.447 R .584 G .219 B .102}
+ FASCIA {y 2.946 R .797 G .766 B .66}
+ ROOFLIGHTS {y 2.11 R .068 G .258 B .341}
+ LINTEL {y 1.637 R .913 G .711 B .409}
+ CHIMNEY {x -.785 y 2.967 z -.499}
+ CHIMNEY {x .742 y 2.967 z .477 s .811}
+ FACTORY_BAYS {}
+}
+rule FACTORY_BAYS {3*{x .985} SHUTTER {x -1.97 z 2.003}}
+rule SHUTTER {
+ RECESS {y .729 R .214 G .277 B .329}
+ DOCK_DOOR {y .666 z .035 R .506 G .629 B .688}
+}
+rule CHIMNEY {
+ CHIMNEY_BASE {y .245 R .213 G .257 B .286}
+ TAPERED_FLUE {}
+ RED_BELTS {}
+ POT {y 4.027 R .209 G .227 B .248}
+ POT_RIM {y 4.105 R .891 G .223 B .072}
+}
+rule TAPERED_FLUE {MOVETO {rx -90 s .493 R .941 G .909 B .777} LINETO(FLUE) {z 8.114 s .652}}
+rule FLUE {18*{rz 20} VERTEX {x 1 ry 90} CLOSE CAP}
+rule RED_BELTS {
+ LOWER_BAND {y 1.182 R .892 G .187 B .078}
+ CENTER_BAND {y 2.338 R .89 G .172 B .056}
+ UPPER_BAND {y 3.412 R .887 G .145 B .05}
+}
+rule DEPOT {4*{x 1.398} SHED {x -3.495}}
+rule SHED {
+ UNIT {y 1.016 R .521 G .678 B .736}
+ GABLE {y 2.025 R .729 G .822 B .841}
+ PITCH {y 2.427 rz 25 R .162 G .295 B .385}
+ SKYLIGHT {x .661 y 2.329 R .146 G .468 B .613}
+ PANEL {y 1.624 z 1.09 R .042 G .251 B .365}
+ SHUTTER {z 1.114}
+}
+rule ELEVATORS {
+ SILOS {}
+ CROSSWALK {y 4.132 R .161 G .247 B .297}
+ FEED {x -1.485 y 4.381 R .987 G .589 B .061}
+ MILL {x 3.013 y 1.571 R .173 G .41 B .479}
+ MILL_ROOF {x 3.013 y 3.206 R .726 G .767 B .757}
+}
+rule SILOS {4*{x 1.031} SILO {x -2.5775}}
+rule SILO {
+ GRAIN_BIN {y 1.93 R .831 G .843 B .797}
+ HOPPER {}
+ SILO_LINE {y 2.931 R .194 G .454 B .496}
+ SILO_LINE {y 3.329 R .194 G .454 B .496}
+ SILO_LINE {y .53 R .281 G .418 B .441}
+}
+rule HOPPER {MOVETO {y 3.838 rx -90 s .512 R .472 G .578 B .599} LINETO(FLUE) {z .518 s .376}}
+rule TANK_FARM {
+ TANK {z -1.364}
+ TANK {z 1.4 s .91}
+ MANIFOLD {z -1.364}
+ MANIFOLD {z 1.4}
+ PIPE {x 1.378 y .656 rx 90 R .995 G .609 B .068}
+ PIPE {x 1.378 y .263 rx 90 R .305 G .518 B .539}
+}
+rule TANK {
+ OIL {y 1.057 R .828 G .892 B .898}
+ RIM {y 2.14 R .422 G .56 B .593}
+ RED_RIM {y 1.563 R .968 G .363 B .053}
+ ROOF_HATCH {y 2.288 R .864 G .833 B .771}
+ CATWALK {y 2.311 R .307 G .438 B .507}
+ GUARDS {}
+}
+rule GUARDS {12*{ry 30} STUB {z 1.134 y 2.292 R .241 G .361 B .412}}
+rule FLOODLIGHT {
+ TOE {y .278 R .266 G .322 B .334}
+ TOWER {y 1.923 R .316 G .402 B .462}
+ LIGHT_BAR {y 3.932 R .135 G .218 B .276}
+ 4*{x .247} LAMP {x -.6175 y 3.956 z .123 R 1 G .935 B .621}
+}
+
+rule CATWALK {24*{ry 15} CATWALK_LINK {z 1.135}}
+
+rule MARSHALLING {
+ STACK_JADE {x -11.067 y .62 z -1.132}
+ STACK_BLUE {x -11.067 y 1.4 z -1.132}
+ STACK_GOLD {x -11.066 y .62 z -1.99}
+ STACK_WINE {x -11.066 y 1.4 z -1.99}
+ STACK_BLUE {x -11.066 y .62 z -2.841}
+ STACK_WHITE {x -11.066 y 1.4 z -2.841}
+ STACK_GOLD {x -11.066 y 2.18 z -2.841}
+ STACK_JADE {x 10.91 y .62 z -1.101}
+ STACK_GOLD {x 10.91 y 1.4 z -1.101}
+ STACK_WINE {x 10.91 y .62 z -1.973}
+ STACK_BLUE {x 10.91 y 1.4 z -1.973}
+ STACK_JADE {x 10.91 y 2.18 z -1.973}
+ STACK_GOLD {x 10.91 y .62 z -2.831}
+ STACK_WHITE {x 10.91 y 1.4 z -2.831}
+ STACK_GOLD {x -5.957 y .66 z -3.5}
+ STACK_RED {x -5.957 y 1.44 z -3.5}
+ STACK_WHITE {x -3 y .66 z -3.5}
+ STACK_JADE {x -3 y 1.44 z -3.5}
+ STACK_RED {y .66 z -3.5}
+ STACK_BLUE {y 1.44 z -3.5}
+ STACK_GOLD {x 3 y .66 z -3.5}
+ STACK_BLUE {x 3 y 1.44 z -3.5}
+ STACK_JADE {x 5.966 y .66 z -3.5}
+ STACK_RED {x 5.966 y 1.44 z -3.5}
+}
+
+// The harbor light stands on a low apron of irregular basalt blocks.
+rule LIGHTHOUSE {
+ RIPRAP {}
+ BREAKER {y .017 R .045 G .311 B .388}
+ BASE_ROCK {y .222 R .273 G .336 B .379}
+ PLINTH_RING {y .494 R .743 G .734 B .629}
+ BEACON_BODY {}
+ RED_STRIPE {y 1.227 R .935 G .147 B .054}
+ RED_CROWN {y 2.282 R .901 G .128 B .062}
+ BALCONY {y 2.886 R .112 G .195 B .259}
+ POSTS {}
+ GUARD {y 3.216 R .135 G .215 B .258}
+ LANTERN {y 3.416 R 1 G .728 B .119}
+ LANTERN_CAGE {}
+ SHADE {y 3.842 R .084 G .17 B .234}
+ DOME {}
+ FINIAL {y 4.359 R .211 G .195 B .189}
+ DOORWAY {y .922 z .656 rx -6 R .064 G .173 B .213}
+ LIGHT_SLIT {y 1.857 z .57 rx -6 R .151 G .298 B .376}
+}
+rule BEACON_BODY {MOVETO {y .591 rx -90 s .706 R .966 G .938 B .814} LINETO(FLUE) {z 3.148 s .683}}
+rule DOME {MOVETO {y 3.91 rx -90 s .688 R .971 G .142 B .077} LINETO(FLUE) {z .597 s .175}}
+rule POSTS {12*{ry 30} POST {y 3.096 z .827 R .156 G .241 B .32}}
+rule LANTERN_CAGE {8*{ry 45} BAR {y 3.411 z .491 R .094 G .155 B .192}}
+
+rule GUARD {12*{ry 30} GUARD_LINK {z .825}}
+
+rule RIPRAP {
+ ROCK {y .065 z 1.103 rx 8 rz -4 s .925 R .417 G .492 B .491}
+ ROCK {x .479 y .168 z .994 ry 30 rx 5 rz 27 s .99 R .173 G .245 B .31}
+ ROCK {x .862 y .088 z .688 ry 60 rx -34 rz -31 s .832 R .173 G .245 B .31}
+ ROCK {x 1.075 y .147 z .245 ry 90 rx 14 rz -10 s .923 R .173 G .245 B .31}
+ ROCK {x 1.075 y .121 z -.245 ry 120 rx 29 rz 24 s .991 R .173 G .245 B .31}
+ ROCK {x .862 y .178 z -.688 ry 150 rx 4 rz 13 s 1.062 R .403 G .407 B .369}
+ ROCK {x .479 y .126 z -.994 ry 180 rx -19 rz 8 s .892 R .403 G .407 B .369}
+ ROCK {y .183 z -1.103 ry 210 rx -32 rz 24 s .93 R .403 G .407 B .369}
+ ROCK {x -.479 y .066 z -.994 ry 240 rx 35 rz -20 s .96 R .173 G .245 B .31}
+ ROCK {x -.862 y .135 z -.688 ry 270 rx -34 rz -30 s .904 R .417 G .492 B .491}
+ ROCK {x -1.075 y .122 z -.245 ry 300 rx 12 rz 2 s 1.012 R .417 G .492 B .491}
+ ROCK {x -1.075 y .089 z .245 ry 330 rx 32 rz 3 s .912 R .403 G .407 B .369}
+ ROCK {x -.862 y .101 z .688 ry 360 rx 13 rz -23 s .998 R .403 G .407 B .369}
+ ROCK {x -.479 y .042 z .994 ry 390 rx -11 rz -18 s .932 R .173 G .245 B .31}
+}
+
+rule MANIFOLD {
+ JOINT {x 1.226 y .656 rz 90 R .995 G .609 B .068}
+ JOINT {x 1.226 y .263 rz 90 R .305 G .518 B .539}
+}
+
+// Solid sections. Lengths are in the same units as the harbor plan.
+rule HEADBLOCK_P {
+ VERTEX {x -.885 y -.084 rz -135 ry 90} VERTEX {x .885 y -.084 rz -45 ry 90}
+ VERTEX {x .885 y .084 rz 45 ry 90} VERTEX {x -.885 y .084 rz 135 ry 90}
+ CLOSE CAP
+}
+rule HEADBLOCK {MOVETO {z -.3225} LINETO(HEADBLOCK_P) {z .645}}
+rule SHOE_P {
+ VERTEX {x -.102 y -.077 rz -135 ry 90} VERTEX {x .102 y -.077 rz -45 ry 90}
+ VERTEX {x .102 y .077 rz 45 ry 90} VERTEX {x -.102 y .077 rz 135 ry 90}
+ CLOSE CAP
+}
+rule SHOE {MOVETO {z -.381} LINETO(SHOE_P) {z .762}}
+rule WARNING_P {
+ VERTEX {x -.0865 y -.0635 rz -135 ry 90} VERTEX {x .0865 y -.0635 rz -45 ry 90}
+ VERTEX {x .0865 y .0635 rz 45 ry 90} VERTEX {x -.0865 y .0635 rz 135 ry 90}
+ CLOSE CAP
+}
+rule WARNING {MOVETO {z -.012} LINETO(WARNING_P) {z .024}}
+rule TROLLEY_P {
+ VERTEX {x -.8605 y -.127 rz -135 ry 90} VERTEX {x .8605 y -.127 rz -45 ry 90}
+ VERTEX {x .8605 y .127 rz 45 ry 90} VERTEX {x -.8605 y .127 rz 135 ry 90}
+ CLOSE CAP
+}
+rule TROLLEY {MOVETO {z -.4125} LINETO(TROLLEY_P) {z .825}}
+rule SHEAVE_P {
+ VERTEX {x -.1125 y -.15 rz -135 ry 90} VERTEX {x .1125 y -.15 rz -45 ry 90}
+ VERTEX {x .1125 y .15 rz 45 ry 90} VERTEX {x -.1125 y .15 rz 135 ry 90}
+ CLOSE CAP
+}
+rule SHEAVE {MOVETO {z -.393} LINETO(SHEAVE_P) {z .786}}
+rule BOX_BODY_P {
+ VERTEX {x -.943 y -.385 rz -135 ry 90} VERTEX {x .943 y -.385 rz -45 ry 90}
+ VERTEX {x .943 y .385 rz 45 ry 90} VERTEX {x -.943 y .385 rz 135 ry 90}
+ CLOSE CAP
+}
+rule BOX_BODY {MOVETO {z -.371} LINETO(BOX_BODY_P) {z .742}}
+rule RIB_P {
+ VERTEX {x -.0435 y -.328 rz -135 ry 90} VERTEX {x .0435 y -.328 rz -45 ry 90}
+ VERTEX {x .0435 y .328 rz 45 ry 90} VERTEX {x -.0435 y .328 rz 135 ry 90}
+ CLOSE CAP
+}
+rule RIB {MOVETO {z -.0185} LINETO(RIB_P) {z .037}}
+rule DOOR_P {
+ VERTEX {x -.014 y -.3355 rz -135 ry 90} VERTEX {x .014 y -.3355 rz -45 ry 90}
+ VERTEX {x .014 y .3355 rz 45 ry 90} VERTEX {x -.014 y .3355 rz 135 ry 90}
+ CLOSE CAP
+}
+rule DOOR {MOVETO {z -.1625} LINETO(DOOR_P) {z .325}}
+rule LATCH_P {
+ VERTEX {x -.011 y -.288 rz -135 ry 90} VERTEX {x .011 y -.288 rz -45 ry 90}
+ VERTEX {x .011 y .288 rz 45 ry 90} VERTEX {x -.011 y .288 rz 135 ry 90}
+ CLOSE CAP
+}
+rule LATCH {MOVETO {z -.014} LINETO(LATCH_P) {z .028}}
+rule TRAILER_P {
+ VERTEX {x -1.048 y -.078 rz -135 ry 90} VERTEX {x 1.048 y -.078 rz -45 ry 90}
+ VERTEX {x 1.048 y .078 rz 45 ry 90} VERTEX {x -1.048 y .078 rz 135 ry 90}
+ CLOSE CAP
+}
+rule TRAILER {MOVETO {z -.413} LINETO(TRAILER_P) {z .826}}
+rule HITCH_P {
+ VERTEX {x -.3845 y -.077 rz -135 ry 90} VERTEX {x .3845 y -.077 rz -45 ry 90}
+ VERTEX {x .3845 y .077 rz 45 ry 90} VERTEX {x -.3845 y .077 rz 135 ry 90}
+ CLOSE CAP
+}
+rule HITCH {MOVETO {z -.399} LINETO(HITCH_P) {z .798}}
+rule CAB_P {
+ VERTEX {x -.306 y -.333 rz -135 ry 90} VERTEX {x .306 y -.333 rz -45 ry 90}
+ VERTEX {x .306 y .333 rz 45 ry 90} VERTEX {x -.306 y .333 rz 135 ry 90}
+ CLOSE CAP
+}
+rule CAB {MOVETO {z -.386} LINETO(CAB_P) {z .772}}
+rule WINDSHIELD_P {
+ VERTEX {x -.2845 y -.122 rz -135 ry 90} VERTEX {x .2845 y -.122 rz -45 ry 90}
+ VERTEX {x .2845 y .122 rz 45 ry 90} VERTEX {x -.2845 y .122 rz 135 ry 90}
+ CLOSE CAP
+}
+rule WINDSHIELD {MOVETO {z -.399} LINETO(WINDSHIELD_P) {z .798}}
+rule VISOR_P {
+ VERTEX {x -.3255 y -.0515 rz -135 ry 90} VERTEX {x .3255 y -.0515 rz -45 ry 90}
+ VERTEX {x .3255 y .0515 rz 45 ry 90} VERTEX {x -.3255 y .0515 rz 135 ry 90}
+ CLOSE CAP
+}
+rule VISOR {MOVETO {z -.4145} LINETO(VISOR_P) {z .829}}
+rule GRILLE_P {
+ VERTEX {x -.026 y -.0705 rz -135 ry 90} VERTEX {x .026 y -.0705 rz -45 ry 90}
+ VERTEX {x .026 y .0705 rz 45 ry 90} VERTEX {x -.026 y .0705 rz 135 ry 90}
+ CLOSE CAP
+}
+rule GRILLE {MOVETO {z -.2685} LINETO(GRILLE_P) {z .537}}
+rule TIRE {MOVETO {z -.4145} LINETO(TIRE_P) {z .829}}
+rule TIRE_P {10*{rz 36} VERTEX {x .162 ry 90} CLOSE CAP}
+rule HUB {MOVETO {z -.422} LINETO(HUB_P) {z .844}}
+rule HUB_P {8*{rz 45} VERTEX {x .085 ry 90} CLOSE CAP}
+rule BOGIE_P {
+ VERTEX {x -.523 y -.1265 rz -135 ry 90} VERTEX {x .523 y -.1265 rz -45 ry 90}
+ VERTEX {x .523 y .1265 rz 45 ry 90} VERTEX {x -.523 y .1265 rz 135 ry 90}
+ CLOSE CAP
+}
+rule BOGIE {MOVETO {z -.2025} LINETO(BOGIE_P) {z .405}}
+rule KNEE_P {
+ VERTEX {x -.1745 y -.218 rz -135 ry 90} VERTEX {x .1745 y -.218 rz -45 ry 90}
+ VERTEX {x .1745 y .218 rz 45 ry 90} VERTEX {x -.1745 y .218 rz 135 ry 90}
+ CLOSE CAP
+}
+rule KNEE {MOVETO {z -.192} LINETO(KNEE_P) {z .384}}
+rule RAIL_P {
+ VERTEX {x -.107 y -.101 rz -135 ry 90} VERTEX {x .107 y -.101 rz -45 ry 90}
+ VERTEX {x .107 y .101 rz 45 ry 90} VERTEX {x -.107 y .101 rz 135 ry 90}
+ CLOSE CAP
+}
+rule RAIL {MOVETO {z -4.8865} LINETO(RAIL_P) {z 9.773}}
+rule TOP_RAIL_P {
+ VERTEX {x -.082 y -.0605 rz -135 ry 90} VERTEX {x .082 y -.0605 rz -45 ry 90}
+ VERTEX {x .082 y .0605 rz 45 ry 90} VERTEX {x -.082 y .0605 rz 135 ry 90}
+ CLOSE CAP
+}
+rule TOP_RAIL {MOVETO {z -4.8775} LINETO(TOP_RAIL_P) {z 9.755}}
+rule BRACE_P {
+ VERTEX {x -.0465 y -.4175 rz -135 ry 90} VERTEX {x .0465 y -.4175 rz -45 ry 90}
+ VERTEX {x .0465 y .4175 rz 45 ry 90} VERTEX {x -.0465 y .4175 rz 135 ry 90}
+ CLOSE CAP
+}
+rule BRACE {MOVETO {z -.0515} LINETO(BRACE_P) {z .103}}
+rule NOSE_P {
+ VERTEX {x -.1335 y -.3815 rz -135 ry 90} VERTEX {x .1335 y -.3815 rz -45 ry 90}
+ VERTEX {x .1335 y .3815 rz 45 ry 90} VERTEX {x -.1335 y .3815 rz 135 ry 90}
+ CLOSE CAP
+}
+rule NOSE {MOVETO {z -.4885} LINETO(NOSE_P) {z .977}}
+rule BAND_P {
+ VERTEX {x -.1375 y -.389 rz -135 ry 90} VERTEX {x .1375 y -.389 rz -45 ry 90}
+ VERTEX {x .1375 y .389 rz 45 ry 90} VERTEX {x -.1375 y .389 rz 135 ry 90}
+ CLOSE CAP
+}
+rule BAND {MOVETO {z -.0825} LINETO(BAND_P) {z .165}}
+rule PEAK_P {
+ VERTEX {x -.101 y -1.3025 rz -135 ry 90} VERTEX {x .101 y -1.3025 rz -45 ry 90}
+ VERTEX {x .101 y 1.3025 rz 45 ry 90} VERTEX {x -.101 y 1.3025 rz 135 ry 90}
+ CLOSE CAP
+}
+rule PEAK {MOVETO {z -.1195} LINETO(PEAK_P) {z .239}}
+rule STRIPE_P {
+ VERTEX {x -.106 y -.104 rz -135 ry 90} VERTEX {x .106 y -.104 rz -45 ry 90}
+ VERTEX {x .106 y .104 rz 45 ry 90} VERTEX {x -.106 y .104 rz 135 ry 90}
+ CLOSE CAP
+}
+rule STRIPE {MOVETO {z -.1235} LINETO(STRIPE_P) {z .247}}
+rule TIE_BAR_P {
+ VERTEX {x -.67 y -.099 rz -135 ry 90} VERTEX {x .67 y -.099 rz -45 ry 90}
+ VERTEX {x .67 y .099 rz 45 ry 90} VERTEX {x -.67 y .099 rz 135 ry 90}
+ CLOSE CAP
+}
+rule TIE_BAR {MOVETO {z -.1145} LINETO(TIE_BAR_P) {z .229}}
+rule WALKWAY_P {
+ VERTEX {x -.4875 y -.0385 rz -135 ry 90} VERTEX {x .4875 y -.0385 rz -45 ry 90}
+ VERTEX {x .4875 y .0385 rz 45 ry 90} VERTEX {x -.4875 y .0385 rz 135 ry 90}
+ CLOSE CAP
+}
+rule WALKWAY {MOVETO {z -4.8475} LINETO(WALKWAY_P) {z 9.695}}
+rule COUNTERWEIGHT_P {
+ VERTEX {x -.927 y -.479 rz -135 ry 90} VERTEX {x .927 y -.479 rz -45 ry 90}
+ VERTEX {x .927 y .479 rz 45 ry 90} VERTEX {x -.927 y .479 rz 135 ry 90}
+ CLOSE CAP
+}
+rule COUNTERWEIGHT {MOVETO {z -.683} LINETO(COUNTERWEIGHT_P) {z 1.366}}
+rule COVER_P {
+ VERTEX {x -.974 y -.051 rz -135 ry 90} VERTEX {x .974 y -.051 rz -45 ry 90}
+ VERTEX {x .974 y .051 rz 45 ry 90} VERTEX {x -.974 y .051 rz 135 ry 90}
+ CLOSE CAP
+}
+rule COVER {MOVETO {z -.7255} LINETO(COVER_P) {z 1.451}}
+rule VENT_P {
+ VERTEX {x -.0275 y -.203 rz -135 ry 90} VERTEX {x .0275 y -.203 rz -45 ry 90}
+ VERTEX {x .0275 y .203 rz 45 ry 90} VERTEX {x -.0275 y .203 rz 135 ry 90}
+ CLOSE CAP
+}
+rule VENT {MOVETO {z -.039} LINETO(VENT_P) {z .078}}
+rule OPERATOR_P {
+ VERTEX {x -.3315 y -.363 rz -135 ry 90} VERTEX {x .3315 y -.363 rz -45 ry 90}
+ VERTEX {x .3315 y .363 rz 45 ry 90} VERTEX {x -.3315 y .363 rz 135 ry 90}
+ CLOSE CAP
+}
+rule OPERATOR {MOVETO {z -.436} LINETO(OPERATOR_P) {z .872}}
+rule PANES_P {
+ VERTEX {x -.3455 y -.214 rz -135 ry 90} VERTEX {x .3455 y -.214 rz -45 ry 90}
+ VERTEX {x .3455 y .214 rz 45 ry 90} VERTEX {x -.3455 y .214 rz 135 ry 90}
+ CLOSE CAP
+}
+rule PANES {MOVETO {z -.448} LINETO(PANES_P) {z .896}}
+rule ROLLER {MOVETO {z -.232} LINETO(ROLLER_P) {z .464}}
+rule ROLLER_P {10*{rz 36} VERTEX {x .163 ry 90} CLOSE CAP}
+rule SIGNAL {MOVETO {y -.075 rx -90} LINETO(SIGNAL_P) {z .15}}
+rule SIGNAL_P {8*{rz 45} VERTEX {x .066 ry 90} CLOSE CAP}
+rule HEAD_STAY {MOVETO {z -2.33857} LINETO(HEAD_STAY_P) {z 4.67713}}
+rule HEAD_STAY_P {6*{rz 60} VERTEX {x .035 ry 90} CLOSE CAP}
+rule INNER_STAY {MOVETO {z -1.41462} LINETO(INNER_STAY_P) {z 2.82925}}
+rule INNER_STAY_P {6*{rz 60} VERTEX {x .035 ry 90} CLOSE CAP}
+rule BACK_STAY {MOVETO {z -2.23725} LINETO(BACK_STAY_P) {z 4.47451}}
+rule BACK_STAY_P {6*{rz 60} VERTEX {x .035 ry 90} CLOSE CAP}
+rule AFT_BRACE {MOVETO {z -1.31415} LINETO(AFT_BRACE_P) {z 2.6283}}
+rule AFT_BRACE_P {6*{rz 60} VERTEX {x .065 ry 90} CLOSE CAP}
+rule HULL {
+ VERTEX {x -8.66 y -1.02 rz -164.767 ry 90} VERTEX {x -8.46 y -1.36 rz -129.147 ry 90}
+ VERTEX {x -7.93 y -1.54 rz -99.3793 ry 90} VERTEX {x 3.96 y -1.54 rz -85.5938 ry 90}
+ VERTEX {x 4.805 y -1.409 rz -74.6425 ry 90} VERTEX {x 5.586 y -1.095 rz -63.0178 ry 90}
+ VERTEX {x 6.314 y -.639 rz -53.5827 ry 90} VERTEX {x 6.946 y -.094 rz -24.6137 ry 90}
+ VERTEX {x 6.946 y .094 rz 24.6137 ry 90} VERTEX {x 6.314 y .639 rz 53.5827 ry 90}
+ VERTEX {x 5.586 y 1.095 rz 63.0178 ry 90} VERTEX {x 4.805 y 1.409 rz 74.6425 ry 90}
+ VERTEX {x 3.96 y 1.54 rz 85.5938 ry 90} VERTEX {x -7.93 y 1.54 rz 99.3793 ry 90}
+ VERTEX {x -8.46 y 1.36 rz 129.147 ry 90} VERTEX {x -8.66 y 1.02 rz 164.767 ry 90}
+ CLOSE CAP
+}
+rule KEEL {MOVETO {y -.115 rx -90 s .99} LINETO(HULL) {z .23232}}
+rule FREEBOARD {MOVETO {y -.438 rx -90 s 1} LINETO(HULL) {z .876}}
+rule SHEER {MOVETO {y -.044 rx -90 s 1.003} LINETO(HULL) {z .08774}}
+rule DECK {MOVETO {y -.04 rx -90 s 1} LINETO(HULL) {z .08}}
+rule PROW {
+ VERTEX {x -.411 y -1.409 rz -77.2087 ry 90} VERTEX {x .37 y -1.095 rz -63.0178 ry 90}
+ VERTEX {x 1.098 y -.639 rz -53.5827 ry 90} VERTEX {x 1.73 y -.094 rz -24.6137 ry 90}
+ VERTEX {x 1.73 y .094 rz 24.6137 ry 90} VERTEX {x 1.098 y .639 rz 53.5827 ry 90}
+ VERTEX {x .37 y 1.095 rz 63.0178 ry 90} VERTEX {x -.411 y 1.409 rz 77.2087 ry 90}
+ VERTEX {x -1.064 y 1.451 rz 133.16 ry 90} VERTEX {x -1.064 y -1.451 rz -133.16 ry 90}
+ CLOSE CAP
+}
+rule FOREDECK {MOVETO {y -.12 rx -90 s 1} LINETO(PROW) {z .24}}
+rule FORETRIM {MOVETO {y -.0415 rx -90 s 1.013} LINETO(PROW) {z .08193}}
+rule CHEVRON_P {
+ VERTEX {x -.0735 y -.3315 rz -135 ry 90} VERTEX {x .0735 y -.3315 rz -45 ry 90}
+ VERTEX {x .0735 y .3315 rz 45 ry 90} VERTEX {x -.0735 y .3315 rz 135 ry 90}
+ CLOSE CAP
+}
+rule CHEVRON {MOVETO {z -.016} LINETO(CHEVRON_P) {z .032}}
+rule TICK_P {
+ VERTEX {x -.1005 y -.018 rz -135 ry 90} VERTEX {x .1005 y -.018 rz -45 ry 90}
+ VERTEX {x .1005 y .018 rz 45 ry 90} VERTEX {x -.1005 y .018 rz 135 ry 90}
+ CLOSE CAP
+}
+rule TICK {MOVETO {z -.011} LINETO(TICK_P) {z .022}}
+rule STAKE_P {
+ VERTEX {x -.014 y -.137 rz -135 ry 90} VERTEX {x .014 y -.137 rz -45 ry 90}
+ VERTEX {x .014 y .137 rz 45 ry 90} VERTEX {x -.014 y .137 rz 135 ry 90}
+ CLOSE CAP
+}
+rule STAKE {MOVETO {z -.0155} LINETO(STAKE_P) {z .031}}
+rule HANDRAIL_P {
+ VERTEX {x -5.0365 y -.0195 rz -135 ry 90} VERTEX {x 5.0365 y -.0195 rz -45 ry 90}
+ VERTEX {x 5.0365 y .0195 rz 45 ry 90} VERTEX {x -5.0365 y .0195 rz 135 ry 90}
+ CLOSE CAP
+}
+rule HANDRAIL {MOVETO {z -.022} LINETO(HANDRAIL_P) {z .044}}
+rule YARDARM_P {
+ VERTEX {x -.035 y -.0275 rz -135 ry 90} VERTEX {x .035 y -.0275 rz -45 ry 90}
+ VERTEX {x .035 y .0275 rz 45 ry 90} VERTEX {x -.035 y .0275 rz 135 ry 90}
+ CLOSE CAP
+}
+rule YARDARM {MOVETO {z -.53} LINETO(YARDARM_P) {z 1.06}}
+rule PENNANT_P {
+ VERTEX {x -.282 y -.155 rz -135 ry 90} VERTEX {x .282 y -.155 rz -45 ry 90}
+ VERTEX {x .282 y .155 rz 45 ry 90} VERTEX {x -.282 y .155 rz 135 ry 90}
+ CLOSE CAP
+}
+rule PENNANT {MOVETO {z -.0325} LINETO(PENNANT_P) {z .065}}
+rule HOUSE_P {
+ VERTEX {x -.832 y -.915 rz -135 ry 90} VERTEX {x .832 y -.915 rz -45 ry 90}
+ VERTEX {x .832 y .915 rz 45 ry 90} VERTEX {x -.832 y .915 rz 135 ry 90}
+ CLOSE CAP
+}
+rule HOUSE {MOVETO {z -.9785} LINETO(HOUSE_P) {z 1.957}}
+rule BRIDGE_WING_P {
+ VERTEX {x -.9915 y -.083 rz -135 ry 90} VERTEX {x .9915 y -.083 rz -45 ry 90}
+ VERTEX {x .9915 y .083 rz 45 ry 90} VERTEX {x -.9915 y .083 rz 135 ry 90}
+ CLOSE CAP
+}
+rule BRIDGE_WING {MOVETO {z -1.4835} LINETO(BRIDGE_WING_P) {z 2.967}}
+rule WHEELHOUSE_P {
+ VERTEX {x -.7385 y -.2205 rz -135 ry 90} VERTEX {x .7385 y -.2205 rz -45 ry 90}
+ VERTEX {x .7385 y .2205 rz 45 ry 90} VERTEX {x -.7385 y .2205 rz 135 ry 90}
+ CLOSE CAP
+}
+rule WHEELHOUSE {MOVETO {z -1.167} LINETO(WHEELHOUSE_P) {z 2.334}}
+rule PILOT_ROOF_P {
+ VERTEX {x -.892 y -.0805 rz -135 ry 90} VERTEX {x .892 y -.0805 rz -45 ry 90}
+ VERTEX {x .892 y .0805 rz 45 ry 90} VERTEX {x -.892 y .0805 rz 135 ry 90}
+ CLOSE CAP
+}
+rule PILOT_ROOF {MOVETO {z -1.3035} LINETO(PILOT_ROOF_P) {z 2.607}}
+rule PILOT_PILLAR_P {
+ VERTEX {x -.0315 y -.2555 rz -135 ry 90} VERTEX {x .0315 y -.2555 rz -45 ry 90}
+ VERTEX {x .0315 y .2555 rz 45 ry 90} VERTEX {x -.0315 y .2555 rz 135 ry 90}
+ CLOSE CAP
+}
+rule PILOT_PILLAR {MOVETO {z -.0385} LINETO(PILOT_PILLAR_P) {z .077}}
+rule STACK_BASE_P {
+ VERTEX {x -.353 y -.455 rz -135 ry 90} VERTEX {x .353 y -.455 rz -45 ry 90}
+ VERTEX {x .353 y .455 rz 45 ry 90} VERTEX {x -.353 y .455 rz 135 ry 90}
+ CLOSE CAP
+}
+rule STACK_BASE {MOVETO {z -.3885} LINETO(STACK_BASE_P) {z .777}}
+rule STACK_CAP_P {
+ VERTEX {x -.3695 y -.106 rz -135 ry 90} VERTEX {x .3695 y -.106 rz -45 ry 90}
+ VERTEX {x .3695 y .106 rz 45 ry 90} VERTEX {x -.3695 y .106 rz 135 ry 90}
+ CLOSE CAP
+}
+rule STACK_CAP {MOVETO {z -.4025} LINETO(STACK_CAP_P) {z .805}}
+rule RADAR_P {
+ VERTEX {x -.5265 y -.0545 rz -135 ry 90} VERTEX {x .5265 y -.0545 rz -45 ry 90}
+ VERTEX {x .5265 y .0545 rz 45 ry 90} VERTEX {x -.5265 y .0545 rz 135 ry 90}
+ CLOSE CAP
+}
+rule RADAR {MOVETO {z -.091} LINETO(RADAR_P) {z .182}}
+rule SILL_TRIM_P {
+ VERTEX {x -.9175 y -.047 rz -135 ry 90} VERTEX {x .9175 y -.047 rz -45 ry 90}
+ VERTEX {x .9175 y .047 rz 45 ry 90} VERTEX {x -.9175 y .047 rz 135 ry 90}
+ CLOSE CAP
+}
+rule SILL_TRIM {MOVETO {z -1.0665} LINETO(SILL_TRIM_P) {z 2.133}}
+rule WINDOW_P {
+ VERTEX {x -.1225 y -.092 rz -135 ry 90} VERTEX {x .1225 y -.092 rz -45 ry 90}
+ VERTEX {x .1225 y .092 rz 45 ry 90} VERTEX {x -.1225 y .092 rz 135 ry 90}
+ CLOSE CAP
+}
+rule WINDOW {MOVETO {z -.0235} LINETO(WINDOW_P) {z .047}}
+rule FAIRLEAD {MOVETO {z -.0525} LINETO(FAIRLEAD_P) {z .105}}
+rule FAIRLEAD_P {12*{rz 30} VERTEX {x .212 ry 90} CLOSE CAP}
+rule PORT {MOVETO {z -.046} LINETO(PORT_P) {z .092}}
+rule PORT_P {12*{rz 30} VERTEX {x .157 ry 90} CLOSE CAP}
+rule MAST {MOVETO {y -.8145 rx -90} LINETO(MAST_P) {z 1.629}}
+rule MAST_P {12*{rz 30} VERTEX {x .042 ry 90} CLOSE CAP}
+rule CAPSTAN {MOVETO {y -.1605 rx -90} LINETO(CAPSTAN_P) {z .321}}
+rule CAPSTAN_P {12*{rz 30} VERTEX {x .172 ry 90} CLOSE CAP}
+rule ANTENNA {MOVETO {y -.64 rx -90} LINETO(ANTENNA_P) {z 1.28}}
+rule ANTENNA_P {12*{rz 30} VERTEX {x .035 ry 90} CLOSE CAP}
+rule FOUNDATION_P {
+ VERTEX {x -12.557 y -.244 rz -135 ry 90} VERTEX {x 12.557 y -.244 rz -45 ry 90}
+ VERTEX {x 12.557 y .244 rz 45 ry 90} VERTEX {x -12.557 y .244 rz 135 ry 90}
+ CLOSE CAP
+}
+rule FOUNDATION {MOVETO {z -4.1215} LINETO(FOUNDATION_P) {z 8.243}}
+rule APRON_P {
+ VERTEX {x -12.5885 y -.081 rz -135 ry 90} VERTEX {x 12.5885 y -.081 rz -45 ry 90}
+ VERTEX {x 12.5885 y .081 rz 45 ry 90} VERTEX {x -12.5885 y .081 rz 135 ry 90}
+ CLOSE CAP
+}
+rule APRON {MOVETO {z -4.1495} LINETO(APRON_P) {z 8.299}}
+rule EDGE_P {
+ VERTEX {x -12.5825 y -.036 rz -135 ry 90} VERTEX {x 12.5825 y -.036 rz -45 ry 90}
+ VERTEX {x 12.5825 y .036 rz 45 ry 90} VERTEX {x -12.5825 y .036 rz 135 ry 90}
+ CLOSE CAP
+}
+rule EDGE {MOVETO {z -.083} LINETO(EDGE_P) {z .166}}
+rule CRANE_RAIL_P {
+ VERTEX {x -6.5035 y -.0275 rz -135 ry 90} VERTEX {x 6.5035 y -.0275 rz -45 ry 90}
+ VERTEX {x 6.5035 y .0275 rz 45 ry 90} VERTEX {x -6.5035 y .0275 rz 135 ry 90}
+ CLOSE CAP
+}
+rule CRANE_RAIL {MOVETO {z -.0795} LINETO(CRANE_RAIL_P) {z .159}}
+rule STRIPE_EDGE_P {
+ VERTEX {x -.1985 y -.0125 rz -135 ry 90} VERTEX {x .1985 y -.0125 rz -45 ry 90}
+ VERTEX {x .1985 y .0125 rz 45 ry 90} VERTEX {x -.1985 y .0125 rz 135 ry 90}
+ CLOSE CAP
+}
+rule STRIPE_EDGE {MOVETO {z -.0535} LINETO(STRIPE_EDGE_P) {z .107}}
+rule FENDER_P {
+ VERTEX {x -.1575 y -.296 rz -135 ry 90} VERTEX {x .1575 y -.296 rz -45 ry 90}
+ VERTEX {x .1575 y .296 rz 45 ry 90} VERTEX {x -.1575 y .296 rz 135 ry 90}
+ CLOSE CAP
+}
+rule FENDER {MOVETO {z -.082} LINETO(FENDER_P) {z .164}}
+rule DASH_P {
+ VERTEX {x -.202 y -.008 rz -135 ry 90} VERTEX {x .202 y -.008 rz -45 ry 90}
+ VERTEX {x .202 y .008 rz 45 ry 90} VERTEX {x -.202 y .008 rz 135 ry 90}
+ CLOSE CAP
+}
+rule DASH {MOVETO {z -.031} LINETO(DASH_P) {z .062}}
+rule ROUNDABOUT {MOVETO {y -.009 rx -90} LINETO(ROUNDABOUT_P) {z .018}}
+rule ROUNDABOUT_P {32*{rz 11.25} VERTEX {x 2.47 ry 90} CLOSE CAP}
+rule ISLAND {MOVETO {y -.0195 rx -90} LINETO(ISLAND_P) {z .039}}
+rule ISLAND_P {20*{rz 18} VERTEX {x .787 ry 90} CLOSE CAP}
+rule CLEAT {MOVETO {y -.104 rx -90} LINETO(CLEAT_P) {z .208}}
+rule CLEAT_P {8*{rz 45} VERTEX {x .092 ry 90} CLOSE CAP}
+rule BOLLARD_CAP {MOVETO {y -.0325 rx -90} LINETO(BOLLARD_CAP_P) {z .065}}
+rule BOLLARD_CAP_P {8*{rz 45} VERTEX {x .119 ry 90} CLOSE CAP}
+rule PLINTH_P {
+ VERTEX {x -12.6555 y -.194 rz -135 ry 90} VERTEX {x 12.6555 y -.194 rz -45 ry 90}
+ VERTEX {x 12.6555 y .194 rz 45 ry 90} VERTEX {x -12.6555 y .194 rz 135 ry 90}
+ CLOSE CAP
+}
+rule PLINTH {MOVETO {z -8.679} LINETO(PLINTH_P) {z 17.358}}
+rule PINSTRIPE_P {
+ VERTEX {x -12.634 y -.0305 rz -135 ry 90} VERTEX {x 12.634 y -.0305 rz -45 ry 90}
+ VERTEX {x 12.634 y .0305 rz 45 ry 90} VERTEX {x -12.634 y .0305 rz 135 ry 90}
+ CLOSE CAP
+}
+rule PINSTRIPE {MOVETO {z -8.64} LINETO(PINSTRIPE_P) {z 17.28}}
+rule WATER_P {
+ VERTEX {x -12.598 y -.143 rz -135 ry 90} VERTEX {x 12.598 y -.143 rz -45 ry 90}
+ VERTEX {x 12.598 y .143 rz 45 ry 90} VERTEX {x -12.598 y .143 rz 135 ry 90}
+ CLOSE CAP
+}
+rule WATER {MOVETO {z -8.5865} LINETO(WATER_P) {z 17.173}}
+rule GLINT_P {
+ VERTEX {x -.3295 y -.0025 rz -135 ry 90} VERTEX {x .3295 y -.0025 rz -45 ry 90}
+ VERTEX {x .3295 y .0025 rz 45 ry 90} VERTEX {x -.3295 y .0025 rz 135 ry 90}
+ CLOSE CAP
+}
+rule GLINT {MOVETO {z -.0245} LINETO(GLINT_P) {z .049}}
+rule HULL_SHADE {MOVETO {y -.0035 rx -90 s 1.076} LINETO(HULL) {z .00651}}
+rule FLOAT {MOVETO {y -.1035 rx -90} LINETO(FLOAT_P) {z .207}}
+rule FLOAT_P {12*{rz 30} VERTEX {x .225 ry 90} CLOSE CAP}
+rule STEM {MOVETO {y -.259 rx -90} LINETO(STEM_P) {z .518}}
+rule STEM_P {8*{rz 45} VERTEX {x .087 ry 90} CLOSE CAP}
+rule COLLAR {MOVETO {y -.0545 rx -90} LINETO(COLLAR_P) {z .109}}
+rule COLLAR_P {8*{rz 45} VERTEX {x .094 ry 90} CLOSE CAP}
+rule TUG_SECTION {
+ VERTEX {x -.421 y -1.07 rz -120.647 ry 90} VERTEX {x .421 y -1.07 rz -59.353 ry 90}
+ VERTEX {x .559 y -.818 rz -14.5333 ry 90} VERTEX {x .568 y .612 rz 8.38323 ry 90}
+ VERTEX {x .466 y .943 rz 30.1033 ry 90} VERTEX {x .221 y 1.205 rz 58.4645 ry 90}
+ VERTEX {x 0 y 1.269 rz 90 ry 90} VERTEX {x -.221 y 1.205 rz 121.536 ry 90}
+ VERTEX {x -.466 y .943 rz 149.897 ry 90} VERTEX {x -.568 y .612 rz 171.617 ry 90}
+ VERTEX {x -.559 y -.818 rz -165.467 ry 90}
+ CLOSE CAP
+}
+rule TUG_HULL {MOVETO {y -.1605 ry 180 rx -90 s 1} LINETO(TUG_SECTION) {z .321}}
+rule TUG_BELT {MOVETO {y -.046 ry 180 rx -90 s 1.039} LINETO(TUG_SECTION) {z .08855}}
+rule TUG_FOOT {MOVETO {y -.0795 ry 180 rx -90 s .951} LINETO(TUG_SECTION) {z .16719}}
+rule TUG_SHADE {MOVETO {y -.006 ry 180 rx -90 s 1.118} LINETO(TUG_SECTION) {z .01073}}
+rule TUG_DECK {MOVETO {y -.027 ry 180 rx -90 s .994} LINETO(TUG_SECTION) {z .05433}}
+rule DOGHOUSE_P {
+ VERTEX {x -.4245 y -.284 rz -135 ry 90} VERTEX {x .4245 y -.284 rz -45 ry 90}
+ VERTEX {x .4245 y .284 rz 45 ry 90} VERTEX {x -.4245 y .284 rz 135 ry 90}
+ CLOSE CAP
+}
+rule DOGHOUSE {MOVETO {z -.4175} LINETO(DOGHOUSE_P) {z .835}}
+rule WINDSCREEN_P {
+ VERTEX {x -.457 y -.1745 rz -135 ry 90} VERTEX {x .457 y -.1745 rz -45 ry 90}
+ VERTEX {x .457 y .1745 rz 45 ry 90} VERTEX {x -.457 y .1745 rz 135 ry 90}
+ CLOSE CAP
+}
+rule WINDSCREEN {MOVETO {z -.4555} LINETO(WINDSCREEN_P) {z .911}}
+rule SUNROOF_P {
+ VERTEX {x -.4985 y -.0585 rz -135 ry 90} VERTEX {x .4985 y -.0585 rz -45 ry 90}
+ VERTEX {x .4985 y .0585 rz 45 ry 90} VERTEX {x -.4985 y .0585 rz 135 ry 90}
+ CLOSE CAP
+}
+rule SUNROOF {MOVETO {z -.5225} LINETO(SUNROOF_P) {z 1.045}}
+rule LIFE_RAFT_P {
+ VERTEX {x -.312 y -.1015 rz -135 ry 90} VERTEX {x .312 y -.1015 rz -45 ry 90}
+ VERTEX {x .312 y .1015 rz 45 ry 90} VERTEX {x -.312 y .1015 rz 135 ry 90}
+ CLOSE CAP
+}
+rule LIFE_RAFT {MOVETO {z -.144} LINETO(LIFE_RAFT_P) {z .288}}
+rule FOAM_P {
+ VERTEX {x -.05 y -.0085 rz -135 ry 90} VERTEX {x .05 y -.0085 rz -45 ry 90}
+ VERTEX {x .05 y .0085 rz 45 ry 90} VERTEX {x -.05 y .0085 rz 135 ry 90}
+ CLOSE CAP
+}
+rule FOAM {MOVETO {z -.3235} LINETO(FOAM_P) {z .647}}
+rule BOW_WAVE_P {
+ VERTEX {x -.046 y -.0145 rz -135 ry 90} VERTEX {x .046 y -.0145 rz -45 ry 90}
+ VERTEX {x .046 y .0145 rz 45 ry 90} VERTEX {x -.046 y .0145 rz 135 ry 90}
+ CLOSE CAP
+}
+rule BOW_WAVE {MOVETO {z -.332} LINETO(BOW_WAVE_P) {z .664}}
+rule BUFFER {MOVETO {z -.076} LINETO(BUFFER_P) {z .152}}
+rule BUFFER_P {10*{rz 36} VERTEX {x .166 ry 90} CLOSE CAP}
+rule WINCH {MOVETO {y -.1145 rx -90} LINETO(WINCH_P) {z .229}}
+rule WINCH_P {8*{rz 45} VERTEX {x .194 ry 90} CLOSE CAP}
+rule EXHAUST {MOVETO {y -.2845 rx -90} LINETO(EXHAUST_P) {z .569}}
+rule EXHAUST_P {8*{rz 45} VERTEX {x .102 ry 90} CLOSE CAP}
+rule EXHAUST_TIP {MOVETO {y -.0925 rx -90} LINETO(EXHAUST_TIP_P) {z .185}}
+rule EXHAUST_TIP_P {8*{rz 45} VERTEX {x .109 ry 90} CLOSE CAP}
+rule BOAT_MAST {MOVETO {y -.274 rx -90} LINETO(BOAT_MAST_P) {z .548}}
+rule BOAT_MAST_P {8*{rz 45} VERTEX {x .034 ry 90} CLOSE CAP}
+rule BOAT_LIGHT {MOVETO {y -.0465 rx -90} LINETO(BOAT_LIGHT_P) {z .093}}
+rule BOAT_LIGHT_P {8*{rz 45} VERTEX {x .061 ry 90} CLOSE CAP}
+rule WORKS_P {
+ VERTEX {x -1.5575 y -1.445 rz -135 ry 90} VERTEX {x 1.5575 y -1.445 rz -45 ry 90}
+ VERTEX {x 1.5575 y 1.445 rz 45 ry 90} VERTEX {x -1.5575 y 1.445 rz 135 ry 90}
+ CLOSE CAP
+}
+rule WORKS {MOVETO {z -1.999} LINETO(WORKS_P) {z 3.998}}
+rule FASCIA_P {
+ VERTEX {x -1.645 y -.0695 rz -135 ry 90} VERTEX {x 1.645 y -.0695 rz -45 ry 90}
+ VERTEX {x 1.645 y .0695 rz 45 ry 90} VERTEX {x -1.645 y .0695 rz 135 ry 90}
+ CLOSE CAP
+}
+rule FASCIA {MOVETO {z -2.064} LINETO(FASCIA_P) {z 4.128}}
+rule ROOFLIGHTS_P {
+ VERTEX {x -1.571 y -.407 rz -135 ry 90} VERTEX {x 1.571 y -.407 rz -45 ry 90}
+ VERTEX {x 1.571 y .407 rz 45 ry 90} VERTEX {x -1.571 y .407 rz 135 ry 90}
+ CLOSE CAP
+}
+rule ROOFLIGHTS {MOVETO {z -2.0165} LINETO(ROOFLIGHTS_P) {z 4.033}}
+rule LINTEL_P {
+ VERTEX {x -1.6025 y -.0735 rz -135 ry 90} VERTEX {x 1.6025 y -.0735 rz -45 ry 90}
+ VERTEX {x 1.6025 y .0735 rz 45 ry 90} VERTEX {x -1.6025 y .0735 rz 135 ry 90}
+ CLOSE CAP
+}
+rule LINTEL {MOVETO {z -2.036} LINETO(LINTEL_P) {z 4.072}}
+rule RECESS_P {
+ VERTEX {x -.433 y -.7275 rz -135 ry 90} VERTEX {x .433 y -.7275 rz -45 ry 90}
+ VERTEX {x .433 y .7275 rz 45 ry 90} VERTEX {x -.433 y .7275 rz 135 ry 90}
+ CLOSE CAP
+}
+rule RECESS {MOVETO {z -.047} LINETO(RECESS_P) {z .094}}
+rule DOCK_DOOR_P {
+ VERTEX {x -.3505 y -.6615 rz -135 ry 90} VERTEX {x .3505 y -.6615 rz -45 ry 90}
+ VERTEX {x .3505 y .6615 rz 45 ry 90} VERTEX {x -.3505 y .6615 rz 135 ry 90}
+ CLOSE CAP
+}
+rule DOCK_DOOR {MOVETO {z -.0535} LINETO(DOCK_DOOR_P) {z .107}}
+rule UNIT_P {
+ VERTEX {x -.6925 y -1.016 rz -135 ry 90} VERTEX {x .6925 y -1.016 rz -45 ry 90}
+ VERTEX {x .6925 y 1.016 rz 45 ry 90} VERTEX {x -.6925 y 1.016 rz 135 ry 90}
+ CLOSE CAP
+}
+rule UNIT {MOVETO {z -1.105} LINETO(UNIT_P) {z 2.21}}
+rule PITCH_P {
+ VERTEX {x -.7685 y -.065 rz -135 ry 90} VERTEX {x .7685 y -.065 rz -45 ry 90}
+ VERTEX {x .7685 y .065 rz 45 ry 90} VERTEX {x -.7685 y .065 rz 135 ry 90}
+ CLOSE CAP
+}
+rule PITCH {MOVETO {z -1.175} LINETO(PITCH_P) {z 2.35}}
+rule SKYLIGHT_P {
+ VERTEX {x -.037 y -.2305 rz -135 ry 90} VERTEX {x .037 y -.2305 rz -45 ry 90}
+ VERTEX {x .037 y .2305 rz 45 ry 90} VERTEX {x -.037 y .2305 rz 135 ry 90}
+ CLOSE CAP
+}
+rule SKYLIGHT {MOVETO {z -1.0705} LINETO(SKYLIGHT_P) {z 2.141}}
+rule PANEL_P {
+ VERTEX {x -.631 y -.132 rz -135 ry 90} VERTEX {x .631 y -.132 rz -45 ry 90}
+ VERTEX {x .631 y .132 rz 45 ry 90} VERTEX {x -.631 y .132 rz 135 ry 90}
+ CLOSE CAP
+}
+rule PANEL {MOVETO {z -.0335} LINETO(PANEL_P) {z .067}}
+rule CROSSWALK_P {
+ VERTEX {x -2.0565 y -.1095 rz -135 ry 90} VERTEX {x 2.0565 y -.1095 rz -45 ry 90}
+ VERTEX {x 2.0565 y .1095 rz 45 ry 90} VERTEX {x -2.0565 y .1095 rz 135 ry 90}
+ CLOSE CAP
+}
+rule CROSSWALK {MOVETO {z -.197} LINETO(CROSSWALK_P) {z .394}}
+rule FEED_P {
+ VERTEX {x -.3035 y -.195 rz -135 ry 90} VERTEX {x .3035 y -.195 rz -45 ry 90}
+ VERTEX {x .3035 y .195 rz 45 ry 90} VERTEX {x -.3035 y .195 rz 135 ry 90}
+ CLOSE CAP
+}
+rule FEED {MOVETO {z -.374} LINETO(FEED_P) {z .748}}
+rule MILL_P {
+ VERTEX {x -.884 y -1.571 rz -135 ry 90} VERTEX {x .884 y -1.571 rz -45 ry 90}
+ VERTEX {x .884 y 1.571 rz 45 ry 90} VERTEX {x -.884 y 1.571 rz 135 ry 90}
+ CLOSE CAP
+}
+rule MILL {MOVETO {z -1.037} LINETO(MILL_P) {z 2.074}}
+rule MILL_ROOF_P {
+ VERTEX {x -.928 y -.0645 rz -135 ry 90} VERTEX {x .928 y -.0645 rz -45 ry 90}
+ VERTEX {x .928 y .0645 rz 45 ry 90} VERTEX {x -.928 y .0645 rz 135 ry 90}
+ CLOSE CAP
+}
+rule MILL_ROOF {MOVETO {z -1.065} LINETO(MILL_ROOF_P) {z 2.13}}
+rule LIGHT_BAR_P {
+ VERTEX {x -.5385 y -.1455 rz -135 ry 90} VERTEX {x .5385 y -.1455 rz -45 ry 90}
+ VERTEX {x .5385 y .1455 rz 45 ry 90} VERTEX {x -.5385 y .1455 rz 135 ry 90}
+ CLOSE CAP
+}
+rule LIGHT_BAR {MOVETO {z -.097} LINETO(LIGHT_BAR_P) {z .194}}
+rule LAMP_P {
+ VERTEX {x -.1055 y -.1095 rz -135 ry 90} VERTEX {x .1055 y -.1095 rz -45 ry 90}
+ VERTEX {x .1055 y .1095 rz 45 ry 90} VERTEX {x -.1055 y .1095 rz 135 ry 90}
+ CLOSE CAP
+}
+rule LAMP {MOVETO {z -.058} LINETO(LAMP_P) {z .116}}
+rule GABLE_P {
+ VERTEX {x -.69 y 0 rz -166.535 ry 90} VERTEX {x .69 y 0 rz -45 ry 90}
+ VERTEX {x .69 y .701 rz 58.4646 ry 90}
+ CLOSE CAP
+}
+rule GABLE {MOVETO {z -1.112} LINETO(GABLE_P) {z 2.224}}
+rule CHIMNEY_BASE {MOVETO {y -.2645 rx -90} LINETO(CHIMNEY_BASE_P) {z .529}}
+rule CHIMNEY_BASE_P {18*{rz 20} VERTEX {x .558 ry 90} CLOSE CAP}
+rule LOWER_BAND {MOVETO {y -.287 rx -90} LINETO(LOWER_BAND_P) {z .574}}
+rule LOWER_BAND_P {18*{rz 20} VERTEX {x .462 ry 90} CLOSE CAP}
+rule CENTER_BAND {MOVETO {y -.2905 rx -90} LINETO(CENTER_BAND_P) {z .581}}
+rule CENTER_BAND_P {18*{rz 20} VERTEX {x .411 ry 90} CLOSE CAP}
+rule UPPER_BAND {MOVETO {y -.302 rx -90} LINETO(UPPER_BAND_P) {z .604}}
+rule UPPER_BAND_P {18*{rz 20} VERTEX {x .367 ry 90} CLOSE CAP}
+rule POT {MOVETO {y -.192 rx -90} LINETO(POT_P) {z .384}}
+rule POT_P {18*{rz 20} VERTEX {x .34 ry 90} CLOSE CAP}
+rule POT_RIM {MOVETO {y -.0725 rx -90} LINETO(POT_RIM_P) {z .145}}
+rule POT_RIM_P {18*{rz 20} VERTEX {x .379 ry 90} CLOSE CAP}
+rule GRAIN_BIN {MOVETO {y -1.915 rx -90} LINETO(GRAIN_BIN_P) {z 3.83}}
+rule GRAIN_BIN_P {18*{rz 20} VERTEX {x .493 ry 90} CLOSE CAP}
+rule SILO_LINE {MOVETO {y -.0865 rx -90} LINETO(SILO_LINE_P) {z .173}}
+rule SILO_LINE_P {18*{rz 20} VERTEX {x .514 ry 90} CLOSE CAP}
+rule OIL {MOVETO {y -1.0585 rx -90} LINETO(OIL_P) {z 2.117}}
+rule OIL_P {24*{rz 15} VERTEX {x 1.224 ry 90} CLOSE CAP}
+rule RIM {MOVETO {y -.0845 rx -90} LINETO(RIM_P) {z .169}}
+rule RIM_P {24*{rz 15} VERTEX {x 1.247 ry 90} CLOSE CAP}
+rule RED_RIM {MOVETO {y -.1185 rx -90} LINETO(RED_RIM_P) {z .237}}
+rule RED_RIM_P {24*{rz 15} VERTEX {x 1.233 ry 90} CLOSE CAP}
+rule ROOF_HATCH {MOVETO {y -.0965 rx -90} LINETO(ROOF_HATCH_P) {z .193}}
+rule ROOF_HATCH_P {18*{rz 20} VERTEX {x .348 ry 90} CLOSE CAP}
+rule PIPE {MOVETO {y -1.7225 rx -90} LINETO(PIPE_P) {z 3.445}}
+rule PIPE_P {8*{rz 45} VERTEX {x .127 ry 90} CLOSE CAP}
+rule STUB {MOVETO {y -.149 rx -90} LINETO(STUB_P) {z .298}}
+rule STUB_P {8*{rz 45} VERTEX {x .024 ry 90} CLOSE CAP}
+rule TOE {MOVETO {y -.278 rx -90} LINETO(TOE_P) {z .556}}
+rule TOE_P {8*{rz 45} VERTEX {x .14 ry 90} CLOSE CAP}
+rule TOWER {MOVETO {y -1.9305 rx -90} LINETO(TOWER_P) {z 3.861}}
+rule TOWER_P {8*{rz 45} VERTEX {x .059 ry 90} CLOSE CAP}
+rule CATWALK_LINK_P {
+ VERTEX {x -.15543 y -.018 rz -135 ry 90} VERTEX {x .15543 y -.018 rz -45 ry 90}
+ VERTEX {x .15543 y .018 rz 45 ry 90} VERTEX {x -.15543 y .018 rz 135 ry 90}
+ CLOSE CAP
+}
+rule CATWALK_LINK {MOVETO {z -.019} LINETO(CATWALK_LINK_P) {z .038}}
+rule BREAKER {MOVETO {y -.012 rx -90} LINETO(BREAKER_P) {z .024}}
+rule BREAKER_P {18*{rz 20} VERTEX {x 1.477 ry 90} CLOSE CAP}
+rule BASE_ROCK {MOVETO {y -.224 rx -90} LINETO(BASE_ROCK_P) {z .448}}
+rule BASE_ROCK_P {18*{rz 20} VERTEX {x 1.037 ry 90} CLOSE CAP}
+rule PLINTH_RING {MOVETO {y -.135 rx -90} LINETO(PLINTH_RING_P) {z .27}}
+rule PLINTH_RING_P {18*{rz 20} VERTEX {x .914 ry 90} CLOSE CAP}
+rule RED_STRIPE {MOVETO {y -.237 rx -90} LINETO(RED_STRIPE_P) {z .474}}
+rule RED_STRIPE_P {18*{rz 20} VERTEX {x .681 ry 90} CLOSE CAP}
+rule RED_CROWN {MOVETO {y -.2465 rx -90} LINETO(RED_CROWN_P) {z .493}}
+rule RED_CROWN_P {18*{rz 20} VERTEX {x .574 ry 90} CLOSE CAP}
+rule BALCONY {MOVETO {y -.0925 rx -90} LINETO(BALCONY_P) {z .185}}
+rule BALCONY_P {18*{rz 20} VERTEX {x .896 ry 90} CLOSE CAP}
+rule LANTERN {MOVETO {y -.43 rx -90} LINETO(LANTERN_P) {z .86}}
+rule LANTERN_P {18*{rz 20} VERTEX {x .486 ry 90} CLOSE CAP}
+rule SHADE {MOVETO {y -.067 rx -90} LINETO(SHADE_P) {z .134}}
+rule SHADE_P {18*{rz 20} VERTEX {x .724 ry 90} CLOSE CAP}
+rule FINIAL {MOVETO {y -.1745 rx -90} LINETO(FINIAL_P) {z .349}}
+rule FINIAL_P {6*{rz 60} VERTEX {x .064 ry 90} CLOSE CAP}
+rule POST {MOVETO {y -.142 rx -90} LINETO(POST_P) {z .284}}
+rule POST_P {6*{rz 60} VERTEX {x .024 ry 90} CLOSE CAP}
+rule BAR {MOVETO {y -.4305 rx -90} LINETO(BAR_P) {z .861}}
+rule BAR_P {6*{rz 60} VERTEX {x .038 ry 90} CLOSE CAP}
+rule GUARD_LINK_P {
+ VERTEX {x -.22706 y -.023 rz -135 ry 90} VERTEX {x .22706 y -.023 rz -45 ry 90}
+ VERTEX {x .22706 y .023 rz 45 ry 90} VERTEX {x -.22706 y .023 rz 135 ry 90}
+ CLOSE CAP
+}
+rule GUARD_LINK {MOVETO {z -.0205} LINETO(GUARD_LINK_P) {z .041}}
+rule DOORWAY_P {
+ VERTEX {x -.199 y -.3075 rz -135 ry 90} VERTEX {x .199 y -.3075 rz -45 ry 90}
+ VERTEX {x .199 y .3075 rz 45 ry 90} VERTEX {x -.199 y .3075 rz 135 ry 90}
+ CLOSE CAP
+}
+rule DOORWAY {MOVETO {z -.0425} LINETO(DOORWAY_P) {z .085}}
+rule LIGHT_SLIT_P {
+ VERTEX {x -.0845 y -.1685 rz -135 ry 90} VERTEX {x .0845 y -.1685 rz -45 ry 90}
+ VERTEX {x .0845 y .1685 rz 45 ry 90} VERTEX {x -.0845 y .1685 rz 135 ry 90}
+ CLOSE CAP
+}
+rule LIGHT_SLIT {MOVETO {z -.0465} LINETO(LIGHT_SLIT_P) {z .093}}
+rule ROCK_P {
+ VERTEX {x -.359 y -.2775 rz -135 ry 90} VERTEX {x .359 y -.2775 rz -45 ry 90}
+ VERTEX {x .359 y .2775 rz 45 ry 90} VERTEX {x -.359 y .2775 rz 135 ry 90}
+ CLOSE CAP
+}
+rule ROCK {MOVETO {z -.292} LINETO(ROCK_P) {z .584}}
+rule MEDIAN_P {
+ VERTEX {x -6.3 y -.0205 rz -135 ry 90} VERTEX {x 6.3 y -.0205 rz -45 ry 90}
+ VERTEX {x 6.3 y .0205 rz 45 ry 90} VERTEX {x -6.3 y .0205 rz 135 ry 90}
+ CLOSE CAP
+}
+rule MEDIAN {MOVETO {z -.787} LINETO(MEDIAN_P) {z 1.574}}
+rule ROAD_P {
+ VERTEX {x -6.3 y -.0105 rz -135 ry 90} VERTEX {x 6.3 y -.0105 rz -45 ry 90}
+ VERTEX {x 6.3 y .0105 rz 45 ry 90} VERTEX {x -6.3 y .0105 rz 135 ry 90}
+ CLOSE CAP
+}
+rule ROAD {MOVETO {z -2.47} LINETO(ROAD_P) {z 4.94}}
+rule LANE_P {
+ VERTEX {x -6.3095 y -.0065 rz -135 ry 90} VERTEX {x 6.3095 y -.0065 rz -45 ry 90}
+ VERTEX {x 6.3095 y .0065 rz 45 ry 90} VERTEX {x -6.3095 y .0065 rz 135 ry 90}
+ CLOSE CAP
+}
+rule LANE {MOVETO {z -.0255} LINETO(LANE_P) {z .051}}
+rule LEG_P {
+ VERTEX {x -.1395 y -2.755 rz -135 ry 90} VERTEX {x .1395 y -2.755 rz -45 ry 90}
+ VERTEX {x .1395 y 2.755 rz 45 ry 90} VERTEX {x -.1395 y 2.755 rz 135 ry 90}
+ CLOSE CAP
+}
+rule LEG {MOVETO {z -.1795} LINETO(LEG_P) {z .359}}
+rule SILL_P {
+ VERTEX {x -1.26 y -.115 rz -135 ry 90} VERTEX {x 1.26 y -.115 rz -45 ry 90}
+ VERTEX {x 1.26 y .115 rz 45 ry 90} VERTEX {x -1.26 y .115 rz 135 ry 90}
+ CLOSE CAP
+}
+rule SILL {MOVETO {z -.1825} LINETO(SILL_P) {z .365}}
+rule CROSSBEAM_P {
+ VERTEX {x -1.2685 y -.1645 rz -135 ry 90} VERTEX {x 1.2685 y -.1645 rz -45 ry 90}
+ VERTEX {x 1.2685 y .1645 rz 45 ry 90} VERTEX {x -1.2685 y .1645 rz 135 ry 90}
+ CLOSE CAP
+}
+rule CROSSBEAM {MOVETO {z -.2215} LINETO(CROSSBEAM_P) {z .443}}
+rule SUPPORT_P {
+ VERTEX {x -.274 y -.0735 rz -135 ry 90} VERTEX {x .274 y -.0735 rz -45 ry 90}
+ VERTEX {x .274 y .0735 rz 45 ry 90} VERTEX {x -.274 y .0735 rz 135 ry 90}
+ CLOSE CAP
+}
+rule SUPPORT {MOVETO {z -.3435} LINETO(SUPPORT_P) {z .687}}
+rule JOINT {MOVETO {y -.1955 rx -90} LINETO(JOINT_P) {z .391}}
+rule JOINT_P {12*{rz 30} VERTEX {x .128 ry 90} CLOSE CAP}
