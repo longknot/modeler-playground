@@ -12,6 +12,8 @@ export const SAMPLES = [
   'breathing-ring.mdg',
   'rigid-motion.mdg',
   'bone-table-256.mdg',
+  'mechanical/meridian.mdg',
+  'nature/rainforest-pool.mdg',
   'bones/01-mechanical-centipede.mdg',
   'bones/02-kinetic-canopy.mdg',
   'bones/03-clockwork-aviary.mdg',

@@ -1,0 +1,1719 @@
+// Rainforest pool | Z up, the near bank faces -Y
+startshape GLADE
+duration 24
+fps 24
+minsize .0001
+maxiter 15000
+background .038 .115 .145 1
+camerarule CAMERA
+cameratarget FOCUS
+lightrule LIGHTS
+rule CAMERA { FRAME { y -10.6 z 5.95 rx 90 } }
+rule FOCUS { FRAME { z 1.71 } }
+rule LIGHTS {
+  LIGHT { x -4 y -5 z 9 s 0 R 1 G .91 B .72 }
+  LIGHT { x 5 y -4 z 3 s 0 R .45 G .62 B .8 }
+  LIGHT { x 1 y 5 z 7 s 0 R .55 G .91 B .82 }
+}
+rule GLADE {
+  ISLAND {}
+  FOREST {}
+  ELEPHANT { x -1.08 y .42 rz 28 s 1.13 }
+  CALF { x 1.12 y -.02 rz -31 s .706 }
+  SWINGER { x -2.58 y -.32 z 4.12 }
+  TOUCAN { x 2.54 y -.26 z 2.385 rz -59 }
+  FLUTTER { x .15 y -1.91 z 1.31 }
+  DRIFTER { x .17 y .26 z 3.04 rz 105 s .72 }
+}
+
+// The layered banks and shallow water
+rule ISLAND {
+  EARTH { z -.58 R .26 G .155 B .105 }
+  LAWN { z -.17 R .34 G .58 B .16 }
+  SAND { y -1.72 z .004 R .83 G .66 B .33 }
+  WATER { y -1.72 z .019 R .035 G .61 B .68 }
+  DEEP { y -1.73 z .032 R .025 G .42 B .56 }
+  SHADE { x -1.08 y .42 z .007 rz 28 s 1.13 R .14 G .32 B .12 }
+  SHADE { x 1.12 y -.02 z .007 rz -31 s .706 R .14 G .32 B .12 }
+  LOTUS { x -1.42 y -1.71 z .057 }
+  LOTUS { x 1.46 y -1.6 z .055 s .86 }
+  LOTUS { x .91 y -2.36 z .057 s .61 }
+  PAD { x -1.13 y -2.14 z .055 s .21 R .36 G .75 B .18 }
+  PAD { x 1.7 y -1.94 z .055 s .2 R .22 G .63 B .21 }
+  RIPPLES { x -.38 y -1.71 z .06 }
+  RIPPLES { x .48 y -1.21 z .06 s .57 }
+  RIPPLES { x .02 y -2.36 z .06 s .36 }
+  ROCKS { x 2.07 y -1.12 s .87 }
+  ROCKS { x -2.17 y -1.14 rz 165 s .75 }
+  ROCKS { x -1.5 y -2.48 s .52 }
+  ROCKS { x 1.74 y -2.39 s .53 }
+  TUFT { x -.89 y -2.93 s .36 }
+  TUFT { x 1.46 y -2.74 s .31 }
+}
+rule RIPPLES {
+  GLINT { s .38 R .55 G .97 B 1 }
+  GLINT { x .12 y -.1 s .25 R .26 G .85 B .9 }
+  GLINT { x -.08 y .16 s .18 R .62 G .94 B .98 }
+}
+rule ROCKS {
+  STONE { s .51 R .33 G .39 B .34 }
+  STONE { x -.39 y -.11 s .31 R .53 G .53 B .41 }
+  STONE { x .34 y -.16 s .26 R .49 G .48 B .41 }
+}
+rule LOTUS {
+  PAD { s .36 R .18 G .58 B .16 }
+  7*{rz 51.42857} PETAL { y -.048 rx 54 s .21 R 1 G .32 B .51 }
+  5*{rz 72} PETAL { rx 33 s .162 R 1 G .69 B .68 }
+  ORB { z .123 s .069 R 1 G .77 B .08 }
+}
+
+// Tree boles and a continuous canopy behind the water
+rule FOREST {
+  TREE { x -3.58 y -.32 }
+  TREE { x 3.59 y -.26 rz 180 s .94 }
+  PERCH { x 3.59 y -.26 z 2.24 ry -90 s 1.14 R .38 G .19 B .084 }
+  PERCH { x -3.58 y -.32 z 4.08 ry 90 R .39 G .21 B .075 }
+  PALM { x -2.29 y 1.62 s 1.05 }
+  PALM { x 2.28 y 1.67 rz 188 s 1.13 }
+  PALM { x -.93 y 2.45 rz 10 s .82 }
+  PALM { x .92 y 2.61 rz 153 s .74 }
+  GROVE { x -3.02 y 1.19 s 1.13 }
+  GROVE { x -1.73 y 2.18 s .95 }
+  GROVE { x -.22 y 2.58 s 1.13 }
+  GROVE { x 1.62 y 2.09 s 1.04 }
+  GROVE { x 3.04 y 1.2 s 1.25 }
+  GROVE { x -3.33 y -.71 s .84 }
+  GROVE { x 3.49 y -.73 s .83 }
+  FLOWERS { x -2.74 y -1.22 s .88 }
+  FLOWERS { x 2.85 y -1.25 s .8 }
+  FLOWERS { x .22 y 1.48 s 1.02 }
+  TUFT { x -2.3 y -1.99 s .57 }
+  TUFT { x 2.58 y -1.92 s .62 }
+  TUFT { x -1.83 y -2.42 s .4 }
+  TUFT { x 1.97 y -2.4 s .43 }
+  TUFT { x -2.51 y .24 s .9 }
+  TUFT { x 2.26 y .42 s .98 }
+}
+rule TREE {
+  BOLE { R .32 G .148 B .066 }
+  7*{rz 51.42857} ROOTWOOD { z .71 rx 131 R .43 G .208 B .083 }
+  CANOPY { z 4.22 }
+  VINE { x .47 y -.3 z 4.14 s .78 }
+  VINE { x -.37 y -.2 z 4.23 s 1.07 }
+}
+rule BOLE {
+  MOVETO { s .49 }
+  LINETO(CIRCLE) { z 1.4 s .7 }
+  LINETO(CIRCLE) { z 4.7 s .86 }
+  LINETO(CIRCLE) { z 6.88 s .78 }
+}
+rule ROOTWOOD { MOVETO { s .21 } LINETO(CIRCLE) { z 5 s .37 } }
+rule PERCH { MOVETO { s .155 } LINETO(CIRCLE) { z 9.1 s .45 } }
+rule CANOPY {
+  STONE { s 1.21 R .043 G .36 B .182 }
+  STONE { x .74 z .22 s 1.02 R .11 G .54 B .24 }
+  STONE { x -.47 z .34 s .88 R .21 G .62 B .16 }
+  FAN { z .27 s .97 }
+}
+rule VINE {
+  6*{z -.37 rz 163} LINK {}
+}
+rule LINK {
+  STEM { rx 180 s .39 R .19 G .39 B .07 }
+  PETAL { rx 133 s .29 R .42 G .73 B .105 }
+}
+rule PALM {
+  PALM_TRUNK { R .48 G .28 B .105 }
+  CROWN { x .32 z 3.86 }
+}
+rule PALM_TRUNK {
+  MOVETO { s .21 }
+  LINETO(CIRCLE) { z 8.6 ry 9 s .82 }
+  LINETO(CIRCLE) { z 12.05 s .71 }
+}
+rule CROWN {
+  9*{rz 40} LEAF { rx 56 s 1.53 R .048 G .44 B .22 }
+  7*{rz 51.42857} LEAF { rz 17 rx 26 s 1.4 R .28 G .69 B .13 }
+  3*{rz 120} ORB { x .17 z -.07 s .185 R .69 G .38 B .075 }
+}
+rule GROVE {
+  STONE { z .56 s 1.04 R .032 G .32 B .152 }
+  FAN { z .67 s 1.27 }
+  TUFT { y -.36 s .95 }
+}
+rule FAN {
+  9*{rz 40} LEAF { rx 36 R .05 G .53 B .23 }
+  6*{rz 60} LEAF { rz 17 rx 8 s .88 R .39 G .73 B .11 }
+}
+rule TUFT {
+  8*{rz 45} LEAF { rx 33 s .94 R .085 G .48 B .19 }
+  5*{rz 72} LEAF { rx 4 s .8 R .52 G .8 B .105 }
+}
+rule LEAF {
+  MOVETO { s .16 }
+  LINETO(FOLD) { z 1.7 rx 14 s 4.7 }
+  LINETO(FOLD) { z .43 rx 17 s 1.31 }
+  LINETO(FOLD) { z .33 rx 19 s .74 }
+  LINETO(FOLD) { z .43 rx 18 s .052 }
+}
+rule FOLD {
+  VERTEX { x .235 ry 90 }
+  VERTEX { y .075 rx -90 }
+  VERTEX { x -.235 ry -90 }
+  VERTEX { y -.017 rx 90 }
+  CLOSE CAP
+}
+rule FLOWERS {
+  TUFT { s .79 }
+  SPIRE { ry 14 }
+  SPIRE { ry -22 s .84 }
+  SPIRE { rx 18 s .67 }
+}
+rule SPIRE {
+  STEM { R .21 G .52 B .06 }
+  5*{z .095 rz 170 s .94} BRIGHT { z .71 rx 47 s .28 R 1 G .17 B .055 }
+  BRIGHT { z 1.1 s .22 R 1 G .72 B .04 }
+}
+rule BRIGHT { PETAL {} }
+rule STEM { MOVETO { s .029 } LINETO(CIRCLE) { z 34.48 } }
+
+// Elephant family. The feet stay planted as the heads turn.
+rule ELEPHANT {
+  TORSO {}
+  MATRIARCH { z 1.34 y -.74 }
+}
+rule CALF {
+  TORSO {}
+  LITTLE_ONE { z 1.31 y -.71 s 1.09 }
+}
+rule TORSO {
+  BELLY { z 1.06 R .37 G .49 B .61 }
+  LEG { x .391 y -.508 }
+  LEG { x -.391 y -.508 }
+  LEG { x .394 y .59 }
+  LEG { x -.394 y .59 }
+  TAIL { y .917 z 1.16 rx -161 }
+}
+rule LEG {
+  PILLAR { R .345 G .46 B .58 }
+  FOOT { z .123 R .41 G .53 B .63 }
+  TOE { y -.244 z .077 }
+  TOE { y -.213 x -.132 z .077 }
+  TOE { y -.213 x .132 z .077 }
+}
+rule TOE { ORB { s .065 R .81 G .802 B .69 } }
+rule TAIL {
+  STEM { s .78 R .35 G .46 B .55 }
+  ORB { z .77 s .073 R .12 G .18 B .23 }
+}
+rule MATRIARCH : LOOK {
+  FACE {}
+  LONG_NOSE { y -.514 z -.097 }
+  TUSK { x .252 y -.432 z -.276 rx 126 }
+  TUSK { x -.252 y -.432 z -.276 rx 126 }
+}
+rule LITTLE_ONE : NOD {
+  FACE {}
+  SHORT_NOSE { y -.514 z -.097 s .888 }
+  ORB { z .592 s .087 R .25 G .33 B .415 }
+  ORB { x .096 z .57 s .068 R .25 G .33 B .415 }
+}
+rule FACE {
+  ORB { s .612 R .45 G .58 B .71 }
+  LEFT_EAR { x -.37 y -.135 }
+  RIGHT_EAR { x .37 y -.135 }
+  EYE { x .321 y -.484 z .014 s .079 }
+  EYE { x -.321 y -.484 z .014 s .079 }
+  BROW { x -.31 y -.481 z .154 ry -12 s .086 }
+  BROW { x .31 y -.481 z .154 ry 12 s .086 }
+}
+rule BROW { GLINT { R .19 G .265 B .35 } }
+rule EYE {
+  ORB { R .032 G .044 B .07 }
+  ORB { x -.21 y -.815 z .403 s .249 R 1 G 1 B .94 }
+}
+rule LEFT_EAR : FAN_LEFT { EAR { x -.395 ry 12 } }
+rule RIGHT_EAR : FAN_RIGHT { EAR { x .395 ry -12 } }
+rule EAR {
+  EARLOBE { R .37 G .505 B .65 }
+  EARLOBE { y -.073 s .774 R .855 G .47 B .43 }
+}
+rule LONG_NOSE : CURL { TRUNK {} }
+rule SHORT_NOSE : REACH { TRUNK {} }
+rule TRUNK {
+  ORB { s .187 R .439 G .566 B .69 }
+  SNOUT { rx 159 R .445 G .565 B .7 }
+}
+rule SNOUT {
+  MOVETO { s .182 }
+  LINETO(CIRCLE) { z 1.38 rx 14 s .861 }
+  LINETO(CIRCLE) { z 2.01 rx -8 s .76 }
+  LINETO(CIRCLE) { z 2.46 rx -22 s .895 }
+  LINETO(CIRCLE) { z 1.97 rx -29 }
+  LINETO(CIRCLE) { z 1.61 rx -30 s 1.17 }
+  LINETO(CIRCLE) { z .453 s 1.07 }
+}
+rule TUSK {
+  IVORY { R 1 G .931 B .701 }
+}
+rule IVORY {
+  MOVETO { s .081 }
+  LINETO(CIRCLE) { z 2.65 rx -17 s .8 }
+  LINETO(CIRCLE) { z 2.9 rx -24 s .5 }
+  LINETO(CIRCLE) { z 3.91 s .085 }
+}
+
+// Capuchin, with a pivot at the top of the vine
+rule SWINGER : PENDULUM {
+  STEM { rx 180 s .82 R .29 G .48 B .089 }
+  PETAL { z -.19 rx 136 s .284 R .42 G .715 B .065 }
+  PETAL { z -.366 ry -133 s .265 R .19 G .52 B .075 }
+  MONKEY { z -1.571 rz 20 }
+}
+rule MONKEY {
+  OVAL { s .325 R .38 G .139 B .057 }
+  OVAL { y -.144 s .232 R .995 G .628 B .289 }
+  ARM { x -.22 z .166 ry 20 }
+  ARM { x .217 z .133 ry 127 s .813 }
+  ARM { x -.13 z -.196 ry -137 s .616 }
+  ARM { x .135 z -.196 ry 157 s .64 }
+  COIL { x -.154 y .072 z -.195 ry -142 R .42 G .181 B .068 }
+  MONKEY_HEAD { z .452 y -.125 }
+}
+rule ARM {
+  FUR { R .465 G .188 B .066 }
+  ORB { z .646 s .103 R 1 G .632 B .319 }
+}
+rule FUR { MOVETO { s .079 } LINETO(CIRCLE) { z 8.19 s .766 } }
+rule COIL {
+  MOVETO { s .055 }
+  7*{} LINETO(CIRCLE) { z 2 ry 11 }
+  14*{} LINETO(CIRCLE) { z 1.39 ry 19 s .963 }
+}
+rule MONKEY_HEAD : PEEK {
+  ORB { s .377 R .414 G .157 B .061 }
+  CHEEK { x -.113 }
+  CHEEK { x .113 }
+  ORB { z -.093 y -.316 s .145 R 1 G .743 B .434 }
+  ORB { y -.446 z -.052 s .041 R .186 G .075 B .034 }
+  MONKEY_EAR { x -.35 }
+  MONKEY_EAR { x .35 }
+}
+rule CHEEK {
+  ORB { y -.222 s .195 R 1 G .723 B .377 }
+  EYE { y -.396 z .046 s .048 }
+}
+rule MONKEY_EAR {
+  ORB { s .133 R .42 G .169 B .051 }
+  ORB { y -.057 s .1 R .97 G .55 B .305 }
+}
+
+// A large-billed forest bird
+rule TOUCAN {
+  CLAW { x .111 }
+  CLAW { x -.111 }
+  OVAL { z .424 rx 19 s .426 R .035 G .07 B .133 }
+  OVAL { z .5 y -.144 rx 21 s .317 R 1 G .81 B .298 }
+  WING { x .252 }
+  WING { x -.252 }
+  PLUME { x -.055 y .13 z .29 rx -125 s .86 R .033 G .087 B .152 }
+  PLUME { x .065 y .135 z .29 rx -121 s .84 R .039 G .126 B .205 }
+  BIRD_HEAD { z .904 y -.137 }
+}
+rule CLAW { STONE { s .109 R 1 G .494 B .057 } }
+rule WING { OVAL { y .088 z .445 rx 48 s .274 R .035 G .166 B .265 } }
+rule BIRD_HEAD : WATCH {
+  ORB { s .35 R .027 G .069 B .104 }
+  ORB { y -.099 z -.063 s .31 R 1 G .902 B .555 }
+  BIRD_EYE { x .274 }
+  BIRD_EYE { x -.274 }
+  BILL { y -.224 z .023 rx 88 R 1 G .51 B .025 }
+  TIP { y -.794 z .014 rx 99 R .148 G .064 B .056 }
+}
+rule BIRD_EYE {
+  ORB { y -.152 z .052 s .106 R .084 G .816 B .894 }
+  EYE { y -.198 x .027 z .065 s .075 }
+}
+rule BILL {
+  MOVETO { s .161 }
+  LINETO(CIRCLE) { z 1.479 s 1.118 rx 4 }
+  LINETO(CIRCLE) { z 1.94 rx 7 s .767 }
+}
+rule TIP {
+  MOVETO { s .139 }
+  LINETO(CIRCLE) { z 1.17 rx 25 s .687 }
+  LINETO(CIRCLE) { z 1.38 rx 25 s .146 }
+}
+
+// Two flights at different heights
+rule FLUTTER : LOOP { BUTTERFLY { x .93 rz 13 } }
+rule DRIFTER : CIRCLE_FLIGHT { BUTTERFLY { x 1.43 rz 168 } }
+rule BUTTERFLY {
+  OVAL { rx 90 s .073 R .081 G .047 B .08 }
+  BLUE_LEFT {}
+  BLUE_RIGHT {}
+}
+rule BLUE_LEFT : BEAT_LEFT { BLUE_WING {} }
+rule BLUE_RIGHT : BEAT_RIGHT { BLUE_WING { ry 180 } }
+rule BLUE_WING {
+  PLUME { ry 90 rz 13 s .318 R .04 G .63 B 1 }
+  PLUME { y .094 ry 90 s .216 R .091 G .303 B .909 }
+  ORB { x .216 y -.049 z .041 s .036 R .84 G .957 B 1 }
+}
+
+// Shared sections and solids of revolution
+rule CIRCLE { 12*{rz 30} VERTEX { x 1 ry 90 } CLOSE CAP }
+rule PILLAR { MOVETO { s .263 } LINETO(CIRCLE) { z 3.75 s .964 } }
+rule ORB {
+  MOVETO { x 1 rx -90 }
+  16*{} LINETO(ORB_ARC) { ry -11.25 z 0.39018 ry -11.25 }
+}
+rule ORB_ARC {
+  VERTEX { x -1 y -1 rz -90 ry 90 }
+  VERTEX { x -0.69098 y -0.95106 rz -72 ry 90 }
+  VERTEX { x -0.41221 y -0.80902 rz -54 ry 90 }
+  VERTEX { x -0.19098 y -0.58779 rz -36 ry 90 }
+  VERTEX { x -0.04894 y -0.30902 rz -18 ry 90 }
+  VERTEX { x 0 y 0 rz 0 ry 90 }
+  VERTEX { x -0.04894 y 0.30902 rz 18 ry 90 }
+  VERTEX { x -0.19098 y 0.58779 rz 36 ry 90 }
+  VERTEX { x -0.41221 y 0.80902 rz 54 ry 90 }
+  VERTEX { x -0.69098 y 0.95106 rz 72 ry 90 }
+  VERTEX { x -1 y 1 rz 90 ry 90 }
+}
+rule OVAL {
+  MOVETO { x 1 rx -90 }
+  14*{} LINETO(OVAL_ARC) { ry -12.857143 z 0.44504 ry -12.857143 }
+}
+rule OVAL_ARC {
+  VERTEX { x -1 y -1.19 rz -90 ry 90 }
+  VERTEX { x -0.73664 y -1.11823 rz -60.64227 ry 90 }
+  VERTEX { x -0.50505 y -0.91159 rz -37.63706 ry 90 }
+  VERTEX { x -0.33316 y -0.595 rz -20.48466 ry 90 }
+  VERTEX { x -0.2417 y -0.20664 rz -6.50895 ry 90 }
+  VERTEX { x -0.2417 y 0.20664 rz 6.50895 ry 90 }
+  VERTEX { x -0.33316 y 0.595 rz 20.48466 ry 90 }
+  VERTEX { x -0.50505 y 0.91159 rz 37.63706 ry 90 }
+  VERTEX { x -0.73664 y 1.11823 rz 60.64227 ry 90 }
+  VERTEX { x -1 y 1.19 rz 90 ry 90 }
+}
+rule PETAL {
+  MOVETO { x 1 rx -90 }
+  8*{} LINETO(PETAL_ARC) { ry -22.5 z 0.76537 ry -22.5 }
+}
+rule PETAL_ARC {
+  VERTEX { x -1 y -1 rz -90 ry 90 }
+  VERTEX { x -0.845 y -0.93301 rz -47.04002 ry 90 }
+  VERTEX { x -0.73153 y -0.75 rz -19.69519 ry 90 }
+  VERTEX { x -0.69 y -0.5 rz 0 ry 90 }
+  VERTEX { x -0.73153 y -0.25 rz 19.69519 ry 90 }
+  VERTEX { x -0.845 y -0.06699 rz 47.04002 ry 90 }
+  VERTEX { x -1 y 0 rz 90 ry 90 }
+}
+rule FOOT {
+  MOVETO { x 1 rx -90 }
+  12*{} LINETO(FOOT_ARC) { ry -15 z 0.51764 ry -15 }
+}
+rule FOOT_ARC {
+  VERTEX { x -1 y -0.142 rz -90 ry 90 }
+  VERTEX { x -0.89553 y -0.13119 rz -77.84138 ry 90 }
+  VERTEX { x -0.80696 y -0.10041 rz -62.51896 ry 90 }
+  VERTEX { x -0.74778 y -0.05434 rz -38.53172 ry 90 }
+  VERTEX { x -0.727 y 0 rz 0 ry 90 }
+  VERTEX { x -0.74778 y 0.05434 rz 38.53172 ry 90 }
+  VERTEX { x -0.80696 y 0.10041 rz 62.51896 ry 90 }
+  VERTEX { x -0.89553 y 0.13119 rz 77.84138 ry 90 }
+  VERTEX { x -1 y 0.142 rz 90 ry 90 }
+}
+rule EARTH_SECTION {
+  VERTEX { x 4.49 y 0 rz 0 ry 90 }
+  VERTEX { x 4.43472 y 0.51936 rz 12.0901 ry 90 }
+  VERTEX { x 4.27024 y 1.02594 rz 23.72186 ry 90 }
+  VERTEX { x 4.00062 y 1.50725 rz 34.57023 ry 90 }
+  VERTEX { x 3.63249 y 1.95145 rz 44.49667 ry 90 }
+  VERTEX { x 3.17491 y 2.34759 rz 53.52 ry 90 }
+  VERTEX { x 2.63916 y 2.68594 rz 61.75439 ry 90 }
+  VERTEX { x 2.03842 y 2.95814 rz 69.35591 ry 90 }
+  VERTEX { x 1.38749 y 3.15751 rz 76.49059 ry 90 }
+  VERTEX { x 0.70239 y 3.27913 rz 83.32036 ry 90 }
+  VERTEX { x 0 y 3.32 rz 90 ry 90 }
+  VERTEX { x -0.70239 y 3.27913 rz 96.67964 ry 90 }
+  VERTEX { x -1.38749 y 3.15751 rz 103.50941 ry 90 }
+  VERTEX { x -2.03842 y 2.95814 rz 110.64409 ry 90 }
+  VERTEX { x -2.63916 y 2.68594 rz 118.24561 ry 90 }
+  VERTEX { x -3.17491 y 2.34759 rz 126.48 ry 90 }
+  VERTEX { x -3.63249 y 1.95145 rz 135.50333 ry 90 }
+  VERTEX { x -4.00062 y 1.50725 rz 145.42977 ry 90 }
+  VERTEX { x -4.27024 y 1.02594 rz 156.27814 ry 90 }
+  VERTEX { x -4.43472 y 0.51936 rz 167.9099 ry 90 }
+  VERTEX { x -4.49 y 0 rz 180 ry 90 }
+  VERTEX { x -4.43472 y -0.51936 rz -167.9099 ry 90 }
+  VERTEX { x -4.27024 y -1.02594 rz -156.27814 ry 90 }
+  VERTEX { x -4.00062 y -1.50725 rz -145.42977 ry 90 }
+  VERTEX { x -3.63249 y -1.95145 rz -135.50333 ry 90 }
+  VERTEX { x -3.17491 y -2.34759 rz -126.48 ry 90 }
+  VERTEX { x -2.63916 y -2.68594 rz -118.24561 ry 90 }
+  VERTEX { x -2.03842 y -2.95814 rz -110.64409 ry 90 }
+  VERTEX { x -1.38749 y -3.15751 rz -103.50941 ry 90 }
+  VERTEX { x -0.70239 y -3.27913 rz -96.67964 ry 90 }
+  VERTEX { x 0 y -3.32 rz -90 ry 90 }
+  VERTEX { x 0.70239 y -3.27913 rz -83.32036 ry 90 }
+  VERTEX { x 1.38749 y -3.15751 rz -76.49059 ry 90 }
+  VERTEX { x 2.03842 y -2.95814 rz -69.35591 ry 90 }
+  VERTEX { x 2.63916 y -2.68594 rz -61.75439 ry 90 }
+  VERTEX { x 3.17491 y -2.34759 rz -53.52 ry 90 }
+  VERTEX { x 3.63249 y -1.95145 rz -44.49667 ry 90 }
+  VERTEX { x 4.00062 y -1.50725 rz -34.57023 ry 90 }
+  VERTEX { x 4.27024 y -1.02594 rz -23.72186 ry 90 }
+  VERTEX { x 4.43472 y -0.51936 rz -12.0901 ry 90 }
+  CLOSE CAP
+}
+rule EARTH { MOVETO {} LINETO(EARTH_SECTION) { z 0.437 } }
+rule LAWN_SECTION {
+  VERTEX { x 4.6 y 0 rz 0 ry 90 }
+  VERTEX { x 4.54337 y 0.53031 rz 12.12933 ry 90 }
+  VERTEX { x 4.37486 y 1.04757 rz 23.79239 ry 90 }
+  VERTEX { x 4.09863 y 1.53903 rz 34.65965 ry 90 }
+  VERTEX { x 3.72148 y 1.99259 rz 44.5923 ry 90 }
+  VERTEX { x 3.25269 y 2.39709 rz 53.6114 ry 90 }
+  VERTEX { x 2.70381 y 2.74257 rz 61.83406 ry 90 }
+  VERTEX { x 2.08836 y 3.02051 rz 69.41894 ry 90 }
+  VERTEX { x 1.42148 y 3.22408 rz 76.53398 ry 90 }
+  VERTEX { x 0.7196 y 3.34826 rz 83.34242 ry 90 }
+  VERTEX { x 0 y 3.39 rz 90 ry 90 }
+  VERTEX { x -0.7196 y 3.34826 rz 96.65758 ry 90 }
+  VERTEX { x -1.42148 y 3.22408 rz 103.46602 ry 90 }
+  VERTEX { x -2.08836 y 3.02051 rz 110.58106 ry 90 }
+  VERTEX { x -2.70381 y 2.74257 rz 118.16594 ry 90 }
+  VERTEX { x -3.25269 y 2.39709 rz 126.3886 ry 90 }
+  VERTEX { x -3.72148 y 1.99259 rz 135.4077 ry 90 }
+  VERTEX { x -4.09863 y 1.53903 rz 145.34035 ry 90 }
+  VERTEX { x -4.37486 y 1.04757 rz 156.20761 ry 90 }
+  VERTEX { x -4.54337 y 0.53031 rz 167.87067 ry 90 }
+  VERTEX { x -4.6 y 0 rz 180 ry 90 }
+  VERTEX { x -4.54337 y -0.53031 rz -167.87067 ry 90 }
+  VERTEX { x -4.37486 y -1.04757 rz -156.20761 ry 90 }
+  VERTEX { x -4.09863 y -1.53903 rz -145.34035 ry 90 }
+  VERTEX { x -3.72148 y -1.99259 rz -135.4077 ry 90 }
+  VERTEX { x -3.25269 y -2.39709 rz -126.3886 ry 90 }
+  VERTEX { x -2.70381 y -2.74257 rz -118.16594 ry 90 }
+  VERTEX { x -2.08836 y -3.02051 rz -110.58106 ry 90 }
+  VERTEX { x -1.42148 y -3.22408 rz -103.46602 ry 90 }
+  VERTEX { x -0.7196 y -3.34826 rz -96.65758 ry 90 }
+  VERTEX { x 0 y -3.39 rz -90 ry 90 }
+  VERTEX { x 0.7196 y -3.34826 rz -83.34242 ry 90 }
+  VERTEX { x 1.42148 y -3.22408 rz -76.53398 ry 90 }
+  VERTEX { x 2.08836 y -3.02051 rz -69.41894 ry 90 }
+  VERTEX { x 2.70381 y -2.74257 rz -61.83406 ry 90 }
+  VERTEX { x 3.25269 y -2.39709 rz -53.6114 ry 90 }
+  VERTEX { x 3.72148 y -1.99259 rz -44.5923 ry 90 }
+  VERTEX { x 4.09863 y -1.53903 rz -34.65965 ry 90 }
+  VERTEX { x 4.37486 y -1.04757 rz -23.79239 ry 90 }
+  VERTEX { x 4.54337 y -0.53031 rz -12.12933 ry 90 }
+  CLOSE CAP
+}
+rule LAWN { MOVETO {} LINETO(LAWN_SECTION) { z 0.17 } }
+rule SAND_SECTION {
+  VERTEX { x 2.24 y 0 rz 0 ry 90 }
+  VERTEX { x 2.19696 y 0.24679 rz 19.4035 ry 90 }
+  VERTEX { x 2.06949 y 0.48409 rz 36.25889 ry 90 }
+  VERTEX { x 1.86249 y 0.7028 rz 49.79613 ry 90 }
+  VERTEX { x 1.58392 y 0.89449 rz 60.54519 ry 90 }
+  VERTEX { x 1.24448 y 1.05181 rz 69.3264 ry 90 }
+  VERTEX { x 0.85721 y 1.16871 rz 76.83412 ry 90 }
+  VERTEX { x 0.437 y 1.24069 rz 83.59071 ry 90 }
+  VERTEX { x 0 y 1.265 rz 90 ry 90 }
+  VERTEX { x -0.437 y 1.24069 rz 96.40929 ry 90 }
+  VERTEX { x -0.85721 y 1.16871 rz 103.16588 ry 90 }
+  VERTEX { x -1.24448 y 1.05181 rz 110.6736 ry 90 }
+  VERTEX { x -1.58392 y 0.89449 rz 119.45481 ry 90 }
+  VERTEX { x -1.86249 y 0.7028 rz 130.20387 ry 90 }
+  VERTEX { x -2.06949 y 0.48409 rz 143.74111 ry 90 }
+  VERTEX { x -2.19696 y 0.24679 rz 160.5965 ry 90 }
+  VERTEX { x -2.24 y 0 rz 180 ry 90 }
+  VERTEX { x -2.19696 y -0.24679 rz -160.5965 ry 90 }
+  VERTEX { x -2.06949 y -0.48409 rz -143.74111 ry 90 }
+  VERTEX { x -1.86249 y -0.7028 rz -130.20387 ry 90 }
+  VERTEX { x -1.58392 y -0.89449 rz -119.45481 ry 90 }
+  VERTEX { x -1.24448 y -1.05181 rz -110.6736 ry 90 }
+  VERTEX { x -0.85721 y -1.16871 rz -103.16588 ry 90 }
+  VERTEX { x -0.437 y -1.24069 rz -96.40929 ry 90 }
+  VERTEX { x 0 y -1.265 rz -90 ry 90 }
+  VERTEX { x 0.437 y -1.24069 rz -83.59071 ry 90 }
+  VERTEX { x 0.85721 y -1.16871 rz -76.83412 ry 90 }
+  VERTEX { x 1.24448 y -1.05181 rz -69.3264 ry 90 }
+  VERTEX { x 1.58392 y -0.89449 rz -60.54519 ry 90 }
+  VERTEX { x 1.86249 y -0.7028 rz -49.79613 ry 90 }
+  VERTEX { x 2.06949 y -0.48409 rz -36.25889 ry 90 }
+  VERTEX { x 2.19696 y -0.24679 rz -19.4035 ry 90 }
+  CLOSE CAP
+}
+rule SAND { MOVETO {} LINETO(SAND_SECTION) { z 0.015 } }
+rule WATER_SECTION {
+  VERTEX { x 2.09 y 0 rz 0 ry 90 }
+  VERTEX { x 2.04984 y 0.22728 rz 19.63879 ry 90 }
+  VERTEX { x 1.93091 y 0.44583 rz 36.61588 ry 90 }
+  VERTEX { x 1.73777 y 0.64724 rz 50.16404 ry 90 }
+  VERTEX { x 1.47785 y 0.82378 rz 60.86399 ry 90 }
+  VERTEX { x 1.16114 y 0.96866 rz 69.57197 ry 90 }
+  VERTEX { x 0.79981 y 1.07632 rz 76.99885 ry 90 }
+  VERTEX { x 0.40774 y 1.14261 rz 83.67306 ry 90 }
+  VERTEX { x 0 y 1.165 rz 90 ry 90 }
+  VERTEX { x -0.40774 y 1.14261 rz 96.32694 ry 90 }
+  VERTEX { x -0.79981 y 1.07632 rz 103.00115 ry 90 }
+  VERTEX { x -1.16114 y 0.96866 rz 110.42803 ry 90 }
+  VERTEX { x -1.47785 y 0.82378 rz 119.13601 ry 90 }
+  VERTEX { x -1.73777 y 0.64724 rz 129.83596 ry 90 }
+  VERTEX { x -1.93091 y 0.44583 rz 143.38412 ry 90 }
+  VERTEX { x -2.04984 y 0.22728 rz 160.36121 ry 90 }
+  VERTEX { x -2.09 y 0 rz 180 ry 90 }
+  VERTEX { x -2.04984 y -0.22728 rz -160.36121 ry 90 }
+  VERTEX { x -1.93091 y -0.44583 rz -143.38412 ry 90 }
+  VERTEX { x -1.73777 y -0.64724 rz -129.83596 ry 90 }
+  VERTEX { x -1.47785 y -0.82378 rz -119.13601 ry 90 }
+  VERTEX { x -1.16114 y -0.96866 rz -110.42803 ry 90 }
+  VERTEX { x -0.79981 y -1.07632 rz -103.00115 ry 90 }
+  VERTEX { x -0.40774 y -1.14261 rz -96.32694 ry 90 }
+  VERTEX { x 0 y -1.165 rz -90 ry 90 }
+  VERTEX { x 0.40774 y -1.14261 rz -83.67306 ry 90 }
+  VERTEX { x 0.79981 y -1.07632 rz -76.99885 ry 90 }
+  VERTEX { x 1.16114 y -0.96866 rz -69.57197 ry 90 }
+  VERTEX { x 1.47785 y -0.82378 rz -60.86399 ry 90 }
+  VERTEX { x 1.73777 y -0.64724 rz -50.16404 ry 90 }
+  VERTEX { x 1.93091 y -0.44583 rz -36.61588 ry 90 }
+  VERTEX { x 2.04984 y -0.22728 rz -19.63879 ry 90 }
+  CLOSE CAP
+}
+rule WATER { MOVETO {} LINETO(WATER_SECTION) { z 0.014 } }
+rule DEEP_SECTION {
+  VERTEX { x 1.72 y 0 rz 0 ry 90 }
+  VERTEX { x 1.68695 y 0.18007 rz 20.33828 ry 90 }
+  VERTEX { x 1.58907 y 0.35322 rz 37.66391 ry 90 }
+  VERTEX { x 1.43013 y 0.51279 rz 51.23134 ry 90 }
+  VERTEX { x 1.21622 y 0.65266 rz 61.78075 ry 90 }
+  VERTEX { x 0.95558 y 0.76745 rz 70.27403 ry 90 }
+  VERTEX { x 0.65822 y 0.85274 rz 77.46812 ry 90 }
+  VERTEX { x 0.33556 y 0.90526 rz 83.90721 ry 90 }
+  VERTEX { x 0 y 0.923 rz 90 ry 90 }
+  VERTEX { x -0.33556 y 0.90526 rz 96.09279 ry 90 }
+  VERTEX { x -0.65822 y 0.85274 rz 102.53188 ry 90 }
+  VERTEX { x -0.95558 y 0.76745 rz 109.72597 ry 90 }
+  VERTEX { x -1.21622 y 0.65266 rz 118.21925 ry 90 }
+  VERTEX { x -1.43013 y 0.51279 rz 128.76866 ry 90 }
+  VERTEX { x -1.58907 y 0.35322 rz 142.33609 ry 90 }
+  VERTEX { x -1.68695 y 0.18007 rz 159.66172 ry 90 }
+  VERTEX { x -1.72 y 0 rz 180 ry 90 }
+  VERTEX { x -1.68695 y -0.18007 rz -159.66172 ry 90 }
+  VERTEX { x -1.58907 y -0.35322 rz -142.33609 ry 90 }
+  VERTEX { x -1.43013 y -0.51279 rz -128.76866 ry 90 }
+  VERTEX { x -1.21622 y -0.65266 rz -118.21925 ry 90 }
+  VERTEX { x -0.95558 y -0.76745 rz -109.72597 ry 90 }
+  VERTEX { x -0.65822 y -0.85274 rz -102.53188 ry 90 }
+  VERTEX { x -0.33556 y -0.90526 rz -96.09279 ry 90 }
+  VERTEX { x 0 y -0.923 rz -90 ry 90 }
+  VERTEX { x 0.33556 y -0.90526 rz -83.90721 ry 90 }
+  VERTEX { x 0.65822 y -0.85274 rz -77.46812 ry 90 }
+  VERTEX { x 0.95558 y -0.76745 rz -70.27403 ry 90 }
+  VERTEX { x 1.21622 y -0.65266 rz -61.78075 ry 90 }
+  VERTEX { x 1.43013 y -0.51279 rz -51.23134 ry 90 }
+  VERTEX { x 1.58907 y -0.35322 rz -37.66391 ry 90 }
+  VERTEX { x 1.68695 y -0.18007 rz -20.33828 ry 90 }
+  CLOSE CAP
+}
+rule DEEP { MOVETO {} LINETO(DEEP_SECTION) { z 0.012 } }
+rule SHADE_SECTION {
+  VERTEX { x 0.79 y 0 rz 0 ry 90 }
+  VERTEX { x 0.72986 y 0.39034 rz 17.78689 ry 90 }
+  VERTEX { x 0.55861 y 0.72125 rz 37.75813 ry 90 }
+  VERTEX { x 0.30232 y 0.94236 rz 61.8618 ry 90 }
+  VERTEX { x 0 y 1.02 rz 90 ry 90 }
+  VERTEX { x -0.30232 y 0.94236 rz 118.1382 ry 90 }
+  VERTEX { x -0.55861 y 0.72125 rz 142.24187 ry 90 }
+  VERTEX { x -0.72986 y 0.39034 rz 162.21311 ry 90 }
+  VERTEX { x -0.79 y 0 rz 180 ry 90 }
+  VERTEX { x -0.72986 y -0.39034 rz -162.21311 ry 90 }
+  VERTEX { x -0.55861 y -0.72125 rz -142.24187 ry 90 }
+  VERTEX { x -0.30232 y -0.94236 rz -118.1382 ry 90 }
+  VERTEX { x 0 y -1.02 rz -90 ry 90 }
+  VERTEX { x 0.30232 y -0.94236 rz -61.8618 ry 90 }
+  VERTEX { x 0.55861 y -0.72125 rz -37.75813 ry 90 }
+  VERTEX { x 0.72986 y -0.39034 rz -17.78689 ry 90 }
+  CLOSE CAP
+}
+rule SHADE { MOVETO {} LINETO(SHADE_SECTION) { z 0.005 } }
+rule PAD_SECTION {
+  12*{rz 30} VERTEX { x 1 ry 90 }
+  CLOSE CAP
+}
+rule PAD { MOVETO {} LINETO(PAD_SECTION) { z 0.047 } }
+rule EARLOBE_SECTION {
+  VERTEX { x 0.484 y 0 rz 0 ry 90 }
+  VERTEX { x 0.44716 y 0.04592 rz 59.09672 ry 90 }
+  VERTEX { x 0.34224 y 0.08485 rz 76.07523 ry 90 }
+  VERTEX { x 0.18522 y 0.11087 rz 84.13642 ry 90 }
+  VERTEX { x 0 y 0.12 rz 90 ry 90 }
+  VERTEX { x -0.18522 y 0.11087 rz 95.86358 ry 90 }
+  VERTEX { x -0.34224 y 0.08485 rz 103.92477 ry 90 }
+  VERTEX { x -0.44716 y 0.04592 rz 120.90328 ry 90 }
+  VERTEX { x -0.484 y 0 rz 180 ry 90 }
+  VERTEX { x -0.44716 y -0.04592 rz -120.90328 ry 90 }
+  VERTEX { x -0.34224 y -0.08485 rz -103.92477 ry 90 }
+  VERTEX { x -0.18522 y -0.11087 rz -95.86358 ry 90 }
+  VERTEX { x 0 y -0.12 rz -90 ry 90 }
+  VERTEX { x 0.18522 y -0.11087 rz -84.13642 ry 90 }
+  VERTEX { x 0.34224 y -0.08485 rz -76.07523 ry 90 }
+  VERTEX { x 0.44716 y -0.04592 rz -59.09672 ry 90 }
+  CLOSE CAP
+}
+rule EARLOBE {
+  MOVETO { z -0.593 s .24 }
+  LINETO(EARLOBE_SECTION) { z 0.42004 s 2.375 }
+  LINETO(EARLOBE_SECTION) { z 0.32251 s 1.51579 }
+  LINETO(EARLOBE_SECTION) { z 0.34317 s 1.15741 }
+  LINETO(EARLOBE_SECTION) { z 0.27278 s 0.906 }
+  LINETO(EARLOBE_SECTION) { z 0.24872 s 0.6457 }
+  LINETO(EARLOBE_SECTION) { z 0.18246 s 0.40684 }
+}
+rule BELLY_SECTION {
+  VERTEX { x 0.731 y 0 rz 0 ry 90 }
+  VERTEX { x 0.68692 y 0.34749 rz 14.67465 ry 90 }
+  VERTEX { x 0.55998 y 0.65307 rz 31.12032 ry 90 }
+  VERTEX { x 0.3655 y 0.87988 rz 51.25485 ry 90 }
+  VERTEX { x 0.12694 y 1.00056 rz 76.22976 ry 90 }
+  VERTEX { x -0.12694 y 1.00056 rz 103.77024 ry 90 }
+  VERTEX { x -0.3655 y 0.87988 rz 128.74515 ry 90 }
+  VERTEX { x -0.55998 y 0.65307 rz 148.87968 ry 90 }
+  VERTEX { x -0.68692 y 0.34749 rz 165.32535 ry 90 }
+  VERTEX { x -0.731 y 0 rz 180 ry 90 }
+  VERTEX { x -0.68692 y -0.34749 rz -165.32535 ry 90 }
+  VERTEX { x -0.55998 y -0.65307 rz -148.87968 ry 90 }
+  VERTEX { x -0.3655 y -0.87988 rz -128.74515 ry 90 }
+  VERTEX { x -0.12694 y -1.00056 rz -103.77024 ry 90 }
+  VERTEX { x 0.12694 y -1.00056 rz -76.22976 ry 90 }
+  VERTEX { x 0.3655 y -0.87988 rz -51.25485 ry 90 }
+  VERTEX { x 0.55998 y -0.65307 rz -31.12032 ry 90 }
+  VERTEX { x 0.68692 y -0.34749 rz -14.67465 ry 90 }
+  CLOSE CAP
+}
+rule BELLY {
+  MOVETO { z -0.765 s .24 }
+  LINETO(BELLY_SECTION) { z 0.54187 s 2.375 }
+  LINETO(BELLY_SECTION) { z 0.41605 s 1.51579 }
+  LINETO(BELLY_SECTION) { z 0.44271 s 1.15741 }
+  LINETO(BELLY_SECTION) { z 0.3519 s 0.906 }
+  LINETO(BELLY_SECTION) { z 0.32086 s 0.6457 }
+  LINETO(BELLY_SECTION) { z 0.23538 s 0.40684 }
+}
+rule STONE_SECTION {
+  VERTEX { x 1 y 0 rz 0 ry 90 }
+  VERTEX { x 0.76604 y 0.53994 rz 44.96928 ry 90 }
+  VERTEX { x 0.17365 y 0.82724 rz 81.57491 ry 90 }
+  VERTEX { x -0.5 y 0.72746 rz 115.87219 ry 90 }
+  VERTEX { x -0.93969 y 0.2873 rz 156.57302 ry 90 }
+  VERTEX { x -0.93969 y -0.2873 rz -156.57302 ry 90 }
+  VERTEX { x -0.5 y -0.72746 rz -115.87219 ry 90 }
+  VERTEX { x 0.17365 y -0.82724 rz -81.57491 ry 90 }
+  VERTEX { x 0.76604 y -0.53994 rz -44.96928 ry 90 }
+  CLOSE CAP
+}
+rule STONE {
+  MOVETO { z -0.661 s .24 }
+  LINETO(STONE_SECTION) { z 0.46821 s 2.375 }
+  LINETO(STONE_SECTION) { z 0.35949 s 1.51579 }
+  LINETO(STONE_SECTION) { z 0.38252 s 1.15741 }
+  LINETO(STONE_SECTION) { z 0.30406 s 0.906 }
+  LINETO(STONE_SECTION) { z 0.27724 s 0.6457 }
+  LINETO(STONE_SECTION) { z 0.20338 s 0.40684 }
+}
+rule GLINT_SECTION {
+  VERTEX { x 1 y 0 rz 0 ry 90 }
+  VERTEX { x 0.70711 y 0.08132 rz 83.4398 ry 90 }
+  VERTEX { x 0 y 0.115 rz 90 ry 90 }
+  VERTEX { x -0.70711 y 0.08132 rz 96.5602 ry 90 }
+  VERTEX { x -1 y 0 rz 180 ry 90 }
+  VERTEX { x -0.70711 y -0.08132 rz -96.5602 ry 90 }
+  VERTEX { x 0 y -0.115 rz -90 ry 90 }
+  VERTEX { x 0.70711 y -0.08132 rz -83.4398 ry 90 }
+  CLOSE CAP
+}
+rule GLINT {
+  MOVETO { z -0.067 s .24 }
+  LINETO(GLINT_SECTION) { z 0.04746 s 2.375 }
+  LINETO(GLINT_SECTION) { z 0.03644 s 1.51579 }
+  LINETO(GLINT_SECTION) { z 0.03877 s 1.15741 }
+  LINETO(GLINT_SECTION) { z 0.03082 s 0.906 }
+  LINETO(GLINT_SECTION) { z 0.0281 s 0.6457 }
+  LINETO(GLINT_SECTION) { z 0.02062 s 0.40684 }
+}
+rule PLUME_SECTION {
+  VERTEX { x 0.084 y 0 rz 0 ry 90 }
+  VERTEX { x 0.0594 y 0.16829 rz 19.44003 ry 90 }
+  VERTEX { x 0 y 0.238 rz 90 ry 90 }
+  VERTEX { x -0.0594 y 0.16829 rz 160.55997 ry 90 }
+  VERTEX { x -0.084 y 0 rz 180 ry 90 }
+  VERTEX { x -0.0594 y -0.16829 rz -160.55997 ry 90 }
+  VERTEX { x 0 y -0.238 rz -90 ry 90 }
+  VERTEX { x 0.0594 y -0.16829 rz -19.44003 ry 90 }
+  CLOSE CAP
+}
+rule PLUME {
+  MOVETO { z 0 s .24 }
+  LINETO(PLUME_SECTION) { z 0.35417 s 2.375 }
+  LINETO(PLUME_SECTION) { z 0.27193 s 1.51579 }
+  LINETO(PLUME_SECTION) { z 0.28935 s 1.15741 }
+  LINETO(PLUME_SECTION) { z 0.23 s 0.906 }
+  LINETO(PLUME_SECTION) { z 0.20971 s 0.6457 }
+  LINETO(PLUME_SECTION) { z 0.15385 s 0.40684 }
+}
+
+// Animation keys, all periods divide 24 seconds
+rule KEYPOSE { FRAME {} }
+rule LOOK fps 2 {
+  KEYPOSE { rz 0 }
+  KEYPOSE { rz 4.356 }
+  KEYPOSE { rz 8.157 }
+  KEYPOSE { rz 10.927 }
+  KEYPOSE { rz 12.33 }
+  KEYPOSE { rz 12.221 }
+  KEYPOSE { rz 10.657 }
+  KEYPOSE { rz 7.891 }
+  KEYPOSE { rz 4.33 }
+  KEYPOSE { rz 0.474 }
+  KEYPOSE { rz -3.157 }
+  KEYPOSE { rz -6.097 }
+  KEYPOSE { rz -8 }
+  KEYPOSE { rz -8.685 }
+  KEYPOSE { rz -8.157 }
+  KEYPOSE { rz -6.597 }
+  KEYPOSE { rz -4.33 }
+  KEYPOSE { rz -1.768 }
+  KEYPOSE { rz 0.657 }
+  KEYPOSE { rz 2.561 }
+  KEYPOSE { rz 3.67 }
+  KEYPOSE { rz 3.856 }
+  KEYPOSE { rz 3.157 }
+  KEYPOSE { rz 1.767 }
+  KEYPOSE { rz 0 }
+  KEYPOSE { rz -1.767 }
+  KEYPOSE { rz -3.157 }
+  KEYPOSE { rz -3.856 }
+  KEYPOSE { rz -3.67 }
+  KEYPOSE { rz -2.561 }
+  KEYPOSE { rz -0.657 }
+  KEYPOSE { rz 1.768 }
+  KEYPOSE { rz 4.33 }
+  KEYPOSE { rz 6.597 }
+  KEYPOSE { rz 8.157 }
+  KEYPOSE { rz 8.685 }
+  KEYPOSE { rz 8 }
+  KEYPOSE { rz 6.097 }
+  KEYPOSE { rz 3.157 }
+  KEYPOSE { rz -0.474 }
+  KEYPOSE { rz -4.33 }
+  KEYPOSE { rz -7.891 }
+  KEYPOSE { rz -10.657 }
+  KEYPOSE { rz -12.221 }
+  KEYPOSE { rz -12.33 }
+  KEYPOSE { rz -10.927 }
+  KEYPOSE { rz -8.157 }
+  KEYPOSE { rz -4.356 }
+  KEYPOSE { rz 0 }
+}
+rule NOD fps 3 {
+  KEYPOSE { rx 2 }
+  KEYPOSE { rx 6.526 }
+  KEYPOSE { rx 9.991 }
+  KEYPOSE { rx 11.598 }
+  KEYPOSE { rx 11.017 }
+  KEYPOSE { rx 8.454 }
+  KEYPOSE { rx 4.598 }
+  KEYPOSE { rx 0.428 }
+  KEYPOSE { rx -3.036 }
+  KEYPOSE { rx -5 }
+  KEYPOSE { rx -5.088 }
+  KEYPOSE { rx -3.428 }
+  KEYPOSE { rx -0.598 }
+  KEYPOSE { rx 2.546 }
+  KEYPOSE { rx 5.108 }
+  KEYPOSE { rx 6.402 }
+  KEYPOSE { rx 6.134 }
+  KEYPOSE { rx 4.474 }
+  KEYPOSE { rx 2 }
+  KEYPOSE { rx -0.474 }
+  KEYPOSE { rx -2.134 }
+  KEYPOSE { rx -2.402 }
+  KEYPOSE { rx -1.108 }
+  KEYPOSE { rx 1.454 }
+  KEYPOSE { rx 4.598 }
+  KEYPOSE { rx 7.428 }
+  KEYPOSE { rx 9.088 }
+  KEYPOSE { rx 9 }
+  KEYPOSE { rx 7.036 }
+  KEYPOSE { rx 3.572 }
+  KEYPOSE { rx -0.598 }
+  KEYPOSE { rx -4.454 }
+  KEYPOSE { rx -7.017 }
+  KEYPOSE { rx -7.598 }
+  KEYPOSE { rx -5.991 }
+  KEYPOSE { rx -2.526 }
+  KEYPOSE { rx 2 }
+  KEYPOSE { rx 6.526 }
+  KEYPOSE { rx 9.991 }
+  KEYPOSE { rx 11.598 }
+  KEYPOSE { rx 11.017 }
+  KEYPOSE { rx 8.454 }
+  KEYPOSE { rx 4.598 }
+  KEYPOSE { rx 0.428 }
+  KEYPOSE { rx -3.036 }
+  KEYPOSE { rx -5 }
+  KEYPOSE { rx -5.088 }
+  KEYPOSE { rx -3.428 }
+  KEYPOSE { rx -0.598 }
+  KEYPOSE { rx 2.546 }
+  KEYPOSE { rx 5.108 }
+  KEYPOSE { rx 6.402 }
+  KEYPOSE { rx 6.134 }
+  KEYPOSE { rx 4.474 }
+  KEYPOSE { rx 2 }
+  KEYPOSE { rx -0.474 }
+  KEYPOSE { rx -2.134 }
+  KEYPOSE { rx -2.402 }
+  KEYPOSE { rx -1.108 }
+  KEYPOSE { rx 1.454 }
+  KEYPOSE { rx 4.598 }
+  KEYPOSE { rx 7.428 }
+  KEYPOSE { rx 9.088 }
+  KEYPOSE { rx 9 }
+  KEYPOSE { rx 7.036 }
+  KEYPOSE { rx 3.572 }
+  KEYPOSE { rx -0.598 }
+  KEYPOSE { rx -4.454 }
+  KEYPOSE { rx -7.017 }
+  KEYPOSE { rx -7.598 }
+  KEYPOSE { rx -5.991 }
+  KEYPOSE { rx -2.526 }
+  KEYPOSE { rx 2 }
+}
+rule CURL fps 3 {
+  KEYPOSE { rx -12 }
+  KEYPOSE { rx -22.355 }
+  KEYPOSE { rx -30.122 }
+  KEYPOSE { rx -33.651 }
+  KEYPOSE { rx -32.763 }
+  KEYPOSE { rx -28.659 }
+  KEYPOSE { rx -23.258 }
+  KEYPOSE { rx -18.304 }
+  KEYPOSE { rx -14.642 }
+  KEYPOSE { rx -12 }
+  KEYPOSE { rx -9.358 }
+  KEYPOSE { rx -5.696 }
+  KEYPOSE { rx -0.742 }
+  KEYPOSE { rx 4.659 }
+  KEYPOSE { rx 8.763 }
+  KEYPOSE { rx 9.651 }
+  KEYPOSE { rx 6.122 }
+  KEYPOSE { rx -1.645 }
+  KEYPOSE { rx -12 }
+  KEYPOSE { rx -22.355 }
+  KEYPOSE { rx -30.122 }
+  KEYPOSE { rx -33.651 }
+  KEYPOSE { rx -32.763 }
+  KEYPOSE { rx -28.659 }
+  KEYPOSE { rx -23.258 }
+  KEYPOSE { rx -18.304 }
+  KEYPOSE { rx -14.642 }
+  KEYPOSE { rx -12 }
+  KEYPOSE { rx -9.358 }
+  KEYPOSE { rx -5.696 }
+  KEYPOSE { rx -0.742 }
+  KEYPOSE { rx 4.659 }
+  KEYPOSE { rx 8.763 }
+  KEYPOSE { rx 9.651 }
+  KEYPOSE { rx 6.122 }
+  KEYPOSE { rx -1.645 }
+  KEYPOSE { rx -12 }
+  KEYPOSE { rx -22.355 }
+  KEYPOSE { rx -30.122 }
+  KEYPOSE { rx -33.651 }
+  KEYPOSE { rx -32.763 }
+  KEYPOSE { rx -28.659 }
+  KEYPOSE { rx -23.258 }
+  KEYPOSE { rx -18.304 }
+  KEYPOSE { rx -14.642 }
+  KEYPOSE { rx -12 }
+  KEYPOSE { rx -9.358 }
+  KEYPOSE { rx -5.696 }
+  KEYPOSE { rx -0.742 }
+  KEYPOSE { rx 4.659 }
+  KEYPOSE { rx 8.763 }
+  KEYPOSE { rx 9.651 }
+  KEYPOSE { rx 6.122 }
+  KEYPOSE { rx -1.645 }
+  KEYPOSE { rx -12 }
+  KEYPOSE { rx -22.355 }
+  KEYPOSE { rx -30.122 }
+  KEYPOSE { rx -33.651 }
+  KEYPOSE { rx -32.763 }
+  KEYPOSE { rx -28.659 }
+  KEYPOSE { rx -23.258 }
+  KEYPOSE { rx -18.304 }
+  KEYPOSE { rx -14.642 }
+  KEYPOSE { rx -12 }
+  KEYPOSE { rx -9.358 }
+  KEYPOSE { rx -5.696 }
+  KEYPOSE { rx -0.742 }
+  KEYPOSE { rx 4.659 }
+  KEYPOSE { rx 8.763 }
+  KEYPOSE { rx 9.651 }
+  KEYPOSE { rx 6.122 }
+  KEYPOSE { rx -1.645 }
+  KEYPOSE { rx -12 }
+}
+rule REACH fps 4 {
+  KEYPOSE { rx 3.195 }
+  KEYPOSE { rx 10.156 }
+  KEYPOSE { rx 11.449 }
+  KEYPOSE { rx 6.244 }
+  KEYPOSE { rx -4.033 }
+  KEYPOSE { rx -16.284 }
+  KEYPOSE { rx -27.111 }
+  KEYPOSE { rx -34.231 }
+  KEYPOSE { rx -37.195 }
+  KEYPOSE { rx -37.085 }
+  KEYPOSE { rx -35.449 }
+  KEYPOSE { rx -33.173 }
+  KEYPOSE { rx -29.967 }
+  KEYPOSE { rx -24.787 }
+  KEYPOSE { rx -16.889 }
+  KEYPOSE { rx -6.84 }
+  KEYPOSE { rx 3.195 }
+  KEYPOSE { rx 10.156 }
+  KEYPOSE { rx 11.449 }
+  KEYPOSE { rx 6.244 }
+  KEYPOSE { rx -4.033 }
+  KEYPOSE { rx -16.284 }
+  KEYPOSE { rx -27.111 }
+  KEYPOSE { rx -34.231 }
+  KEYPOSE { rx -37.195 }
+  KEYPOSE { rx -37.085 }
+  KEYPOSE { rx -35.449 }
+  KEYPOSE { rx -33.173 }
+  KEYPOSE { rx -29.967 }
+  KEYPOSE { rx -24.787 }
+  KEYPOSE { rx -16.889 }
+  KEYPOSE { rx -6.84 }
+  KEYPOSE { rx 3.195 }
+  KEYPOSE { rx 10.156 }
+  KEYPOSE { rx 11.449 }
+  KEYPOSE { rx 6.244 }
+  KEYPOSE { rx -4.033 }
+  KEYPOSE { rx -16.284 }
+  KEYPOSE { rx -27.111 }
+  KEYPOSE { rx -34.231 }
+  KEYPOSE { rx -37.195 }
+  KEYPOSE { rx -37.085 }
+  KEYPOSE { rx -35.449 }
+  KEYPOSE { rx -33.173 }
+  KEYPOSE { rx -29.967 }
+  KEYPOSE { rx -24.787 }
+  KEYPOSE { rx -16.889 }
+  KEYPOSE { rx -6.84 }
+  KEYPOSE { rx 3.195 }
+  KEYPOSE { rx 10.156 }
+  KEYPOSE { rx 11.449 }
+  KEYPOSE { rx 6.244 }
+  KEYPOSE { rx -4.033 }
+  KEYPOSE { rx -16.284 }
+  KEYPOSE { rx -27.111 }
+  KEYPOSE { rx -34.231 }
+  KEYPOSE { rx -37.195 }
+  KEYPOSE { rx -37.085 }
+  KEYPOSE { rx -35.449 }
+  KEYPOSE { rx -33.173 }
+  KEYPOSE { rx -29.967 }
+  KEYPOSE { rx -24.787 }
+  KEYPOSE { rx -16.889 }
+  KEYPOSE { rx -6.84 }
+  KEYPOSE { rx 3.195 }
+  KEYPOSE { rx 10.156 }
+  KEYPOSE { rx 11.449 }
+  KEYPOSE { rx 6.244 }
+  KEYPOSE { rx -4.033 }
+  KEYPOSE { rx -16.284 }
+  KEYPOSE { rx -27.111 }
+  KEYPOSE { rx -34.231 }
+  KEYPOSE { rx -37.195 }
+  KEYPOSE { rx -37.085 }
+  KEYPOSE { rx -35.449 }
+  KEYPOSE { rx -33.173 }
+  KEYPOSE { rx -29.967 }
+  KEYPOSE { rx -24.787 }
+  KEYPOSE { rx -16.889 }
+  KEYPOSE { rx -6.84 }
+  KEYPOSE { rx 3.195 }
+  KEYPOSE { rx 10.156 }
+  KEYPOSE { rx 11.449 }
+  KEYPOSE { rx 6.244 }
+  KEYPOSE { rx -4.033 }
+  KEYPOSE { rx -16.284 }
+  KEYPOSE { rx -27.111 }
+  KEYPOSE { rx -34.231 }
+  KEYPOSE { rx -37.195 }
+  KEYPOSE { rx -37.085 }
+  KEYPOSE { rx -35.449 }
+  KEYPOSE { rx -33.173 }
+  KEYPOSE { rx -29.967 }
+  KEYPOSE { rx -24.787 }
+  KEYPOSE { rx -16.889 }
+  KEYPOSE { rx -6.84 }
+  KEYPOSE { rx 3.195 }
+}
+rule FAN_LEFT fps 4 {
+  KEYPOSE { rz -4 }
+  KEYPOSE { rz 11.196 }
+  KEYPOSE { rz 18.517 }
+  KEYPOSE { rz 16 }
+  KEYPOSE { rz 8.124 }
+  KEYPOSE { rz 0.804 }
+  KEYPOSE { rz -4 }
+  KEYPOSE { rz -8.804 }
+  KEYPOSE { rz -16.124 }
+  KEYPOSE { rz -24 }
+  KEYPOSE { rz -26.517 }
+  KEYPOSE { rz -19.196 }
+  KEYPOSE { rz -4 }
+  KEYPOSE { rz 11.196 }
+  KEYPOSE { rz 18.517 }
+  KEYPOSE { rz 16 }
+  KEYPOSE { rz 8.124 }
+  KEYPOSE { rz 0.804 }
+  KEYPOSE { rz -4 }
+  KEYPOSE { rz -8.804 }
+  KEYPOSE { rz -16.124 }
+  KEYPOSE { rz -24 }
+  KEYPOSE { rz -26.517 }
+  KEYPOSE { rz -19.196 }
+  KEYPOSE { rz -4 }
+  KEYPOSE { rz 11.196 }
+  KEYPOSE { rz 18.517 }
+  KEYPOSE { rz 16 }
+  KEYPOSE { rz 8.124 }
+  KEYPOSE { rz 0.804 }
+  KEYPOSE { rz -4 }
+  KEYPOSE { rz -8.804 }
+  KEYPOSE { rz -16.124 }
+  KEYPOSE { rz -24 }
+  KEYPOSE { rz -26.517 }
+  KEYPOSE { rz -19.196 }
+  KEYPOSE { rz -4 }
+  KEYPOSE { rz 11.196 }
+  KEYPOSE { rz 18.517 }
+  KEYPOSE { rz 16 }
+  KEYPOSE { rz 8.124 }
+  KEYPOSE { rz 0.804 }
+  KEYPOSE { rz -4 }
+  KEYPOSE { rz -8.804 }
+  KEYPOSE { rz -16.124 }
+  KEYPOSE { rz -24 }
+  KEYPOSE { rz -26.517 }
+  KEYPOSE { rz -19.196 }
+  KEYPOSE { rz -4 }
+  KEYPOSE { rz 11.196 }
+  KEYPOSE { rz 18.517 }
+  KEYPOSE { rz 16 }
+  KEYPOSE { rz 8.124 }
+  KEYPOSE { rz 0.804 }
+  KEYPOSE { rz -4 }
+  KEYPOSE { rz -8.804 }
+  KEYPOSE { rz -16.124 }
+  KEYPOSE { rz -24 }
+  KEYPOSE { rz -26.517 }
+  KEYPOSE { rz -19.196 }
+  KEYPOSE { rz -4 }
+  KEYPOSE { rz 11.196 }
+  KEYPOSE { rz 18.517 }
+  KEYPOSE { rz 16 }
+  KEYPOSE { rz 8.124 }
+  KEYPOSE { rz 0.804 }
+  KEYPOSE { rz -4 }
+  KEYPOSE { rz -8.804 }
+  KEYPOSE { rz -16.124 }
+  KEYPOSE { rz -24 }
+  KEYPOSE { rz -26.517 }
+  KEYPOSE { rz -19.196 }
+  KEYPOSE { rz -4 }
+  KEYPOSE { rz 11.196 }
+  KEYPOSE { rz 18.517 }
+  KEYPOSE { rz 16 }
+  KEYPOSE { rz 8.124 }
+  KEYPOSE { rz 0.804 }
+  KEYPOSE { rz -4 }
+  KEYPOSE { rz -8.804 }
+  KEYPOSE { rz -16.124 }
+  KEYPOSE { rz -24 }
+  KEYPOSE { rz -26.517 }
+  KEYPOSE { rz -19.196 }
+  KEYPOSE { rz -4 }
+  KEYPOSE { rz 11.196 }
+  KEYPOSE { rz 18.517 }
+  KEYPOSE { rz 16 }
+  KEYPOSE { rz 8.124 }
+  KEYPOSE { rz 0.804 }
+  KEYPOSE { rz -4 }
+  KEYPOSE { rz -8.804 }
+  KEYPOSE { rz -16.124 }
+  KEYPOSE { rz -24 }
+  KEYPOSE { rz -26.517 }
+  KEYPOSE { rz -19.196 }
+  KEYPOSE { rz -4 }
+}
+rule FAN_RIGHT fps 4 {
+  KEYPOSE { rz -0.754 }
+  KEYPOSE { rz -15.027 }
+  KEYPOSE { rz -20.397 }
+  KEYPOSE { rz -15.427 }
+  KEYPOSE { rz -5.251 }
+  KEYPOSE { rz 3.6 }
+  KEYPOSE { rz 8.754 }
+  KEYPOSE { rz 12.634 }
+  KEYPOSE { rz 18.005 }
+  KEYPOSE { rz 23.427 }
+  KEYPOSE { rz 23.643 }
+  KEYPOSE { rz 14.792 }
+  KEYPOSE { rz -0.754 }
+  KEYPOSE { rz -15.027 }
+  KEYPOSE { rz -20.397 }
+  KEYPOSE { rz -15.427 }
+  KEYPOSE { rz -5.251 }
+  KEYPOSE { rz 3.6 }
+  KEYPOSE { rz 8.754 }
+  KEYPOSE { rz 12.634 }
+  KEYPOSE { rz 18.005 }
+  KEYPOSE { rz 23.427 }
+  KEYPOSE { rz 23.643 }
+  KEYPOSE { rz 14.792 }
+  KEYPOSE { rz -0.754 }
+  KEYPOSE { rz -15.027 }
+  KEYPOSE { rz -20.397 }
+  KEYPOSE { rz -15.427 }
+  KEYPOSE { rz -5.251 }
+  KEYPOSE { rz 3.6 }
+  KEYPOSE { rz 8.754 }
+  KEYPOSE { rz 12.634 }
+  KEYPOSE { rz 18.005 }
+  KEYPOSE { rz 23.427 }
+  KEYPOSE { rz 23.643 }
+  KEYPOSE { rz 14.792 }
+  KEYPOSE { rz -0.754 }
+  KEYPOSE { rz -15.027 }
+  KEYPOSE { rz -20.397 }
+  KEYPOSE { rz -15.427 }
+  KEYPOSE { rz -5.251 }
+  KEYPOSE { rz 3.6 }
+  KEYPOSE { rz 8.754 }
+  KEYPOSE { rz 12.634 }
+  KEYPOSE { rz 18.005 }
+  KEYPOSE { rz 23.427 }
+  KEYPOSE { rz 23.643 }
+  KEYPOSE { rz 14.792 }
+  KEYPOSE { rz -0.754 }
+  KEYPOSE { rz -15.027 }
+  KEYPOSE { rz -20.397 }
+  KEYPOSE { rz -15.427 }
+  KEYPOSE { rz -5.251 }
+  KEYPOSE { rz 3.6 }
+  KEYPOSE { rz 8.754 }
+  KEYPOSE { rz 12.634 }
+  KEYPOSE { rz 18.005 }
+  KEYPOSE { rz 23.427 }
+  KEYPOSE { rz 23.643 }
+  KEYPOSE { rz 14.792 }
+  KEYPOSE { rz -0.754 }
+  KEYPOSE { rz -15.027 }
+  KEYPOSE { rz -20.397 }
+  KEYPOSE { rz -15.427 }
+  KEYPOSE { rz -5.251 }
+  KEYPOSE { rz 3.6 }
+  KEYPOSE { rz 8.754 }
+  KEYPOSE { rz 12.634 }
+  KEYPOSE { rz 18.005 }
+  KEYPOSE { rz 23.427 }
+  KEYPOSE { rz 23.643 }
+  KEYPOSE { rz 14.792 }
+  KEYPOSE { rz -0.754 }
+  KEYPOSE { rz -15.027 }
+  KEYPOSE { rz -20.397 }
+  KEYPOSE { rz -15.427 }
+  KEYPOSE { rz -5.251 }
+  KEYPOSE { rz 3.6 }
+  KEYPOSE { rz 8.754 }
+  KEYPOSE { rz 12.634 }
+  KEYPOSE { rz 18.005 }
+  KEYPOSE { rz 23.427 }
+  KEYPOSE { rz 23.643 }
+  KEYPOSE { rz 14.792 }
+  KEYPOSE { rz -0.754 }
+  KEYPOSE { rz -15.027 }
+  KEYPOSE { rz -20.397 }
+  KEYPOSE { rz -15.427 }
+  KEYPOSE { rz -5.251 }
+  KEYPOSE { rz 3.6 }
+  KEYPOSE { rz 8.754 }
+  KEYPOSE { rz 12.634 }
+  KEYPOSE { rz 18.005 }
+  KEYPOSE { rz 23.427 }
+  KEYPOSE { rz 23.643 }
+  KEYPOSE { rz 14.792 }
+  KEYPOSE { rz -0.754 }
+}
+rule PENDULUM fps 5 {
+  KEYPOSE { ry 0 }
+  KEYPOSE { ry 5.288 }
+  KEYPOSE { ry 9.661 }
+  KEYPOSE { ry 12.364 }
+  KEYPOSE { ry 12.929 }
+  KEYPOSE { ry 11.258 }
+  KEYPOSE { ry 7.641 }
+  KEYPOSE { ry 2.703 }
+  KEYPOSE { ry -2.703 }
+  KEYPOSE { ry -7.641 }
+  KEYPOSE { ry -11.258 }
+  KEYPOSE { ry -12.929 }
+  KEYPOSE { ry -12.364 }
+  KEYPOSE { ry -9.661 }
+  KEYPOSE { ry -5.288 }
+  KEYPOSE { ry 0 }
+  KEYPOSE { ry 5.288 }
+  KEYPOSE { ry 9.661 }
+  KEYPOSE { ry 12.364 }
+  KEYPOSE { ry 12.929 }
+  KEYPOSE { ry 11.258 }
+  KEYPOSE { ry 7.641 }
+  KEYPOSE { ry 2.703 }
+  KEYPOSE { ry -2.703 }
+  KEYPOSE { ry -7.641 }
+  KEYPOSE { ry -11.258 }
+  KEYPOSE { ry -12.929 }
+  KEYPOSE { ry -12.364 }
+  KEYPOSE { ry -9.661 }
+  KEYPOSE { ry -5.288 }
+  KEYPOSE { ry 0 }
+  KEYPOSE { ry 5.288 }
+  KEYPOSE { ry 9.661 }
+  KEYPOSE { ry 12.364 }
+  KEYPOSE { ry 12.929 }
+  KEYPOSE { ry 11.258 }
+  KEYPOSE { ry 7.641 }
+  KEYPOSE { ry 2.703 }
+  KEYPOSE { ry -2.703 }
+  KEYPOSE { ry -7.641 }
+  KEYPOSE { ry -11.258 }
+  KEYPOSE { ry -12.929 }
+  KEYPOSE { ry -12.364 }
+  KEYPOSE { ry -9.661 }
+  KEYPOSE { ry -5.288 }
+  KEYPOSE { ry 0 }
+  KEYPOSE { ry 5.288 }
+  KEYPOSE { ry 9.661 }
+  KEYPOSE { ry 12.364 }
+  KEYPOSE { ry 12.929 }
+  KEYPOSE { ry 11.258 }
+  KEYPOSE { ry 7.641 }
+  KEYPOSE { ry 2.703 }
+  KEYPOSE { ry -2.703 }
+  KEYPOSE { ry -7.641 }
+  KEYPOSE { ry -11.258 }
+  KEYPOSE { ry -12.929 }
+  KEYPOSE { ry -12.364 }
+  KEYPOSE { ry -9.661 }
+  KEYPOSE { ry -5.288 }
+  KEYPOSE { ry 0 }
+  KEYPOSE { ry 5.288 }
+  KEYPOSE { ry 9.661 }
+  KEYPOSE { ry 12.364 }
+  KEYPOSE { ry 12.929 }
+  KEYPOSE { ry 11.258 }
+  KEYPOSE { ry 7.641 }
+  KEYPOSE { ry 2.703 }
+  KEYPOSE { ry -2.703 }
+  KEYPOSE { ry -7.641 }
+  KEYPOSE { ry -11.258 }
+  KEYPOSE { ry -12.929 }
+  KEYPOSE { ry -12.364 }
+  KEYPOSE { ry -9.661 }
+  KEYPOSE { ry -5.288 }
+  KEYPOSE { ry 0 }
+  KEYPOSE { ry 5.288 }
+  KEYPOSE { ry 9.661 }
+  KEYPOSE { ry 12.364 }
+  KEYPOSE { ry 12.929 }
+  KEYPOSE { ry 11.258 }
+  KEYPOSE { ry 7.641 }
+  KEYPOSE { ry 2.703 }
+  KEYPOSE { ry -2.703 }
+  KEYPOSE { ry -7.641 }
+  KEYPOSE { ry -11.258 }
+  KEYPOSE { ry -12.929 }
+  KEYPOSE { ry -12.364 }
+  KEYPOSE { ry -9.661 }
+  KEYPOSE { ry -5.288 }
+  KEYPOSE { ry 0 }
+  KEYPOSE { ry 5.288 }
+  KEYPOSE { ry 9.661 }
+  KEYPOSE { ry 12.364 }
+  KEYPOSE { ry 12.929 }
+  KEYPOSE { ry 11.258 }
+  KEYPOSE { ry 7.641 }
+  KEYPOSE { ry 2.703 }
+  KEYPOSE { ry -2.703 }
+  KEYPOSE { ry -7.641 }
+  KEYPOSE { ry -11.258 }
+  KEYPOSE { ry -12.929 }
+  KEYPOSE { ry -12.364 }
+  KEYPOSE { ry -9.661 }
+  KEYPOSE { ry -5.288 }
+  KEYPOSE { ry 0 }
+  KEYPOSE { ry 5.288 }
+  KEYPOSE { ry 9.661 }
+  KEYPOSE { ry 12.364 }
+  KEYPOSE { ry 12.929 }
+  KEYPOSE { ry 11.258 }
+  KEYPOSE { ry 7.641 }
+  KEYPOSE { ry 2.703 }
+  KEYPOSE { ry -2.703 }
+  KEYPOSE { ry -7.641 }
+  KEYPOSE { ry -11.258 }
+  KEYPOSE { ry -12.929 }
+  KEYPOSE { ry -12.364 }
+  KEYPOSE { ry -9.661 }
+  KEYPOSE { ry -5.288 }
+  KEYPOSE { ry 0 }
+}
+rule PEEK fps 2 {
+  KEYPOSE { rz 0 }
+  KEYPOSE { rz 6.05 }
+  KEYPOSE { rz 12.053 }
+  KEYPOSE { rz 17.05 }
+  KEYPOSE { rz 19.053 }
+  KEYPOSE { rz 15.95 }
+  KEYPOSE { rz 7 }
+  KEYPOSE { rz -6.05 }
+  KEYPOSE { rz -19.053 }
+  KEYPOSE { rz -26.95 }
+  KEYPOSE { rz -26.053 }
+  KEYPOSE { rz -15.95 }
+  KEYPOSE { rz 0 }
+  KEYPOSE { rz 15.95 }
+  KEYPOSE { rz 26.053 }
+  KEYPOSE { rz 26.95 }
+  KEYPOSE { rz 19.053 }
+  KEYPOSE { rz 6.05 }
+  KEYPOSE { rz -7 }
+  KEYPOSE { rz -15.95 }
+  KEYPOSE { rz -19.053 }
+  KEYPOSE { rz -17.05 }
+  KEYPOSE { rz -12.053 }
+  KEYPOSE { rz -6.05 }
+  KEYPOSE { rz 0 }
+  KEYPOSE { rz 6.05 }
+  KEYPOSE { rz 12.053 }
+  KEYPOSE { rz 17.05 }
+  KEYPOSE { rz 19.053 }
+  KEYPOSE { rz 15.95 }
+  KEYPOSE { rz 7 }
+  KEYPOSE { rz -6.05 }
+  KEYPOSE { rz -19.053 }
+  KEYPOSE { rz -26.95 }
+  KEYPOSE { rz -26.053 }
+  KEYPOSE { rz -15.95 }
+  KEYPOSE { rz 0 }
+  KEYPOSE { rz 15.95 }
+  KEYPOSE { rz 26.053 }
+  KEYPOSE { rz 26.95 }
+  KEYPOSE { rz 19.053 }
+  KEYPOSE { rz 6.05 }
+  KEYPOSE { rz -7 }
+  KEYPOSE { rz -15.95 }
+  KEYPOSE { rz -19.053 }
+  KEYPOSE { rz -17.05 }
+  KEYPOSE { rz -12.053 }
+  KEYPOSE { rz -6.05 }
+  KEYPOSE { rz 0 }
+}
+rule WATCH fps 3 {
+  KEYPOSE { rz 0 }
+  KEYPOSE { rz 13.791 }
+  KEYPOSE { rz 23.303 }
+  KEYPOSE { rz 26.108 }
+  KEYPOSE { rz 22.633 }
+  KEYPOSE { rz 15.838 }
+  KEYPOSE { rz 9.742 }
+  KEYPOSE { rz 7.482 }
+  KEYPOSE { rz 9.83 }
+  KEYPOSE { rz 14.849 }
+  KEYPOSE { rz 18.856 }
+  KEYPOSE { rz 18.238 }
+  KEYPOSE { rz 11.258 }
+  KEYPOSE { rz -0.989 }
+  KEYPOSE { rz -14.946 }
+  KEYPOSE { rz -26.108 }
+  KEYPOSE { rz -30.989 }
+  KEYPOSE { rz -28.641 }
+  KEYPOSE { rz -21 }
+  KEYPOSE { rz -11.928 }
+  KEYPOSE { rz -5.384 }
+  KEYPOSE { rz -3.591 }
+  KEYPOSE { rz -6.054 }
+  KEYPOSE { rz -9.881 }
+  KEYPOSE { rz -11.258 }
+  KEYPOSE { rz -7.367 }
+  KEYPOSE { rz 2.144 }
+  KEYPOSE { rz 14.849 }
+  KEYPOSE { rz 26.543 }
+  KEYPOSE { rz 33.087 }
+  KEYPOSE { rz 32.258 }
+  KEYPOSE { rz 24.731 }
+  KEYPOSE { rz 13.74 }
+  KEYPOSE { rz 3.591 }
+  KEYPOSE { rz -2.303 }
+  KEYPOSE { rz -2.921 }
+  KEYPOSE { rz 0 }
+  KEYPOSE { rz 2.921 }
+  KEYPOSE { rz 2.303 }
+  KEYPOSE { rz -3.591 }
+  KEYPOSE { rz -13.74 }
+  KEYPOSE { rz -24.731 }
+  KEYPOSE { rz -32.258 }
+  KEYPOSE { rz -33.087 }
+  KEYPOSE { rz -26.543 }
+  KEYPOSE { rz -14.849 }
+  KEYPOSE { rz -2.144 }
+  KEYPOSE { rz 7.367 }
+  KEYPOSE { rz 11.258 }
+  KEYPOSE { rz 9.881 }
+  KEYPOSE { rz 6.054 }
+  KEYPOSE { rz 3.591 }
+  KEYPOSE { rz 5.384 }
+  KEYPOSE { rz 11.928 }
+  KEYPOSE { rz 21 }
+  KEYPOSE { rz 28.641 }
+  KEYPOSE { rz 30.989 }
+  KEYPOSE { rz 26.108 }
+  KEYPOSE { rz 14.946 }
+  KEYPOSE { rz 0.989 }
+  KEYPOSE { rz -11.258 }
+  KEYPOSE { rz -18.238 }
+  KEYPOSE { rz -18.856 }
+  KEYPOSE { rz -14.849 }
+  KEYPOSE { rz -9.83 }
+  KEYPOSE { rz -7.482 }
+  KEYPOSE { rz -9.742 }
+  KEYPOSE { rz -15.838 }
+  KEYPOSE { rz -22.633 }
+  KEYPOSE { rz -26.108 }
+  KEYPOSE { rz -23.303 }
+  KEYPOSE { rz -13.791 }
+  KEYPOSE { rz 0 }
+}
+rule BEAT_LEFT fps 12 { FRAME { ry -56 } 72*{} LEFT_STROKE {} }
+rule LEFT_STROKE { FRAME { ry -14 } FRAME { ry 23 } FRAME { ry -14 } FRAME { ry -56 } }
+rule BEAT_RIGHT fps 12 { FRAME { ry 56 } 72*{} RIGHT_STROKE {} }
+rule RIGHT_STROKE { FRAME { ry 14 } FRAME { ry -23 } FRAME { ry 14 } FRAME { ry 56 } }
+rule LOOP fps 4 {
+  KEYPOSE { rz 0 z 0 }
+  KEYPOSE { rz -11.25 z 0.219 }
+  KEYPOSE { rz -22.5 z 0.3516 }
+  KEYPOSE { rz -33.75 z 0.351 }
+  KEYPOSE { rz -45 z 0.2286 }
+  KEYPOSE { rz -56.25 z 0.045 }
+  KEYPOSE { rz -67.5 z -0.123 }
+  KEYPOSE { rz -78.75 z -0.219 }
+  KEYPOSE { rz -90 z -0.2286 }
+  KEYPOSE { rz -101.25 z -0.177 }
+  KEYPOSE { rz -112.5 z -0.1056 }
+  KEYPOSE { rz -123.75 z -0.045 }
+  KEYPOSE { rz -135 z 0 }
+  KEYPOSE { rz -146.25 z 0.045 }
+  KEYPOSE { rz -157.5 z 0.1056 }
+  KEYPOSE { rz -168.75 z 0.177 }
+  KEYPOSE { rz -180 z 0.2286 }
+  KEYPOSE { rz -191.25 z 0.219 }
+  KEYPOSE { rz -202.5 z 0.123 }
+  KEYPOSE { rz -213.75 z -0.045 }
+  KEYPOSE { rz -225 z -0.2286 }
+  KEYPOSE { rz -236.25 z -0.351 }
+  KEYPOSE { rz -247.5 z -0.3516 }
+  KEYPOSE { rz -258.75 z -0.219 }
+  KEYPOSE { rz -270 z 0 }
+  KEYPOSE { rz -281.25 z 0.219 }
+  KEYPOSE { rz -292.5 z 0.3516 }
+  KEYPOSE { rz -303.75 z 0.351 }
+  KEYPOSE { rz -315 z 0.2286 }
+  KEYPOSE { rz -326.25 z 0.045 }
+  KEYPOSE { rz -337.5 z -0.123 }
+  KEYPOSE { rz -348.75 z -0.219 }
+  KEYPOSE { rz -360 z -0.2286 }
+  KEYPOSE { rz -371.25 z -0.177 }
+  KEYPOSE { rz -382.5 z -0.1056 }
+  KEYPOSE { rz -393.75 z -0.045 }
+  KEYPOSE { rz -405 z 0 }
+  KEYPOSE { rz -416.25 z 0.045 }
+  KEYPOSE { rz -427.5 z 0.1056 }
+  KEYPOSE { rz -438.75 z 0.177 }
+  KEYPOSE { rz -450 z 0.2286 }
+  KEYPOSE { rz -461.25 z 0.219 }
+  KEYPOSE { rz -472.5 z 0.123 }
+  KEYPOSE { rz -483.75 z -0.045 }
+  KEYPOSE { rz -495 z -0.2286 }
+  KEYPOSE { rz -506.25 z -0.351 }
+  KEYPOSE { rz -517.5 z -0.3516 }
+  KEYPOSE { rz -528.75 z -0.219 }
+  KEYPOSE { rz -540 z 0 }
+  KEYPOSE { rz -551.25 z 0.219 }
+  KEYPOSE { rz -562.5 z 0.3516 }
+  KEYPOSE { rz -573.75 z 0.351 }
+  KEYPOSE { rz -585 z 0.2286 }
+  KEYPOSE { rz -596.25 z 0.045 }
+  KEYPOSE { rz -607.5 z -0.123 }
+  KEYPOSE { rz -618.75 z -0.219 }
+  KEYPOSE { rz -630 z -0.2286 }
+  KEYPOSE { rz -641.25 z -0.177 }
+  KEYPOSE { rz -652.5 z -0.1056 }
+  KEYPOSE { rz -663.75 z -0.045 }
+  KEYPOSE { rz -675 z 0 }
+  KEYPOSE { rz -686.25 z 0.045 }
+  KEYPOSE { rz -697.5 z 0.1056 }
+  KEYPOSE { rz -708.75 z 0.177 }
+  KEYPOSE { rz -720 z 0.2286 }
+  KEYPOSE { rz -731.25 z 0.219 }
+  KEYPOSE { rz -742.5 z 0.123 }
+  KEYPOSE { rz -753.75 z -0.045 }
+  KEYPOSE { rz -765 z -0.2286 }
+  KEYPOSE { rz -776.25 z -0.351 }
+  KEYPOSE { rz -787.5 z -0.3516 }
+  KEYPOSE { rz -798.75 z -0.219 }
+  KEYPOSE { rz -810 z 0 }
+  KEYPOSE { rz -821.25 z 0.219 }
+  KEYPOSE { rz -832.5 z 0.3516 }
+  KEYPOSE { rz -843.75 z 0.351 }
+  KEYPOSE { rz -855 z 0.2286 }
+  KEYPOSE { rz -866.25 z 0.045 }
+  KEYPOSE { rz -877.5 z -0.123 }
+  KEYPOSE { rz -888.75 z -0.219 }
+  KEYPOSE { rz -900 z -0.2286 }
+  KEYPOSE { rz -911.25 z -0.177 }
+  KEYPOSE { rz -922.5 z -0.1056 }
+  KEYPOSE { rz -933.75 z -0.045 }
+  KEYPOSE { rz -945 z 0 }
+  KEYPOSE { rz -956.25 z 0.045 }
+  KEYPOSE { rz -967.5 z 0.1056 }
+  KEYPOSE { rz -978.75 z 0.177 }
+  KEYPOSE { rz -990 z 0.2286 }
+  KEYPOSE { rz -1001.25 z 0.219 }
+  KEYPOSE { rz -1012.5 z 0.123 }
+  KEYPOSE { rz -1023.75 z -0.045 }
+  KEYPOSE { rz -1035 z -0.2286 }
+  KEYPOSE { rz -1046.25 z -0.351 }
+  KEYPOSE { rz -1057.5 z -0.3516 }
+  KEYPOSE { rz -1068.75 z -0.219 }
+  KEYPOSE { rz -1080 z 0 }
+}
+rule CIRCLE_FLIGHT fps 4 {
+  KEYPOSE { rz 0 z 0 }
+  KEYPOSE { rz 7.5 z 0.246 }
+  KEYPOSE { rz 15 z 0.3984 }
+  KEYPOSE { rz 22.5 z 0.405 }
+  KEYPOSE { rz 30 z 0.2754 }
+  KEYPOSE { rz 37.5 z 0.072 }
+  KEYPOSE { rz 45 z -0.123 }
+  KEYPOSE { rz 52.5 z -0.246 }
+  KEYPOSE { rz 60 z -0.2754 }
+  KEYPOSE { rz 67.5 z -0.231 }
+  KEYPOSE { rz 75 z -0.1524 }
+  KEYPOSE { rz 82.5 z -0.072 }
+  KEYPOSE { rz 90 z 0 }
+  KEYPOSE { rz 97.5 z 0.072 }
+  KEYPOSE { rz 105 z 0.1524 }
+  KEYPOSE { rz 112.5 z 0.231 }
+  KEYPOSE { rz 120 z 0.2754 }
+  KEYPOSE { rz 127.5 z 0.246 }
+  KEYPOSE { rz 135 z 0.123 }
+  KEYPOSE { rz 142.5 z -0.072 }
+  KEYPOSE { rz 150 z -0.2754 }
+  KEYPOSE { rz 157.5 z -0.405 }
+  KEYPOSE { rz 165 z -0.3984 }
+  KEYPOSE { rz 172.5 z -0.246 }
+  KEYPOSE { rz 180 z 0 }
+  KEYPOSE { rz 187.5 z 0.246 }
+  KEYPOSE { rz 195 z 0.3984 }
+  KEYPOSE { rz 202.5 z 0.405 }
+  KEYPOSE { rz 210 z 0.2754 }
+  KEYPOSE { rz 217.5 z 0.072 }
+  KEYPOSE { rz 225 z -0.123 }
+  KEYPOSE { rz 232.5 z -0.246 }
+  KEYPOSE { rz 240 z -0.2754 }
+  KEYPOSE { rz 247.5 z -0.231 }
+  KEYPOSE { rz 255 z -0.1524 }
+  KEYPOSE { rz 262.5 z -0.072 }
+  KEYPOSE { rz 270 z 0 }
+  KEYPOSE { rz 277.5 z 0.072 }
+  KEYPOSE { rz 285 z 0.1524 }
+  KEYPOSE { rz 292.5 z 0.231 }
+  KEYPOSE { rz 300 z 0.2754 }
+  KEYPOSE { rz 307.5 z 0.246 }
+  KEYPOSE { rz 315 z 0.123 }
+  KEYPOSE { rz 322.5 z -0.072 }
+  KEYPOSE { rz 330 z -0.2754 }
+  KEYPOSE { rz 337.5 z -0.405 }
+  KEYPOSE { rz 345 z -0.3984 }
+  KEYPOSE { rz 352.5 z -0.246 }
+  KEYPOSE { rz 360 z 0 }
+  KEYPOSE { rz 367.5 z 0.246 }
+  KEYPOSE { rz 375 z 0.3984 }
+  KEYPOSE { rz 382.5 z 0.405 }
+  KEYPOSE { rz 390 z 0.2754 }
+  KEYPOSE { rz 397.5 z 0.072 }
+  KEYPOSE { rz 405 z -0.123 }
+  KEYPOSE { rz 412.5 z -0.246 }
+  KEYPOSE { rz 420 z -0.2754 }
+  KEYPOSE { rz 427.5 z -0.231 }
+  KEYPOSE { rz 435 z -0.1524 }
+  KEYPOSE { rz 442.5 z -0.072 }
+  KEYPOSE { rz 450 z 0 }
+  KEYPOSE { rz 457.5 z 0.072 }
+  KEYPOSE { rz 465 z 0.1524 }
+  KEYPOSE { rz 472.5 z 0.231 }
+  KEYPOSE { rz 480 z 0.2754 }
+  KEYPOSE { rz 487.5 z 0.246 }
+  KEYPOSE { rz 495 z 0.123 }
+  KEYPOSE { rz 502.5 z -0.072 }
+  KEYPOSE { rz 510 z -0.2754 }
+  KEYPOSE { rz 517.5 z -0.405 }
+  KEYPOSE { rz 525 z -0.3984 }
+  KEYPOSE { rz 532.5 z -0.246 }
+  KEYPOSE { rz 540 z 0 }
+  KEYPOSE { rz 547.5 z 0.246 }
+  KEYPOSE { rz 555 z 0.3984 }
+  KEYPOSE { rz 562.5 z 0.405 }
+  KEYPOSE { rz 570 z 0.2754 }
+  KEYPOSE { rz 577.5 z 0.072 }
+  KEYPOSE { rz 585 z -0.123 }
+  KEYPOSE { rz 592.5 z -0.246 }
+  KEYPOSE { rz 600 z -0.2754 }
+  KEYPOSE { rz 607.5 z -0.231 }
+  KEYPOSE { rz 615 z -0.1524 }
+  KEYPOSE { rz 622.5 z -0.072 }
+  KEYPOSE { rz 630 z 0 }
+  KEYPOSE { rz 637.5 z 0.072 }
+  KEYPOSE { rz 645 z 0.1524 }
+  KEYPOSE { rz 652.5 z 0.231 }
+  KEYPOSE { rz 660 z 0.2754 }
+  KEYPOSE { rz 667.5 z 0.246 }
+  KEYPOSE { rz 675 z 0.123 }
+  KEYPOSE { rz 682.5 z -0.072 }
+  KEYPOSE { rz 690 z -0.2754 }
+  KEYPOSE { rz 697.5 z -0.405 }
+  KEYPOSE { rz 705 z -0.3984 }
+  KEYPOSE { rz 712.5 z -0.246 }
+  KEYPOSE { rz 720 z 0 }
+}

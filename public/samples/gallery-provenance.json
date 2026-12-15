@@ -1113,6 +1113,22 @@
       "time": 0,
       "width": 192,
       "height": 192
+    },
+    "mechanical/meridian.mdg": {
+      "sourceSHA256": "984b6289c51aee64683224bec512a032914ee61027aba46fa20d482961f05bb5",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "nature/rainforest-pool.mdg": {
+      "sourceSHA256": "a244c3a1bc06bdf5e59ed8d83d791f84f2f94b74a88b24a3d41a1f4347647bfa",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
     }
   }
 }

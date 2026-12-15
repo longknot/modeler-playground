@@ -1,0 +1,134 @@
+// Meridian | two right-angle mitre pairs, common X shaft
+startshape MERIDIAN
+background .025 .042 .068 1
+duration 36
+fps 24
+lightrule STUDIO
+
+rule MERIDIAN { TRAIN { rz -16 rx 32 ry 24 } }
+rule TRAIN {
+  INPUT { x -1.72 rx -90 }
+  BRIDGE { x -1.72 ry 90 }
+  OUTPUT { x 1.72 }
+}
+
+// The reverse-facing wheel inherits rotation from the cross shaft.
+rule BRIDGE : FORWARD {
+  STEEL_WHEEL {}
+  AXLE { z .67 }
+  STEEL_WHEEL { z 3.44 ry 180 }
+  COLLAR { z 1.72 }
+  COLLAR { z 1.58 }
+  COLLAR { z 1.86 }
+}
+rule INPUT : REVERSE { END_UNIT { rz 9 } }
+rule OUTPUT : FORWARD { END_UNIT { rz 9 } }
+rule FORWARD fps 24 { FRAME {} 864*{rz 2.5} FRAME {} }
+rule REVERSE fps 24 { FRAME {} 864*{rz -2.5} FRAME {} }
+
+rule END_UNIT {
+  WHEEL { R .96 G .51 B .14 }
+  END_SHAFT { z .66 R .47 G .61 B .72 }
+  COLLAR { z 1.49 }
+  COLLAR { z 1.8 }
+  CAPSCREW { z 1.91 s 2 }
+}
+rule STEEL_WHEEL { WHEEL { R .19 G .57 B .74 } }
+rule WHEEL {
+  RIM {}
+  20*{rz 18} TOOTH { ry 45 }
+  6*{rz 60} SPOKE { z .954 ry 90 }
+  HUB {}
+  6*{rz 60} CAPSCREW { x .687 z 1.125 }
+  6*{rz 60} CAPSCREW { x .615 z .805 ry 180 s .73 }
+}
+rule HUB {
+  MOVETO { z .696 }
+  LINETO(DISC) { z .04 s 1.16 }
+  LINETO(DISC) { z .435 }
+  LINETO(DISC) { z .04 s .85 }
+}
+rule DISC { 40*{rz 9} VERTEX { x .217 ry 90 } CLOSE CAP }
+rule SPOKE {
+  MOVETO { z .155 }
+  LINETO(WEB) { z .461 s .78 }
+}
+rule WEB {
+  VERTEX { x .065 y .098 rz 45 ry 90 }
+  VERTEX { x -.065 y .098 rz 135 ry 90 }
+  VERTEX { x -.065 y -.098 rz -135 ry 90 }
+  VERTEX { x .065 y -.098 rz -45 ry 90 }
+  CLOSE CAP
+}
+
+// Revolve the bevel blank. Local profile Y points towards the apex.
+rule RIM {
+  MOVETO { x .8 z .95 rx -90 }
+  80*{} LINETO(BLANK) { ry -2.25 z .0628157 ry -2.25 }
+}
+rule BLANK {
+  VERTEX { x -.22 y -.18 rz -112 ry 90 }
+  VERTEX { x .174 y -.18 rz -67 ry 90 }
+  VERTEX { x .2 y -.154 rz 17 ry 90 }
+  VERTEX { x -.105 y .15 rz 45 ry 90 }
+  VERTEX { x -.22 y .15 rz 110 ry 90 }
+  VERTEX { x -.25 y .12 rz 158 ry 90 }
+  VERTEX { x -.25 y -.15 rz 203 ry 90 }
+  CLOSE
+}
+// Pitch generator at 45 degrees. Straight-sided tapered teeth.
+rule TOOTH {
+  MOVETO { z 1.082 }
+  LINETO(FLANK) { z .403 s 1.3725 }
+}
+rule FLANK {
+  VERTEX { x -.071 y -.073 rz -120 ry 90 }
+  VERTEX { x .043 y -.039 rz -65 ry 90 }
+  VERTEX { x .052 y -.027 rz -20 ry 90 }
+  VERTEX { x .052 y .027 rz 20 ry 90 }
+  VERTEX { x .043 y .039 rz 65 ry 90 }
+  VERTEX { x -.071 y .073 rz 120 ry 90 }
+  CLOSE CAP
+}
+
+rule AXLE {
+  SHAFT { R .47 G .61 B .72 }
+  COLLAR { z .006 }
+  COLLAR { z 2.094 }
+}
+rule END_SHAFT { MOVETO {} LINETO(ROUND) { z 1.26 } }
+rule SHAFT { MOVETO {} LINETO(ROUND) { z 2.1 } }
+rule ROUND { 32*{rz 11.25} VERTEX { x .13 ry 90 } CLOSE CAP }
+rule COLLAR { BAND { R .77 G .85 B .91 } }
+rule BAND {
+  MOVETO { z -.048 s 1.22 }
+  LINETO(ROUND) { z .012 s 1.13 }
+  LINETO(ROUND) { z .048 }
+  LINETO(ROUND) { z .012 s .885 }
+}
+rule CAPSCREW {
+  HEXAGON { R .24 G .34 B .43 }
+}
+rule HEXAGON { MOVETO {} LINETO(HEX) { z .042 } }
+rule HEX { 6*{rz 60} VERTEX { x .048 ry 90 } CLOSE CAP }
+
+rule STUDIO {
+  KEY {}
+  FILL {}
+  RIM_LIGHT {}
+}
+
+rule KEY {
+  R 1 G .95 B .85
+  LIGHT { x 3 y 4 z 5 }
+}
+
+rule FILL {
+  R .4 G .5 B .7
+  LIGHT { x -4 y 2 z 3 }
+}
+
+rule RIM_LIGHT {
+  R .7 G .8 B 1
+  LIGHT { x 0 y 3 z -5 }
+}

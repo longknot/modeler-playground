@@ -30,6 +30,14 @@
       "manifest": "./bone-table-256.scene.json"
     },
     {
+      "sample": "mechanical/meridian.mdg",
+      "manifest": "./mechanical/meridian.scene.json"
+    },
+    {
+      "sample": "nature/rainforest-pool.mdg",
+      "manifest": "./nature/rainforest-pool.scene.json"
+    },
+    {
       "sample": "bones/01-mechanical-centipede.mdg",
       "manifest": "./bones/01-mechanical-centipede.scene.json"
     },
