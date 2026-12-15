@@ -1,0 +1,281 @@
+// Helios | single-stage planetary reduction, viewed from the carrier side.
+// Module .1, pitch radii .9 / .9 / 2.7. The 54-tooth annulus is fixed.
+startshape HELIOS
+duration 24
+fps 24
+background .018 .034 .063 1
+camerarule CAMERA
+cameratarget FOCUS
+lightrule STUDIO
+rule CAMERA { FRAME { y -6.1 z 8.55 rx 90 } }
+rule FOCUS { FRAME { y -.48 z -.12 } }
+rule STUDIO {
+  LIGHT { x -6 y -.5 z 7 s 0 R .68 G .61 B .54 }
+  LIGHT { x 5 y -3 z 3 s 0 R .32 G .43 B .58 }
+  LIGHT { x -1.1 y 5.2 z 6 s 0 R .24 G .216 B .18 }
+  LIGHT { x 1 y 5 z -.65 s 0 R .57 G .73 B .89 }
+}
+
+rule HELIOS {
+  CASE {}
+  ANNULUS { R .36 G .49 B .63 }
+  SUN {}
+  CARRIER { rz 80 }
+}
+
+// In 24 seconds the input makes four turns, the output one.
+// Planet spin is relative to the carrier, so each planet makes
+// three reverse turns in that frame and two in world space.
+rule DRIVE { FRAME {} 576*{rz 2.5} FRAME {} }
+rule ORBIT { FRAME {} 576*{rz .625} FRAME {} }
+rule SPIN { FRAME {} 576*{rz -1.875} FRAME {} }
+
+rule SUN : DRIVE {
+  GEAR { R 1 G .535 B .1 }
+  MARKS {}
+  INPUT {}
+}
+rule CARRIER : ORBIT {
+  COLLAR { R .075 G .222 B .36 }
+  3*{rz 120} STATION {}
+}
+// Half a tooth of phase puts each planet gap opposite a sun tooth.
+rule STATION {
+  PLANET { x 1.8 rz 10 }
+  YOKE { R .075 G .222 B .36 }
+  JOURNAL { x 1.8 }
+}
+rule PLANET : SPIN {
+  GEAR { R .54 G .66 B .76 }
+  MARKS {}
+}
+
+// A single brass index on each wheel makes its spin legible.
+rule MARKS {
+  6*{rz 60} DRILL { rz 30 x .53 z .179 }
+  INDEX { x .716 z .179 }
+}
+rule DRILL {
+  WASHER { s .065 R .19 G .245 B .31 }
+  WASHER { z .006 s .051 R .014 G .026 B .05 }
+}
+rule INDEX {
+  WASHER { s .048 R .026 G .05 B .09 }
+  WASHER { z .005 s .034 R 1 G .53 B .04 }
+}
+
+// The wheel has six rounded windows and a through bore.
+rule GEAR {
+  MOVETO { z -.18 }
+  LINETO(WHEEL) { z .36 }
+}
+rule WHEEL {
+  CONTOUR { 18*{rz 20} EXTERNAL_TOOTH {} CLOSE }
+  CONTOUR { 36*{rz -10} VERTEX { x .188 ry -90 } CLOSE }
+  6*{rz 60} WINDOW {}
+  CAP
+  BEVEL { width .006 depth .012 segments 1 }
+}
+rule WINDOW {
+  CONTOUR {
+    VERTEX { x .315 y .069 }
+    VERTEX { x .556 y .206 }
+    VERTEX { x .598 y .205 }
+    VERTEX { x .632 y .172 }
+    VERTEX { x .651 y .09 }
+    VERTEX { x .658 }
+    VERTEX { x .651 y -.09 }
+    VERTEX { x .632 y -.172 }
+    VERTEX { x .598 y -.205 }
+    VERTEX { x .556 y -.206 }
+    VERTEX { x .315 y -.069 }
+    VERTEX { x .288 y -.034 }
+    VERTEX { x .288 y .034 }
+    CLOSE
+  }
+}
+rule ANNULUS { MOVETO { z -.21 } LINETO(RING_TEETH) { z .42 } }
+rule RING_TEETH {
+  CONTOUR { 144*{rz 2.5} VERTEX { x 2.956 ry 90 } CLOSE }
+  CONTOUR { 54*{rz -6.666666666667} INTERNAL_TOOTH {} CLOSE }
+  CAP
+  BEVEL { width .006 depth .014 segments 1 }
+}
+
+// Sampled 20 degree involutes with tip relief and .006 pitch-circle
+// backlash per gear. The internal tooth outline runs clockwise.
+rule EXTERNAL_TOOTH {
+  VERTEX { rz -7.650000 x 0.775 rz -26.614 ry 90 }
+  VERTEX { rz -6.600000 x 0.793 rz -63.599 ry 90 }
+  VERTEX { rz -5.662972 x 0.8457234 rz -78.793 ry 90 }
+  VERTEX { rz -5.449816 x 0.867 rz -77.300 ry 90 }
+  VERTEX { rz -4.809014 x 0.9 rz -70.349 ry 90 }
+  VERTEX { rz -3.978415 x 0.932 rz -65.205 ry 90 }
+  VERTEX { rz -2.934924 x 0.966 rz -61.382 ry 90 }
+  VERTEX { rz -1.977094 x 0.994 rz -44.553 ry 90 }
+  VERTEX { rz -1.361837 x 1 rz -14.107 ry 90 }
+  VERTEX { rz 1.361837 x 1 rz 14.107 ry 90 }
+  VERTEX { rz 1.977094 x 0.994 rz 44.553 ry 90 }
+  VERTEX { rz 2.934924 x 0.966 rz 61.382 ry 90 }
+  VERTEX { rz 3.978415 x 0.932 rz 65.205 ry 90 }
+  VERTEX { rz 4.809014 x 0.9 rz 70.349 ry 90 }
+  VERTEX { rz 5.449816 x 0.867 rz 77.300 ry 90 }
+  VERTEX { rz 5.662972 x 0.8457234 rz 78.793 ry 90 }
+  VERTEX { rz 6.600000 x 0.793 rz 63.599 ry 90 }
+  VERTEX { rz 7.650000 x 0.775 rz 26.614 ry 90 }
+}
+rule INTERNAL_TOOTH {
+  VERTEX { rz 2.835280 x 2.825 rz 151.478 ry 90 }
+  VERTEX { rz 2.376955 x 2.79 rz 118.051 ry 90 }
+  VERTEX { rz 1.928398 x 2.74 rz 112.293 ry 90 }
+  VERTEX { rz 1.603005 x 2.7 rz 109.773 ry 90 }
+  VERTEX { rz 1.245799 x 2.65 rz 106.871 ry 90 }
+  VERTEX { rz 1.008434 x 2.61 rz 116.582 ry 90 }
+  VERTEX { rz 0.837249 x 2.6 rz 153.571 ry 90 }
+  VERTEX { rz -0.837249 x 2.6 rz -153.571 ry 90 }
+  VERTEX { rz -1.008434 x 2.61 rz -116.582 ry 90 }
+  VERTEX { rz -1.245799 x 2.65 rz -106.871 ry 90 }
+  VERTEX { rz -1.603005 x 2.7 rz -109.773 ry 90 }
+  VERTEX { rz -1.928398 x 2.74 rz -112.293 ry 90 }
+  VERTEX { rz -2.376955 x 2.79 rz -118.051 ry 90 }
+  VERTEX { rz -2.835280 x 2.825 rz -151.478 ry 90 }
+}
+
+// A slotted three-arm carrier clears the gear faces by .06.
+rule COLLAR { MOVETO { z .22 } LINETO(COLLAR_SECTION) { z .165 } }
+rule COLLAR_SECTION {
+  CONTOUR { 72*{rz 5} VERTEX { x .415 ry 90 } CLOSE }
+  CONTOUR { 48*{rz -7.5} VERTEX { x .282 ry -90 } CLOSE }
+  CAP BEVEL { width .02 depth .02 segments 2 }
+}
+rule YOKE { MOVETO { z .24 } LINETO(ARM) { z .125 } }
+rule ARM {
+  CONTOUR {
+    VERTEX { x .327 y -.195 }
+    VERTEX { x 1.28 y -.123 }
+    VERTEX { x 1.52 y -.132 }
+    VERTEX { x 1.723 y -.18 }
+    VERTEX { x 1.723 y .18 }
+    VERTEX { x 1.52 y .132 }
+    VERTEX { x 1.28 y .123 }
+    VERTEX { x .327 y .195 }
+    CLOSE
+  }
+  CONTOUR {
+    VERTEX { x .54 y .053 }
+    VERTEX { x .59 y .083 }
+    VERTEX { x 1.43 y .053 }
+    VERTEX { x 1.475 y .03 }
+    VERTEX { x 1.475 y -.03 }
+    VERTEX { x 1.43 y -.053 }
+    VERTEX { x .59 y -.083 }
+    VERTEX { x .54 y -.053 }
+    CLOSE
+  }
+  CAP BEVEL { width .017 depth .017 segments 2 }
+}
+rule JOURNAL {
+  PIN { R .115 G .18 B .26 }
+  BOSS { R .075 G .222 B .36 }
+  PILLOW { z .39 R .97 G .53 B .084 }
+  SOCKET { z .425 s .15 }
+}
+rule PILLOW { MOVETO {} LINETO(BUSHING) { z .04 } }
+rule BUSHING {
+  36*{rz 10} VERTEX { x .203 ry 90 } CLOSE CAP
+  BEVEL { width .012 depth .012 segments 1 }
+}
+rule PIN { MOVETO { z -.215 } LINETO(PIN_SECTION) { z .48 } }
+rule PIN_SECTION { 32*{rz 11.25} VERTEX { x .185 ry 90 } CLOSE CAP }
+rule BOSS { MOVETO { z .219 } LINETO(BOSS_SECTION) { z .174 } }
+rule BOSS_SECTION {
+  36*{rz 10} VERTEX { x .24 ry 90 } CLOSE CAP
+  BEVEL { width .02 depth .02 segments 2 }
+}
+rule INPUT {
+  SPINDLE { R .17 G .25 B .35 }
+  SHOULDER { R .91 G .52 B .13 }
+  SOCKET { z .593 s .185 }
+}
+rule SPINDLE { MOVETO { z -.94 } LINETO(PIN_SECTION) { z 1.54 } }
+rule SHOULDER { MOVETO { z .17 } LINETO(BOSS_SECTION) { z .322 } }
+
+// Recessed hex sockets, scaled to suit the hub, planet pins and housing.
+rule SOCKET {
+  WASHER { R .034 G .062 B .105 }
+  HEAD { R .58 G .74 B .86 }
+  RECESS { R .012 G .022 B .044 }
+}
+rule WASHER { MOVETO {} LINETO(ROUND) { z .12 } }
+rule ROUND { 32*{rz 11.25} VERTEX { x 1 ry 90 } CLOSE CAP }
+rule HEAD { MOVETO { z .115 } LINETO(SOCKET_SECTION) { z .36 } }
+rule SOCKET_SECTION {
+  CONTOUR { 24*{rz 15} VERTEX { x .8 ry 90 } CLOSE }
+  CONTOUR { 6*{rz -60} VERTEX { x .4 ry -90 } CLOSE }
+  CAP BEVEL { width .06 depth .07 segments 1 }
+}
+rule RECESS { MOVETO { z .12 } LINETO(HEX) { z .15 } }
+rule HEX { 6*{rz 60} VERTEX { x .4 ry 90 } CLOSE CAP }
+
+// Stationary housing with a recessed bed and two brass inlays.
+rule CASE {
+  TRAY { R .028 G .065 B .115 }
+  RACE { R .083 G .173 B .268 }
+  STRIPE { z -.48 R .91 G .48 B .089 }
+  STRIPE { z .059 R .91 G .48 B .089 }
+  LIP { R .91 G .48 B .089 }
+  12*{rz 30} SECTOR {}
+  GUIDE {}
+}
+rule GUIDE {
+  GROOVE { z -.401 s .74 R .05 G .096 B .15 }
+  GROOVE { z -.401 R .061 G .12 B .19 }
+  GROOVE { z -.402 s 1.26 R .05 G .096 B .15 }
+}
+rule GROOVE { MOVETO {} LINETO(TRACK) { z .008 } }
+rule TRACK {
+  CONTOUR { 144*{rz 2.5} VERTEX { x 1.818 ry 90 } CLOSE }
+  CONTOUR { 144*{rz -2.5} VERTEX { x 1.782 ry -90 } CLOSE }
+  CAP
+}
+rule SECTOR {
+  SOCKET { x 3.085 z .247 s .087 }
+  TICK { rz 15 x 3.09 z .248 R 1 G .54 B .11 }
+  4*{rz 3} PAIR {}
+}
+rule PAIR {
+  TICK { x 3.09 z .248 s .52 R .48 G .63 B .73 }
+  TICK { rz 15 x 3.09 z .248 s .52 R .48 G .63 B .73 }
+}
+rule TICK { MOVETO {} LINETO(MARK) { z .01 } }
+rule MARK {
+  VERTEX { x -.064 y -.015 }
+  VERTEX { x .064 y -.015 }
+  VERTEX { x .064 y .015 }
+  VERTEX { x -.064 y .015 }
+  CLOSE CAP
+}
+rule TRAY { MOVETO { z -.68 } LINETO(BED) { z .28 } }
+rule BED {
+  CONTOUR { 144*{rz 2.5} VERTEX { x 3.192 ry 90 } CLOSE }
+  CONTOUR { 48*{rz -7.5} VERTEX { x .2 ry -90 } CLOSE }
+  CAP BEVEL { width .06 depth .06 segments 2 }
+}
+rule RACE { MOVETO { z -.42 } LINETO(HOUSING) { z .67 } }
+rule HOUSING {
+  CONTOUR { 144*{rz 2.5} VERTEX { x 3.2 ry 90 } CLOSE }
+  CONTOUR { 144*{rz -2.5} VERTEX { x 2.952 ry -90 } CLOSE }
+  CAP BEVEL { width .025 depth .025 segments 2 }
+}
+rule STRIPE { MOVETO {} LINETO(INLAY) { z .03 } }
+rule INLAY {
+  CONTOUR { 144*{rz 2.5} VERTEX { x 3.207 ry 90 } CLOSE }
+  CONTOUR { 144*{rz -2.5} VERTEX { x 3.17 ry -90 } CLOSE }
+  CAP
+}
+rule LIP { MOVETO { z .245 } LINETO(TRIM) { z .012 } }
+rule TRIM {
+  CONTOUR { 144*{rz 2.5} VERTEX { x 2.997 ry 90 } CLOSE }
+  CONTOUR { 144*{rz -2.5} VERTEX { x 2.978 ry -90 } CLOSE }
+  CAP
+}

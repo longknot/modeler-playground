@@ -1,0 +1,3696 @@
+// Sakura | A spring garden at dawn
+// Z up. The bridge crosses the stream from west to east.
+startshape HANAMI
+duration 24
+fps 24
+minsize .00001
+maxiter 16000
+background .97 .81 .74 1
+camerarule CAMERA
+cameratarget FOCUS
+lightrule LIGHTS
+rule CAMERA { FRAME { y -.55 z .28 rx 90 } }
+rule FOCUS { FRAME { z .079 } }
+rule LIGHTS {
+  LIGHT { x -.49 y -.41 z .73 s 0 R .835 G .71 B .626 }
+  LIGHT { x .54 y -.37 z .28 s 0 R .416 G .461 B .55 }
+  LIGHT { x .36 y .55 z .59 s 0 R .48 G .37 B .33 }
+}
+rule HANAMI { GARDEN_VIEW { s .05 } }
+rule GARDEN_VIEW {
+  SKY {}
+  MORNING {}
+  PAGODA { x 3.31 y 4.68 z .725 rz -21 s .984 }
+  POND {}
+  BANKS {}
+  BRIDGE { y .64 rz -6 }
+  SAKURA {}
+  GARDEN {}
+  KOI {}
+  PETALS {}
+}
+
+// A rose sky and two ridges seen beyond the valley
+rule DAWN {
+  VERTEX { x -20 y 15 z -1 rx 103 R 0.85098 G 0.58824 B 0.52941 }
+  VERTEX { x 20 y 15 z -1 rx 103 R 0.85098 G 0.58824 B 0.52941 }
+  VERTEX { x 20 y 15 z 2 rx 103 R 0.98431 G 0.76078 B 0.64706 }
+  VERTEX { x -20 y 15 z -1 rx 103 R 0.85098 G 0.58824 B 0.52941 }
+  VERTEX { x 20 y 15 z 2 rx 103 R 0.98431 G 0.76078 B 0.64706 }
+  VERTEX { x -20 y 15 z 2 rx 103 R 0.98431 G 0.76078 B 0.64706 }
+  VERTEX { x -20 y 15 z 2 rx 103 R 0.98431 G 0.76078 B 0.64706 }
+  VERTEX { x 20 y 15 z 2 rx 103 R 0.98431 G 0.76078 B 0.64706 }
+  VERTEX { x 20 y 15 z 4 rx 103 R 0.89412 G 0.61176 B 0.6549 }
+  VERTEX { x -20 y 15 z 2 rx 103 R 0.98431 G 0.76078 B 0.64706 }
+  VERTEX { x 20 y 15 z 4 rx 103 R 0.89412 G 0.61176 B 0.6549 }
+  VERTEX { x -20 y 15 z 4 rx 103 R 0.89412 G 0.61176 B 0.6549 }
+  VERTEX { x -20 y 15 z 4 rx 103 R 0.89412 G 0.61176 B 0.6549 }
+  VERTEX { x 20 y 15 z 4 rx 103 R 0.89412 G 0.61176 B 0.6549 }
+  VERTEX { x 20 y 15 z 6 rx 103 R 0.48627 G 0.55686 B 0.68627 }
+  VERTEX { x -20 y 15 z 4 rx 103 R 0.89412 G 0.61176 B 0.6549 }
+  VERTEX { x 20 y 15 z 6 rx 103 R 0.48627 G 0.55686 B 0.68627 }
+  VERTEX { x -20 y 15 z 6 rx 103 R 0.48627 G 0.55686 B 0.68627 }
+  VERTEX { x -20 y 15 z 6 rx 103 R 0.48627 G 0.55686 B 0.68627 }
+  VERTEX { x 20 y 15 z 6 rx 103 R 0.48627 G 0.55686 B 0.68627 }
+  VERTEX { x 20 y 15 z 10 rx 103 R 0.43922 G 0.58824 B 0.67451 }
+  VERTEX { x -20 y 15 z 6 rx 103 R 0.48627 G 0.55686 B 0.68627 }
+  VERTEX { x 20 y 15 z 10 rx 103 R 0.43922 G 0.58824 B 0.67451 }
+  VERTEX { x -20 y 15 z 10 rx 103 R 0.43922 G 0.58824 B 0.67451 }
+}
+rule SKY {
+  DAWN {}
+  SUN { x 1.99 y 14 z 4.14 s .814 R 1 G .532 B .218 }
+  RANGES {}
+  SNOW {}
+  HAZE {}
+  FOOTHILLS {}
+}
+rule SUN { 48*{ry 7.5} WEDGE {} }
+rule WEDGE {
+  VERTEX { rx 90 }
+  VERTEX { x 1 rx 90 }
+  VERTEX { x .991445 z .130526 rx 90 }
+}
+rule RANGES {
+  VERTEX { x -13 y 13 z -1 rx 100 R 0.92941 G 0.78039 B 0.65098 }
+  VERTEX { x -6 y 13 z -1 rx 100 R 0.92941 G 0.78039 B 0.65098 }
+  VERTEX { x -6 y 13 z 1.15 rx 100 R 0.373 G 0.344 B 0.477 }
+  VERTEX { x -13 y 13 z -1 rx 100 R 0.92941 G 0.78039 B 0.65098 }
+  VERTEX { x -6 y 13 z 1.15 rx 100 R 0.373 G 0.344 B 0.477 }
+  VERTEX { x -13 y 13 z 1.14 rx 100 R 0.346 G 0.317 B 0.45 }
+  VERTEX { x -6 y 13 z -1 rx 100 R 0.92941 G 0.78039 B 0.65098 }
+  VERTEX { x -4.3 y 13 z -1 rx 100 R 0.92941 G 0.78039 B 0.65098 }
+  VERTEX { x -4.3 y 13 z 1.56 rx 100 R 0.346 G 0.317 B 0.45 }
+  VERTEX { x -6 y 13 z -1 rx 100 R 0.92941 G 0.78039 B 0.65098 }
+  VERTEX { x -4.3 y 13 z 1.56 rx 100 R 0.346 G 0.317 B 0.45 }
+  VERTEX { x -6 y 13 z 1.15 rx 100 R 0.373 G 0.344 B 0.477 }
+  VERTEX { x -4.3 y 13 z -1 rx 100 R 0.92941 G 0.78039 B 0.65098 }
+  VERTEX { x -2.87 y 13 z -1 rx 100 R 0.92941 G 0.78039 B 0.65098 }
+  VERTEX { x -2.87 y 13 z 2.14 rx 100 R 0.373 G 0.344 B 0.477 }
+  VERTEX { x -4.3 y 13 z -1 rx 100 R 0.92941 G 0.78039 B 0.65098 }
+  VERTEX { x -2.87 y 13 z 2.14 rx 100 R 0.373 G 0.344 B 0.477 }
+  VERTEX { x -4.3 y 13 z 1.56 rx 100 R 0.346 G 0.317 B 0.45 }
+  VERTEX { x -2.87 y 13 z -1 rx 100 R 0.92941 G 0.78039 B 0.65098 }
+  VERTEX { x -1.85 y 13 z -1 rx 100 R 0.92941 G 0.78039 B 0.65098 }
+  VERTEX { x -1.85 y 13 z 2.81 rx 100 R 0.346 G 0.317 B 0.45 }
+  VERTEX { x -2.87 y 13 z -1 rx 100 R 0.92941 G 0.78039 B 0.65098 }
+  VERTEX { x -1.85 y 13 z 2.81 rx 100 R 0.346 G 0.317 B 0.45 }
+  VERTEX { x -2.87 y 13 z 2.14 rx 100 R 0.373 G 0.344 B 0.477 }
+  VERTEX { x -1.85 y 13 z -1 rx 100 R 0.92941 G 0.78039 B 0.65098 }
+  VERTEX { x -1.36 y 13 z -1 rx 100 R 0.92941 G 0.78039 B 0.65098 }
+  VERTEX { x -1.36 y 13 z 3.21 rx 100 R 0.373 G 0.344 B 0.477 }
+  VERTEX { x -1.85 y 13 z -1 rx 100 R 0.92941 G 0.78039 B 0.65098 }
+  VERTEX { x -1.36 y 13 z 3.21 rx 100 R 0.373 G 0.344 B 0.477 }
+  VERTEX { x -1.85 y 13 z 2.81 rx 100 R 0.346 G 0.317 B 0.45 }
+  VERTEX { x -1.36 y 13 z -1 rx 100 R 0.92941 G 0.78039 B 0.65098 }
+  VERTEX { x -0.83 y 13 z -1 rx 100 R 0.92941 G 0.78039 B 0.65098 }
+  VERTEX { x -0.83 y 13 z 3.79 rx 100 R 0.346 G 0.317 B 0.45 }
+  VERTEX { x -1.36 y 13 z -1 rx 100 R 0.92941 G 0.78039 B 0.65098 }
+  VERTEX { x -0.83 y 13 z 3.79 rx 100 R 0.346 G 0.317 B 0.45 }
+  VERTEX { x -1.36 y 13 z 3.21 rx 100 R 0.373 G 0.344 B 0.477 }
+  VERTEX { x -0.83 y 13 z -1 rx 100 R 0.92941 G 0.78039 B 0.65098 }
+  VERTEX { x -0.38 y 13 z -1 rx 100 R 0.92941 G 0.78039 B 0.65098 }
+  VERTEX { x -0.38 y 13 z 4.27 rx 100 R 0.515 G 0.416 B 0.503 }
+  VERTEX { x -0.83 y 13 z -1 rx 100 R 0.92941 G 0.78039 B 0.65098 }
+  VERTEX { x -0.38 y 13 z 4.27 rx 100 R 0.515 G 0.416 B 0.503 }
+  VERTEX { x -0.83 y 13 z 3.79 rx 100 R 0.346 G 0.317 B 0.45 }
+  VERTEX { x -0.38 y 13 z -1 rx 100 R 0.92941 G 0.78039 B 0.65098 }
+  VERTEX { x -0.23 y 13 z -1 rx 100 R 0.92941 G 0.78039 B 0.65098 }
+  VERTEX { x -0.23 y 13 z 4.22 rx 100 R 0.488 G 0.389 B 0.476 }
+  VERTEX { x -0.38 y 13 z -1 rx 100 R 0.92941 G 0.78039 B 0.65098 }
+  VERTEX { x -0.23 y 13 z 4.22 rx 100 R 0.488 G 0.389 B 0.476 }
+  VERTEX { x -0.38 y 13 z 4.27 rx 100 R 0.515 G 0.416 B 0.503 }
+  VERTEX { x -0.23 y 13 z -1 rx 100 R 0.92941 G 0.78039 B 0.65098 }
+  VERTEX { x 0.19 y 13 z -1 rx 100 R 0.92941 G 0.78039 B 0.65098 }
+  VERTEX { x 0.19 y 13 z 4.24 rx 100 R 0.515 G 0.416 B 0.503 }
+  VERTEX { x -0.23 y 13 z -1 rx 100 R 0.92941 G 0.78039 B 0.65098 }
+  VERTEX { x 0.19 y 13 z 4.24 rx 100 R 0.515 G 0.416 B 0.503 }
+  VERTEX { x -0.23 y 13 z 4.22 rx 100 R 0.488 G 0.389 B 0.476 }
+  VERTEX { x 0.19 y 13 z -1 rx 100 R 0.92941 G 0.78039 B 0.65098 }
+  VERTEX { x 0.64 y 13 z -1 rx 100 R 0.92941 G 0.78039 B 0.65098 }
+  VERTEX { x 0.64 y 13 z 3.81 rx 100 R 0.488 G 0.389 B 0.476 }
+  VERTEX { x 0.19 y 13 z -1 rx 100 R 0.92941 G 0.78039 B 0.65098 }
+  VERTEX { x 0.64 y 13 z 3.81 rx 100 R 0.488 G 0.389 B 0.476 }
+  VERTEX { x 0.19 y 13 z 4.24 rx 100 R 0.515 G 0.416 B 0.503 }
+  VERTEX { x 0.64 y 13 z -1 rx 100 R 0.92941 G 0.78039 B 0.65098 }
+  VERTEX { x 0.96 y 13 z -1 rx 100 R 0.92941 G 0.78039 B 0.65098 }
+  VERTEX { x 0.96 y 13 z 3.37 rx 100 R 0.515 G 0.416 B 0.503 }
+  VERTEX { x 0.64 y 13 z -1 rx 100 R 0.92941 G 0.78039 B 0.65098 }
+  VERTEX { x 0.96 y 13 z 3.37 rx 100 R 0.515 G 0.416 B 0.503 }
+  VERTEX { x 0.64 y 13 z 3.81 rx 100 R 0.488 G 0.389 B 0.476 }
+  VERTEX { x 0.96 y 13 z -1 rx 100 R 0.92941 G 0.78039 B 0.65098 }
+  VERTEX { x 1.54 y 13 z -1 rx 100 R 0.92941 G 0.78039 B 0.65098 }
+  VERTEX { x 1.54 y 13 z 2.81 rx 100 R 0.488 G 0.389 B 0.476 }
+  VERTEX { x 0.96 y 13 z -1 rx 100 R 0.92941 G 0.78039 B 0.65098 }
+  VERTEX { x 1.54 y 13 z 2.81 rx 100 R 0.488 G 0.389 B 0.476 }
+  VERTEX { x 0.96 y 13 z 3.37 rx 100 R 0.515 G 0.416 B 0.503 }
+  VERTEX { x 1.54 y 13 z -1 rx 100 R 0.92941 G 0.78039 B 0.65098 }
+  VERTEX { x 2.87 y 13 z -1 rx 100 R 0.92941 G 0.78039 B 0.65098 }
+  VERTEX { x 2.87 y 13 z 1.92 rx 100 R 0.515 G 0.416 B 0.503 }
+  VERTEX { x 1.54 y 13 z -1 rx 100 R 0.92941 G 0.78039 B 0.65098 }
+  VERTEX { x 2.87 y 13 z 1.92 rx 100 R 0.515 G 0.416 B 0.503 }
+  VERTEX { x 1.54 y 13 z 2.81 rx 100 R 0.488 G 0.389 B 0.476 }
+  VERTEX { x 2.87 y 13 z -1 rx 100 R 0.92941 G 0.78039 B 0.65098 }
+  VERTEX { x 4.36 y 13 z -1 rx 100 R 0.92941 G 0.78039 B 0.65098 }
+  VERTEX { x 4.36 y 13 z 1.27 rx 100 R 0.488 G 0.389 B 0.476 }
+  VERTEX { x 2.87 y 13 z -1 rx 100 R 0.92941 G 0.78039 B 0.65098 }
+  VERTEX { x 4.36 y 13 z 1.27 rx 100 R 0.488 G 0.389 B 0.476 }
+  VERTEX { x 2.87 y 13 z 1.92 rx 100 R 0.515 G 0.416 B 0.503 }
+  VERTEX { x 4.36 y 13 z -1 rx 100 R 0.92941 G 0.78039 B 0.65098 }
+  VERTEX { x 12 y 13 z -1 rx 100 R 0.92941 G 0.78039 B 0.65098 }
+  VERTEX { x 12 y 13 z 1.11 rx 100 R 0.515 G 0.416 B 0.503 }
+  VERTEX { x 4.36 y 13 z -1 rx 100 R 0.92941 G 0.78039 B 0.65098 }
+  VERTEX { x 12 y 13 z 1.11 rx 100 R 0.515 G 0.416 B 0.503 }
+  VERTEX { x 4.36 y 13 z 1.27 rx 100 R 0.488 G 0.389 B 0.476 }
+}
+rule SNOW {
+  VERTEX { x -1.85 y 12.95 z 2.8 rx 100 R 0.95686 G 0.78824 B 0.74118 }
+  VERTEX { x -1.36 y 12.95 z 3.01 rx 100 R 0.95686 G 0.78824 B 0.74118 }
+  VERTEX { x -1.36 y 12.95 z 3.216 rx 100 R 1 G 0.94118 B 0.85098 }
+  VERTEX { x -1.85 y 12.95 z 2.8 rx 100 R 0.95686 G 0.78824 B 0.74118 }
+  VERTEX { x -1.36 y 12.95 z 3.216 rx 100 R 1 G 0.94118 B 0.85098 }
+  VERTEX { x -1.85 y 12.95 z 2.816 rx 100 R 1 G 0.94118 B 0.85098 }
+  VERTEX { x -1.36 y 12.95 z 3.01 rx 100 R 0.95686 G 0.78824 B 0.74118 }
+  VERTEX { x -0.83 y 12.95 z 3.41 rx 100 R 0.95686 G 0.78824 B 0.74118 }
+  VERTEX { x -0.83 y 12.95 z 3.796 rx 100 R 1 G 0.94118 B 0.85098 }
+  VERTEX { x -1.36 y 12.95 z 3.01 rx 100 R 0.95686 G 0.78824 B 0.74118 }
+  VERTEX { x -0.83 y 12.95 z 3.796 rx 100 R 1 G 0.94118 B 0.85098 }
+  VERTEX { x -1.36 y 12.95 z 3.216 rx 100 R 1 G 0.94118 B 0.85098 }
+  VERTEX { x -0.83 y 12.95 z 3.41 rx 100 R 0.95686 G 0.78824 B 0.74118 }
+  VERTEX { x -0.38 y 12.95 z 3.13 rx 100 R 1 G 0.86275 B 0.75294 }
+  VERTEX { x -0.38 y 12.95 z 4.276 rx 100 R 1 G 0.94118 B 0.85098 }
+  VERTEX { x -0.83 y 12.95 z 3.41 rx 100 R 0.95686 G 0.78824 B 0.74118 }
+  VERTEX { x -0.38 y 12.95 z 4.276 rx 100 R 1 G 0.94118 B 0.85098 }
+  VERTEX { x -0.83 y 12.95 z 3.796 rx 100 R 1 G 0.94118 B 0.85098 }
+  VERTEX { x -0.38 y 12.95 z 3.13 rx 100 R 1 G 0.86275 B 0.75294 }
+  VERTEX { x -0.23 y 12.95 z 3.49 rx 100 R 1 G 0.86275 B 0.75294 }
+  VERTEX { x -0.23 y 12.95 z 4.226 rx 100 R 1 G 0.94118 B 0.85098 }
+  VERTEX { x -0.38 y 12.95 z 3.13 rx 100 R 1 G 0.86275 B 0.75294 }
+  VERTEX { x -0.23 y 12.95 z 4.226 rx 100 R 1 G 0.94118 B 0.85098 }
+  VERTEX { x -0.38 y 12.95 z 4.276 rx 100 R 1 G 0.94118 B 0.85098 }
+  VERTEX { x -0.23 y 12.95 z 3.49 rx 100 R 1 G 0.86275 B 0.75294 }
+  VERTEX { x 0.19 y 12.95 z 3.3 rx 100 R 1 G 0.86275 B 0.75294 }
+  VERTEX { x 0.19 y 12.95 z 4.246 rx 100 R 1 G 0.94118 B 0.85098 }
+  VERTEX { x -0.23 y 12.95 z 3.49 rx 100 R 1 G 0.86275 B 0.75294 }
+  VERTEX { x 0.19 y 12.95 z 4.246 rx 100 R 1 G 0.94118 B 0.85098 }
+  VERTEX { x -0.23 y 12.95 z 4.226 rx 100 R 1 G 0.94118 B 0.85098 }
+  VERTEX { x 0.19 y 12.95 z 3.3 rx 100 R 1 G 0.86275 B 0.75294 }
+  VERTEX { x 0.64 y 12.95 z 3.13 rx 100 R 1 G 0.86275 B 0.75294 }
+  VERTEX { x 0.64 y 12.95 z 3.816 rx 100 R 1 G 0.94118 B 0.85098 }
+  VERTEX { x 0.19 y 12.95 z 3.3 rx 100 R 1 G 0.86275 B 0.75294 }
+  VERTEX { x 0.64 y 12.95 z 3.816 rx 100 R 1 G 0.94118 B 0.85098 }
+  VERTEX { x 0.19 y 12.95 z 4.246 rx 100 R 1 G 0.94118 B 0.85098 }
+  VERTEX { x 0.64 y 12.95 z 3.13 rx 100 R 1 G 0.86275 B 0.75294 }
+  VERTEX { x 0.96 y 12.95 z 3.19 rx 100 R 1 G 0.86275 B 0.75294 }
+  VERTEX { x 0.96 y 12.95 z 3.376 rx 100 R 1 G 0.94118 B 0.85098 }
+  VERTEX { x 0.64 y 12.95 z 3.13 rx 100 R 1 G 0.86275 B 0.75294 }
+  VERTEX { x 0.96 y 12.95 z 3.376 rx 100 R 1 G 0.94118 B 0.85098 }
+  VERTEX { x 0.64 y 12.95 z 3.816 rx 100 R 1 G 0.94118 B 0.85098 }
+}
+rule HAZE {
+  VERTEX { x -12 y 10 z -1 rx 100 R 0.96078 G 0.73725 B 0.58431 }
+  VERTEX { x -5 y 10 z -1 rx 100 R 0.96078 G 0.73725 B 0.58431 }
+  VERTEX { x -5 y 10 z 2.9 rx 100 R 0.4902 G 0.47843 B 0.57647 }
+  VERTEX { x -12 y 10 z -1 rx 100 R 0.96078 G 0.73725 B 0.58431 }
+  VERTEX { x -5 y 10 z 2.9 rx 100 R 0.4902 G 0.47843 B 0.57647 }
+  VERTEX { x -12 y 10 z 1.4 rx 100 R 0.4902 G 0.47843 B 0.57647 }
+  VERTEX { x -5 y 10 z -1 rx 100 R 0.96078 G 0.73725 B 0.58431 }
+  VERTEX { x -3.3 y 10 z -1 rx 100 R 0.96078 G 0.73725 B 0.58431 }
+  VERTEX { x -3.3 y 10 z 2.27 rx 100 R 0.4902 G 0.47843 B 0.57647 }
+  VERTEX { x -5 y 10 z -1 rx 100 R 0.96078 G 0.73725 B 0.58431 }
+  VERTEX { x -3.3 y 10 z 2.27 rx 100 R 0.4902 G 0.47843 B 0.57647 }
+  VERTEX { x -5 y 10 z 2.9 rx 100 R 0.4902 G 0.47843 B 0.57647 }
+  VERTEX { x -3.3 y 10 z -1 rx 100 R 0.96078 G 0.73725 B 0.58431 }
+  VERTEX { x -2 y 10 z -1 rx 100 R 0.96078 G 0.73725 B 0.58431 }
+  VERTEX { x -2 y 10 z 1.58 rx 100 R 0.4902 G 0.47843 B 0.57647 }
+  VERTEX { x -3.3 y 10 z -1 rx 100 R 0.96078 G 0.73725 B 0.58431 }
+  VERTEX { x -2 y 10 z 1.58 rx 100 R 0.4902 G 0.47843 B 0.57647 }
+  VERTEX { x -3.3 y 10 z 2.27 rx 100 R 0.4902 G 0.47843 B 0.57647 }
+  VERTEX { x -2 y 10 z -1 rx 100 R 0.96078 G 0.73725 B 0.58431 }
+  VERTEX { x -0.67 y 10 z -1 rx 100 R 0.96078 G 0.73725 B 0.58431 }
+  VERTEX { x -0.67 y 10 z 1.45 rx 100 R 0.4902 G 0.47843 B 0.57647 }
+  VERTEX { x -2 y 10 z -1 rx 100 R 0.96078 G 0.73725 B 0.58431 }
+  VERTEX { x -0.67 y 10 z 1.45 rx 100 R 0.4902 G 0.47843 B 0.57647 }
+  VERTEX { x -2 y 10 z 1.58 rx 100 R 0.4902 G 0.47843 B 0.57647 }
+  VERTEX { x -0.67 y 10 z -1 rx 100 R 0.96078 G 0.73725 B 0.58431 }
+  VERTEX { x 1.75 y 10 z -1 rx 100 R 0.96078 G 0.73725 B 0.58431 }
+  VERTEX { x 1.75 y 10 z 2.04 rx 100 R 0.4902 G 0.47843 B 0.57647 }
+  VERTEX { x -0.67 y 10 z -1 rx 100 R 0.96078 G 0.73725 B 0.58431 }
+  VERTEX { x 1.75 y 10 z 2.04 rx 100 R 0.4902 G 0.47843 B 0.57647 }
+  VERTEX { x -0.67 y 10 z 1.45 rx 100 R 0.4902 G 0.47843 B 0.57647 }
+  VERTEX { x 1.75 y 10 z -1 rx 100 R 0.96078 G 0.73725 B 0.58431 }
+  VERTEX { x 3 y 10 z -1 rx 100 R 0.96078 G 0.73725 B 0.58431 }
+  VERTEX { x 3 y 10 z 2.53 rx 100 R 0.4902 G 0.47843 B 0.57647 }
+  VERTEX { x 1.75 y 10 z -1 rx 100 R 0.96078 G 0.73725 B 0.58431 }
+  VERTEX { x 3 y 10 z 2.53 rx 100 R 0.4902 G 0.47843 B 0.57647 }
+  VERTEX { x 1.75 y 10 z 2.04 rx 100 R 0.4902 G 0.47843 B 0.57647 }
+  VERTEX { x 3 y 10 z -1 rx 100 R 0.96078 G 0.73725 B 0.58431 }
+  VERTEX { x 6 y 10 z -1 rx 100 R 0.96078 G 0.73725 B 0.58431 }
+  VERTEX { x 6 y 10 z 2.94 rx 100 R 0.4902 G 0.47843 B 0.57647 }
+  VERTEX { x 3 y 10 z -1 rx 100 R 0.96078 G 0.73725 B 0.58431 }
+  VERTEX { x 6 y 10 z 2.94 rx 100 R 0.4902 G 0.47843 B 0.57647 }
+  VERTEX { x 3 y 10 z 2.53 rx 100 R 0.4902 G 0.47843 B 0.57647 }
+  VERTEX { x 6 y 10 z -1 rx 100 R 0.96078 G 0.73725 B 0.58431 }
+  VERTEX { x 11 y 10 z -1 rx 100 R 0.96078 G 0.73725 B 0.58431 }
+  VERTEX { x 11 y 10 z 2.29 rx 100 R 0.4902 G 0.47843 B 0.57647 }
+  VERTEX { x 6 y 10 z -1 rx 100 R 0.96078 G 0.73725 B 0.58431 }
+  VERTEX { x 11 y 10 z 2.29 rx 100 R 0.4902 G 0.47843 B 0.57647 }
+  VERTEX { x 6 y 10 z 2.94 rx 100 R 0.4902 G 0.47843 B 0.57647 }
+}
+rule FOOTHILLS {
+  VERTEX { x -12 y 8 z -1 rx 100 R 0.61176 G 0.59608 B 0.56863 }
+  VERTEX { x -5 y 8 z -1 rx 100 R 0.61176 G 0.59608 B 0.56863 }
+  VERTEX { x -5 y 8 z 2 rx 100 R 0.28235 G 0.4 B 0.46667 }
+  VERTEX { x -12 y 8 z -1 rx 100 R 0.61176 G 0.59608 B 0.56863 }
+  VERTEX { x -5 y 8 z 2 rx 100 R 0.28235 G 0.4 B 0.46667 }
+  VERTEX { x -12 y 8 z 1.9 rx 100 R 0.28235 G 0.4 B 0.46667 }
+  VERTEX { x -5 y 8 z -1 rx 100 R 0.61176 G 0.59608 B 0.56863 }
+  VERTEX { x -2.9 y 8 z -1 rx 100 R 0.61176 G 0.59608 B 0.56863 }
+  VERTEX { x -2.9 y 8 z 1.69 rx 100 R 0.28235 G 0.4 B 0.46667 }
+  VERTEX { x -5 y 8 z -1 rx 100 R 0.61176 G 0.59608 B 0.56863 }
+  VERTEX { x -2.9 y 8 z 1.69 rx 100 R 0.28235 G 0.4 B 0.46667 }
+  VERTEX { x -5 y 8 z 2 rx 100 R 0.28235 G 0.4 B 0.46667 }
+  VERTEX { x -2.9 y 8 z -1 rx 100 R 0.61176 G 0.59608 B 0.56863 }
+  VERTEX { x -1.05 y 8 z -1 rx 100 R 0.61176 G 0.59608 B 0.56863 }
+  VERTEX { x -1.05 y 8 z 1.12 rx 100 R 0.28235 G 0.4 B 0.46667 }
+  VERTEX { x -2.9 y 8 z -1 rx 100 R 0.61176 G 0.59608 B 0.56863 }
+  VERTEX { x -1.05 y 8 z 1.12 rx 100 R 0.28235 G 0.4 B 0.46667 }
+  VERTEX { x -2.9 y 8 z 1.69 rx 100 R 0.28235 G 0.4 B 0.46667 }
+  VERTEX { x -1.05 y 8 z -1 rx 100 R 0.61176 G 0.59608 B 0.56863 }
+  VERTEX { x 0.75 y 8 z -1 rx 100 R 0.61176 G 0.59608 B 0.56863 }
+  VERTEX { x 0.75 y 8 z 0.87 rx 100 R 0.28235 G 0.4 B 0.46667 }
+  VERTEX { x -1.05 y 8 z -1 rx 100 R 0.61176 G 0.59608 B 0.56863 }
+  VERTEX { x 0.75 y 8 z 0.87 rx 100 R 0.28235 G 0.4 B 0.46667 }
+  VERTEX { x -1.05 y 8 z 1.12 rx 100 R 0.28235 G 0.4 B 0.46667 }
+  VERTEX { x 0.75 y 8 z -1 rx 100 R 0.61176 G 0.59608 B 0.56863 }
+  VERTEX { x 2 y 8 z -1 rx 100 R 0.61176 G 0.59608 B 0.56863 }
+  VERTEX { x 2 y 8 z 1.36 rx 100 R 0.28235 G 0.4 B 0.46667 }
+  VERTEX { x 0.75 y 8 z -1 rx 100 R 0.61176 G 0.59608 B 0.56863 }
+  VERTEX { x 2 y 8 z 1.36 rx 100 R 0.28235 G 0.4 B 0.46667 }
+  VERTEX { x 0.75 y 8 z 0.87 rx 100 R 0.28235 G 0.4 B 0.46667 }
+  VERTEX { x 2 y 8 z -1 rx 100 R 0.61176 G 0.59608 B 0.56863 }
+  VERTEX { x 4 y 8 z -1 rx 100 R 0.61176 G 0.59608 B 0.56863 }
+  VERTEX { x 4 y 8 z 1.71 rx 100 R 0.28235 G 0.4 B 0.46667 }
+  VERTEX { x 2 y 8 z -1 rx 100 R 0.61176 G 0.59608 B 0.56863 }
+  VERTEX { x 4 y 8 z 1.71 rx 100 R 0.28235 G 0.4 B 0.46667 }
+  VERTEX { x 2 y 8 z 1.36 rx 100 R 0.28235 G 0.4 B 0.46667 }
+  VERTEX { x 4 y 8 z -1 rx 100 R 0.61176 G 0.59608 B 0.56863 }
+  VERTEX { x 8 y 8 z -1 rx 100 R 0.61176 G 0.59608 B 0.56863 }
+  VERTEX { x 8 y 8 z 1.43 rx 100 R 0.28235 G 0.4 B 0.46667 }
+  VERTEX { x 4 y 8 z -1 rx 100 R 0.61176 G 0.59608 B 0.56863 }
+  VERTEX { x 8 y 8 z 1.43 rx 100 R 0.28235 G 0.4 B 0.46667 }
+  VERTEX { x 4 y 8 z 1.71 rx 100 R 0.28235 G 0.4 B 0.46667 }
+  VERTEX { x 8 y 8 z -1 rx 100 R 0.61176 G 0.59608 B 0.56863 }
+  VERTEX { x 12 y 8 z -1 rx 100 R 0.61176 G 0.59608 B 0.56863 }
+  VERTEX { x 12 y 8 z 1.7 rx 100 R 0.28235 G 0.4 B 0.46667 }
+  VERTEX { x 8 y 8 z -1 rx 100 R 0.61176 G 0.59608 B 0.56863 }
+  VERTEX { x 12 y 8 z 1.7 rx 100 R 0.28235 G 0.4 B 0.46667 }
+  VERTEX { x 8 y 8 z 1.43 rx 100 R 0.28235 G 0.4 B 0.46667 }
+}
+
+// A three-storey pagoda with swept eaves, open galleries and a bronze finial
+rule PAGODA {
+  BASE { R .3 G .265 B .271 }
+  STOREY { z .24 }
+  STOREY { z 1.44 s .858 }
+  STOREY { z 2.468 s .713 }
+  FINIAL { z 3.425 }
+}
+rule BASE { MOVETO { s 1.14 } LINETO(SQUARE) { z .25 s .976 } }
+rule STOREY {
+  ROOM { R .963 G .783 B .508 }
+  PLATFORM { z .04 R .306 G .112 B .082 }
+  4*{rz 90} FACADE {}
+  CANOPY { z .84 }
+}
+rule ROOM { MOVETO { s .769 } LINETO(SQUARE) { z 1.18 } }
+rule PLATFORM { MOVETO { s 1.035 } LINETO(SQUARE) { z .099 } }
+rule FACADE {
+  COLUMN { x -.797 y -.797 s .065 R .844 G .153 B .068 }
+  LATTICE { x -.54 y -.788 }
+  LATTICE { x .04 y -.788 }
+  LATTICE { x .62 y -.788 }
+  BEAM { x -.98 y -.823 z .747 ry 90 s .056 R .677 G .09 B .04 }
+  BEAM { x -.98 y -.973 z .362 ry 90 s .056 R .817 G .11 B .053 }
+  6*{x .36} BALUSTER { x -.898 y -.97 z .124 s .024 R .746 G .128 B .059 }
+}
+rule COLUMN { MOVETO {} LINETO(SQUARE) { z 13 } }
+rule BEAM { MOVETO {} LINETO(SQUARE) { z 35 } }
+rule BALUSTER { MOVETO {} LINETO(SQUARE) { z 10 } }
+rule LATTICE {
+  WINDOW { z .311 R .135 G .101 B .125 }
+  3*{x .105} MULLION { x -.102 z .306 y -.033 s .012 R .939 G .496 B .175 }
+}
+rule WINDOW { MOVETO { s .196 } LINETO(PANE) { z 1.78 } }
+rule PANE {
+  VERTEX { x -.999 y -.139 rz -135 ry 90 }
+  VERTEX { x .999 y -.139 rz -45 ry 90 }
+  VERTEX { x .999 y .139 rz 45 ry 90 }
+  VERTEX { x -.999 y .139 rz 135 ry 90 }
+  CLOSE CAP
+}
+rule MULLION { MOVETO {} LINETO(SQUARE) { z 29 } }
+rule CANOPY { 4*{rz 90} ROOF_FACE {} }
+rule ROOF_FACE {
+  TILES { R .096 G .186 B .213 }
+  TRIM { R .646 G .344 B .122 }
+  HIP { x -1.399 y -1.399 z .217 rz 45 R .183 G .299 B .306 }
+  BEAD { x -1.4 y -1.4 z .224 s .055 R .983 G .568 B .021 }
+}
+rule HIP {
+  MOVETO { s .058 }
+  LINETO(OCTAGON) { x 8.19 z -1.24 s .84 }
+  LINETO(OCTAGON) { x 11 z 1.88 }
+  LINETO(OCTAGON) { x 8.65 z 5.24 }
+}
+rule FINIAL {
+  CROWN { R .189 G .203 B .209 }
+  ROD { z .09 R .666 G .369 B .069 }
+  5*{z .094 s .912} COLLAR { z .155 s .152 R .984 G .598 B .101 }
+  SPINDLE { z .699 s .071 R .925 G .531 B .122 }
+}
+rule CROWN { MOVETO { s .419 } LINETO(SQUARE) { z .326 s .54 } }
+rule ROD { MOVETO { s .046 } LINETO(RING) { z 15 s .442 } }
+rule COLLAR { MOVETO {} LINETO(RING) { z .22 s .932 } }
+
+rule TILES {
+  VERTEX { x -1.39 y -1.39 z 0.202 rx 93 ry 13 }
+  VERTEX { x -1.0425 y -1.39 z 0.06391 rx 93 ry 5.48438 }
+  VERTEX { x -1.05 y -1.4 z 0.13046 rx 4 ry 5.48438 }
+  VERTEX { x -1.39 y -1.39 z 0.202 rx 93 ry 13 }
+  VERTEX { x -1.05 y -1.4 z 0.13046 rx 4 ry 5.48438 }
+  VERTEX { x -1.4 y -1.4 z 0.233 rx 4 ry 13 }
+  VERTEX { x -1.0425 y -1.39 z 0.06391 rx 93 ry 5.48438 }
+  VERTEX { x -0.695 y -1.39 z 0.01263 rx 93 ry 1.625 }
+  VERTEX { x -0.7 y -1.4 z 0.09237 rx 4 ry 1.625 }
+  VERTEX { x -1.0425 y -1.39 z 0.06391 rx 93 ry 5.48438 }
+  VERTEX { x -0.7 y -1.4 z 0.09237 rx 4 ry 1.625 }
+  VERTEX { x -1.05 y -1.4 z 0.13046 rx 4 ry 5.48438 }
+  VERTEX { x -0.695 y -1.39 z 0.01263 rx 93 ry 1.625 }
+  VERTEX { x -0.3475 y -1.39 z 0.00079 rx 93 ry 0.20312 }
+  VERTEX { x -0.35 y -1.4 z 0.08359 rx 4 ry 0.20312 }
+  VERTEX { x -0.695 y -1.39 z 0.01263 rx 93 ry 1.625 }
+  VERTEX { x -0.35 y -1.4 z 0.08359 rx 4 ry 0.20312 }
+  VERTEX { x -0.7 y -1.4 z 0.09237 rx 4 ry 1.625 }
+  VERTEX { x -0.3475 y -1.39 z 0.00079 rx 93 ry 0.20312 }
+  VERTEX { y -1.39 rx 93 ry 0 }
+  VERTEX { y -1.4 z 0.083 rx 4 ry 0 }
+  VERTEX { x -0.3475 y -1.39 z 0.00079 rx 93 ry 0.20312 }
+  VERTEX { y -1.4 z 0.083 rx 4 ry 0 }
+  VERTEX { x -0.35 y -1.4 z 0.08359 rx 4 ry 0.20312 }
+  VERTEX { y -1.39 rx 93 ry 0 }
+  VERTEX { x 0.3475 y -1.39 z 0.00079 rx 93 ry -0.20312 }
+  VERTEX { x 0.35 y -1.4 z 0.08359 rx 4 ry -0.20312 }
+  VERTEX { y -1.39 rx 93 ry 0 }
+  VERTEX { x 0.35 y -1.4 z 0.08359 rx 4 ry -0.20312 }
+  VERTEX { y -1.4 z 0.083 rx 4 ry 0 }
+  VERTEX { x 0.3475 y -1.39 z 0.00079 rx 93 ry -0.20312 }
+  VERTEX { x 0.695 y -1.39 z 0.01263 rx 93 ry -1.625 }
+  VERTEX { x 0.7 y -1.4 z 0.09237 rx 4 ry -1.625 }
+  VERTEX { x 0.3475 y -1.39 z 0.00079 rx 93 ry -0.20312 }
+  VERTEX { x 0.7 y -1.4 z 0.09237 rx 4 ry -1.625 }
+  VERTEX { x 0.35 y -1.4 z 0.08359 rx 4 ry -0.20312 }
+  VERTEX { x 0.695 y -1.39 z 0.01263 rx 93 ry -1.625 }
+  VERTEX { x 1.0425 y -1.39 z 0.06391 rx 93 ry -5.48438 }
+  VERTEX { x 1.05 y -1.4 z 0.13046 rx 4 ry -5.48438 }
+  VERTEX { x 0.695 y -1.39 z 0.01263 rx 93 ry -1.625 }
+  VERTEX { x 1.05 y -1.4 z 0.13046 rx 4 ry -5.48438 }
+  VERTEX { x 0.7 y -1.4 z 0.09237 rx 4 ry -1.625 }
+  VERTEX { x 1.0425 y -1.39 z 0.06391 rx 93 ry -5.48438 }
+  VERTEX { x 1.39 y -1.39 z 0.202 rx 93 ry -13 }
+  VERTEX { x 1.4 y -1.4 z 0.233 rx 4 ry -13 }
+  VERTEX { x 1.0425 y -1.39 z 0.06391 rx 93 ry -5.48438 }
+  VERTEX { x 1.4 y -1.4 z 0.233 rx 4 ry -13 }
+  VERTEX { x 1.05 y -1.4 z 0.13046 rx 4 ry -5.48438 }
+  VERTEX { x -1.4 y -1.4 z 0.233 rx 4 ry 13 }
+  VERTEX { x -1.05 y -1.4 z 0.13046 rx 4 ry 5.48438 }
+  VERTEX { x -0.789 y -1.052 z 0.13971 rx 17 ry 5.48438 }
+  VERTEX { x -1.4 y -1.4 z 0.233 rx 4 ry 13 }
+  VERTEX { x -0.789 y -1.052 z 0.13971 rx 17 ry 5.48438 }
+  VERTEX { x -1.052 y -1.052 z 0.165 rx 17 ry 13 }
+  VERTEX { x -1.05 y -1.4 z 0.13046 rx 4 ry 5.48438 }
+  VERTEX { x -0.7 y -1.4 z 0.09237 rx 4 ry 1.625 }
+  VERTEX { x -0.526 y -1.052 z 0.13031 rx 17 ry 1.625 }
+  VERTEX { x -1.05 y -1.4 z 0.13046 rx 4 ry 5.48438 }
+  VERTEX { x -0.526 y -1.052 z 0.13031 rx 17 ry 1.625 }
+  VERTEX { x -0.789 y -1.052 z 0.13971 rx 17 ry 5.48438 }
+  VERTEX { x -0.7 y -1.4 z 0.09237 rx 4 ry 1.625 }
+  VERTEX { x -0.35 y -1.4 z 0.08359 rx 4 ry 0.20312 }
+  VERTEX { x -0.263 y -1.052 z 0.12814 rx 17 ry 0.20312 }
+  VERTEX { x -0.7 y -1.4 z 0.09237 rx 4 ry 1.625 }
+  VERTEX { x -0.263 y -1.052 z 0.12814 rx 17 ry 0.20312 }
+  VERTEX { x -0.526 y -1.052 z 0.13031 rx 17 ry 1.625 }
+  VERTEX { x -0.35 y -1.4 z 0.08359 rx 4 ry 0.20312 }
+  VERTEX { y -1.4 z 0.083 rx 4 ry 0 }
+  VERTEX { y -1.052 z 0.128 rx 17 ry 0 }
+  VERTEX { x -0.35 y -1.4 z 0.08359 rx 4 ry 0.20312 }
+  VERTEX { y -1.052 z 0.128 rx 17 ry 0 }
+  VERTEX { x -0.263 y -1.052 z 0.12814 rx 17 ry 0.20312 }
+  VERTEX { y -1.4 z 0.083 rx 4 ry 0 }
+  VERTEX { x 0.35 y -1.4 z 0.08359 rx 4 ry -0.20312 }
+  VERTEX { x 0.263 y -1.052 z 0.12814 rx 17 ry -0.20312 }
+  VERTEX { y -1.4 z 0.083 rx 4 ry 0 }
+  VERTEX { x 0.263 y -1.052 z 0.12814 rx 17 ry -0.20312 }
+  VERTEX { y -1.052 z 0.128 rx 17 ry 0 }
+  VERTEX { x 0.35 y -1.4 z 0.08359 rx 4 ry -0.20312 }
+  VERTEX { x 0.7 y -1.4 z 0.09237 rx 4 ry -1.625 }
+  VERTEX { x 0.526 y -1.052 z 0.13031 rx 17 ry -1.625 }
+  VERTEX { x 0.35 y -1.4 z 0.08359 rx 4 ry -0.20312 }
+  VERTEX { x 0.526 y -1.052 z 0.13031 rx 17 ry -1.625 }
+  VERTEX { x 0.263 y -1.052 z 0.12814 rx 17 ry -0.20312 }
+  VERTEX { x 0.7 y -1.4 z 0.09237 rx 4 ry -1.625 }
+  VERTEX { x 1.05 y -1.4 z 0.13046 rx 4 ry -5.48438 }
+  VERTEX { x 0.789 y -1.052 z 0.13971 rx 17 ry -5.48438 }
+  VERTEX { x 0.7 y -1.4 z 0.09237 rx 4 ry -1.625 }
+  VERTEX { x 0.789 y -1.052 z 0.13971 rx 17 ry -5.48438 }
+  VERTEX { x 0.526 y -1.052 z 0.13031 rx 17 ry -1.625 }
+  VERTEX { x 1.05 y -1.4 z 0.13046 rx 4 ry -5.48438 }
+  VERTEX { x 1.4 y -1.4 z 0.233 rx 4 ry -13 }
+  VERTEX { x 1.052 y -1.052 z 0.165 rx 17 ry -13 }
+  VERTEX { x 1.05 y -1.4 z 0.13046 rx 4 ry -5.48438 }
+  VERTEX { x 1.052 y -1.052 z 0.165 rx 17 ry -13 }
+  VERTEX { x 0.789 y -1.052 z 0.13971 rx 17 ry -5.48438 }
+  VERTEX { x -1.052 y -1.052 z 0.165 rx 17 ry 13 }
+  VERTEX { x -0.789 y -1.052 z 0.13971 rx 17 ry 5.48438 }
+  VERTEX { x -0.52275 y -0.697 z 0.26391 rx 26 ry 5.48438 }
+  VERTEX { x -1.052 y -1.052 z 0.165 rx 17 ry 13 }
+  VERTEX { x -0.52275 y -0.697 z 0.26391 rx 26 ry 5.48438 }
+  VERTEX { x -0.697 y -0.697 z 0.281 rx 26 ry 13 }
+  VERTEX { x -0.789 y -1.052 z 0.13971 rx 17 ry 5.48438 }
+  VERTEX { x -0.526 y -1.052 z 0.13031 rx 17 ry 1.625 }
+  VERTEX { x -0.3485 y -0.697 z 0.25756 rx 26 ry 1.625 }
+  VERTEX { x -0.789 y -1.052 z 0.13971 rx 17 ry 5.48438 }
+  VERTEX { x -0.3485 y -0.697 z 0.25756 rx 26 ry 1.625 }
+  VERTEX { x -0.52275 y -0.697 z 0.26391 rx 26 ry 5.48438 }
+  VERTEX { x -0.526 y -1.052 z 0.13031 rx 17 ry 1.625 }
+  VERTEX { x -0.263 y -1.052 z 0.12814 rx 17 ry 0.20312 }
+  VERTEX { x -0.17425 y -0.697 z 0.2561 rx 26 ry 0.20312 }
+  VERTEX { x -0.526 y -1.052 z 0.13031 rx 17 ry 1.625 }
+  VERTEX { x -0.17425 y -0.697 z 0.2561 rx 26 ry 0.20312 }
+  VERTEX { x -0.3485 y -0.697 z 0.25756 rx 26 ry 1.625 }
+  VERTEX { x -0.263 y -1.052 z 0.12814 rx 17 ry 0.20312 }
+  VERTEX { y -1.052 z 0.128 rx 17 ry 0 }
+  VERTEX { y -0.697 z 0.256 rx 26 ry 0 }
+  VERTEX { x -0.263 y -1.052 z 0.12814 rx 17 ry 0.20312 }
+  VERTEX { y -0.697 z 0.256 rx 26 ry 0 }
+  VERTEX { x -0.17425 y -0.697 z 0.2561 rx 26 ry 0.20312 }
+  VERTEX { y -1.052 z 0.128 rx 17 ry 0 }
+  VERTEX { x 0.263 y -1.052 z 0.12814 rx 17 ry -0.20312 }
+  VERTEX { x 0.17425 y -0.697 z 0.2561 rx 26 ry -0.20312 }
+  VERTEX { y -1.052 z 0.128 rx 17 ry 0 }
+  VERTEX { x 0.17425 y -0.697 z 0.2561 rx 26 ry -0.20312 }
+  VERTEX { y -0.697 z 0.256 rx 26 ry 0 }
+  VERTEX { x 0.263 y -1.052 z 0.12814 rx 17 ry -0.20312 }
+  VERTEX { x 0.526 y -1.052 z 0.13031 rx 17 ry -1.625 }
+  VERTEX { x 0.3485 y -0.697 z 0.25756 rx 26 ry -1.625 }
+  VERTEX { x 0.263 y -1.052 z 0.12814 rx 17 ry -0.20312 }
+  VERTEX { x 0.3485 y -0.697 z 0.25756 rx 26 ry -1.625 }
+  VERTEX { x 0.17425 y -0.697 z 0.2561 rx 26 ry -0.20312 }
+  VERTEX { x 0.526 y -1.052 z 0.13031 rx 17 ry -1.625 }
+  VERTEX { x 0.789 y -1.052 z 0.13971 rx 17 ry -5.48438 }
+  VERTEX { x 0.52275 y -0.697 z 0.26391 rx 26 ry -5.48438 }
+  VERTEX { x 0.526 y -1.052 z 0.13031 rx 17 ry -1.625 }
+  VERTEX { x 0.52275 y -0.697 z 0.26391 rx 26 ry -5.48438 }
+  VERTEX { x 0.3485 y -0.697 z 0.25756 rx 26 ry -1.625 }
+  VERTEX { x 0.789 y -1.052 z 0.13971 rx 17 ry -5.48438 }
+  VERTEX { x 1.052 y -1.052 z 0.165 rx 17 ry -13 }
+  VERTEX { x 0.697 y -0.697 z 0.281 rx 26 ry -13 }
+  VERTEX { x 0.789 y -1.052 z 0.13971 rx 17 ry -5.48438 }
+  VERTEX { x 0.697 y -0.697 z 0.281 rx 26 ry -13 }
+  VERTEX { x 0.52275 y -0.697 z 0.26391 rx 26 ry -5.48438 }
+  VERTEX { x -0.697 y -0.697 z 0.281 rx 26 ry 13 }
+  VERTEX { x -0.52275 y -0.697 z 0.26391 rx 26 ry 5.48438 }
+  VERTEX { x -0.3105 y -0.414 z 0.51 rx 43 ry 5.48438 }
+  VERTEX { x -0.697 y -0.697 z 0.281 rx 26 ry 13 }
+  VERTEX { x -0.3105 y -0.414 z 0.51 rx 43 ry 5.48438 }
+  VERTEX { x -0.414 y -0.414 z 0.51 rx 43 ry 13 }
+  VERTEX { x -0.52275 y -0.697 z 0.26391 rx 26 ry 5.48438 }
+  VERTEX { x -0.3485 y -0.697 z 0.25756 rx 26 ry 1.625 }
+  VERTEX { x -0.207 y -0.414 z 0.51 rx 43 ry 1.625 }
+  VERTEX { x -0.52275 y -0.697 z 0.26391 rx 26 ry 5.48438 }
+  VERTEX { x -0.207 y -0.414 z 0.51 rx 43 ry 1.625 }
+  VERTEX { x -0.3105 y -0.414 z 0.51 rx 43 ry 5.48438 }
+  VERTEX { x -0.3485 y -0.697 z 0.25756 rx 26 ry 1.625 }
+  VERTEX { x -0.17425 y -0.697 z 0.2561 rx 26 ry 0.20312 }
+  VERTEX { x -0.1035 y -0.414 z 0.51 rx 43 ry 0.20312 }
+  VERTEX { x -0.3485 y -0.697 z 0.25756 rx 26 ry 1.625 }
+  VERTEX { x -0.1035 y -0.414 z 0.51 rx 43 ry 0.20312 }
+  VERTEX { x -0.207 y -0.414 z 0.51 rx 43 ry 1.625 }
+  VERTEX { x -0.17425 y -0.697 z 0.2561 rx 26 ry 0.20312 }
+  VERTEX { y -0.697 z 0.256 rx 26 ry 0 }
+  VERTEX { y -0.414 z 0.51 rx 43 ry 0 }
+  VERTEX { x -0.17425 y -0.697 z 0.2561 rx 26 ry 0.20312 }
+  VERTEX { y -0.414 z 0.51 rx 43 ry 0 }
+  VERTEX { x -0.1035 y -0.414 z 0.51 rx 43 ry 0.20312 }
+  VERTEX { y -0.697 z 0.256 rx 26 ry 0 }
+  VERTEX { x 0.17425 y -0.697 z 0.2561 rx 26 ry -0.20312 }
+  VERTEX { x 0.1035 y -0.414 z 0.51 rx 43 ry -0.20312 }
+  VERTEX { y -0.697 z 0.256 rx 26 ry 0 }
+  VERTEX { x 0.1035 y -0.414 z 0.51 rx 43 ry -0.20312 }
+  VERTEX { y -0.414 z 0.51 rx 43 ry 0 }
+  VERTEX { x 0.17425 y -0.697 z 0.2561 rx 26 ry -0.20312 }
+  VERTEX { x 0.3485 y -0.697 z 0.25756 rx 26 ry -1.625 }
+  VERTEX { x 0.207 y -0.414 z 0.51 rx 43 ry -1.625 }
+  VERTEX { x 0.17425 y -0.697 z 0.2561 rx 26 ry -0.20312 }
+  VERTEX { x 0.207 y -0.414 z 0.51 rx 43 ry -1.625 }
+  VERTEX { x 0.1035 y -0.414 z 0.51 rx 43 ry -0.20312 }
+  VERTEX { x 0.3485 y -0.697 z 0.25756 rx 26 ry -1.625 }
+  VERTEX { x 0.52275 y -0.697 z 0.26391 rx 26 ry -5.48438 }
+  VERTEX { x 0.3105 y -0.414 z 0.51 rx 43 ry -5.48438 }
+  VERTEX { x 0.3485 y -0.697 z 0.25756 rx 26 ry -1.625 }
+  VERTEX { x 0.3105 y -0.414 z 0.51 rx 43 ry -5.48438 }
+  VERTEX { x 0.207 y -0.414 z 0.51 rx 43 ry -1.625 }
+  VERTEX { x 0.52275 y -0.697 z 0.26391 rx 26 ry -5.48438 }
+  VERTEX { x 0.697 y -0.697 z 0.281 rx 26 ry -13 }
+  VERTEX { x 0.414 y -0.414 z 0.51 rx 43 ry -13 }
+  VERTEX { x 0.52275 y -0.697 z 0.26391 rx 26 ry -5.48438 }
+  VERTEX { x 0.414 y -0.414 z 0.51 rx 43 ry -13 }
+  VERTEX { x 0.3105 y -0.414 z 0.51 rx 43 ry -5.48438 }
+}
+rule TRIM {
+  VERTEX { x -1.402 y -1.402 z 0.158 rx 88 ry 13 }
+  VERTEX { x -1.0515 y -1.402 z 0.01991 rx 88 ry 5.48438 }
+  VERTEX { x -1.05375 y -1.405 z 0.07528 rx 85 ry 5.48438 }
+  VERTEX { x -1.402 y -1.402 z 0.158 rx 88 ry 13 }
+  VERTEX { x -1.05375 y -1.405 z 0.07528 rx 85 ry 5.48438 }
+  VERTEX { x -1.405 y -1.405 z 0.212 rx 85 ry 13 }
+  VERTEX { x -1.0515 y -1.402 z 0.01991 rx 88 ry 5.48438 }
+  VERTEX { x -0.701 y -1.402 z -0.03138 rx 88 ry 1.625 }
+  VERTEX { x -0.7025 y -1.405 z 0.0245 rx 85 ry 1.625 }
+  VERTEX { x -1.0515 y -1.402 z 0.01991 rx 88 ry 5.48438 }
+  VERTEX { x -0.7025 y -1.405 z 0.0245 rx 85 ry 1.625 }
+  VERTEX { x -1.05375 y -1.405 z 0.07528 rx 85 ry 5.48438 }
+  VERTEX { x -0.701 y -1.402 z -0.03138 rx 88 ry 1.625 }
+  VERTEX { x -0.3505 y -1.402 z -0.04321 rx 88 ry 0.20312 }
+  VERTEX { x -0.35125 y -1.405 z 0.01278 rx 85 ry 0.20312 }
+  VERTEX { x -0.701 y -1.402 z -0.03138 rx 88 ry 1.625 }
+  VERTEX { x -0.35125 y -1.405 z 0.01278 rx 85 ry 0.20312 }
+  VERTEX { x -0.7025 y -1.405 z 0.0245 rx 85 ry 1.625 }
+  VERTEX { x -0.3505 y -1.402 z -0.04321 rx 88 ry 0.20312 }
+  VERTEX { y -1.402 z -0.044 rx 88 ry 0 }
+  VERTEX { y -1.405 z 0.012 rx 85 ry 0 }
+  VERTEX { x -0.3505 y -1.402 z -0.04321 rx 88 ry 0.20312 }
+  VERTEX { y -1.405 z 0.012 rx 85 ry 0 }
+  VERTEX { x -0.35125 y -1.405 z 0.01278 rx 85 ry 0.20312 }
+  VERTEX { y -1.402 z -0.044 rx 88 ry 0 }
+  VERTEX { x 0.3505 y -1.402 z -0.04321 rx 88 ry -0.20312 }
+  VERTEX { x 0.35125 y -1.405 z 0.01278 rx 85 ry -0.20312 }
+  VERTEX { y -1.402 z -0.044 rx 88 ry 0 }
+  VERTEX { x 0.35125 y -1.405 z 0.01278 rx 85 ry -0.20312 }
+  VERTEX { y -1.405 z 0.012 rx 85 ry 0 }
+  VERTEX { x 0.3505 y -1.402 z -0.04321 rx 88 ry -0.20312 }
+  VERTEX { x 0.701 y -1.402 z -0.03138 rx 88 ry -1.625 }
+  VERTEX { x 0.7025 y -1.405 z 0.0245 rx 85 ry -1.625 }
+  VERTEX { x 0.3505 y -1.402 z -0.04321 rx 88 ry -0.20312 }
+  VERTEX { x 0.7025 y -1.405 z 0.0245 rx 85 ry -1.625 }
+  VERTEX { x 0.35125 y -1.405 z 0.01278 rx 85 ry -0.20312 }
+  VERTEX { x 0.701 y -1.402 z -0.03138 rx 88 ry -1.625 }
+  VERTEX { x 1.0515 y -1.402 z 0.01991 rx 88 ry -5.48438 }
+  VERTEX { x 1.05375 y -1.405 z 0.07528 rx 85 ry -5.48438 }
+  VERTEX { x 0.701 y -1.402 z -0.03138 rx 88 ry -1.625 }
+  VERTEX { x 1.05375 y -1.405 z 0.07528 rx 85 ry -5.48438 }
+  VERTEX { x 0.7025 y -1.405 z 0.0245 rx 85 ry -1.625 }
+  VERTEX { x 1.0515 y -1.402 z 0.01991 rx 88 ry -5.48438 }
+  VERTEX { x 1.402 y -1.402 z 0.158 rx 88 ry -13 }
+  VERTEX { x 1.405 y -1.405 z 0.212 rx 85 ry -13 }
+  VERTEX { x 1.0515 y -1.402 z 0.01991 rx 88 ry -5.48438 }
+  VERTEX { x 1.405 y -1.405 z 0.212 rx 85 ry -13 }
+  VERTEX { x 1.05375 y -1.405 z 0.07528 rx 85 ry -5.48438 }
+}
+// Arched footbridge. One row of cedar boards between the paired railings.
+rule DECK {
+  MOVETO { z -0.039 }
+  LINETO(DECK_FACE) { z 0.078 }
+}
+rule DECK_FACE {
+  VERTEX { x 0.087 y 0.521 rz 45 ry 90 }
+  VERTEX { x -0.087 y 0.521 rz 135 ry 90 }
+  VERTEX { x -0.087 y -0.521 rz 225 ry 90 }
+  VERTEX { x 0.087 y -0.521 rz 315 ry 90 }
+  CLOSE CAP
+}
+rule PICKET {
+  MOVETO { z -0.251 s 0.054 }
+  LINETO(SQUARE) { z 13.16667 }
+}
+rule SHOE {
+  MOVETO { s 0.071 }
+  LINETO(SQUARE) { z 1.4507 }
+}
+rule BRIDGE {
+  DECK { x -2.223 z 0.35152 ry -29.83574 R 0.71373 G 0.2902 B 0.12549 }
+  DECK { x -2.052 z 0.44582 ry -27.89746 R 0.65098 G 0.2549 B 0.09804 }
+  DECK { x -1.881 z 0.53258 ry -25.88721 R 0.71373 G 0.2902 B 0.12549 }
+  DECK { x -1.71 z 0.61179 ry -23.80611 R 0.65098 G 0.2549 B 0.09804 }
+  DECK { x -1.539 z 0.68346 ry -21.65615 R 0.71373 G 0.2902 B 0.12549 }
+  DECK { x -1.368 z 0.74759 ry -19.44018 R 0.65098 G 0.2549 B 0.09804 }
+  DECK { x -1.197 z 0.80417 ry -17.16205 R 0.71373 G 0.2902 B 0.12549 }
+  DECK { x -1.026 z 0.8532 ry -14.82659 R 0.65098 G 0.2549 B 0.09804 }
+  DECK { x -0.855 z 0.8947 ry -12.43966 R 0.71373 G 0.2902 B 0.12549 }
+  DECK { x -0.684 z 0.92865 ry -10.00806 R 0.65098 G 0.2549 B 0.09804 }
+  DECK { x -0.513 z 0.95505 ry -7.5395 R 0.71373 G 0.2902 B 0.12549 }
+  DECK { x -0.342 z 0.97391 ry -5.04249 R 0.65098 G 0.2549 B 0.09804 }
+  DECK { x -0.171 z 0.98523 ry -2.52614 R 0.71373 G 0.2902 B 0.12549 }
+  DECK { z 0.989 R 0.65098 G 0.2549 B 0.09804 }
+  DECK { x 0.171 z 0.98523 ry 2.52614 R 0.71373 G 0.2902 B 0.12549 }
+  DECK { x 0.342 z 0.97391 ry 5.04249 R 0.65098 G 0.2549 B 0.09804 }
+  DECK { x 0.513 z 0.95505 ry 7.5395 R 0.71373 G 0.2902 B 0.12549 }
+  DECK { x 0.684 z 0.92865 ry 10.00806 R 0.65098 G 0.2549 B 0.09804 }
+  DECK { x 0.855 z 0.8947 ry 12.43966 R 0.71373 G 0.2902 B 0.12549 }
+  DECK { x 1.026 z 0.8532 ry 14.82659 R 0.65098 G 0.2549 B 0.09804 }
+  DECK { x 1.197 z 0.80417 ry 17.16205 R 0.71373 G 0.2902 B 0.12549 }
+  DECK { x 1.368 z 0.74759 ry 19.44018 R 0.65098 G 0.2549 B 0.09804 }
+  DECK { x 1.539 z 0.68346 ry 21.65615 R 0.71373 G 0.2902 B 0.12549 }
+  DECK { x 1.71 z 0.61179 ry 23.80611 R 0.65098 G 0.2549 B 0.09804 }
+  DECK { x 1.881 z 0.53258 ry 25.88721 R 0.71373 G 0.2902 B 0.12549 }
+  DECK { x 2.052 z 0.44582 ry 27.89746 R 0.65098 G 0.2549 B 0.09804 }
+  DECK { x 2.223 z 0.35152 ry 29.83574 R 0.71373 G 0.2902 B 0.12549 }
+  PARAPET { y -.46 }
+  PARAPET { y .46 }
+}
+rule PARAPET {
+  ARCH { z -.146 R .54 G .061 B .031 }
+  RAIL { z .451 R .887 G .084 B .018 }
+  CORD { z .203 R .814 G .118 B .041 }
+  POST { x -2.164 z 0.38491 }
+  POST { x -1.623 z 0.6492 }
+  POST { x -1.082 z 0.83798 }
+  POST { x -0.541 z 0.95124 }
+  POST { z 0.989 }
+  POST { x 0.541 z 0.95124 }
+  POST { x 1.082 z 0.83798 }
+  POST { x 1.623 z 0.6492 }
+  POST { x 2.164 z 0.38491 }
+}
+rule POST {
+  PICKET { R .86 G .116 B .053 }
+  SHOE { z .026 R .123 G .145 B .165 }
+  SHOE { z .423 R .181 G .18 B .154 }
+  SPINDLE { z .575 s .058 R .996 G .577 B .047 }
+}
+rule ARCH {
+  ARCH_SPAN { ry 90 }
+}
+rule ARCH_SPAN {
+  MOVETO { x -0.28265 z -2.34 s 0.108 }
+  LINETO(SQUARE) { x -1.04463 z 1.80556 }
+  LINETO(SQUARE) { x -0.95379 z 1.80556 }
+  LINETO(SQUARE) { x -0.86296 z 1.80556 }
+  LINETO(SQUARE) { x -0.77212 z 1.80556 }
+  LINETO(SQUARE) { x -0.68128 z 1.80556 }
+  LINETO(SQUARE) { x -0.59044 z 1.80556 }
+  LINETO(SQUARE) { x -0.49961 z 1.80556 }
+  LINETO(SQUARE) { x -0.40877 z 1.80556 }
+  LINETO(SQUARE) { x -0.31793 z 1.80556 }
+  LINETO(SQUARE) { x -0.22709 z 1.80556 }
+  LINETO(SQUARE) { x -0.13626 z 1.80556 }
+  LINETO(SQUARE) { x -0.04542 z 1.80556 }
+  LINETO(SQUARE) { x 0.04542 z 1.80556 }
+  LINETO(SQUARE) { x 0.13626 z 1.80556 }
+  LINETO(SQUARE) { x 0.22709 z 1.80556 }
+  LINETO(SQUARE) { x 0.31793 z 1.80556 }
+  LINETO(SQUARE) { x 0.40877 z 1.80556 }
+  LINETO(SQUARE) { x 0.49961 z 1.80556 }
+  LINETO(SQUARE) { x 0.59044 z 1.80556 }
+  LINETO(SQUARE) { x 0.68128 z 1.80556 }
+  LINETO(SQUARE) { x 0.77212 z 1.80556 }
+  LINETO(SQUARE) { x 0.86296 z 1.80556 }
+  LINETO(SQUARE) { x 0.95379 z 1.80556 }
+  LINETO(SQUARE) { x 1.04463 z 1.80556 }
+}
+rule RAIL {
+  RAIL_SPAN { ry 90 }
+}
+rule RAIL_SPAN {
+  MOVETO { x -0.28265 z -2.34 s 0.068 }
+  LINETO(OCTAGON) { x -1.65912 z 2.86765 }
+  LINETO(OCTAGON) { x -1.51485 z 2.86765 }
+  LINETO(OCTAGON) { x -1.37058 z 2.86765 }
+  LINETO(OCTAGON) { x -1.22631 z 2.86765 }
+  LINETO(OCTAGON) { x -1.08203 z 2.86765 }
+  LINETO(OCTAGON) { x -0.93776 z 2.86765 }
+  LINETO(OCTAGON) { x -0.79349 z 2.86765 }
+  LINETO(OCTAGON) { x -0.64922 z 2.86765 }
+  LINETO(OCTAGON) { x -0.50495 z 2.86765 }
+  LINETO(OCTAGON) { x -0.36068 z 2.86765 }
+  LINETO(OCTAGON) { x -0.21641 z 2.86765 }
+  LINETO(OCTAGON) { x -0.07214 z 2.86765 }
+  LINETO(OCTAGON) { x 0.07214 z 2.86765 }
+  LINETO(OCTAGON) { x 0.21641 z 2.86765 }
+  LINETO(OCTAGON) { x 0.36068 z 2.86765 }
+  LINETO(OCTAGON) { x 0.50495 z 2.86765 }
+  LINETO(OCTAGON) { x 0.64922 z 2.86765 }
+  LINETO(OCTAGON) { x 0.79349 z 2.86765 }
+  LINETO(OCTAGON) { x 0.93776 z 2.86765 }
+  LINETO(OCTAGON) { x 1.08203 z 2.86765 }
+  LINETO(OCTAGON) { x 1.22631 z 2.86765 }
+  LINETO(OCTAGON) { x 1.37058 z 2.86765 }
+  LINETO(OCTAGON) { x 1.51485 z 2.86765 }
+  LINETO(OCTAGON) { x 1.65912 z 2.86765 }
+}
+rule CORD {
+  CORD_SPAN { ry 90 }
+}
+rule CORD_SPAN {
+  MOVETO { x -0.28265 z -2.34 s 0.036 }
+  LINETO(OCTAGON) { x -3.13389 z 5.41667 }
+  LINETO(OCTAGON) { x -2.86138 z 5.41667 }
+  LINETO(OCTAGON) { x -2.58887 z 5.41667 }
+  LINETO(OCTAGON) { x -2.31636 z 5.41667 }
+  LINETO(OCTAGON) { x -2.04384 z 5.41667 }
+  LINETO(OCTAGON) { x -1.77133 z 5.41667 }
+  LINETO(OCTAGON) { x -1.49882 z 5.41667 }
+  LINETO(OCTAGON) { x -1.22631 z 5.41667 }
+  LINETO(OCTAGON) { x -0.95379 z 5.41667 }
+  LINETO(OCTAGON) { x -0.68128 z 5.41667 }
+  LINETO(OCTAGON) { x -0.40877 z 5.41667 }
+  LINETO(OCTAGON) { x -0.13626 z 5.41667 }
+  LINETO(OCTAGON) { x 0.13626 z 5.41667 }
+  LINETO(OCTAGON) { x 0.40877 z 5.41667 }
+  LINETO(OCTAGON) { x 0.68128 z 5.41667 }
+  LINETO(OCTAGON) { x 0.95379 z 5.41667 }
+  LINETO(OCTAGON) { x 1.22631 z 5.41667 }
+  LINETO(OCTAGON) { x 1.49882 z 5.41667 }
+  LINETO(OCTAGON) { x 1.77133 z 5.41667 }
+  LINETO(OCTAGON) { x 2.04384 z 5.41667 }
+  LINETO(OCTAGON) { x 2.31636 z 5.41667 }
+  LINETO(OCTAGON) { x 2.58887 z 5.41667 }
+  LINETO(OCTAGON) { x 2.86138 z 5.41667 }
+  LINETO(OCTAGON) { x 3.13389 z 5.41667 }
+}
+
+// Still water darkens under the span. Short bands of colour break up the reflection.
+rule POND {
+  WATER {}
+  LIGHT_ON_WATER {}
+  PILINGS { y .64 rz -6 }
+}
+rule PILINGS {
+  FOOT { x 1.94 y .44 }
+  FOOT { x -1.94 y .44 }
+  FOOT { x 1.94 y -.44 }
+  FOOT { x -1.94 y -.44 }
+}
+rule FOOT {
+  FOUNDATION { R .241 G .208 B .22 }
+  STUMP { z .12 R .52 G .087 B .042 }
+}
+rule FOUNDATION { MOVETO { s .153 } LINETO(SQUARE) { z 1 } }
+rule STUMP { MOVETO { s .102 } LINETO(SQUARE) { z 3.36 } }
+
+rule WATER {
+  VERTEX { x -8 y -6 R 0.03467 G 0.12439 B 0.15906 }
+  VERTEX { x -2.14 y -6 R 0.03467 G 0.12439 B 0.15906 }
+  VERTEX { x -2.14 y -3.1 R 0.07749 G 0.23655 B 0.25286 }
+  VERTEX { x -8 y -6 R 0.03467 G 0.12439 B 0.15906 }
+  VERTEX { x -2.14 y -3.1 R 0.07749 G 0.23655 B 0.25286 }
+  VERTEX { x -8 y -3.1 R 0.07749 G 0.23655 B 0.25286 }
+  VERTEX { x -2.14 y -6 R 0.03467 G 0.12439 B 0.15906 }
+  VERTEX { x -1.3 y -6 R 0.06667 G 0.23922 B 0.30588 }
+  VERTEX { x -1.3 y -3.1 R 0.14902 G 0.4549 B 0.48627 }
+  VERTEX { x -2.14 y -6 R 0.03467 G 0.12439 B 0.15906 }
+  VERTEX { x -1.3 y -3.1 R 0.14902 G 0.4549 B 0.48627 }
+  VERTEX { x -2.14 y -3.1 R 0.07749 G 0.23655 B 0.25286 }
+  VERTEX { x -1.3 y -6 R 0.06667 G 0.23922 B 0.30588 }
+  VERTEX { x 1.3 y -6 R 0.06667 G 0.23922 B 0.30588 }
+  VERTEX { x 1.3 y -3.1 R 0.14902 G 0.4549 B 0.48627 }
+  VERTEX { x -1.3 y -6 R 0.06667 G 0.23922 B 0.30588 }
+  VERTEX { x 1.3 y -3.1 R 0.14902 G 0.4549 B 0.48627 }
+  VERTEX { x -1.3 y -3.1 R 0.14902 G 0.4549 B 0.48627 }
+  VERTEX { x 1.3 y -6 R 0.06667 G 0.23922 B 0.30588 }
+  VERTEX { x 2.14 y -6 R 0.03467 G 0.12439 B 0.15906 }
+  VERTEX { x 2.14 y -3.1 R 0.07749 G 0.23655 B 0.25286 }
+  VERTEX { x 1.3 y -6 R 0.06667 G 0.23922 B 0.30588 }
+  VERTEX { x 2.14 y -3.1 R 0.07749 G 0.23655 B 0.25286 }
+  VERTEX { x 1.3 y -3.1 R 0.14902 G 0.4549 B 0.48627 }
+  VERTEX { x 2.14 y -6 R 0.03467 G 0.12439 B 0.15906 }
+  VERTEX { x 8 y -6 R 0.03467 G 0.12439 B 0.15906 }
+  VERTEX { x 8 y -3.1 R 0.07749 G 0.23655 B 0.25286 }
+  VERTEX { x 2.14 y -6 R 0.03467 G 0.12439 B 0.15906 }
+  VERTEX { x 8 y -3.1 R 0.07749 G 0.23655 B 0.25286 }
+  VERTEX { x 2.14 y -3.1 R 0.07749 G 0.23655 B 0.25286 }
+  VERTEX { x -8 y -3.1 R 0.07749 G 0.23655 B 0.25286 }
+  VERTEX { x -2.14 y -3.1 R 0.07749 G 0.23655 B 0.25286 }
+  VERTEX { x -2.14 y -1.48 R 0.07953 G 0.26714 B 0.27529 }
+  VERTEX { x -8 y -3.1 R 0.07749 G 0.23655 B 0.25286 }
+  VERTEX { x -2.14 y -1.48 R 0.07953 G 0.26714 B 0.27529 }
+  VERTEX { x -8 y -1.48 R 0.07953 G 0.26714 B 0.27529 }
+  VERTEX { x -2.14 y -3.1 R 0.07749 G 0.23655 B 0.25286 }
+  VERTEX { x -1.3 y -3.1 R 0.14902 G 0.4549 B 0.48627 }
+  VERTEX { x -1.3 y -1.48 R 0.15294 G 0.51373 B 0.52941 }
+  VERTEX { x -2.14 y -3.1 R 0.07749 G 0.23655 B 0.25286 }
+  VERTEX { x -1.3 y -1.48 R 0.15294 G 0.51373 B 0.52941 }
+  VERTEX { x -2.14 y -1.48 R 0.07953 G 0.26714 B 0.27529 }
+  VERTEX { x -1.3 y -3.1 R 0.14902 G 0.4549 B 0.48627 }
+  VERTEX { x 1.3 y -3.1 R 0.14902 G 0.4549 B 0.48627 }
+  VERTEX { x 1.3 y -1.48 R 0.15294 G 0.51373 B 0.52941 }
+  VERTEX { x -1.3 y -3.1 R 0.14902 G 0.4549 B 0.48627 }
+  VERTEX { x 1.3 y -1.48 R 0.15294 G 0.51373 B 0.52941 }
+  VERTEX { x -1.3 y -1.48 R 0.15294 G 0.51373 B 0.52941 }
+  VERTEX { x 1.3 y -3.1 R 0.14902 G 0.4549 B 0.48627 }
+  VERTEX { x 2.14 y -3.1 R 0.07749 G 0.23655 B 0.25286 }
+  VERTEX { x 2.14 y -1.48 R 0.07953 G 0.26714 B 0.27529 }
+  VERTEX { x 1.3 y -3.1 R 0.14902 G 0.4549 B 0.48627 }
+  VERTEX { x 2.14 y -1.48 R 0.07953 G 0.26714 B 0.27529 }
+  VERTEX { x 1.3 y -1.48 R 0.15294 G 0.51373 B 0.52941 }
+  VERTEX { x 2.14 y -3.1 R 0.07749 G 0.23655 B 0.25286 }
+  VERTEX { x 8 y -3.1 R 0.07749 G 0.23655 B 0.25286 }
+  VERTEX { x 8 y -1.48 R 0.07953 G 0.26714 B 0.27529 }
+  VERTEX { x 2.14 y -3.1 R 0.07749 G 0.23655 B 0.25286 }
+  VERTEX { x 8 y -1.48 R 0.07953 G 0.26714 B 0.27529 }
+  VERTEX { x 2.14 y -1.48 R 0.07953 G 0.26714 B 0.27529 }
+  VERTEX { x -8 y -1.48 R 0.07953 G 0.26714 B 0.27529 }
+  VERTEX { x -2.14 y -1.48 R 0.07953 G 0.26714 B 0.27529 }
+  VERTEX { x -2.14 y -0.3 R 0.06525 G 0.14886 B 0.18557 }
+  VERTEX { x -8 y -1.48 R 0.07953 G 0.26714 B 0.27529 }
+  VERTEX { x -2.14 y -0.3 R 0.06525 G 0.14886 B 0.18557 }
+  VERTEX { x -8 y -0.3 R 0.06525 G 0.14886 B 0.18557 }
+  VERTEX { x -2.14 y -1.48 R 0.07953 G 0.26714 B 0.27529 }
+  VERTEX { x -1.3 y -1.48 R 0.15294 G 0.51373 B 0.52941 }
+  VERTEX { x -1.3 y -0.3 R 0.12549 G 0.28627 B 0.35686 }
+  VERTEX { x -2.14 y -1.48 R 0.07953 G 0.26714 B 0.27529 }
+  VERTEX { x -1.3 y -0.3 R 0.12549 G 0.28627 B 0.35686 }
+  VERTEX { x -2.14 y -0.3 R 0.06525 G 0.14886 B 0.18557 }
+  VERTEX { x -1.3 y -1.48 R 0.15294 G 0.51373 B 0.52941 }
+  VERTEX { x 1.3 y -1.48 R 0.15294 G 0.51373 B 0.52941 }
+  VERTEX { x 1.3 y -0.3 R 0.12549 G 0.28627 B 0.35686 }
+  VERTEX { x -1.3 y -1.48 R 0.15294 G 0.51373 B 0.52941 }
+  VERTEX { x 1.3 y -0.3 R 0.12549 G 0.28627 B 0.35686 }
+  VERTEX { x -1.3 y -0.3 R 0.12549 G 0.28627 B 0.35686 }
+  VERTEX { x 1.3 y -1.48 R 0.15294 G 0.51373 B 0.52941 }
+  VERTEX { x 2.14 y -1.48 R 0.07953 G 0.26714 B 0.27529 }
+  VERTEX { x 2.14 y -0.3 R 0.06525 G 0.14886 B 0.18557 }
+  VERTEX { x 1.3 y -1.48 R 0.15294 G 0.51373 B 0.52941 }
+  VERTEX { x 2.14 y -0.3 R 0.06525 G 0.14886 B 0.18557 }
+  VERTEX { x 1.3 y -0.3 R 0.12549 G 0.28627 B 0.35686 }
+  VERTEX { x 2.14 y -1.48 R 0.07953 G 0.26714 B 0.27529 }
+  VERTEX { x 8 y -1.48 R 0.07953 G 0.26714 B 0.27529 }
+  VERTEX { x 8 y -0.3 R 0.06525 G 0.14886 B 0.18557 }
+  VERTEX { x 2.14 y -1.48 R 0.07953 G 0.26714 B 0.27529 }
+  VERTEX { x 8 y -0.3 R 0.06525 G 0.14886 B 0.18557 }
+  VERTEX { x 2.14 y -0.3 R 0.06525 G 0.14886 B 0.18557 }
+  VERTEX { x -8 y -0.3 R 0.06525 G 0.14886 B 0.18557 }
+  VERTEX { x -2.14 y -0.3 R 0.06525 G 0.14886 B 0.18557 }
+  VERTEX { x -2.14 y 0.67 R 0.04078 G 0.08361 B 0.11624 }
+  VERTEX { x -8 y -0.3 R 0.06525 G 0.14886 B 0.18557 }
+  VERTEX { x -2.14 y 0.67 R 0.04078 G 0.08361 B 0.11624 }
+  VERTEX { x -8 y 0.67 R 0.04078 G 0.08361 B 0.11624 }
+  VERTEX { x -2.14 y -0.3 R 0.06525 G 0.14886 B 0.18557 }
+  VERTEX { x -1.3 y -0.3 R 0.12549 G 0.28627 B 0.35686 }
+  VERTEX { x -1.3 y 0.67 R 0.07843 G 0.16078 B 0.22353 }
+  VERTEX { x -2.14 y -0.3 R 0.06525 G 0.14886 B 0.18557 }
+  VERTEX { x -1.3 y 0.67 R 0.07843 G 0.16078 B 0.22353 }
+  VERTEX { x -2.14 y 0.67 R 0.04078 G 0.08361 B 0.11624 }
+  VERTEX { x -1.3 y -0.3 R 0.12549 G 0.28627 B 0.35686 }
+  VERTEX { x 1.3 y -0.3 R 0.12549 G 0.28627 B 0.35686 }
+  VERTEX { x 1.3 y 0.67 R 0.07843 G 0.16078 B 0.22353 }
+  VERTEX { x -1.3 y -0.3 R 0.12549 G 0.28627 B 0.35686 }
+  VERTEX { x 1.3 y 0.67 R 0.07843 G 0.16078 B 0.22353 }
+  VERTEX { x -1.3 y 0.67 R 0.07843 G 0.16078 B 0.22353 }
+  VERTEX { x 1.3 y -0.3 R 0.12549 G 0.28627 B 0.35686 }
+  VERTEX { x 2.14 y -0.3 R 0.06525 G 0.14886 B 0.18557 }
+  VERTEX { x 2.14 y 0.67 R 0.04078 G 0.08361 B 0.11624 }
+  VERTEX { x 1.3 y -0.3 R 0.12549 G 0.28627 B 0.35686 }
+  VERTEX { x 2.14 y 0.67 R 0.04078 G 0.08361 B 0.11624 }
+  VERTEX { x 1.3 y 0.67 R 0.07843 G 0.16078 B 0.22353 }
+  VERTEX { x 2.14 y -0.3 R 0.06525 G 0.14886 B 0.18557 }
+  VERTEX { x 8 y -0.3 R 0.06525 G 0.14886 B 0.18557 }
+  VERTEX { x 8 y 0.67 R 0.04078 G 0.08361 B 0.11624 }
+  VERTEX { x 2.14 y -0.3 R 0.06525 G 0.14886 B 0.18557 }
+  VERTEX { x 8 y 0.67 R 0.04078 G 0.08361 B 0.11624 }
+  VERTEX { x 2.14 y 0.67 R 0.04078 G 0.08361 B 0.11624 }
+  VERTEX { x -8 y 0.67 R 0.04078 G 0.08361 B 0.11624 }
+  VERTEX { x -2.14 y 0.67 R 0.04078 G 0.08361 B 0.11624 }
+  VERTEX { x -2.14 y 1.7 R 0.06933 G 0.16314 B 0.19576 }
+  VERTEX { x -8 y 0.67 R 0.04078 G 0.08361 B 0.11624 }
+  VERTEX { x -2.14 y 1.7 R 0.06933 G 0.16314 B 0.19576 }
+  VERTEX { x -8 y 1.7 R 0.06933 G 0.16314 B 0.19576 }
+  VERTEX { x -2.14 y 0.67 R 0.04078 G 0.08361 B 0.11624 }
+  VERTEX { x -1.3 y 0.67 R 0.07843 G 0.16078 B 0.22353 }
+  VERTEX { x -1.3 y 1.7 R 0.13333 G 0.31373 B 0.37647 }
+  VERTEX { x -2.14 y 0.67 R 0.04078 G 0.08361 B 0.11624 }
+  VERTEX { x -1.3 y 1.7 R 0.13333 G 0.31373 B 0.37647 }
+  VERTEX { x -2.14 y 1.7 R 0.06933 G 0.16314 B 0.19576 }
+  VERTEX { x -1.3 y 0.67 R 0.07843 G 0.16078 B 0.22353 }
+  VERTEX { x 1.3 y 0.67 R 0.07843 G 0.16078 B 0.22353 }
+  VERTEX { x 1.3 y 1.7 R 0.13333 G 0.31373 B 0.37647 }
+  VERTEX { x -1.3 y 0.67 R 0.07843 G 0.16078 B 0.22353 }
+  VERTEX { x 1.3 y 1.7 R 0.13333 G 0.31373 B 0.37647 }
+  VERTEX { x -1.3 y 1.7 R 0.13333 G 0.31373 B 0.37647 }
+  VERTEX { x 1.3 y 0.67 R 0.07843 G 0.16078 B 0.22353 }
+  VERTEX { x 2.14 y 0.67 R 0.04078 G 0.08361 B 0.11624 }
+  VERTEX { x 2.14 y 1.7 R 0.06933 G 0.16314 B 0.19576 }
+  VERTEX { x 1.3 y 0.67 R 0.07843 G 0.16078 B 0.22353 }
+  VERTEX { x 2.14 y 1.7 R 0.06933 G 0.16314 B 0.19576 }
+  VERTEX { x 1.3 y 1.7 R 0.13333 G 0.31373 B 0.37647 }
+  VERTEX { x 2.14 y 0.67 R 0.04078 G 0.08361 B 0.11624 }
+  VERTEX { x 8 y 0.67 R 0.04078 G 0.08361 B 0.11624 }
+  VERTEX { x 8 y 1.7 R 0.06933 G 0.16314 B 0.19576 }
+  VERTEX { x 2.14 y 0.67 R 0.04078 G 0.08361 B 0.11624 }
+  VERTEX { x 8 y 1.7 R 0.06933 G 0.16314 B 0.19576 }
+  VERTEX { x 2.14 y 1.7 R 0.06933 G 0.16314 B 0.19576 }
+  VERTEX { x -8 y 1.7 R 0.06933 G 0.16314 B 0.19576 }
+  VERTEX { x -2.14 y 1.7 R 0.06933 G 0.16314 B 0.19576 }
+  VERTEX { x -2.14 y 3.63 R 0.16518 G 0.27529 B 0.27937 }
+  VERTEX { x -8 y 1.7 R 0.06933 G 0.16314 B 0.19576 }
+  VERTEX { x -2.14 y 3.63 R 0.16518 G 0.27529 B 0.27937 }
+  VERTEX { x -8 y 3.63 R 0.16518 G 0.27529 B 0.27937 }
+  VERTEX { x -2.14 y 1.7 R 0.06933 G 0.16314 B 0.19576 }
+  VERTEX { x -1.3 y 1.7 R 0.13333 G 0.31373 B 0.37647 }
+  VERTEX { x -1.3 y 3.63 R 0.31765 G 0.52941 B 0.53725 }
+  VERTEX { x -2.14 y 1.7 R 0.06933 G 0.16314 B 0.19576 }
+  VERTEX { x -1.3 y 3.63 R 0.31765 G 0.52941 B 0.53725 }
+  VERTEX { x -2.14 y 3.63 R 0.16518 G 0.27529 B 0.27937 }
+  VERTEX { x -1.3 y 1.7 R 0.13333 G 0.31373 B 0.37647 }
+  VERTEX { x 1.3 y 1.7 R 0.13333 G 0.31373 B 0.37647 }
+  VERTEX { x 1.3 y 3.63 R 0.31765 G 0.52941 B 0.53725 }
+  VERTEX { x -1.3 y 1.7 R 0.13333 G 0.31373 B 0.37647 }
+  VERTEX { x 1.3 y 3.63 R 0.31765 G 0.52941 B 0.53725 }
+  VERTEX { x -1.3 y 3.63 R 0.31765 G 0.52941 B 0.53725 }
+  VERTEX { x 1.3 y 1.7 R 0.13333 G 0.31373 B 0.37647 }
+  VERTEX { x 2.14 y 1.7 R 0.06933 G 0.16314 B 0.19576 }
+  VERTEX { x 2.14 y 3.63 R 0.16518 G 0.27529 B 0.27937 }
+  VERTEX { x 1.3 y 1.7 R 0.13333 G 0.31373 B 0.37647 }
+  VERTEX { x 2.14 y 3.63 R 0.16518 G 0.27529 B 0.27937 }
+  VERTEX { x 1.3 y 3.63 R 0.31765 G 0.52941 B 0.53725 }
+  VERTEX { x 2.14 y 1.7 R 0.06933 G 0.16314 B 0.19576 }
+  VERTEX { x 8 y 1.7 R 0.06933 G 0.16314 B 0.19576 }
+  VERTEX { x 8 y 3.63 R 0.16518 G 0.27529 B 0.27937 }
+  VERTEX { x 2.14 y 1.7 R 0.06933 G 0.16314 B 0.19576 }
+  VERTEX { x 8 y 3.63 R 0.16518 G 0.27529 B 0.27937 }
+  VERTEX { x 2.14 y 3.63 R 0.16518 G 0.27529 B 0.27937 }
+  VERTEX { x -8 y 3.63 R 0.16518 G 0.27529 B 0.27937 }
+  VERTEX { x -2.14 y 3.63 R 0.16518 G 0.27529 B 0.27937 }
+  VERTEX { x -2.14 y 7.5 R 0.38949 G 0.30996 B 0.2651 }
+  VERTEX { x -8 y 3.63 R 0.16518 G 0.27529 B 0.27937 }
+  VERTEX { x -2.14 y 7.5 R 0.38949 G 0.30996 B 0.2651 }
+  VERTEX { x -8 y 7.5 R 0.38949 G 0.30996 B 0.2651 }
+  VERTEX { x -2.14 y 3.63 R 0.16518 G 0.27529 B 0.27937 }
+  VERTEX { x -1.3 y 3.63 R 0.31765 G 0.52941 B 0.53725 }
+  VERTEX { x -1.3 y 7.5 R 0.74902 G 0.59608 B 0.5098 }
+  VERTEX { x -2.14 y 3.63 R 0.16518 G 0.27529 B 0.27937 }
+  VERTEX { x -1.3 y 7.5 R 0.74902 G 0.59608 B 0.5098 }
+  VERTEX { x -2.14 y 7.5 R 0.38949 G 0.30996 B 0.2651 }
+  VERTEX { x -1.3 y 3.63 R 0.31765 G 0.52941 B 0.53725 }
+  VERTEX { x 1.3 y 3.63 R 0.31765 G 0.52941 B 0.53725 }
+  VERTEX { x 1.3 y 7.5 R 0.74902 G 0.59608 B 0.5098 }
+  VERTEX { x -1.3 y 3.63 R 0.31765 G 0.52941 B 0.53725 }
+  VERTEX { x 1.3 y 7.5 R 0.74902 G 0.59608 B 0.5098 }
+  VERTEX { x -1.3 y 7.5 R 0.74902 G 0.59608 B 0.5098 }
+  VERTEX { x 1.3 y 3.63 R 0.31765 G 0.52941 B 0.53725 }
+  VERTEX { x 2.14 y 3.63 R 0.16518 G 0.27529 B 0.27937 }
+  VERTEX { x 2.14 y 7.5 R 0.38949 G 0.30996 B 0.2651 }
+  VERTEX { x 1.3 y 3.63 R 0.31765 G 0.52941 B 0.53725 }
+  VERTEX { x 2.14 y 7.5 R 0.38949 G 0.30996 B 0.2651 }
+  VERTEX { x 1.3 y 7.5 R 0.74902 G 0.59608 B 0.5098 }
+  VERTEX { x 2.14 y 3.63 R 0.16518 G 0.27529 B 0.27937 }
+  VERTEX { x 8 y 3.63 R 0.16518 G 0.27529 B 0.27937 }
+  VERTEX { x 8 y 7.5 R 0.38949 G 0.30996 B 0.2651 }
+  VERTEX { x 2.14 y 3.63 R 0.16518 G 0.27529 B 0.27937 }
+  VERTEX { x 8 y 7.5 R 0.38949 G 0.30996 B 0.2651 }
+  VERTEX { x 2.14 y 7.5 R 0.38949 G 0.30996 B 0.2651 }
+  VERTEX { x -8 y 7.5 R 0.38949 G 0.30996 B 0.2651 }
+  VERTEX { x -2.14 y 7.5 R 0.38949 G 0.30996 B 0.2651 }
+  VERTEX { x -2.14 y 10 R 0.38745 G 0.27937 B 0.20188 }
+  VERTEX { x -8 y 7.5 R 0.38949 G 0.30996 B 0.2651 }
+  VERTEX { x -2.14 y 10 R 0.38745 G 0.27937 B 0.20188 }
+  VERTEX { x -8 y 10 R 0.38745 G 0.27937 B 0.20188 }
+  VERTEX { x -2.14 y 7.5 R 0.38949 G 0.30996 B 0.2651 }
+  VERTEX { x -1.3 y 7.5 R 0.74902 G 0.59608 B 0.5098 }
+  VERTEX { x -1.3 y 10 R 0.7451 G 0.53725 B 0.38824 }
+  VERTEX { x -2.14 y 7.5 R 0.38949 G 0.30996 B 0.2651 }
+  VERTEX { x -1.3 y 10 R 0.7451 G 0.53725 B 0.38824 }
+  VERTEX { x -2.14 y 10 R 0.38745 G 0.27937 B 0.20188 }
+  VERTEX { x -1.3 y 7.5 R 0.74902 G 0.59608 B 0.5098 }
+  VERTEX { x 1.3 y 7.5 R 0.74902 G 0.59608 B 0.5098 }
+  VERTEX { x 1.3 y 10 R 0.7451 G 0.53725 B 0.38824 }
+  VERTEX { x -1.3 y 7.5 R 0.74902 G 0.59608 B 0.5098 }
+  VERTEX { x 1.3 y 10 R 0.7451 G 0.53725 B 0.38824 }
+  VERTEX { x -1.3 y 10 R 0.7451 G 0.53725 B 0.38824 }
+  VERTEX { x 1.3 y 7.5 R 0.74902 G 0.59608 B 0.5098 }
+  VERTEX { x 2.14 y 7.5 R 0.38949 G 0.30996 B 0.2651 }
+  VERTEX { x 2.14 y 10 R 0.38745 G 0.27937 B 0.20188 }
+  VERTEX { x 1.3 y 7.5 R 0.74902 G 0.59608 B 0.5098 }
+  VERTEX { x 2.14 y 10 R 0.38745 G 0.27937 B 0.20188 }
+  VERTEX { x 1.3 y 10 R 0.7451 G 0.53725 B 0.38824 }
+  VERTEX { x 2.14 y 7.5 R 0.38949 G 0.30996 B 0.2651 }
+  VERTEX { x 8 y 7.5 R 0.38949 G 0.30996 B 0.2651 }
+  VERTEX { x 8 y 10 R 0.38745 G 0.27937 B 0.20188 }
+  VERTEX { x 2.14 y 7.5 R 0.38949 G 0.30996 B 0.2651 }
+  VERTEX { x 8 y 10 R 0.38745 G 0.27937 B 0.20188 }
+  VERTEX { x 2.14 y 10 R 0.38745 G 0.27937 B 0.20188 }
+}
+rule GLINT {
+  VERTEX { x -1 }
+  VERTEX { x 0.28 y -0.022 }
+  VERTEX { x 1 }
+  VERTEX { x -1 }
+  VERTEX { x 1 }
+  VERTEX { x -0.23 y 0.026 }
+}
+rule LIGHT_ON_WATER {
+  GLINT { x -2.04428 y 0.6151 z 0.00799 rz -2.15648 s 0.27007 R 0.43922 G 0.61961 B 0.57255 }
+  GLINT { x 1.69365 y -1.59111 z 0.00484 rz 1.16219 s 0.14058 R 0.45098 G 0.61961 B 0.53725 }
+  GLINT { x 1.75894 y -0.51176 z 0.00401 rz -2.12836 s 0.17234 R 0.31373 G 0.68627 B 0.63529 }
+  GLINT { x 0.28522 y 3.59152 z 0.00436 rz -0.52555 s 0.07767 R 0.64314 G 0.61176 B 0.50588 }
+  GLINT { x 1.16273 y 3.72908 z 0.00402 rz 2.31094 s 0.09319 R 0.43922 G 0.61961 B 0.57255 }
+  GLINT { x 0.98805 y -3.11846 z 0.00403 rz 0.81343 s 0.20991 R 0.43922 G 0.61961 B 0.57255 }
+  GLINT { x 1.07612 y 2.48816 z 0.00623 rz 0.23261 s 0.15659 R 0.41176 G 0.58039 B 0.59216 }
+  GLINT { x -0.76847 y 0.19939 z 0.00609 rz 0.98935 s 0.10854 R 0.45098 G 0.61961 B 0.53725 }
+  GLINT { x 1.81573 y -0.19727 z 0.00757 rz 0.92027 s 0.25971 R 0.45098 G 0.61961 B 0.53725 }
+  GLINT { x 1.27318 y -1.40811 z 0.00506 rz 1.81912 s 0.13275 R 0.43922 G 0.61961 B 0.57255 }
+  GLINT { x -0.64666 y 0.22373 z 0.0058 rz 2.43537 s 0.13245 R 0.45098 G 0.61961 B 0.53725 }
+  GLINT { x 1.82862 y -3.73529 z 0.00759 rz -0.431 s 0.10398 R 0.45098 G 0.61961 B 0.53725 }
+  GLINT { x 1.79802 y -0.75027 z 0.00661 rz 0.82696 s 0.23821 R 0.43922 G 0.61961 B 0.57255 }
+  GLINT { x 2.43111 y 1.95493 z 0.00585 rz -2.97012 s 0.27734 R 0.41176 G 0.58039 B 0.59216 }
+  GLINT { x -1.38992 y -2.2525 z 0.00552 rz 2.11522 s 0.07255 R 0.64314 G 0.61176 B 0.50588 }
+  GLINT { x 1.55766 y -3.34142 z 0.00402 rz 2.47306 s 0.29322 R 0.45098 G 0.61961 B 0.53725 }
+  GLINT { x 1.09295 y -1.25762 z 0.00435 rz -2.0848 s 0.25771 R 0.45098 G 0.61961 B 0.53725 }
+  GLINT { x -2.29829 y 2.10565 z 0.00502 rz -1.75024 s 0.20329 R 0.45098 G 0.61961 B 0.53725 }
+  GLINT { x 1.26685 y -3.90245 z 0.00676 rz -1.3373 s 0.15471 R 0.64314 G 0.61176 B 0.50588 }
+  GLINT { x -0.34929 y -0.49263 z 0.00776 rz -1.13123 s 0.06695 R 0.64314 G 0.61176 B 0.50588 }
+  GLINT { x 1.77263 y -0.11908 z 0.00677 rz 2.32357 s 0.17629 R 0.45098 G 0.61961 B 0.53725 }
+  GLINT { x -1.64897 y -2.53722 z 0.00618 rz 1.61223 s 0.21495 R 0.43922 G 0.61961 B 0.57255 }
+  GLINT { x 0.04987 y -2.43897 z 0.00567 rz 0.55507 s 0.22936 R 0.43922 G 0.61961 B 0.57255 }
+  GLINT { x 2.09546 y -1.63183 z 0.00494 rz 2.10125 s 0.1251 R 0.41176 G 0.58039 B 0.59216 }
+  GLINT { x -2.18617 y -1.04823 z 0.00529 rz 1.25419 s 0.1793 R 0.31373 G 0.68627 B 0.63529 }
+  GLINT { x 1.19325 y -0.81525 z 0.00473 rz -0.69051 s 0.26394 R 0.41176 G 0.58039 B 0.59216 }
+  GLINT { x 0.92713 y -2.61294 z 0.00602 rz -1.54697 s 0.1912 R 0.43922 G 0.61961 B 0.57255 }
+  GLINT { x 2.28418 y 3.01226 z 0.0075 rz -1.88888 s 0.15016 R 0.31373 G 0.68627 B 0.63529 }
+  GLINT { x 0.18714 y 1.58818 z 0.00695 rz 1.87435 s 0.20973 R 0.64314 G 0.61176 B 0.50588 }
+  GLINT { x 2.34302 y -2.14032 z 0.00565 rz -0.83132 s 0.15093 R 0.43922 G 0.61961 B 0.57255 }
+  GLINT { x -1.54577 y -3.91989 z 0.00653 rz 0.51671 s 0.24224 R 0.41176 G 0.58039 B 0.59216 }
+  GLINT { x -2.31752 y -2.11389 z 0.00591 rz 0.11588 s 0.15783 R 0.43922 G 0.61961 B 0.57255 }
+  GLINT { x 0.77308 y 0.09046 z 0.00541 rz 1.11393 s 0.17774 R 0.43922 G 0.61961 B 0.57255 }
+  GLINT { x -0.03345 y -1.12805 z 0.00633 rz -0.90899 s 0.30036 R 0.41176 G 0.58039 B 0.59216 }
+  GLINT { x -1.81109 y 0.19205 z 0.0047 rz 2.49452 s 0.26426 R 0.45098 G 0.61961 B 0.53725 }
+  GLINT { x -0.74346 y -0.10348 z 0.00415 rz 2.0164 s 0.08362 R 0.31373 G 0.68627 B 0.63529 }
+  GLINT { x 0.32415 y 2.80222 z 0.00408 rz 1.96591 s 0.23276 R 0.45098 G 0.61961 B 0.53725 }
+  GLINT { x 1.21875 y 0.7847 z 0.00562 rz 0.38575 s 0.27714 R 0.64314 G 0.61176 B 0.50588 }
+  GLINT { x -0.54905 y 2.43508 z 0.00546 rz -0.94543 s 0.14478 R 0.43922 G 0.61961 B 0.57255 }
+  GLINT { x -0.88386 y 0.26239 z 0.0077 rz -2.98402 s 0.13549 R 0.64314 G 0.61176 B 0.50588 }
+  GLINT { x -1.13829 y -3.93069 z 0.00533 rz -2.71 s 0.25064 R 0.31373 G 0.68627 B 0.63529 }
+  GLINT { x -2.29909 y 1.88034 z 0.00643 rz 0.97823 s 0.22331 R 0.43922 G 0.61961 B 0.57255 }
+  GLINT { x 1.61099 y -1.60045 z 0.00797 rz -0.58172 s 0.27837 R 0.43922 G 0.61961 B 0.57255 }
+  GLINT { x 0.5633 y -2.9166 z 0.00469 rz 2.96396 s 0.27008 R 0.41176 G 0.58039 B 0.59216 }
+  GLINT { x -1.74968 y 0.14165 z 0.0067 rz 1.79806 s 0.10711 R 0.43922 G 0.61961 B 0.57255 }
+  GLINT { x -1.17503 y 2.49408 z 0.00499 rz -2.28522 s 0.15466 R 0.41176 G 0.58039 B 0.59216 }
+  GLINT { x 1.38442 y -3.40164 z 0.0047 rz -1.56692 s 0.07755 R 0.45098 G 0.61961 B 0.53725 }
+  GLINT { x 0.55402 y 1.67933 z 0.00443 rz 0.89798 s 0.09573 R 0.64314 G 0.61176 B 0.50588 }
+  GLINT { x -1.53581 y -2.54343 z 0.00647 rz 1.4062 s 0.11355 R 0.43922 G 0.61961 B 0.57255 }
+  GLINT { x 1.52634 y 1.47044 z 0.0049 rz -2.20413 s 0.26537 R 0.64314 G 0.61176 B 0.50588 }
+  GLINT { x -0.12556 y -2.83345 z 0.00673 rz -2.52398 s 0.17924 R 0.31373 G 0.68627 B 0.63529 }
+  GLINT { x 2.40063 y -1.18063 z 0.0072 rz 1.95424 s 0.2109 R 0.45098 G 0.61961 B 0.53725 }
+  GLINT { x -1.85327 y -3.96067 z 0.00682 rz 1.89497 s 0.10731 R 0.64314 G 0.61176 B 0.50588 }
+  GLINT { x 0.99039 y 1.97619 z 0.00419 rz 1.47797 s 0.278 R 0.41176 G 0.58039 B 0.59216 }
+  GLINT { x -0.75869 y 1.26239 z 0.00786 rz 2.8062 s 0.20316 R 0.31373 G 0.68627 B 0.63529 }
+  GLINT { x 1.14533 y 1.7813 z 0.00507 rz 2.64271 s 0.2208 R 0.41176 G 0.58039 B 0.59216 }
+  GLINT { x 0.22403 y 2.84712 z 0.00469 rz 0.10381 s 0.10645 R 0.43922 G 0.61961 B 0.57255 }
+  GLINT { x 0.37421 y -2.60437 z 0.00542 rz -1.06258 s 0.28289 R 0.43922 G 0.61961 B 0.57255 }
+  GLINT { x 2.13393 y -1.86833 z 0.00575 rz 2.70305 s 0.06772 R 0.45098 G 0.61961 B 0.53725 }
+  GLINT { x 1.91501 y 0.07704 z 0.00546 rz -1.15199 s 0.12957 R 0.31373 G 0.68627 B 0.63529 }
+  GLINT { x 2.39629 y -3.15966 z 0.00572 rz 0.06086 s 0.25882 R 0.43922 G 0.61961 B 0.57255 }
+  GLINT { x -0.68219 y -0.63455 z 0.00539 rz 1.31647 s 0.24655 R 0.64314 G 0.61176 B 0.50588 }
+  GLINT { x 1.44013 y -1.71315 z 0.00504 rz 2.09384 s 0.10754 R 0.31373 G 0.68627 B 0.63529 }
+  GLINT { x 0.27456 y 1.96689 z 0.00587 rz -2.79317 s 0.13015 R 0.41176 G 0.58039 B 0.59216 }
+  GLINT { x -2.01244 y -3.01289 z 0.00629 rz -2.19977 s 0.23082 R 0.31373 G 0.68627 B 0.63529 }
+  GLINT { x 2.0966 y -4.01612 z 0.00616 rz -2.97154 s 0.17197 R 0.31373 G 0.68627 B 0.63529 }
+  GLINT { x -0.15753 y 0.82528 z 0.0042 rz 2.95587 s 0.12844 R 0.41176 G 0.58039 B 0.59216 }
+  GLINT { x 1.70257 y 2.52771 z 0.0076 rz -0.45412 s 0.16848 R 0.41176 G 0.58039 B 0.59216 }
+  GLINT { x -2.18456 y -1.27955 z 0.00509 rz 2.65907 s 0.1401 R 0.43922 G 0.61961 B 0.57255 }
+  GLINT { x -1.92752 y 0.30806 z 0.00703 rz -0.69364 s 0.10915 R 0.64314 G 0.61176 B 0.50588 }
+  GLINT { x -1.90901 y -0.67774 z 0.00645 rz -0.25544 s 0.26059 R 0.45098 G 0.61961 B 0.53725 }
+  GLINT { x -2.25457 y -1.61101 z 0.00501 rz 1.27114 s 0.21049 R 0.64314 G 0.61176 B 0.50588 }
+  GLINT { x 1.86202 y -3.57081 z 0.00467 rz -0.84492 s 0.18353 R 0.41176 G 0.58039 B 0.59216 }
+  GLINT { x -1.11038 y -1.66302 z 0.00605 rz -1.40045 s 0.20884 R 0.41176 G 0.58039 B 0.59216 }
+  GLINT { x 0.6213 y -1.77787 z 0.00457 rz 2.09881 s 0.22228 R 0.41176 G 0.58039 B 0.59216 }
+  GLINT { x -0.03869 y -0.22086 z 0.006 rz 1.57264 s 0.22149 R 0.45098 G 0.61961 B 0.53725 }
+  GLINT { x -1.37323 y -0.52421 z 0.00501 rz 0.65923 s 0.12334 R 0.64314 G 0.61176 B 0.50588 }
+  GLINT { x -1.05663 y 2.5484 z 0.00746 rz -2.66262 s 0.22184 R 0.31373 G 0.68627 B 0.63529 }
+  GLINT { x -1.45267 y 2.03373 z 0.00602 rz 1.60453 s 0.25537 R 0.31373 G 0.68627 B 0.63529 }
+  GLINT { x 1.60691 y -0.66185 z 0.009 s 0.26105 R 0.72941 G 0.27843 B 0.21176 }
+  GLINT { x 0.60897 y -0.41563 z 0.009 s 0.14658 R 0.73725 G 0.38039 B 0.27059 }
+  GLINT { x 1.21286 y -0.38247 z 0.009 s 0.32962 R 0.41569 G 0.23137 B 0.26667 }
+  GLINT { x 0.41416 y -0.86139 z 0.009 s 0.32142 R 0.72941 G 0.27843 B 0.21176 }
+  GLINT { x -1.39472 y -0.23943 z 0.009 s 0.23336 R 0.46275 G 0.24314 B 0.23922 }
+  GLINT { x -1.61083 y -0.18991 z 0.009 s 0.16395 R 0.46275 G 0.24314 B 0.23922 }
+  GLINT { x 0.66339 y -0.55615 z 0.009 s 0.16434 R 0.73725 G 0.38039 B 0.27059 }
+  GLINT { x -1.80252 y 0.17622 z 0.009 s 0.30497 R 0.72941 G 0.27843 B 0.21176 }
+  GLINT { x 0.81973 y -0.4711 z 0.009 s 0.28992 R 0.73725 G 0.38039 B 0.27059 }
+  GLINT { x 1.11878 y -0.85464 z 0.009 s 0.14309 R 0.46275 G 0.24314 B 0.23922 }
+  GLINT { x -1.06098 y -0.49448 z 0.009 s 0.29711 R 0.41569 G 0.23137 B 0.26667 }
+  GLINT { x 1.50047 y -0.79929 z 0.009 s 0.26743 R 0.41569 G 0.23137 B 0.26667 }
+  GLINT { x 0.67337 y -0.79594 z 0.009 s 0.22725 R 0.46275 G 0.24314 B 0.23922 }
+  GLINT { x -0.17967 y -0.56164 z 0.009 s 0.29672 R 0.46275 G 0.24314 B 0.23922 }
+  GLINT { x -1.5496 y -0.09037 z 0.009 s 0.22432 R 0.72941 G 0.27843 B 0.21176 }
+  GLINT { x -1.77509 y -0.08379 z 0.009 s 0.20847 R 0.46275 G 0.24314 B 0.23922 }
+  GLINT { x -1.2646 y -0.52487 z 0.009 s 0.14428 R 0.73725 G 0.38039 B 0.27059 }
+  GLINT { x 0.55939 y -0.76012 z 0.009 s 0.29193 R 0.41569 G 0.23137 B 0.26667 }
+  GLINT { x -1.11305 y -0.54637 z 0.009 s 0.25219 R 0.46275 G 0.24314 B 0.23922 }
+  GLINT { x -1.33929 y -0.4849 z 0.009 s 0.15034 R 0.46275 G 0.24314 B 0.23922 }
+  GLINT { x 0.69493 y -0.66699 z 0.009 s 0.14307 R 0.73725 G 0.38039 B 0.27059 }
+  GLINT { x 0.33129 y -0.56638 z 0.009 s 0.17602 R 0.73725 G 0.38039 B 0.27059 }
+  GLINT { x 1.18332 y -0.84451 z 0.009 s 0.1567 R 0.72941 G 0.27843 B 0.21176 }
+  GLINT { x 1.70746 y -0.33856 z 0.009 s 0.17021 R 0.41569 G 0.23137 B 0.26667 }
+  GLINT { x 0.90194 y -0.81723 z 0.009 s 0.34198 R 0.73725 G 0.38039 B 0.27059 }
+  GLINT { x -1.46531 y -0.16973 z 0.009 s 0.11819 R 0.73725 G 0.38039 B 0.27059 }
+  GLINT { x -0.62263 y -0.59982 z 0.009 s 0.31197 R 0.72941 G 0.27843 B 0.21176 }
+  GLINT { x 0.81345 y -0.55342 z 0.009 s 0.15997 R 0.46275 G 0.24314 B 0.23922 }
+  GLINT { x -0.71026 y -0.45525 z 0.009 s 0.31202 R 0.46275 G 0.24314 B 0.23922 }
+  GLINT { x -0.50491 y -0.4487 z 0.009 s 0.14486 R 0.41569 G 0.23137 B 0.26667 }
+}
+
+// Moss banks, granite outcrops and cloud-pruned pines
+rule ISLET {
+  EARTH { R .203 G .169 B .207 }
+  TURF { z .148 R .277 G .449 B .129 }
+}
+rule EARTH {
+  MOVETO { z -.25 s .78 }
+  LINETO(RIM) { z .34 s 1.26 }
+  LINETO(RIM) { z .159 s .976 }
+  LINETO(RIM) { z .09 s .88 }
+}
+rule TURF {
+  MOVETO { s .991 }
+  LINETO(RIM) { z .123 s .904 }
+  LINETO(RIM) { z .066 s .907 }
+  LINETO(RIM) { z .082 s .591 }
+}
+rule RIM {
+  VERTEX { x 1 ry 90 }
+  VERTEX { x .8 y .54 rz 40 ry 90 }
+  VERTEX { x .32 y .862 rz 68 ry 90 }
+  VERTEX { x -.257 y .913 rz 111 ry 90 }
+  VERTEX { x -.85 y .61 rz 156 ry 90 }
+  VERTEX { x -1 y -.11 rz 180 ry 90 }
+  VERTEX { x -.59 y -.766 rz 218 ry 90 }
+  VERTEX { x -.09 y -.983 rz 265 ry 90 }
+  VERTEX { x .68 y -.66 rz 310 ry 90 }
+  CLOSE CAP
+}
+rule ROCK {
+  MOVETO { z -.5 s .841 }
+  LINETO(HEXAGON) { z .683 rz 11 s 1.22 }
+  LINETO(HEXAGON) { x .05 z .45 rz 7 s .842 }
+  LINETO(HEXAGON) { x -.09 z .375 s .569 }
+}
+rule PINE {
+  TWIST { R .151 G .086 B .074 }
+  BOUGH { x -.09 z .46 ry 61 s .54 R .18 G .101 B .107 }
+  BOUGH { x .071 z .85 ry -64 s .52 R .164 G .131 B .103 }
+  NEEDLES { x .489 z .773 s .534 }
+  NEEDLES { x -.39 z 1.106 s .533 }
+  NEEDLES { x .076 z 1.413 s .508 }
+  NEEDLES { x .229 z 1.663 s .339 }
+}
+rule NEEDLES {
+  CLOUD { R .028 G .185 B .165 }
+  CLOUD { x -.06 z .151 s .867 R .064 G .298 B .226 }
+  CLOUD { x .147 z .291 s .496 R .179 G .361 B .182 }
+}
+rule CLOUD {
+  MOVETO { s .601 }
+  LINETO(RIM) { z .083 s 1.57 }
+  LINETO(RIM) { z .16 s .993 }
+  LINETO(RIM) { z .131 s .664 }
+}
+
+rule TWIST {
+  MOVETO { s 0.129 }
+  LINETO(HEXAGON) { x -0.87597 z 3.41085 s 0.67442 }
+  LINETO(HEXAGON) { x 2.58621 y 0.57471 z 4.73563 s 0.77011 }
+  LINETO(HEXAGON) { x -2.71642 y -0.74627 z 6.08955 s 0.71642 }
+  LINETO(HEXAGON) { x 6.5625 y 0.29167 z 7.83333 s 0.35417 }
+}
+rule BOUGH {
+  MOVETO { s 0.096 }
+  LINETO(HEXAGON) { z 7.91667 s 0.75 }
+  LINETO(HEXAGON) { x -1.20833 z 5.13889 s 0.44444 }
+}
+rule BANKS {
+  ISLET { x -3.8 y 0.19 z -0.126 s 1.975 }
+  ISLET { x 3.8 y 0.41 z -0.09 s 1.953 }
+  ISLET { x -3.35 y -1.95 z -0.129 s 1.58 }
+  ISLET { x 3.36 y -1.95 z -0.15 s 1.66 }
+  ISLET { x 3.34 y -3.69 z -0.21 s 1.59 }
+  ISLET { x -3.37 y -3.83 z -0.242 s 1.68 }
+  ISLET { x -4.64 y 3.6 z -0.109 s 2.79 }
+  ISLET { x 3.67 y 4.59 z -0.193 s 2.72 }
+  ISLET { x -3 y 6.52 z -0.193 s 2.77 }
+  ISLET { x 2.47 y 7.4 z -0.23 s 2.59 }
+  ISLET { y 8.214 z -0.299 s 2.016 }
+  ROCK { x -2.33201 y -4.5 z -0.02478 rz 135.90698 ry -6.47511 s 0.24924 R 0.39216 G 0.34902 B 0.40392 }
+  CLOUD { x -2.33201 y -4.5 z 0.15079 ry 4.85518 s 0.21883 R 0.33725 G 0.5098 B 0.14902 }
+  ROCK { x -2.25525 y -4.046 z -0.00762 rz 56.17283 ry -19.2905 s 0.46848 R 0.26275 G 0.25098 B 0.32157 }
+  ROCK { x -1.9519 y -3.592 z 0.0161 rz 5.15183 ry 10.60253 s 0.37016 R 0.26275 G 0.25098 B 0.32157 }
+  CLOUD { x -1.9519 y -3.592 z 0.22395 ry -11.28361 s 0.325 R 0.33725 G 0.5098 B 0.14902 }
+  ROCK { x -1.85987 y -3.138 z 0.03614 rz -67.55884 ry -6.82913 s 0.34175 R 0.17647 G 0.19608 B 0.26275 }
+  ROCK { x -2.04519 y -2.684 z -0.14448 rz -170.53888 ry -3.66115 s 0.27693 R 0.39216 G 0.34902 B 0.40392 }
+  CLOUD { x -2.04519 y -2.684 z 0.16754 ry 2.95492 s 0.24314 R 0.33725 G 0.5098 B 0.14902 }
+  ROCK { x -2.41368 y -2.23 z 0.03616 rz 137.19831 ry 21.06617 s 0.48582 R 0.20392 G 0.20392 B 0.2902 }
+  ROCK { x -2.14429 y -1.776 z -0.06292 rz -112.03662 ry 11.16234 s 0.33959 R 0.17647 G 0.19608 B 0.26275 }
+  CLOUD { x -2.14429 y -1.776 z 0.20545 ry 3.5357 s 0.29816 R 0.33725 G 0.5098 B 0.14902 }
+  ROCK { x -2.13854 y -1.322 z -0.09808 rz -53.87891 ry 21.07599 s 0.23621 R 0.39216 G 0.34902 B 0.40392 }
+  ROCK { x -2.02383 y -0.868 z -0.15351 rz -128.32387 ry -10.10741 s 0.22293 R 0.26275 G 0.25098 B 0.32157 }
+  CLOUD { x -2.02383 y -0.868 z 0.13487 ry 5.9739 s 0.19573 R 0.33725 G 0.5098 B 0.14902 }
+  ROCK { x -2.17999 y -0.414 z -0.14842 rz 25.22782 ry -10.79571 s 0.39899 R 0.20392 G 0.20392 B 0.2902 }
+  ROCK { x -2.4364 y 0.04 z 0.01117 rz 167.63245 ry -2.83692 s 0.21075 R 0.39216 G 0.34902 B 0.40392 }
+  CLOUD { x -2.4364 y 0.04 z 0.1275 ry 12.50898 s 0.18504 R 0.33725 G 0.5098 B 0.14902 }
+  ROCK { x -2.4023 y 0.494 z -0.05641 rz -155.77484 ry 15.36266 s 0.36932 R 0.17647 G 0.19608 B 0.26275 }
+  ROCK { x -2.12983 y 0.948 z -0.0417 rz -22.0776 ry -18.54971 s 0.44992 R 0.17647 G 0.19608 B 0.26275 }
+  CLOUD { x -2.12983 y 0.948 z 0.2722 ry 8.89196 s 0.39503 R 0.33725 G 0.5098 B 0.14902 }
+  ROCK { x -2.39745 y 1.402 z -0.06526 rz -75.98087 ry -13.59238 s 0.31874 R 0.34118 G 0.32549 B 0.35686 }
+  ROCK { x -2.61208 y 1.856 z -0.09893 rz -139.18518 ry 10.43082 s 0.38953 R 0.20392 G 0.20392 B 0.2902 }
+  CLOUD { x -2.61208 y 1.856 z 0.23566 ry -4.43778 s 0.342 R 0.33725 G 0.5098 B 0.14902 }
+  ROCK { x -2.74371 y 2.31 z -0.00552 rz -65.10498 ry -0.74453 s 0.28303 R 0.20392 G 0.20392 B 0.2902 }
+  ROCK { x -2.4766 y 2.764 z -0.09745 rz 172.4253 ry -5.02152 s 0.4045 R 0.34118 G 0.32549 B 0.35686 }
+  CLOUD { x -2.4766 y 2.764 z 0.24472 ry 3.12217 s 0.35515 R 0.33725 G 0.5098 B 0.14902 }
+  ROCK { x -2.41023 y 3.218 z -0.06864 rz 11.30248 ry 13.72268 s 0.25254 R 0.34118 G 0.32549 B 0.35686 }
+  ROCK { x -2.93396 y 3.672 z -0.10068 rz 77.69414 ry -3.7885 s 0.41972 R 0.39216 G 0.34902 B 0.40392 }
+  CLOUD { x -2.93396 y 3.672 z 0.25393 ry 7.58504 s 0.36851 R 0.33725 G 0.5098 B 0.14902 }
+  ROCK { x -3.07962 y 4.126 z -0.00347 rz 127.56101 ry 7.77537 s 0.48473 R 0.26275 G 0.25098 B 0.32157 }
+  ROCK { x -3.18937 y 4.58 z -0.13153 rz -108.79611 ry -10.42537 s 0.2593 R 0.20392 G 0.20392 B 0.2902 }
+  CLOUD { x -3.18937 y 4.58 z 0.15688 ry -13.72801 s 0.22767 R 0.33725 G 0.5098 B 0.14902 }
+  ROCK { x -2.84175 y 5.034 z -0.11174 rz 74.87223 ry 13.09217 s 0.31246 R 0.20392 G 0.20392 B 0.2902 }
+  ROCK { x -3.10478 y 5.488 z 0.04446 rz -119.93557 ry -7.2559 s 0.37075 R 0.26275 G 0.25098 B 0.32157 }
+  CLOUD { x -3.10478 y 5.488 z 0.2243 ry -2.39968 s 0.32552 R 0.33725 G 0.5098 B 0.14902 }
+  ROCK { x -3.30343 y 5.942 z -0.00932 rz -168.18455 ry -6.12488 s 0.23145 R 0.20392 G 0.20392 B 0.2902 }
+  ROCK { x 2.34687 y -4.5 z 0.02537 rz -18.58662 ry 21.47998 s 0.28358 R 0.39216 G 0.34902 B 0.40392 }
+  CLOUD { x 2.34687 y -4.5 z 0.17156 ry -10.86169 s 0.24898 R 0.33725 G 0.5098 B 0.14902 }
+  ROCK { x 2.35061 y -4.046 z -0.15013 rz 63.11433 ry -2.22263 s 0.24435 R 0.34118 G 0.32549 B 0.35686 }
+  ROCK { x 2.05656 y -3.592 z -0.15177 rz -16.38941 ry 7.1866 s 0.47226 R 0.20392 G 0.20392 B 0.2902 }
+  CLOUD { x 2.05656 y -3.592 z 0.28571 ry 7.68358 s 0.41464 R 0.33725 G 0.5098 B 0.14902 }
+  ROCK { x 1.86898 y -3.138 z -0.04966 rz 50.23467 ry -13.72754 s 0.39327 R 0.39216 G 0.34902 B 0.40392 }
+  ROCK { x 2.24577 y -2.684 z -0.14367 rz 13.36377 ry 0.9805 s 0.44821 R 0.20392 G 0.20392 B 0.2902 }
+  CLOUD { x 2.24577 y -2.684 z 0.27116 ry 6.01609 s 0.39352 R 0.33725 G 0.5098 B 0.14902 }
+  ROCK { x 2.18597 y -2.23 z 0.00149 rz 67.32378 ry -10.27407 s 0.36906 R 0.20392 G 0.20392 B 0.2902 }
+  ROCK { x 2.16659 y -1.776 z -0.02007 rz -57.61875 ry -13.70285 s 0.48671 R 0.34118 G 0.32549 B 0.35686 }
+  CLOUD { x 2.16659 y -1.776 z 0.29446 ry -10.30046 s 0.42733 R 0.33725 G 0.5098 B 0.14902 }
+  ROCK { x 1.98838 y -1.322 z -0.05849 rz -87.85429 ry -15.77179 s 0.26827 R 0.34118 G 0.32549 B 0.35686 }
+  ROCK { x 1.95076 y -0.868 z 0.04183 rz -70.07585 ry 3.84202 s 0.23267 R 0.39216 G 0.34902 B 0.40392 }
+  CLOUD { x 1.95076 y -0.868 z 0.14076 ry 13.27477 s 0.20428 R 0.33725 G 0.5098 B 0.14902 }
+  ROCK { x 2.05416 y -0.414 z -0.05356 rz -38.237 ry -3.71166 s 0.31976 R 0.20392 G 0.20392 B 0.2902 }
+  ROCK { x 2.39014 y 0.04 z -0.10289 rz 170.29259 ry 2.14934 s 0.34891 R 0.39216 G 0.34902 B 0.40392 }
+  CLOUD { x 2.39014 y 0.04 z 0.21109 ry 0.18122 s 0.30634 R 0.33725 G 0.5098 B 0.14902 }
+  ROCK { x 2.31381 y 0.494 z -0.11488 rz 116.14153 ry -1.4775 s 0.36622 R 0.20392 G 0.20392 B 0.2902 }
+  ROCK { x 2.28516 y 0.948 z 0.02564 rz -167.98548 ry 14.64924 s 0.37387 R 0.17647 G 0.19608 B 0.26275 }
+  CLOUD { x 2.28516 y 0.948 z 0.22619 ry 9.72648 s 0.32826 R 0.33725 G 0.5098 B 0.14902 }
+  ROCK { x 2.19722 y 1.402 z -0.05962 rz 32.83501 ry -16.71158 s 0.3995 R 0.39216 G 0.34902 B 0.40392 }
+  ROCK { x 2.60218 y 1.856 z -0.03899 rz -52.22571 ry 15.38815 s 0.42733 R 0.20392 G 0.20392 B 0.2902 }
+  CLOUD { x 2.60218 y 1.856 z 0.25853 ry 11.77121 s 0.3752 R 0.33725 G 0.5098 B 0.14902 }
+  ROCK { x 2.77595 y 2.31 z -0.11597 rz -69.66794 ry 16.37186 s 0.44693 R 0.20392 G 0.20392 B 0.2902 }
+  ROCK { x 2.52829 y 2.764 z 0.02747 rz 18.9752 ry 20.26976 s 0.32194 R 0.17647 G 0.19608 B 0.26275 }
+  CLOUD { x 2.52829 y 2.764 z 0.19477 ry 2.44625 s 0.28266 R 0.33725 G 0.5098 B 0.14902 }
+  ROCK { x 2.5494 y 3.218 z 0.00218 rz 107.93232 ry 4.31577 s 0.22301 R 0.20392 G 0.20392 B 0.2902 }
+  ROCK { x 2.92454 y 3.672 z -0.0139 rz 39.34625 ry 9.42078 s 0.24851 R 0.34118 G 0.32549 B 0.35686 }
+  CLOUD { x 2.92454 y 3.672 z 0.15035 ry 12.21171 s 0.2182 R 0.33725 G 0.5098 B 0.14902 }
+  ROCK { x 2.96533 y 4.126 z -0.13493 rz 95.22938 ry -11.04513 s 0.23722 R 0.39216 G 0.34902 B 0.40392 }
+  ROCK { x 2.92135 y 4.58 z 0.02507 rz -84.16107 ry -9.31981 s 0.39201 R 0.39216 G 0.34902 B 0.40392 }
+  CLOUD { x 2.92135 y 4.58 z 0.23717 ry 6.82398 s 0.34419 R 0.33725 G 0.5098 B 0.14902 }
+  ROCK { x 3.05209 y 5.034 z -0.01615 rz -24.31449 ry 11.89879 s 0.47125 R 0.26275 G 0.25098 B 0.32157 }
+  ROCK { x 2.88579 y 5.488 z -0.07584 rz 22.98904 ry 21.11389 s 0.27889 R 0.39216 G 0.34902 B 0.40392 }
+  CLOUD { x 2.88579 y 5.488 z 0.16873 ry 8.30141 s 0.24486 R 0.33725 G 0.5098 B 0.14902 }
+  ROCK { x 3.42839 y 5.942 z -0.12893 rz -81.23324 ry -13.40603 s 0.3423 R 0.17647 G 0.19608 B 0.26275 }
+  PINE { x -3.66 y 2 z 0.22 s 1.46 }
+  PINE { x -2.55 y 3.68 z 0.22 rz 12 s 1.022 }
+  PINE { x 1.54 y 4.63 z 0.37 rz 189 s 0.836 }
+  PINE { x 4.34 y 2.19 z 0.422 rz 45 s 1.47 }
+  PINE { x 4.04 y -0.46 z 0.38 rz 170 s 1.22 }
+  PINE { x -1.45 y 6.27 z 0.35 rz 4 s 0.962 }
+  PINE { x 0.77 y 6.43 z 0.231 s 0.622 }
+  PINE { x 4.58 y 5.55 z 0.449 rz 160 s 1.23 }
+  PINE { x -5.32 y 4 z 0.12 rz 32 s 1.78 }
+  NEEDLES { x -3.83405 y 7.36321 z 0.78944 rz 133.5488 s 0.58366 }
+  NEEDLES { x -3.93309 y 7.41651 z 0.79427 rz 72.51575 s 0.74486 }
+  NEEDLES { x -1.996 y 7.45896 z 0.34853 rz 225.57673 s 0.30996 }
+  NEEDLES { x -1.82163 y 7.16599 z 0.8141 rz 148.08218 s 0.31594 }
+  NEEDLES { x 3.59434 y 6.80209 z 0.37599 rz 137.54562 s 0.39375 }
+  NEEDLES { x 5.6859 y 7.08913 z 0.57634 rz 72.13142 s 0.72846 }
+  NEEDLES { x 1.45083 y 7.05439 z 0.49292 rz 237.30497 s 0.52366 }
+  NEEDLES { x 3.20145 y 6.91311 z 0.43121 rz 106.65551 s 0.64046 }
+  NEEDLES { x 3.60393 y 7.34689 z 0.92233 rz 33.52283 s 0.35044 }
+  NEEDLES { x -1.70591 y 6.80385 z 0.50567 rz 208.60217 s 0.47216 }
+  NEEDLES { x 2.82685 y 6.96607 z 0.42079 rz 283.7115 s 0.49645 }
+  NEEDLES { x -2.73891 y 6.84686 z 0.45128 rz 286.64734 s 0.62741 }
+  NEEDLES { x 4.4633 y 7.36685 z 0.65906 rz 298.41521 s 0.53764 }
+  NEEDLES { x -5.84516 y 7.17664 z 0.81923 rz 81.74305 s 0.78683 }
+  NEEDLES { x 5.67037 y 6.99373 z 0.83501 rz 267.58115 s 0.48679 }
+  NEEDLES { x 3.52715 y 7.27962 z 0.68811 rz 28.01555 s 0.70472 }
+  NEEDLES { x 0.65682 y 6.82913 z 0.61887 rz 212.39222 s 0.61895 }
+  NEEDLES { x 0.68184 y 6.99784 z 0.83207 rz 100.05429 s 0.39062 }
+  NEEDLES { x -0.62603 y 7.12422 z 0.5138 rz 60.25392 s 0.76535 }
+  NEEDLES { x -4.79978 y 7.02747 z 0.66571 rz 204.46217 s 0.59523 }
+  NEEDLES { x 0.57684 y 7.40234 z 0.90627 rz 36.32364 s 0.45966 }
+  NEEDLES { x -3.89636 y 7.37812 z 0.57722 rz 65.25917 s 0.69412 }
+  NEEDLES { x -4.28072 y 7.52533 z 0.58998 rz 150.04528 s 0.52132 }
+  NEEDLES { x -5.11067 y 7.51208 z 0.35912 rz 133.08876 s 0.45511 }
+  NEEDLES { x -0.90985 y 7.42817 z 0.89692 rz 76.2292 s 0.7959 }
+  NEEDLES { x 1.62434 y 7.26937 z 0.52345 rz 283.84639 s 0.65874 }
+  NEEDLES { x 2.40588 y 7.51464 z 0.48967 rz 31.69038 s 0.52499 }
+  NEEDLES { x -2.14109 y 7.39433 z 0.57906 rz 23.46398 s 0.37428 }
+  NEEDLES { x 0.86094 y 7.49113 z 0.71208 rz 10.29677 s 0.34573 }
+  NEEDLES { x -4.35432 y 7.58328 z 0.92138 rz 191.63557 s 0.43534 }
+  NEEDLES { x 2.28849 y 6.93015 z 0.61157 rz 109.96751 s 0.59393 }
+}
+
+// The old cherry leans over the west bank.
+// Each ascending limb supports a billow of blossom and fine drooping shoots.
+rule SAKURA {
+  OLD_TREE { x -3.23 y -.131 z .44 rz 5 }
+  YOUNG_TREE { x 4.792 y .136 z .36 rz 136 s .748 }
+  YOUNG_TREE { x -1.884 y 4.925 z .522 rz 19 s .492 }
+  YOUNG_TREE { x .523 y 6.42 z .364 rz 154 s .367 }
+}
+rule OLD_TREE {
+  HEARTWOOD { R .174 G .072 B .084 }
+  NORTH_LIMB { R .216 G .09 B .094 }
+  RIVER_LIMB { R .196 G .073 B .075 }
+  FORK_LEFT { R .167 G .082 B .093 }
+  FORK_RIGHT { R .235 G .096 B .101 }
+  6*{rz 60} ROOT { ry 63 R .182 G .089 B .086 }
+  BLOSSOMS {}
+}
+rule YOUNG_TREE {
+  HEARTWOOD { R .187 G .078 B .076 }
+  RIVER_LIMB { R .192 G .076 B .099 }
+  FORK_LEFT { R .176 G .072 B .099 }
+  SPRAY { x -.247 z 3.961 s 1.09 }
+  SPRAY { x .531 z 4.519 s .978 }
+  SPRAY { x 1.26 z 3.024 s .928 }
+  SPRAY { x 1.896 z 3.338 s .718 }
+  SPRAY { x -.894 z 2.954 s .953 }
+}
+rule ROOT {
+  MOVETO { s .185 }
+  LINETO(HEXAGON) { z 2.16 s .708 }
+  LINETO(HEXAGON) { z 1.86 s .218 }
+}
+
+rule HEARTWOOD {
+  MOVETO { z -0.165 s 0.46 }
+  LINETO(RIM) { x -0.22174 z 1.42391 s 0.62174 }
+  LINETO(RIM) { x 0.84266 y 0.34615 z 2.56993 s 0.82867 }
+  LINETO(RIM) { x 1.24051 y -0.1097 z 1.43882 s 0.85232 }
+  LINETO(RIM) { x -0.50495 y -0.36139 z 3.05941 s 0.83168 }
+  LINETO(RIM) { x -2.92262 y -0.55952 z 3.91071 s 0.72024 }
+  LINETO(RIM) { x -1.3719 y 0.77686 z 3.95041 s 0.7686 }
+  LINETO(RIM) { x 2.56989 z 5.92473 s 0.67742 }
+  LINETO(RIM) { x 9.79365 z 8.61905 s 0.34921 }
+}
+rule RIVER_LIMB {
+  MOVETO { x 0.379 y 0.051 z 1.92 s 0.124 }
+  LINETO(RING) { x 2.52419 y 0.35484 z 3.77419 s 0.93548 }
+  LINETO(RING) { x 3.43966 y -0.64655 z 1.83621 s 0.81034 }
+  LINETO(RING) { x 5.6383 y -1.74468 z 1.25532 s 0.79787 }
+  LINETO(RING) { x 2.89333 y -0.64 z 4.85333 s 0.58667 }
+  LINETO(RING) { x 8.36364 y 0.68182 z 8.47727 s 0.5 }
+}
+rule NORTH_LIMB {
+  MOVETO { x 0.38 y 0.074 z 1.77 s 0.135 }
+  LINETO(OCTAGON) { x 1.55556 y 0.43704 z 3.31111 s 0.82963 }
+  LINETO(OCTAGON) { x 0.625 y 1.66964 z 7.60714 s 0.875 }
+  LINETO(OCTAGON) { x 5.87755 y -1.12245 z 5.07143 s 0.60204 }
+  LINETO(OCTAGON) { x 1.64407 y 1.01695 z 8.54237 s 0.72881 }
+  LINETO(OCTAGON) { x 15.04651 y -3.48837 z 11.65116 s 0.27907 }
+}
+rule FORK_LEFT {
+  MOVETO { x 0.27 y 0.09 z 1.429 s 0.163 }
+  LINETO(OCTAGON) { x -3.03681 y 0.0184 z 2.89571 s 0.89571 }
+  LINETO(OCTAGON) { x -2.82877 y 0.4863 z 1.23288 s 0.90411 }
+  LINETO(OCTAGON) { x -1.61364 y -0.9697 z 6.12121 s 0.65909 }
+  LINETO(OCTAGON) { x -6.48276 y -2.2069 z 4.55172 s 0.49425 }
+  LINETO(OCTAGON) { x -6.2093 y 3.62791 z 8.25581 s 0.23256 }
+}
+rule FORK_RIGHT {
+  MOVETO { x 1.189 y 0.251 z 3.536 s 0.062 }
+  LINETO(HEXAGON) { x 9.69355 y -1.03226 z 4.25806 }
+  LINETO(HEXAGON) { x 5.56452 y -2.01613 z 8.51613 s 0.66129 }
+  LINETO(HEXAGON) { x 9.46341 y -1.07317 z 8.4878 s 0.21951 }
+}
+rule BLOSSOMS {
+  SPRAY { x -1.18 z 3.319 rz -4.46802 ry -10.4038 rx -7.98666 s 1.04 }
+  SPRAY { x -0.92 y -0.053 z 2.61 rz 17.75752 ry 11.56471 rx 2.99766 s 0.71 }
+  SPRAY { x -0.674 y -0.042 z 4.41 rz -15.5845 ry -8.60176 rx 3.62893 s 1.451 }
+  SPRAY { x -0.01 z 3.521 rz -3.26662 ry -0.01629 rx -10.7676 s 0.973 }
+  SPRAY { x 0.25 y 0.056 z 4.589 rz 14.32872 ry -11.05846 rx 1.5355 s 1.323 }
+  SPRAY { x 0.607 y 0.16 z 2.975 rz 0.66692 ry -0.49063 rx 3.63068 s 0.713 }
+  SPRAY { x 0.929 y 0.034 z 3.787 rz -8.06406 ry 2.28129 rx 2.58127 s 0.886 }
+  SPRAY { x 1.32 y -0.163 z 2.867 rz 8.07373 ry -12.30058 rx -0.11018 s 0.684 }
+  SPRAY { x 1.818 y -0.211 z 3.156 rz -12.49103 ry -12.50617 rx -7.2626 s 0.686 }
+  SPRAY { x 2.235 y -0.119 z 3.427 rz 12.95111 ry -10.70936 rx 2.10207 s 0.414 }
+  SPRAY { x 1.427 y 0.34 z 4.662 rz -3.50321 ry 3.19551 rx 5.41208 s 1.176 }
+  SPRAY { x 2.052 y 0.144 z 4.479 rz 12.13943 ry 15.03491 rx 8.32599 s 0.73 }
+  SPRAY { x 2.474 y 0.165 z 4.899 rz 1.68278 ry 5.4513 rx -6.01762 s 0.67 }
+  SPRAY { x 2.727 y 0.116 z 4.731 rz -17.52431 ry 13.37645 rx -8.57878 s 0.338 }
+}
+rule SPRAY {
+  PUFF { x -0.405 z 0.13 rz 73.29324 ry 10.9819 s 0.487 R 0.83529 G 0.27843 B 0.48627 }
+  PUFF { x 0.27 z 0.24 rz 62.7989 ry -11.30371 s 0.47 R 0.94118 G 0.46275 B 0.59608 }
+  PUFF { y 0.1 z 0.049 rz 37.82359 ry -2.09753 s 0.595 R 0.78039 G 0.2 B 0.41176 }
+  PUFF { x -0.548 y -0.21 z 0.021 rz 3.63357 ry -5.55921 s 0.365 R 0.96863 G 0.4549 B 0.63529 }
+  PUFF { x 0.479 y -0.17 z 0.003 rz 43.48251 ry -12.42241 s 0.411 R 0.88627 G 0.36471 B 0.53725 }
+  PUFF { x -0.12 y -0.229 z 0.286 rz -68.83183 ry -3.43519 s 0.492 R 0.96863 G 0.58824 B 0.68627 }
+  PUFF { x 0.189 y -0.351 z 0.061 rz -14.63062 ry 2.83069 s 0.377 R 0.94902 G 0.5451 B 0.67843 }
+  PUFF { x -0.18 y -0.34 z -0.143 rz -25.30342 ry -13.06258 s 0.27 R 0.9098 G 0.49804 B 0.61569 }
+  PUFF { x 0.631 z 0.177 rz -32.77606 ry 3.21291 s 0.231 R 1 G 0.72941 B 0.72549 }
+  PUFF { x -0.291 y -0.36 z 0.133 rz 25.68589 ry 5.13966 s 0.294 R 0.94118 G 0.31373 B 0.5098 }
+  FLOWER { x -0.69208 y -0.62085 z -0.1807 rz -0.61504 ry -13.69126 rx 52.4081 s 0.08661 R 1 G 0.87059 B 0.87843 }
+  FLOWER { x -0.44544 y -0.59773 z 0.31466 rz 5.09924 ry -6.00984 rx 49.86505 s 0.07705 R 1 G 0.96078 B 0.9451 }
+  FLOWER { x 0.54874 y -0.60078 z -0.03722 rz -1.64741 ry 17.68999 rx 31.29237 s 0.07741 R 1 G 0.96078 B 0.9451 }
+  FLOWER { x 0.28923 y -0.61908 z 0.20432 rz 20.22262 ry -18.64546 rx 60.95839 s 0.06066 R 1 G 0.6 B 0.66667 }
+  FLOWER { x -0.59882 y -0.56434 z 0.22861 rz -1.53046 ry 5.82137 rx 36.31244 s 0.07875 R 1 G 0.87059 B 0.87843 }
+  FLOWER { x 0.33002 y -0.55091 z -0.17456 rz -13.88299 ry 3.1664 rx 65.21081 s 0.0913 R 1 G 0.96078 B 0.9451 }
+  FLOWER { x 0.21007 y -0.58022 z 0.03213 rz -5.06383 ry 3.68713 rx 42.45232 s 0.09539 R 1 G 0.96078 B 0.9451 }
+  FLOWER { x -0.38206 y -0.58103 z 0.07266 rz -18.95594 ry -19.90467 rx 33.34658 s 0.04884 R 1 G 0.96078 B 0.9451 }
+  FLOWER { x -0.52134 y -0.5463 z 0.10049 rz -17.30128 ry -14.50845 rx 43.78901 s 0.074 R 1 G 0.96078 B 0.9451 }
+  FLOWER { x 0.50563 y -0.55076 z 0.14728 rz 10.9709 ry -6.40519 rx 67.6417 s 0.044 R 1 G 0.6 B 0.66667 }
+  FLOWER { x 0.46057 y -0.55381 z 0.0496 rz -20.75131 ry 2.62274 rx 53.22408 s 0.06794 R 0.94118 G 0.37647 B 0.50196 }
+  FLOWER { x -0.17727 y -0.56406 z 0.28402 rz 3.70888 ry 2.20313 rx 50.67899 s 0.05203 R 1 G 0.96078 B 0.9451 }
+  FLOWER { x 0.38549 y -0.55111 z -0.00075 rz -15.50305 ry -8.62527 rx 52.27862 s 0.09087 R 1 G 0.87059 B 0.87843 }
+  FLOWER { x 0.06228 y -0.60673 z 0.33641 rz -8.11871 ry -10.76854 rx 48.23066 s 0.09319 R 1 G 0.96078 B 0.9451 }
+  FLOWER { x -0.05896 y -0.59229 z 0.11672 rz 7.91891 ry -6.76487 rx 51.5523 s 0.07338 R 1 G 0.96078 B 0.9451 }
+  FLOWER { x -0.46802 y -0.53834 z 0.13119 rz -16.13578 ry -9.47746 rx 38.34884 s 0.0891 R 1 G 0.87059 B 0.87843 }
+  FLOWER { x 0.17916 y -0.57742 z 0.34605 rz 22.07351 ry 16.82387 rx 35.9667 s 0.04924 R 1 G 0.6 B 0.66667 }
+  FLOWER { x -0.71852 y -0.61563 z 0.04056 rz 19.64396 ry -19.67898 rx 42.28673 s 0.08918 R 0.94118 G 0.37647 B 0.50196 }
+  FLOWER { x 0.44621 y -0.59238 z 0.17125 rz -3.90307 ry 5.73232 rx 38.61653 s 0.086 R 1 G 0.96078 B 0.9451 }
+  FLOWER { x 0.11441 y -0.61849 z 0.25175 rz -22.60142 ry 20.17971 rx 36.14258 s 0.06439 R 1 G 0.87059 B 0.87843 }
+  FLOWER { x 0.56307 y -0.59885 z 0.12512 rz -3.57594 ry 2.62352 rx 48.59405 s 0.08928 R 1 G 0.87059 B 0.87843 }
+  FLOWER { x 0.6783 y -0.63557 z 0.21803 rz -19.41885 ry -0.50049 rx 41.46567 s 0.07694 R 1 G 0.6 B 0.66667 }
+  CATKIN { x .47 y -.19 z -.04 ry -8 s .88 }
+  CATKIN { x -.36 y -.213 z -.023 ry 13 s .6 }
+}
+rule FLOWER { 5*{rz 72} PETAL {} }
+rule PETAL {
+  VERTEX { x .072 }
+  VERTEX { x .63 y -.373 z .059 }
+  VERTEX { x 1 y -.196 z .139 }
+  VERTEX { x .072 }
+  VERTEX { x 1 y -.196 z .139 }
+  VERTEX { x .904 z .171 }
+  VERTEX { x .072 }
+  VERTEX { x .904 z .171 }
+  VERTEX { x .992 y .226 z .16 }
+  VERTEX { x .072 }
+  VERTEX { x .992 y .226 z .16 }
+  VERTEX { x .655 y .358 z .126 }
+}
+rule CATKIN : BREEZE {
+  SHOOT { rx 180 R .298 G .135 B .172 }
+  PUFF { z -.214 s .16 R .974 G .465 B .6 }
+  PUFF { z -.382 x .075 s .112 R .99 G .514 B .578 }
+  PUFF { z -.525 x .055 s .081 R .934 G .511 B .667 }
+  FLOWER { x .023 z -.656 rx 69 s .072 R 1 G .731 B .742 }
+}
+rule SHOOT {
+  MOVETO { s .026 }
+  LINETO(HEXAGON) { x 2.1 z 13 s .612 }
+  LINETO(HEXAGON) { x -1.717 z 19 s .264 }
+}
+rule PUFF { 5*{rz 72} LOBES {} }
+rule LOBES {
+  VERTEX { x 0.14047 z -0.527 rz 0 ry 17 R 0.00544 G 0.008 B 0.00667 }
+  VERTEX { x 0.08538 y 0.06203 z -0.687 rz 36 ry 17 R 0.00544 G 0.008 B 0.00667 }
+  VERTEX { x 0.5913 y 0.57013 z -0.538 rz 43.956 ry 17 R 0.02584 G 0.038 B 0.03169 }
+  VERTEX { x 0.14047 z -0.527 rz 0 ry 17 R 0.00544 G 0.008 B 0.00667 }
+  VERTEX { x 0.5913 y 0.57013 z -0.538 rz 43.956 ry 17 R 0.02584 G 0.038 B 0.03169 }
+  VERTEX { x 0.79092 y 0.11054 z -0.378 rz 7.956 ry 17 R 0.02584 G 0.038 B 0.03169 }
+  VERTEX { x 0.08538 y 0.06203 z -0.687 rz 36 ry 17 R 0.00544 G 0.008 B 0.00667 }
+  VERTEX { x 0.04341 y 0.13359 z -0.527 rz 72 ry 17 R 0.00544 G 0.008 B 0.00667 }
+  VERTEX { x 0.13928 y 0.78637 z -0.378 rz 79.956 ry 17 R 0.02584 G 0.038 B 0.03169 }
+  VERTEX { x 0.08538 y 0.06203 z -0.687 rz 36 ry 17 R 0.00544 G 0.008 B 0.00667 }
+  VERTEX { x 0.13928 y 0.78637 z -0.378 rz 79.956 ry 17 R 0.02584 G 0.038 B 0.03169 }
+  VERTEX { x 0.5913 y 0.57013 z -0.538 rz 43.956 ry 17 R 0.02584 G 0.038 B 0.03169 }
+  VERTEX { x 0.79092 y 0.11054 z -0.378 rz 7.956 ry 17 R 0.02584 G 0.038 B 0.03169 }
+  VERTEX { x 0.5913 y 0.57013 z -0.538 rz 43.956 ry 17 R 0.02584 G 0.038 B 0.03169 }
+  VERTEX { x 0.70275 y 0.89663 z -0.073 rz 51.912 ry 17 R 0.0884 G 0.13 B 0.10842 }
+  VERTEX { x 0.79092 y 0.11054 z -0.378 rz 7.956 ry 17 R 0.02584 G 0.038 B 0.03169 }
+  VERTEX { x 0.70275 y 0.89663 z -0.073 rz 51.912 ry 17 R 0.0884 G 0.13 B 0.10842 }
+  VERTEX { x 0.8278 y 0.23599 z 0.087 rz 15.912 ry 17 R 0.0884 G 0.13 B 0.10842 }
+  VERTEX { x 0.5913 y 0.57013 z -0.538 rz 43.956 ry 17 R 0.02584 G 0.038 B 0.03169 }
+  VERTEX { x 0.13928 y 0.78637 z -0.378 rz 79.956 ry 17 R 0.02584 G 0.038 B 0.03169 }
+  VERTEX { x 0.03136 y 0.86021 z 0.087 rz 87.912 ry 17 R 0.0884 G 0.13 B 0.10842 }
+  VERTEX { x 0.5913 y 0.57013 z -0.538 rz 43.956 ry 17 R 0.02584 G 0.038 B 0.03169 }
+  VERTEX { x 0.03136 y 0.86021 z 0.087 rz 87.912 ry 17 R 0.0884 G 0.13 B 0.10842 }
+  VERTEX { x 0.70275 y 0.89663 z -0.073 rz 51.912 ry 17 R 0.0884 G 0.13 B 0.10842 }
+  VERTEX { x 0.8278 y 0.23599 z 0.087 rz 15.912 ry 17 R 0.0884 G 0.13 B 0.10842 }
+  VERTEX { x 0.70275 y 0.89663 z -0.073 rz 51.912 ry 17 R 0.0884 G 0.13 B 0.10842 }
+  VERTEX { x 0.37044 y 0.63822 z 0.348 rz 59.868 ry 17 R 0.14688 G 0.216 B 0.18014 }
+  VERTEX { x 0.8278 y 0.23599 z 0.087 rz 15.912 ry 17 R 0.0884 G 0.13 B 0.10842 }
+  VERTEX { x 0.37044 y 0.63822 z 0.348 rz 59.868 ry 17 R 0.14688 G 0.216 B 0.18014 }
+  VERTEX { x 0.73347 y 0.32454 z 0.508 rz 23.868 ry 17 R 0.14688 G 0.216 B 0.18014 }
+  VERTEX { x 0.70275 y 0.89663 z -0.073 rz 51.912 ry 17 R 0.0884 G 0.13 B 0.10842 }
+  VERTEX { x 0.03136 y 0.86021 z 0.087 rz 87.912 ry 17 R 0.0884 G 0.13 B 0.10842 }
+  VERTEX { x -0.082 y 0.79786 z 0.508 rz 95.868 ry 17 R 0.14688 G 0.216 B 0.18014 }
+  VERTEX { x 0.70275 y 0.89663 z -0.073 rz 51.912 ry 17 R 0.0884 G 0.13 B 0.10842 }
+  VERTEX { x -0.082 y 0.79786 z 0.508 rz 95.868 ry 17 R 0.14688 G 0.216 B 0.18014 }
+  VERTEX { x 0.37044 y 0.63822 z 0.348 rz 59.868 ry 17 R 0.14688 G 0.216 B 0.18014 }
+  VERTEX { x 0.73347 y 0.32454 z 0.508 rz 23.868 ry 17 R 0.14688 G 0.216 B 0.18014 }
+  VERTEX { x 0.37044 y 0.63822 z 0.348 rz 59.868 ry 17 R 0.14688 G 0.216 B 0.18014 }
+  VERTEX { x 0.01017 y 0.02495 z 0.527 rz 67.824 ry 17 R 0.17204 G 0.253 B 0.211 }
+  VERTEX { x 0.73347 y 0.32454 z 0.508 rz 23.868 ry 17 R 0.14688 G 0.216 B 0.18014 }
+  VERTEX { x 0.01017 y 0.02495 z 0.527 rz 67.824 ry 17 R 0.17204 G 0.253 B 0.211 }
+  VERTEX { x 0.02979 y 0.01849 z 0.687 rz 31.824 ry 17 R 0.17204 G 0.253 B 0.211 }
+  VERTEX { x 0.37044 y 0.63822 z 0.348 rz 59.868 ry 17 R 0.14688 G 0.216 B 0.18014 }
+  VERTEX { x -0.082 y 0.79786 z 0.508 rz 95.868 ry 17 R 0.14688 G 0.216 B 0.18014 }
+  VERTEX { x -0.00838 y 0.03404 z 0.687 rz 103.824 ry 17 R 0.17204 G 0.253 B 0.211 }
+  VERTEX { x 0.37044 y 0.63822 z 0.348 rz 59.868 ry 17 R 0.14688 G 0.216 B 0.18014 }
+  VERTEX { x -0.00838 y 0.03404 z 0.687 rz 103.824 ry 17 R 0.17204 G 0.253 B 0.211 }
+  VERTEX { x 0.01017 y 0.02495 z 0.527 rz 67.824 ry 17 R 0.17204 G 0.253 B 0.211 }
+}
+
+// Stone lanterns. A warm paper core sits inside the four corner pillars.
+rule TORO {
+  PLINTH { R .288 G .298 B .29 }
+  STEM { R .406 G .388 B .334 }
+  DRUM { z .699 R .369 G .374 B .335 }
+  PAPER { z .79 R 1.48 G 1.15 B .394 }
+  4*{rz 90} CORNER {}
+  HAT { z 1.183 R .293 G .329 B .323 }
+  FINISH { z 1.363 R .427 G .439 B .374 }
+  ORB { z 1.59 s .086 R .387 G .394 B .343 }
+}
+rule CORNER {
+  QUOIN { x .184 y .184 z .79 R .224 G .22 B .237 }
+  BAR { y -.159 z .796 s .013 R .28 G .186 B .115 }
+}
+rule BAR { MOVETO {} LINETO(SQUARE) { z 28 } }
+rule PLINTH { MOVETO { s .38 } LINETO(OCTAGON) { z .42 s .923 } LINETO(OCTAGON) { z .169 s .681 } }
+rule PAPER { MOVETO { s .154 } LINETO(SQUARE) { z 2.45 } }
+rule QUOIN { MOVETO { s .049 } LINETO(SQUARE) { z 7.732 } }
+rule FINISH { MOVETO { s .154 } LINETO(OCTAGON) { z .841 s .82 } LINETO(OCTAGON) { z .7 s .497 } }
+
+rule STEM {
+  MOVETO { z 0.165 s 0.22 }
+  LINETO(OCTAGON) { z 0.37273 s 0.75 }
+  LINETO(OCTAGON) { z 0.18788 s 0.72121 }
+  LINETO(OCTAGON) { z 2.62185 s 0.98319 }
+  LINETO(OCTAGON) { z 0.78632 s 1.76068 }
+  LINETO(OCTAGON) { z 0.23301 s 1.28641 }
+}
+rule DRUM {
+  MOVETO { s 0.242 }
+  LINETO(SQUARE) { z 0.2686 s 1.38843 }
+  LINETO(SQUARE) { z 0.23214 s 0.97024 }
+  LINETO(SQUARE) { z 0.05828 s 0.7362 }
+}
+rule HAT {
+  MOVETO { z -0.046 s 0.285 }
+  LINETO(SQUARE) { z 0.17193 s 1.54737 }
+  LINETO(SQUARE) { z 0.1542 s 1.03401 }
+  LINETO(SQUARE) { z 0.20833 s 0.50877 }
+  LINETO(SQUARE) { z 0.32328 s 0.64655 }
+}
+
+// A pivoting bamboo tube by the water's edge
+rule BAMBOO {
+  SUPPORT { y -.127 }
+  SUPPORT { y .127 }
+  PEG { z .521 y -.205 rx -90 }
+  SCOOP { z .519 }
+  FEEDER { x -.529 y .048 }
+  POUR { z -.282 }
+}
+rule SUPPORT {
+  CULM { s .076 R .602 G .674 B .158 }
+  NODE { z .39 s .081 }
+  NODE { z .602 s .081 }
+}
+rule PEG { MOVETO { s .032 } LINETO(RING) { z 12.73 } }
+rule CULM { MOVETO {} LINETO(RING) { z 9 } }
+rule NODE { COLLAR { R .31 G .342 B .106 } }
+rule SCOOP : TIP {
+  SHAFT { z -.503 s .124 R .702 G .745 B .186 }
+  NODE { z -.371 s .135 }
+  CHANNEL { z .011 R .727 G .685 B .146 }
+  OUTLET { z .544 s .124 R .702 G .745 B .186 }
+  NODE { z .537 s .135 }
+  MOUTH { z .849 }
+}
+rule SHAFT { MOVETO {} LINETO(RING) { z 4.189 } }
+rule OUTLET { MOVETO {} LINETO(RING) { z 2.523 } }
+rule MOUTH {
+  COLLAR { s .118 R .932 G .856 B .376 }
+  COLLAR { z .023 s .091 R .151 G .117 B .055 }
+}
+rule FEEDER {
+  CULM { s .158 R .366 G .556 B .162 }
+  NODE { z .412 s .166 }
+  NODE { z .904 s .166 }
+  NODE { z 1.319 s .166 }
+  TAP { z 1.227 ry 97 }
+  STREAM { x .607 z 1.145 rx 180 }
+}
+rule TAP {
+  CULM { s .068 R .737 G .751 B .198 }
+  NODE { z .527 s .079 }
+}
+rule STREAM {
+  MOVETO { s .028 R .423 G .811 B .934 }
+  LINETO(HEXAGON) { x .64 z 4.12 s .825 }
+  LINETO(HEXAGON) { z 21.51 s .708 }
+}
+
+
+// Irises, tall grasses, water lilies and a path of stepping stones
+rule REEDS {
+  7*{rz 137.5} BLADE { ry 27 R .381 G .617 B .144 }
+  5*{rz 137.5} BLADE { ry 48 s .74 R .608 G .719 B .188 }
+}
+rule BLADE {
+  MOVETO { s .04 }
+  LINETO(REED) { z 6 s .863 ry 14 }
+  LINETO(REED) { z 5.3 s .649 ry 8 }
+  LINETO(REED) { z 4.55 s .063 }
+}
+rule IRIS {
+  REEDS {}
+  STALK { s .018 R .258 G .53 B .059 }
+  3*{rz 120} FLAG { z .501 s .121 }
+}
+rule STALK { MOVETO {} LINETO(HEXAGON) { z 28 } }
+rule FLAG {
+  LEAF { ry 87 R .528 G .191 B .803 }
+  LEAF { ry 24 s .789 R .738 G .539 B .977 }
+  BEAD { x .031 z .049 s .261 R 1 G .743 B .106 }
+}
+rule LEAF { MOVETO { s .176 } LINETO(REED) { z 4 s 2.967 } LINETO(REED) { z .77 s .721 } LINETO(REED) { z .391 s .077 } }
+rule PAD {
+  11*{rz 30} SLICE {}
+}
+rule SLICE {
+  VERTEX {}
+  VERTEX { x 1 z .031 }
+  VERTEX { rz 30 x 1 z .031 }
+}
+rule LILY {
+  PAD { s .262 R .214 G .491 B .185 }
+  8*{rz 45} LEAF { z .023 ry 63 s .094 R .98 G .447 B .673 }
+  6*{rz 60} LEAF { z .034 ry 34 s .079 R 1 G .75 B .773 }
+  BEAD { z .098 s .039 R .988 G .686 B .159 }
+}
+rule STONE { MOVETO { s .877 } LINETO(RIM) { z .237 s 1.1 } LINETO(RIM) { z .158 s .79 } }
+
+rule REED {
+  VERTEX { x 1 rz 0 ry 90 }
+  VERTEX { x 0.5 y 0.24422 rz 80.75265 ry 90 }
+  VERTEX { x -0.5 y 0.24422 rz 99.24735 ry 90 }
+  VERTEX { x -1 y 0 rz 180 ry 90 }
+  VERTEX { x -0.5 y -0.24422 rz -99.24735 ry 90 }
+  VERTEX { x 0.5 y -0.24422 rz -80.75265 ry 90 }
+  CLOSE CAP
+}
+rule GARDEN {
+  TORO { x 2.143 y -2.072 z .329 rz -16 s 1.064 }
+  TORO { x -1.755 y 2.734 z .381 rz 24 s .677 }
+  BAMBOO { x -2.181 y -2.44 z .283 rz -19 }
+  STONE { x 2.292 y 0.387 z 0.547 rz -15.27921 s 0.343 R 0.51765 G 0.45098 B 0.42353 }
+  STONE { x 2.6 y 0.865 z 0.621 rz -5.7966 s 0.343 R 0.51765 G 0.45098 B 0.42353 }
+  STONE { x 2.449 y 1.375 z 0.621 rz 5.43495 s 0.343 R 0.51765 G 0.45098 B 0.42353 }
+  STONE { x 2.121 y 1.959 z 0.611 rz -12.06737 s 0.343 R 0.51765 G 0.45098 B 0.42353 }
+  STONE { x 2.407 y 2.446 z 0.697 rz -27.91424 s 0.343 R 0.51765 G 0.45098 B 0.42353 }
+  STONE { x 2.736 y 2.973 z 0.745 rz -23.51069 s 0.343 R 0.51765 G 0.45098 B 0.42353 }
+  STONE { x -2.401 y 0.938 z 0.587 rz 15.76081 s 0.343 R 0.51765 G 0.45098 B 0.42353 }
+  STONE { x -2.365 y 1.527 z 0.581 rz 7.41749 s 0.343 R 0.51765 G 0.45098 B 0.42353 }
+  STONE { x -2.555 y 2.044 z 0.542 rz -1.98588 s 0.343 R 0.51765 G 0.45098 B 0.42353 }
+  REEDS { x -2.59104 y -3.59721 z 0.321 rz 265.78767 s 1.22857 }
+  IRIS { x -1.74624 y -3.66096 z -0.019 rz 88.49783 s 0.69022 }
+  IRIS { x -2.18806 y -3.08002 z 0.321 rz 216.48944 s 0.95567 }
+  REEDS { x -1.80633 y -3.763 z -0.019 rz 315.39959 s 0.86133 }
+  IRIS { x -2.453 y -3.46836 z 0.321 rz 50.95512 s 0.69137 }
+  IRIS { x -1.88368 y -1.90873 z -0.019 rz 26.3195 s 1.10637 }
+  REEDS { x -1.98314 y -1.88463 z 0.321 rz 59.91717 s 0.86814 }
+  IRIS { x -1.76601 y -1.76058 z -0.019 rz 338.60819 s 0.91876 }
+  IRIS { x -2.56756 y -0.67815 z 0.321 rz 257.5543 s 1.1801 }
+  REEDS { x -1.73472 y 2.96679 z -0.019 rz 32.6049 s 1.25124 }
+  IRIS { x -2.48199 y 3.38866 z 0.321 rz 281.03795 s 1.20276 }
+  IRIS { x -1.76899 y 3.41604 z -0.019 rz 48.19154 s 0.76687 }
+  REEDS { x -2.69676 y 3.76279 z 0.321 rz 254.56452 s 0.90037 }
+  CLOUD { x -3.63173 y -3.42873 z 0.47662 rz 13.93919 ry 0.77909 s 0.34806 R 0.19216 G 0.35686 B 0.14902 }
+  CLOUD { x -2.68707 y 3.05772 z 0.29355 rz -41.48661 ry 2.45153 s 0.4453 R 0.46667 G 0.66275 B 0.16471 }
+  CLOUD { x -2.89069 y -3.6467 z 0.41448 rz -52.80254 ry 8.87208 s 0.6571 R 0.27451 G 0.48627 B 0.19216 }
+  CLOUD { x -3.6382 y -3.52744 z 0.28076 rz -22.04095 ry -2.80822 s 0.36883 R 0.46667 G 0.66275 B 0.16471 }
+  CLOUD { x -2.58589 y -0.60644 z 0.44705 rz 49.66737 ry -0.80792 s 0.29768 R 0.19216 G 0.35686 B 0.14902 }
+  CLOUD { x -2.75175 y 2.19099 z 0.38256 rz -12.77492 ry -0.82515 s 0.28174 R 0.46667 G 0.66275 B 0.16471 }
+  CLOUD { x -3.26431 y -0.55999 z 0.43021 rz -29.86545 ry -2.17917 s 0.26016 R 0.19216 G 0.35686 B 0.14902 }
+  CLOUD { x -3.11334 y -3.63483 z 0.36059 rz 15.56074 ry 3.21999 s 0.57163 R 0.44314 G 0.61176 B 0.15686 }
+  CLOUD { x -3.22151 y -2.26151 z 0.44417 rz 4.48633 ry -8.96341 s 0.50077 R 0.46667 G 0.66275 B 0.16471 }
+  CLOUD { x -2.95192 y 2.13959 z 0.28822 rz -59.49992 ry -1.73666 s 0.22499 R 0.44314 G 0.61176 B 0.15686 }
+  CLOUD { x -3.44129 y -1.53704 z 0.34806 rz 20.92883 ry 8.08156 s 0.52886 R 0.19216 G 0.35686 B 0.14902 }
+  CLOUD { x -2.77475 y 3.201 z 0.27051 rz 59.91643 ry 8.30356 s 0.21205 R 0.44314 G 0.61176 B 0.15686 }
+  CLOUD { x -3.43906 y 2.42248 z 0.4223 rz -29.71619 ry 5.43506 s 0.25535 R 0.46667 G 0.66275 B 0.16471 }
+  CLOUD { x -3.21661 y -2.22903 z 0.44267 rz 17.9321 ry 6.25428 s 0.58116 R 0.19216 G 0.35686 B 0.14902 }
+  CLOUD { x -2.86249 y 1.48764 z 0.46634 rz 37.4059 ry -2.45732 s 0.35415 R 0.19216 G 0.35686 B 0.14902 }
+  CLOUD { x -2.80994 y -1.16586 z 0.37313 rz 33.43332 ry -6.85172 s 0.27291 R 0.46667 G 0.66275 B 0.16471 }
+  REEDS { x 2.76744 y -3.17737 z 0.321 rz 354.81652 s 1.05686 }
+  IRIS { x 1.73536 y -3.99135 z -0.019 rz 240.07672 s 0.67801 }
+  IRIS { x 2.38266 y -3.06443 z 0.321 rz 79.66522 s 0.91159 }
+  REEDS { x 1.67017 y -3.42055 z -0.019 rz 32.49572 s 1.01929 }
+  IRIS { x 2.05165 y -3.73389 z 0.321 rz 27.53616 s 0.71537 }
+  IRIS { x 1.67388 y -1.98381 z -0.019 rz 309.87238 s 0.76559 }
+  REEDS { x 2.55488 y -1.6766 z 0.321 rz 6.22165 s 0.8366 }
+  IRIS { x 1.72128 y -0.6067 z -0.019 rz 86.61517 s 1.26707 }
+  IRIS { x 2.04411 y -0.50941 z 0.321 rz 259.28867 s 0.83789 }
+  REEDS { x 1.85734 y 1.85443 z -0.019 rz 75.81391 s 0.81681 }
+  IRIS { x 2.34092 y 1.8628 z 0.321 rz 337.53487 s 1.22623 }
+  IRIS { x 1.744 y 2.78738 z -0.019 rz 354.91315 s 1.04515 }
+  REEDS { x 2.00525 y 1.63857 z 0.321 rz 77.34031 s 0.87077 }
+  CLOUD { x 2.5611 y 2.99961 z 0.26419 rz 24.45902 ry -5.58304 s 0.30779 R 0.46667 G 0.66275 B 0.16471 }
+  CLOUD { x 2.6211 y -2.39207 z 0.35559 rz 20.25879 ry 6.34914 s 0.47477 R 0.19216 G 0.35686 B 0.14902 }
+  CLOUD { x 3.03753 y 3.16108 z 0.45792 rz -3.24034 ry -4.14225 s 0.27826 R 0.44314 G 0.61176 B 0.15686 }
+  CLOUD { x 3.04501 y 3.3974 z 0.33702 rz -37.45564 ry -4.84497 s 0.41936 R 0.19216 G 0.35686 B 0.14902 }
+  CLOUD { x 2.69437 y -2.37401 z 0.31414 rz -19.06061 ry 6.05884 s 0.40964 R 0.19216 G 0.35686 B 0.14902 }
+  CLOUD { x 3.56628 y -3.71767 z 0.39269 rz -59.59607 ry -0.44891 s 0.61118 R 0.44314 G 0.61176 B 0.15686 }
+  CLOUD { x 3.43387 y 1.94359 z 0.31234 rz -10.46324 ry 3.99114 s 0.65506 R 0.46667 G 0.66275 B 0.16471 }
+  CLOUD { x 2.69036 y -3.1206 z 0.48023 rz -53.82557 ry 0.1593 s 0.49171 R 0.44314 G 0.61176 B 0.15686 }
+  CLOUD { x 2.8941 y 3.33318 z 0.32759 rz 20.42685 ry 5.6651 s 0.45312 R 0.27451 G 0.48627 B 0.19216 }
+  CLOUD { x 3.35003 y -1.81461 z 0.48088 rz -8.91561 ry -3.04075 s 0.52178 R 0.44314 G 0.61176 B 0.15686 }
+  CLOUD { x 3.53235 y -2.13693 z 0.40823 rz -56.8785 ry 3.28145 s 0.59552 R 0.46667 G 0.66275 B 0.16471 }
+  CLOUD { x 2.80819 y 1.93528 z 0.28615 rz 44.2683 ry 5.64455 s 0.5081 R 0.46667 G 0.66275 B 0.16471 }
+  CLOUD { x 3.13666 y -0.27735 z 0.40437 rz 36.57857 ry 5.64682 s 0.24808 R 0.27451 G 0.48627 B 0.19216 }
+  CLOUD { x 3.67594 y 3.42862 z 0.41777 rz -9.94352 ry 1.73788 s 0.57682 R 0.44314 G 0.61176 B 0.15686 }
+  CLOUD { x 3.69989 y -2.28169 z 0.34677 rz -50.74496 ry -6.03484 s 0.52224 R 0.19216 G 0.35686 B 0.14902 }
+  CLOUD { x 3.26868 y -0.1988 z 0.44038 rz -33.44174 ry 7.64049 s 0.61738 R 0.46667 G 0.66275 B 0.16471 }
+  LILY { x 1.45 y -3.136 z 0.017 rz -153.43679 s 0.889 }
+  PAD { x 1.5341 y -2.915 z 0.013 rz 158.73065 s 0.17158 R 0.28235 G 0.4549 B 0.10588 }
+  LILY { x 1.593 y -3.5 z 0.017 rz -23.00317 s 0.594 }
+  PAD { x 1.54112 y -3.279 z 0.013 rz 58.6087 s 0.11464 R 0.28235 G 0.4549 B 0.10588 }
+  LILY { x 1.328 y -3.678 z 0.017 rz -66.63471 s 0.549 }
+  PAD { x 1.27011 y -3.457 z 0.013 rz -90.19726 s 0.10596 R 0.28235 G 0.4549 B 0.10588 }
+  LILY { x -1.523 y -1.301 z 0.017 rz -93.47496 s 0.74 }
+  PAD { x -1.59471 y -1.08 z 0.013 rz -31.18543 s 0.14282 R 0.28235 G 0.4549 B 0.10588 }
+  LILY { x -1.45 y -3.674 z 0.017 rz -57.61079 s 0.79 }
+  PAD { x -1.30206 y -3.453 z 0.013 rz -9.77864 s 0.15247 R 0.28235 G 0.4549 B 0.10588 }
+  LILY { x -1.643 y -3.376 z 0.017 rz 60.76889 s 0.626 }
+  PAD { x -1.73217 y -3.155 z 0.013 rz 161.70083 s 0.12082 R 0.28235 G 0.4549 B 0.10588 }
+  LILY { x 1.495 y -0.783 z 0.017 rz 88.75853 s 0.723 }
+  PAD { x 1.38849 y -0.562 z 0.013 rz 59.40654 s 0.13954 R 0.28235 G 0.4549 B 0.10588 }
+}
+
+// Three koi seen just below the surface. The fins move independently of the body.
+rule KOI {
+  KOHAKU {}
+  YAMABUKI {}
+  SHOWA {}
+}
+rule KOHAKU : NEAR_POOL {
+  CARP { R .939 G .849 B .729 }
+  FORELOCK { R .968 G .132 B .043 }
+  SADDLE { R .963 G .131 B .043 }
+  FAN_TAIL { R .987 G .689 B .399 }
+  FINS { R .977 G .793 B .586 }
+  EYES {}
+  WAKE {}
+}
+rule YAMABUKI : FAR_POOL {
+  GOLDEN { s .784 }
+}
+rule GOLDEN {
+  CARP { R .992 G .526 B .038 }
+  FORELOCK { R 1 G .752 B .147 }
+  FAN_TAIL { R 1 G .274 B .059 }
+  FINS { R 1 G .846 B .217 }
+  EYES {}
+  WAKE {}
+}
+rule SHOWA : NORTH_POOL { TRICOLOR { s .843 } }
+rule TRICOLOR {
+  CARP { R .108 G .102 B .145 }
+  SADDLE { R 1 G .841 B .759 }
+  FORELOCK { R .967 G .179 B .056 }
+  BLAZE { R .97 G .347 B .094 }
+  FAN_TAIL { R .963 G .825 B .619 }
+  FINS { R .979 G .739 B .471 }
+  EYES {}
+  WAKE {}
+}
+rule CARP { BODY { ry 90 } }
+rule SADDLE { JACKET {} SPOT {} }
+rule EYES {
+  BEAD { x .285 y .076 z .073 s .024 R .023 G .054 B .057 }
+  BEAD { x .285 y -.076 z .073 s .024 R .023 G .054 B .057 }
+}
+rule FAN_TAIL : UNDULATE {
+  FLUKE { x -.284 ry -90 }
+  SCISSORS { x -.412 }
+}
+rule SCISSORS : FLICK {
+  TAIL_FIN { rz 49 s 1.047 }
+  TAIL_FIN { rz 131 s 1.047 }
+}
+rule TAIL_FIN { FIN { rx -90 } }
+rule FINS {
+  FIN { x .149 y .089 rz 39 rx -90 s .877 }
+  FIN { x .149 y -.089 rz 141 rx -90 s .877 }
+  FIN { x -.116 y .047 rz 53 rx -90 s .53 }
+  FIN { x -.116 y -.047 rz 127 rx -90 s .53 }
+}
+rule FIN {
+  MOVETO { s .027 }
+  LINETO(MEMBRANE) { z 4.93 s 2.911 }
+  LINETO(MEMBRANE) { z 1.26 s .853 }
+  LINETO(MEMBRANE) { z .96 s .29 }
+}
+rule WAKE {
+  ARC { x .021 z -.038 s .417 R .542 G .844 B .764 }
+  ARC { x .01 z -.039 s .457 R .328 G .673 B .696 }
+}
+rule ARC { 12*{rz 8} DASH { rz -48 } }
+rule DASH {
+  VERTEX { x 1 }
+  VERTEX { rz 8 x 1 }
+  VERTEX { rz 8 x .981 }
+  VERTEX { x 1 }
+  VERTEX { rz 8 x .981 }
+  VERTEX { x .981 }
+}
+
+rule MEMBRANE {
+  VERTEX { x 1 rz 0 ry 90 }
+  VERTEX { x 0.5 y 0.16281 rz 83.80526 ry 90 }
+  VERTEX { x -0.5 y 0.16281 rz 96.19474 ry 90 }
+  VERTEX { x -1 y 0 rz 180 ry 90 }
+  VERTEX { x -0.5 y -0.16281 rz -96.19474 ry 90 }
+  VERTEX { x 0.5 y -0.16281 rz -83.80526 ry 90 }
+  CLOSE CAP
+}
+rule BODY {
+  MOVETO { z -0.309 s 0.047 }
+  LINETO(RING) { z 2.48936 s 1.80851 }
+  LINETO(RING) { z 2.74118 s 1.64706 }
+  LINETO(RING) { z 1.12857 s 0.91429 }
+  LINETO(RING) { z 0.83594 s 0.76562 }
+  LINETO(RING) { z 0.77551 s 0.54082 }
+  LINETO(RING) { z 0.41509 s 0.50943 }
+}
+rule FLUKE {
+  MOVETO { s 0.052 }
+  LINETO(OCTAGON) { z 1.55769 s 0.71154 }
+  LINETO(OCTAGON) { z 1.83784 s 0.91892 }
+}
+
+// The fountain sends out two rings after the bamboo tips.
+rule POUR {
+  DROPLETS {}
+  SPLASH { x .858 }
+  AFTER { x .854 }
+}
+rule DROPLETS {
+  FIRST_DROP {}
+  SECOND_DROP {}
+  THIRD_DROP {}
+}
+rule FIRST_DROP : POUR_A { ORB { s .044 R .44 G .851 B .95 } }
+rule SECOND_DROP : POUR_B { ORB { s .036 R .431 G .801 B .91 } }
+rule THIRD_DROP : POUR_C { ORB { s .051 R .485 G .806 B .919 } }
+rule SPLASH : WAVE { CIRCLE { R .497 G .824 B .863 } }
+rule AFTER : ECHO { CIRCLE { R .693 G .853 B .866 } }
+rule CIRCLE { 45*{rz 8} DASH {} }
+
+
+// Brocade patches follow the changing cross section of each fish
+
+rule FORELOCK {
+  VERTEX { x 0.152 y -0.11291 z 0.08203 rx 54 }
+  VERTEX { x 0.199 y -0.11003 z 0.07994 rx 54 }
+  VERTEX { x 0.199 y -0.04203 z 0.12934 rx 18 }
+  VERTEX { x 0.152 y -0.11291 z 0.08203 rx 54 }
+  VERTEX { x 0.199 y -0.04203 z 0.12934 rx 18 }
+  VERTEX { x 0.152 y -0.04313 z 0.13273 rx 18 }
+  VERTEX { x 0.152 y -0.04313 z 0.13273 rx 18 }
+  VERTEX { x 0.199 y -0.04203 z 0.12934 rx 18 }
+  VERTEX { x 0.199 y 0.04203 z 0.12934 rx -18 }
+  VERTEX { x 0.152 y -0.04313 z 0.13273 rx 18 }
+  VERTEX { x 0.199 y 0.04203 z 0.12934 rx -18 }
+  VERTEX { x 0.152 y 0.04313 z 0.13273 rx -18 }
+  VERTEX { x 0.152 y 0.04313 z 0.13273 rx -18 }
+  VERTEX { x 0.199 y 0.04203 z 0.12934 rx -18 }
+  VERTEX { x 0.199 y 0.11003 z 0.07994 rx -54 }
+  VERTEX { x 0.152 y 0.04313 z 0.13273 rx -18 }
+  VERTEX { x 0.199 y 0.11003 z 0.07994 rx -54 }
+  VERTEX { x 0.152 y 0.11291 z 0.08203 rx -54 }
+  VERTEX { x 0.199 y -0.11003 z 0.07994 rx 54 }
+  VERTEX { x 0.306 y -0.08576 z 0.06231 rx 54 }
+  VERTEX { x 0.306 y -0.03276 z 0.10081 rx 18 }
+  VERTEX { x 0.199 y -0.11003 z 0.07994 rx 54 }
+  VERTEX { x 0.306 y -0.03276 z 0.10081 rx 18 }
+  VERTEX { x 0.199 y -0.04203 z 0.12934 rx 18 }
+  VERTEX { x 0.199 y -0.04203 z 0.12934 rx 18 }
+  VERTEX { x 0.306 y -0.03276 z 0.10081 rx 18 }
+  VERTEX { x 0.306 y 0.03276 z 0.10081 rx -18 }
+  VERTEX { x 0.199 y -0.04203 z 0.12934 rx 18 }
+  VERTEX { x 0.306 y 0.03276 z 0.10081 rx -18 }
+  VERTEX { x 0.199 y 0.04203 z 0.12934 rx -18 }
+  VERTEX { x 0.199 y 0.04203 z 0.12934 rx -18 }
+  VERTEX { x 0.306 y 0.03276 z 0.10081 rx -18 }
+  VERTEX { x 0.306 y 0.08576 z 0.06231 rx -54 }
+  VERTEX { x 0.199 y 0.04203 z 0.12934 rx -18 }
+  VERTEX { x 0.306 y 0.08576 z 0.06231 rx -54 }
+  VERTEX { x 0.199 y 0.11003 z 0.07994 rx -54 }
+  VERTEX { x 0.306 y -0.08576 z 0.06231 rx 54 }
+  VERTEX { x 0.325 y -0.07665 z 0.05569 rx 54 }
+  VERTEX { x 0.325 y -0.02928 z 0.09011 rx 18 }
+  VERTEX { x 0.306 y -0.08576 z 0.06231 rx 54 }
+  VERTEX { x 0.325 y -0.02928 z 0.09011 rx 18 }
+  VERTEX { x 0.306 y -0.03276 z 0.10081 rx 18 }
+  VERTEX { x 0.306 y -0.03276 z 0.10081 rx 18 }
+  VERTEX { x 0.325 y -0.02928 z 0.09011 rx 18 }
+  VERTEX { x 0.325 y 0.02928 z 0.09011 rx -18 }
+  VERTEX { x 0.306 y -0.03276 z 0.10081 rx 18 }
+  VERTEX { x 0.325 y 0.02928 z 0.09011 rx -18 }
+  VERTEX { x 0.306 y 0.03276 z 0.10081 rx -18 }
+  VERTEX { x 0.306 y 0.03276 z 0.10081 rx -18 }
+  VERTEX { x 0.325 y 0.02928 z 0.09011 rx -18 }
+  VERTEX { x 0.325 y 0.07665 z 0.05569 rx -54 }
+  VERTEX { x 0.306 y 0.03276 z 0.10081 rx -18 }
+  VERTEX { x 0.325 y 0.07665 z 0.05569 rx -54 }
+  VERTEX { x 0.306 y 0.08576 z 0.06231 rx -54 }
+}
+rule JACKET {
+  VERTEX { x -0.176 y -0.0783 z 0.05689 rx 54 }
+  VERTEX { x -0.052 y -0.10198 z 0.07409 rx 54 }
+  VERTEX { x -0.052 y -0.03895 z 0.11988 rx 18 }
+  VERTEX { x -0.176 y -0.0783 z 0.05689 rx 54 }
+  VERTEX { x -0.052 y -0.03895 z 0.11988 rx 18 }
+  VERTEX { x -0.176 y -0.02991 z 0.09204 rx 18 }
+  VERTEX { x -0.176 y -0.02991 z 0.09204 rx 18 }
+  VERTEX { x -0.052 y -0.03895 z 0.11988 rx 18 }
+  VERTEX { x -0.052 y 0.03895 z 0.11988 rx -18 }
+  VERTEX { x -0.176 y -0.02991 z 0.09204 rx 18 }
+  VERTEX { x -0.052 y 0.03895 z 0.11988 rx -18 }
+  VERTEX { x -0.176 y 0.02991 z 0.09204 rx -18 }
+  VERTEX { x -0.176 y 0.02991 z 0.09204 rx -18 }
+  VERTEX { x -0.052 y 0.03895 z 0.11988 rx -18 }
+  VERTEX { x -0.052 y 0.10198 z 0.07409 rx -54 }
+  VERTEX { x -0.176 y 0.02991 z 0.09204 rx -18 }
+  VERTEX { x -0.052 y 0.10198 z 0.07409 rx -54 }
+  VERTEX { x -0.176 y 0.0783 z 0.05689 rx -54 }
+  VERTEX { x -0.176 y 0.0783 z 0.05689 rx -54 }
+  VERTEX { x -0.052 y 0.10198 z 0.07409 rx -54 }
+  VERTEX { x -0.052 y 0.12605 rx -90 }
+  VERTEX { x -0.176 y 0.0783 z 0.05689 rx -54 }
+  VERTEX { x -0.052 y 0.12605 rx -90 }
+  VERTEX { x -0.176 y 0.09678 rx -90 }
+  VERTEX { x -0.052 y -0.10198 z 0.07409 rx 54 }
+  VERTEX { x 0.041 y -0.148 z 0 rx 90 }
+  VERTEX { x 0.041 y -0.11973 z 0.08699 rx 54 }
+  VERTEX { x -0.052 y -0.10198 z 0.07409 rx 54 }
+  VERTEX { x 0.041 y -0.11973 z 0.08699 rx 54 }
+  VERTEX { x -0.052 y -0.03895 z 0.11988 rx 18 }
+  VERTEX { x -0.052 y -0.03895 z 0.11988 rx 18 }
+  VERTEX { x 0.041 y -0.11973 z 0.08699 rx 54 }
+  VERTEX { x 0.041 y -0.04573 z 0.14076 rx 18 }
+  VERTEX { x -0.052 y -0.03895 z 0.11988 rx 18 }
+  VERTEX { x 0.041 y -0.04573 z 0.14076 rx 18 }
+  VERTEX { x -0.052 y 0.03895 z 0.11988 rx -18 }
+  VERTEX { x -0.052 y 0.03895 z 0.11988 rx -18 }
+  VERTEX { x 0.041 y -0.04573 z 0.14076 rx 18 }
+  VERTEX { x 0.041 y 0.04573 z 0.14076 rx -18 }
+  VERTEX { x -0.052 y 0.03895 z 0.11988 rx -18 }
+  VERTEX { x 0.041 y 0.04573 z 0.14076 rx -18 }
+  VERTEX { x -0.052 y 0.10198 z 0.07409 rx -54 }
+  VERTEX { x -0.052 y 0.10198 z 0.07409 rx -54 }
+  VERTEX { x 0.041 y 0.04573 z 0.14076 rx -18 }
+  VERTEX { x 0.041 y 0.11973 z 0.08699 rx -54 }
+  VERTEX { x -0.052 y 0.10198 z 0.07409 rx -54 }
+  VERTEX { x 0.041 y 0.11973 z 0.08699 rx -54 }
+  VERTEX { x -0.052 y 0.12605 rx -90 }
+  VERTEX { x 0.041 y -0.148 z 0 rx 90 }
+  VERTEX { x 0.063 y -0.14633 z 0 rx 90 }
+  VERTEX { x 0.063 y -0.11838 z 0.08601 rx 54 }
+  VERTEX { x 0.041 y -0.148 z 0 rx 90 }
+  VERTEX { x 0.063 y -0.11838 z 0.08601 rx 54 }
+  VERTEX { x 0.041 y -0.11973 z 0.08699 rx 54 }
+  VERTEX { x 0.041 y -0.11973 z 0.08699 rx 54 }
+  VERTEX { x 0.063 y -0.11838 z 0.08601 rx 54 }
+  VERTEX { x 0.063 y -0.04522 z 0.13917 rx 18 }
+  VERTEX { x 0.041 y -0.11973 z 0.08699 rx 54 }
+  VERTEX { x 0.063 y -0.04522 z 0.13917 rx 18 }
+  VERTEX { x 0.041 y -0.04573 z 0.14076 rx 18 }
+  VERTEX { x 0.041 y -0.04573 z 0.14076 rx 18 }
+  VERTEX { x 0.063 y -0.04522 z 0.13917 rx 18 }
+  VERTEX { x 0.063 y 0.04522 z 0.13917 rx -18 }
+  VERTEX { x 0.041 y -0.04573 z 0.14076 rx 18 }
+  VERTEX { x 0.063 y 0.04522 z 0.13917 rx -18 }
+  VERTEX { x 0.041 y 0.04573 z 0.14076 rx -18 }
+  VERTEX { x 0.041 y 0.04573 z 0.14076 rx -18 }
+  VERTEX { x 0.063 y 0.04522 z 0.13917 rx -18 }
+  VERTEX { x 0.063 y 0.11838 z 0.08601 rx -54 }
+  VERTEX { x 0.041 y 0.04573 z 0.14076 rx -18 }
+  VERTEX { x 0.063 y 0.11838 z 0.08601 rx -54 }
+  VERTEX { x 0.041 y 0.11973 z 0.08699 rx -54 }
+}
+rule BLAZE {
+  VERTEX { x 0.064 y -0.13228 z 0.04298 rx 72 }
+  VERTEX { x 0.119 y -0.12851 z 0.04176 rx 72 }
+  VERTEX { x 0.119 y -0.07943 z 0.10932 rx 36 }
+  VERTEX { x 0.064 y -0.13228 z 0.04298 rx 72 }
+  VERTEX { x 0.119 y -0.07943 z 0.10932 rx 36 }
+  VERTEX { x 0.064 y -0.08176 z 0.11253 rx 36 }
+  VERTEX { x 0.064 y -0.08176 z 0.11253 rx 36 }
+  VERTEX { x 0.119 y -0.07943 z 0.10932 rx 36 }
+  VERTEX { x 0.119 y 0 z 0.13513 rx 0 }
+  VERTEX { x 0.064 y -0.08176 z 0.11253 rx 36 }
+  VERTEX { x 0.119 y 0 z 0.13513 rx 0 }
+  VERTEX { x 0.064 y 0 z 0.13909 rx 0 }
+  VERTEX { x 0.119 y -0.12851 z 0.04176 rx 72 }
+  VERTEX { x 0.151 y -0.12631 z 0.04104 rx 72 }
+  VERTEX { x 0.151 y -0.07807 z 0.10745 rx 36 }
+  VERTEX { x 0.119 y -0.12851 z 0.04176 rx 72 }
+  VERTEX { x 0.151 y -0.07807 z 0.10745 rx 36 }
+  VERTEX { x 0.119 y -0.07943 z 0.10932 rx 36 }
+  VERTEX { x 0.119 y -0.07943 z 0.10932 rx 36 }
+  VERTEX { x 0.151 y -0.07807 z 0.10745 rx 36 }
+  VERTEX { x 0.151 y 0 z 0.13282 rx 0 }
+  VERTEX { x 0.119 y -0.07943 z 0.10932 rx 36 }
+  VERTEX { x 0.151 y 0 z 0.13282 rx 0 }
+  VERTEX { x 0.119 y 0 z 0.13513 rx 0 }
+}
+rule SPOT {
+  VERTEX { x -0.273 y -0.05395 z 0.0392 rx 54 }
+  VERTEX { x -0.219 y -0.06814 z 0.04951 rx 54 }
+  VERTEX { x -0.219 y -0.02603 z 0.08011 rx 18 }
+  VERTEX { x -0.273 y -0.05395 z 0.0392 rx 54 }
+  VERTEX { x -0.219 y -0.02603 z 0.08011 rx 18 }
+  VERTEX { x -0.273 y -0.02061 z 0.06343 rx 18 }
+  VERTEX { x -0.273 y -0.02061 z 0.06343 rx 18 }
+  VERTEX { x -0.219 y -0.02603 z 0.08011 rx 18 }
+  VERTEX { x -0.219 y 0.02603 z 0.08011 rx -18 }
+  VERTEX { x -0.273 y -0.02061 z 0.06343 rx 18 }
+  VERTEX { x -0.219 y 0.02603 z 0.08011 rx -18 }
+  VERTEX { x -0.273 y 0.02061 z 0.06343 rx -18 }
+  VERTEX { x -0.273 y 0.02061 z 0.06343 rx -18 }
+  VERTEX { x -0.219 y 0.02603 z 0.08011 rx -18 }
+  VERTEX { x -0.219 y 0.06814 z 0.04951 rx -54 }
+  VERTEX { x -0.273 y 0.02061 z 0.06343 rx -18 }
+  VERTEX { x -0.219 y 0.06814 z 0.04951 rx -54 }
+  VERTEX { x -0.273 y 0.05395 z 0.0392 rx -54 }
+}
+
+// Blossoms gathered on the banks and petals riding the current
+rule PETALS {
+  VERGE {}
+  FLOATING {}
+  HANAFUBUKI {}
+}
+rule BUSH {
+  CLOUD { R .218 G .372 B .074 }
+  9*{rz 137.5} AZALEA { x .638 z .24 s .225 }
+  5*{rz 72} AZALEA { x .262 z .348 s .244 }
+}
+rule AZALEA {
+  FLOWER { ry 32 R .921 G .173 B .336 }
+  BEAD { z .018 s .191 R 1 G .687 B .235 }
+}
+rule FALLEN {
+  PETAL { R 1 G .625 B .711 }
+}
+rule BLOOM {
+  FLOWER { R 1 G .647 B .733 }
+  BEAD { z .071 s .227 R .974 G .474 B .066 }
+}
+rule FLAKE {
+  PETAL { R 1 G .739 B .814 }
+  PETAL { rx 180 R 1 G .594 B .692 }
+}
+
+rule VERGE {
+  BUSH { x -2.39 y -0.66 z 0.429 s 0.435 }
+  BUSH { x -3.31 y -0.971 z 0.46 s 0.431 }
+  BUSH { x -2.711 y -1.215 z 0.386 s 0.342 }
+  BUSH { x -2.756 y -3.23 z 0.446 s 0.411 }
+  BUSH { x 2.62 y -3.25 z 0.408 s 0.416 }
+  BUSH { x 2.764 y -1.132 z 0.406 s 0.469 }
+  BUSH { x 3.35 y 0.312 z 0.528 s 0.41 }
+  BUSH { x 2.465 y 1.76 z 0.493 s 0.281 }
+  BUSH { x 1.738 y 3.717 z 0.52 s 0.386 }
+  BUSH { x -1.75 y 3.512 z 0.467 s 0.366 }
+  BUSH { x -2.83 y 1.99 z 0.524 s 0.436 }
+  BUSH { x 3.57 y 2.786 z 0.593 s 0.47 }
+  FALLEN { x -3.25195 y 0.34611 z 0.53963 rz -171.61958 s 0.09711 }
+  FALLEN { x -2.61974 y -0.27062 z 0.53839 rz 98.95908 s 0.10656 }
+  FALLEN { x 3.23837 y -0.38762 z 0.5412 rz 3.32582 s 0.10146 }
+  FALLEN { x -3.1623 y -2.79837 z 0.3697 rz -72.14449 s 0.06217 }
+  FALLEN { x 2.44471 y -2.30622 z 0.3322 rz -89.84543 s 0.06755 }
+  FALLEN { x -2.65483 y 0.73205 z 0.54244 rz -179.27185 s 0.09308 }
+  FALLEN { x -2.06169 y 0.22999 z 0.41109 rz 44.00758 s 0.09178 }
+  FALLEN { x 2.78044 y -2.4344 z 0.3741 rz 81.16448 s 0.08823 }
+  FALLEN { x -2.1602 y -0.83137 z 0.44217 rz 42.45899 s 0.07777 }
+  FALLEN { x 2.94207 y -0.07933 z 0.558 rz 101.45757 s 0.10424 }
+  FALLEN { x -2.59959 y -0.13155 z 0.53585 rz -3.09425 s 0.11805 }
+  FALLEN { x -2.9913 y -0.09531 z 0.55752 rz 20.83973 s 0.11639 }
+  FALLEN { x -2.03119 y -1.01986 z 0.22173 rz -47.62415 s 0.12143 }
+  FALLEN { x -2.18201 y 0.71073 z 0.44855 rz 142.45927 s 0.06899 }
+  FALLEN { x 2.52181 y -2.68696 z 0.34561 rz 113.68279 s 0.04835 }
+  FALLEN { x 2.98845 y -1.00958 z 0.37857 rz 98.34401 s 0.05 }
+  FALLEN { x -2.07379 y -1.60211 z 0.23611 rz 150.32038 s 0.1022 }
+  FALLEN { x -2.90667 y 0.60341 z 0.55778 rz 123.74707 s 0.07096 }
+  FALLEN { x 2.74311 y -1.96424 z 0.37156 rz -138.33323 s 0.04908 }
+  FALLEN { x -2.44614 y -2.63623 z 0.33247 rz -75.71217 s 0.11822 }
+  FALLEN { x 2.80712 y 0.97042 z 0.55459 rz -110.1828 s 0.11008 }
+  FALLEN { x -2.41414 y -1.27236 z 0.32626 rz 97.92202 s 0.08429 }
+  FALLEN { x -3.13725 y -0.12324 z 0.55068 rz 57.3048 s 0.09842 }
+  FALLEN { x -2.55512 y -1.66969 z 0.35071 rz -97.17183 s 0.06046 }
+  FALLEN { x -2.58134 y 0.27787 z 0.53342 rz -96.48519 s 0.0801 }
+  FALLEN { x -2.69769 y -2.32684 z 0.36775 rz -49.95269 s 0.11318 }
+  FALLEN { x -2.93808 y -2.99001 z 0.379 rz -103.57821 s 0.118 }
+  FALLEN { x -3.29432 y 0.1868 z 0.53428 rz -32.57419 s 0.07691 }
+  FALLEN { x -2.8185 y 0.62001 z 0.55515 rz 55.79565 s 0.11372 }
+  FALLEN { x 2.04507 y -0.73259 z 0.40549 rz -102.52293 s 0.06789 }
+  FALLEN { x -2.25763 y -3.54165 z 0.29027 rz -49.31773 s 0.05389 }
+  FALLEN { x 2.74264 y -0.18256 z 0.55052 rz 86.06958 s 0.08045 }
+  FALLEN { x -2.14029 y 0.32712 z 0.43618 rz 78.05759 s 0.05554 }
+  FALLEN { x -2.30887 y -0.82057 z 0.48208 rz 12.06893 s 0.10372 }
+  FALLEN { x -3.04502 y -1.77245 z 0.37694 rz 163.71682 s 0.0527 }
+  FALLEN { x 3.24458 y -2.96073 z 0.36149 rz 149.04437 s 0.05063 }
+  FALLEN { x 2.42833 y -3.51238 z 0.32906 rz 59.07188 s 0.11895 }
+  FALLEN { x -2.64399 y -0.40971 z 0.54124 rz -61.04345 s 0.1177 }
+  FALLEN { x -3.30019 y -0.49059 z 0.53349 rz 28.77223 s 0.05201 }
+  FALLEN { x 2.31216 y 0.87367 z 0.48287 rz -121.39241 s 0.11319 }
+  FALLEN { x 3.25459 y 0.44222 z 0.53932 rz 123.72913 s 0.11183 }
+  FALLEN { x 2.04596 y 0.0289 z 0.40579 rz 101.34847 s 0.07877 }
+  FALLEN { x -2.17357 y -2.97182 z 0.2671 rz -85.99915 s 0.1258 }
+  FALLEN { x -3.21336 y 0.569 z 0.54391 rz 144.5116 s 0.07057 }
+  FALLEN { x -2.71129 y 0.07498 z 0.54797 rz -45.1244 s 0.05095 }
+  FALLEN { x -2.06296 y -0.57704 z 0.41152 rz -108.32761 s 0.06119 }
+  FALLEN { x -2.57937 y 0.30897 z 0.53315 rz -97.29847 s 0.08257 }
+  FALLEN { x 3.02258 y -3.44788 z 0.37774 rz -146.65244 s 0.11211 }
+  FALLEN { x 2.16747 y 0.47081 z 0.44431 rz 130.61927 s 0.0778 }
+  FALLEN { x 2.73555 y -0.75245 z 0.54998 rz -50.65336 s 0.12009 }
+  FALLEN { x 2.41961 y -1.8588 z 0.32735 rz 10.60932 s 0.06549 }
+  FALLEN { x -3.30191 y 0.71177 z 0.53325 rz -142.17641 s 0.12121 }
+  FALLEN { x -2.76608 y -1.59279 z 0.37319 rz -90.11009 s 0.0483 }
+  FALLEN { x -2.0074 y -1.77131 z 0.2134 rz -27.20031 s 0.05219 }
+  FALLEN { x -3.23756 y -0.77705 z 0.54129 rz -39.62932 s 0.12565 }
+  FALLEN { x 3.13798 y 1.20879 z 0.55063 rz 54.29777 s 0.05942 }
+  FALLEN { x -3.19789 y 1.39351 z 0.54546 rz -111.23165 s 0.12365 }
+  FALLEN { x -2.76827 y -1.63042 z 0.37333 rz -170.29675 s 0.09887 }
+  FALLEN { x 2.88212 y -2.18684 z 0.37834 rz 164.86768 s 0.09238 }
+  FALLEN { x 2.2619 y -0.6402 z 0.47038 rz -104.67972 s 0.10237 }
+  FALLEN { x 3.29306 y -3.4039 z 0.35545 rz 141.04367 s 0.10098 }
+  FALLEN { x -2.64221 y 0.03512 z 0.54104 rz 93.42735 s 0.0547 }
+  FALLEN { x 2.43057 y -3.22689 z 0.3295 rz 136.17875 s 0.11214 }
+  FALLEN { x 2.33245 y -0.95249 z 0.30864 rz 168.72667 s 0.08043 }
+  FALLEN { x 2.02643 y -1.62852 z 0.22008 rz 85.40286 s 0.04828 }
+  FALLEN { x -2.34662 y 0.43725 z 0.49087 rz 173.23229 s 0.10283 }
+  FALLEN { x -2.58575 y -3.61866 z 0.35502 rz -158.69421 s 0.07085 }
+  FALLEN { x -2.80596 y -2.49022 z 0.37553 rz 123.53423 s 0.11439 }
+  FALLEN { x -2.7528 y 1.27174 z 0.55127 rz 122.21718 s 0.08729 }
+  FALLEN { x -3.1716 y -0.56566 z 0.5479 rz 17.96665 s 0.07094 }
+  FALLEN { x 2.51715 y -2.51155 z 0.34487 rz 109.15957 s 0.11177 }
+  FALLEN { x 2.76188 y -1.70849 z 0.3729 rz -30.35585 s 0.10194 }
+  FALLEN { x -3.07687 y -3.44519 z 0.37549 rz -0.64573 s 0.11212 }
+  FALLEN { x -2.46884 y -1.03958 z 0.33664 rz -130.22419 s 0.06595 }
+  FALLEN { x -2.41584 y -2.29376 z 0.3266 rz 170.1293 s 0.12235 }
+  FALLEN { x -2.35986 y 0.81787 z 0.49383 rz -153.99873 s 0.1072 }
+  FALLEN { x 2.96505 y -1.99728 z 0.37889 rz -116.92177 s 0.07011 }
+  FALLEN { x -2.48302 y -2.66205 z 0.33915 rz -172.38059 s 0.10535 }
+  FALLEN { x -2.56849 y -2.1609 z 0.35263 rz -166.73841 s 0.1061 }
+  FALLEN { x 2.5901 y -3.06122 z 0.35561 rz 122.31842 s 0.07699 }
+  FALLEN { x 2.73994 y 0.69768 z 0.55032 rz -30.75611 s 0.11564 }
+  FALLEN { x -3.00449 y -1.8456 z 0.37823 rz -176.20799 s 0.09655 }
+  FALLEN { x 2.12451 y -0.13694 z 0.43133 rz -1.60646 s 0.07752 }
+  FALLEN { x 2.8648 y 0.87539 z 0.5569 rz 44.61124 s 0.05865 }
+}
+rule FLOATING : EDDY {
+  BLOOM { x -1.2017 y -3.21114 z 0.00828 rz 77.64307 s 0.10127 }
+  FALLEN { x 0.03828 y -2.52365 z 0.00838 rz -62.45127 s 0.07463 }
+  FALLEN { x 0.8277 y -4.24267 z 0.01485 rz 61.99323 s 0.05671 }
+  FALLEN { x 0.40753 y -2.11734 z 0.00857 rz -103.18732 s 0.06093 }
+  FALLEN { x -0.09487 y -2.88684 z 0.01428 rz 64.02513 s 0.07784 }
+  FALLEN { x 0.29751 y -1.6382 z 0.01252 rz 0.96825 s 0.07288 }
+  FALLEN { x 0.78938 y -2.06165 z 0.00933 rz 119.21773 s 0.04485 }
+  FALLEN { x -1.43049 y -1.57666 z 0.00886 rz -155.27399 s 0.10127 }
+  FALLEN { x 0.9127 y -0.5916 z 0.01391 rz 144.82648 s 0.10742 }
+  FALLEN { x 0.11853 y -2.80577 z 0.01442 rz 111.66116 s 0.04583 }
+  FALLEN { x -0.5925 y -4.12985 z 0.00962 rz 40.68893 s 0.10076 }
+  BLOOM { x -0.23494 y -4.00083 z 0.01499 rz 22.84685 s 0.0727 }
+  FALLEN { x -0.98491 y -3.30103 z 0.01387 rz -40.35983 s 0.10718 }
+  FALLEN { x -0.08279 y -3.22717 z 0.01276 rz -164.095 s 0.09747 }
+  FALLEN { x 0.72594 y -2.73716 z 0.00897 rz -122.7797 s 0.07418 }
+  FALLEN { x 0.53196 y -3.65749 z 0.00894 rz 112.81408 s 0.08326 }
+  FALLEN { x -1.58365 y -1.53856 z 0.01299 rz -142.27568 s 0.09598 }
+  FALLEN { x 1.16526 y -3.82883 z 0.00992 rz 171.07846 s 0.08344 }
+  FALLEN { x 1.08704 y -2.53176 z 0.01042 rz 107.33085 s 0.04513 }
+  FALLEN { x 1.23906 y -0.57815 z 0.01009 rz 89.3274 s 0.0878 }
+  FALLEN { x 1.28742 y -0.76834 z 0.01287 rz -81.32894 s 0.09142 }
+  FALLEN { x 0.8321 y -2.33401 z 0.00986 rz -142.63831 s 0.09775 }
+  BLOOM { x 1.54633 y -2.40213 z 0.01071 rz -161.18687 s 0.07517 }
+  FALLEN { x -0.57307 y -2.00496 z 0.01468 rz 109.78383 s 0.10244 }
+  FALLEN { x -0.18902 y -2.80268 z 0.00908 rz 14.04678 s 0.10701 }
+  FALLEN { x -0.98401 y -2.17136 z 0.00896 rz -151.76638 s 0.06219 }
+  FALLEN { x -1.07771 y -3.19568 z 0.01177 rz 40.84056 s 0.09902 }
+  FALLEN { x 1.02084 y -1.99468 z 0.01065 rz -161.7005 s 0.0454 }
+  FALLEN { x 1.37849 y -2.33154 z 0.01434 rz 110.81355 s 0.07429 }
+  FALLEN { x 1.11326 y -0.97268 z 0.01006 rz 42.50348 s 0.05461 }
+  FALLEN { x 0.10323 y -1.97368 z 0.00836 rz 95.50187 s 0.07406 }
+  FALLEN { x 0.45139 y -3.63109 z 0.01385 rz -109.68699 s 0.075 }
+  FALLEN { x -0.53301 y -1.99071 z 0.01092 rz 1.43157 s 0.06105 }
+  BLOOM { x 0.23151 y -2.49382 z 0.01364 rz -176.24825 s 0.05614 }
+  FALLEN { x -0.62335 y -3.21517 z 0.00894 rz -105.49349 s 0.04405 }
+  FALLEN { x 1.06438 y -2.73091 z 0.01393 rz 128.97731 s 0.08777 }
+  FALLEN { x 0.41702 y -1.35699 z 0.00963 rz 80.85998 s 0.06018 }
+  FALLEN { x -1.56382 y -1.82717 z 0.00911 rz 138.52172 s 0.06809 }
+  FALLEN { x -0.67394 y -2.00394 z 0.01367 rz -5.56122 s 0.08092 }
+  FALLEN { x -0.49761 y -3.07822 z 0.01104 rz -176.88699 s 0.09006 }
+  FALLEN { x 0.01977 y -2.82142 z 0.00944 rz -161.74459 s 0.08896 }
+  FALLEN { x 1.50045 y -0.60758 z 0.01 rz 35.23261 s 0.04797 }
+  FALLEN { x 0.59063 y -4.3611 z 0.0112 rz -124.21477 s 0.07869 }
+  FALLEN { x 1.14733 y -3.69181 z 0.00805 rz 37.70149 s 0.09951 }
+  BLOOM { x -1.7104 y -4.20938 z 0.01259 rz 99.20748 s 0.08324 }
+  FALLEN { x -1.28877 y -2.72801 z 0.00996 rz 177.15205 s 0.05952 }
+  FALLEN { x 0.12237 y -1.7965 z 0.012 rz -30.6113 s 0.09626 }
+  FALLEN { x 0.00743 y -3.37411 z 0.01381 rz 44.76904 s 0.06073 }
+  FALLEN { x -0.8427 y -2.88535 z 0.012 rz -117.10269 s 0.07973 }
+  FALLEN { x 1.63969 y -2.71908 z 0.01341 rz 72.8888 s 0.08242 }
+  FALLEN { x 1.04615 y -4.15834 z 0.01245 rz -15.21075 s 0.09481 }
+  FALLEN { x -1.24179 y -2.22001 z 0.00874 rz 121.64775 s 0.05071 }
+}
+rule GUST_1 : WIND_1 {
+  FLAKE { x 0.43409 y 0.27409 z -0.00839 rz 23.82919 ry -10.46771 rx 40.72214 s 0.06611 }
+  FLAKE { x -0.36117 y 0.18366 z 0.1744 rz 47.68535 ry 5.9461 rx 55.77883 s 0.08267 }
+  FLAKE { x -0.15958 y -0.21919 z -0.18249 rz -19.79419 ry 12.19126 rx 6.15235 s 0.12973 }
+  FLAKE { x 0.38081 y -0.04952 z -0.41225 rz -92.86039 ry -14.61439 rx 18.21865 s 0.06558 }
+  FLAKE { x 0.14995 y -0.21254 z 0.22821 rz 23.30513 ry 10.23575 rx 58.34265 s 0.10361 }
+}
+rule GUST_2 : WIND_2 {
+  FLAKE { x 0.09437 y 0.03707 z 0.34845 rz -49.67741 ry -9.5584 rx 45.13622 s 0.0708 }
+  FLAKE { x -0.45705 y 0.28191 z -0.56138 rz 154.69913 ry 12.84399 rx 61.73031 s 0.08764 }
+  FLAKE { x 0.33566 y -0.06117 z -0.27077 rz 76.45047 ry 13.65517 rx 70.25986 s 0.11116 }
+  FLAKE { x 0.04446 y 0.26485 z -0.20317 rz -89.06641 ry -12.02885 rx 43.35739 s 0.06498 }
+  FLAKE { x 0.09131 y -0.01597 z -0.04675 rz -114.10335 ry 8.46944 rx 7.65581 s 0.12277 }
+}
+rule GUST_3 : WIND_3 {
+  FLAKE { x 0.29855 y -0.0892 z 0.04757 rz 133.35178 ry 13.82431 rx 58.15169 s 0.07972 }
+  FLAKE { x 0.50144 y -0.26357 z 0.53209 rz 52.23031 ry 18.88398 rx 46.92081 s 0.07787 }
+  FLAKE { x 0.03954 y -0.06321 z 0.38468 rz 147.72722 ry 5.02956 rx 58.33887 s 0.08062 }
+  FLAKE { x -0.58506 y -0.03995 z -0.29018 rz 151.41348 ry -17.58774 rx 34.8764 s 0.12664 }
+  FLAKE { x -0.15259 y -0.25573 z -0.02021 rz 62.58038 ry 16.03606 rx 62.87827 s 0.11102 }
+}
+rule GUST_4 : WIND_4 {
+  FLAKE { x 0.25829 y -0.12317 z -0.35475 rz -106.41419 ry 7.80748 rx 31.73612 s 0.11377 }
+  FLAKE { x -0.08482 y -0.06353 z 0.10334 rz 53.37223 ry -14.6156 rx 21.84806 s 0.10856 }
+  FLAKE { x -0.37725 y -0.1529 z -0.32425 rz 3.68072 ry -3.9244 rx 19.04008 s 0.07365 }
+  FLAKE { x 0.30015 y 0.02039 z -0.35174 rz 67.47137 ry -16.51604 rx 27.37129 s 0.06969 }
+  FLAKE { x -0.21099 y 0.2499 z 0.49453 rz 60.41921 ry 5.25544 rx 10.90651 s 0.1234 }
+}
+rule GUST_5 : WIND_5 {
+  FLAKE { x -0.38769 y -0.07839 z -0.46376 rz -123.94688 ry 5.00795 rx 34.09635 s 0.10756 }
+  FLAKE { x -0.23014 y -0.01486 z 0.36582 rz 87.93138 ry -1.69214 rx 70.16916 s 0.12466 }
+  FLAKE { x -0.12388 y -0.01435 z -0.23241 rz 161.94876 ry -6.59738 rx 54.89959 s 0.07308 }
+  FLAKE { x -0.07899 y -0.23878 z -0.01369 rz -162.31803 ry 16.04077 rx 6.51794 s 0.09667 }
+  FLAKE { x 0.10736 y 0.0822 z 0.00555 rz -71.99503 ry 11.68441 rx 37.455 s 0.09923 }
+}
+rule GUST_6 : WIND_6 {
+  FLAKE { x 0.51449 y -0.07306 z 0.55227 rz 81.28998 ry -6.78657 rx 30.57083 s 0.10011 }
+  FLAKE { x 0.17202 y -0.27948 z 0.50252 rz 138.77418 ry 16.69444 rx 32.43575 s 0.06445 }
+  FLAKE { x -0.27401 y 0.15344 z -0.48364 rz -78.91053 ry -16.73738 rx 62.80476 s 0.07197 }
+  FLAKE { x 0.57112 y 0.24875 z 0.54401 rz 24.97655 ry -10.16988 rx 61.81837 s 0.08457 }
+  FLAKE { x -0.63174 y 0.25988 z -0.01925 rz -8.52004 ry -7.0061 rx 57.96757 s 0.08107 }
+}
+rule GUST_7 : WIND_7 {
+  FLAKE { x 0.4213 y 0.08739 z -0.55603 rz -101.06313 ry -2.54569 rx 22.74525 s 0.13063 }
+  FLAKE { x 0.17529 y 0.21608 z 0.27324 rz 18.40405 ry 4.11185 rx 39.36349 s 0.08782 }
+  FLAKE { x -0.00714 y -0.17108 z 0.56662 rz 123.00114 ry 16.28564 rx 46.20904 s 0.08248 }
+  FLAKE { x -0.57697 y 0.08146 z 0.14741 rz 22.34392 ry 15.18 rx 46.81089 s 0.06604 }
+  FLAKE { x 0.34671 y 0.13345 z 0.29074 rz -110.89025 ry 10.75325 rx 14.13603 s 0.07755 }
+}
+rule GUST_8 : WIND_8 {
+  FLAKE { x 0.59293 y 0.04883 z 0.139 rz -51.56539 ry -18.48413 rx 71.45479 s 0.08846 }
+  FLAKE { x 0.38553 y 0.06018 z 0.35659 rz 90.59446 ry 8.9027 rx 36.53973 s 0.0928 }
+  FLAKE { x 0.25664 y -0.16098 z 0.55223 rz 17.06111 ry -6.01654 rx 9.44685 s 0.10057 }
+  FLAKE { x 0.0023 y -0.07543 z -0.08162 rz -83.58983 ry 0.5466 rx 68.32298 s 0.12296 }
+  FLAKE { x -0.3481 y 0.07421 z 0.13213 rz -76.15938 ry -7.44606 rx 70.92831 s 0.06649 }
+}
+rule GUST_9 : WIND_9 {
+  FLAKE { x -0.25151 y 0.05794 z -0.17591 rz -39.77313 ry -0.71013 rx 30.7933 s 0.08913 }
+  FLAKE { x 0.21525 y 0.07068 z -0.24125 rz -76.31094 ry -12.8388 rx 34.86124 s 0.08918 }
+  FLAKE { x 0.07063 y -0.09786 z -0.14013 rz 19.77928 ry -16.47983 rx 9.96438 s 0.12757 }
+  FLAKE { x 0.60015 y -0.21989 z 0.02271 rz -141.28254 ry -17.95491 rx 53.25161 s 0.08705 }
+  FLAKE { x 0.22176 y 0.20839 z 0.41404 rz 133.01668 ry 8.07937 rx 57.83417 s 0.11599 }
+}
+rule GUST_10 : WIND_10 {
+  FLAKE { x 0.51514 y -0.15281 z 0.30678 rz 40.20192 ry 7.17408 rx 64.43423 s 0.09493 }
+  FLAKE { x 0.49289 y 0.08208 z 0.03143 rz -44.79789 ry 7.35857 rx 58.23723 s 0.09009 }
+  FLAKE { x -0.47462 y 0.10859 z 0.43527 rz -141.70182 ry 0.88375 rx 31.93993 s 0.12961 }
+  FLAKE { x -0.01834 y 0.05335 z 0.52554 rz -27.38288 ry -5.22695 rx 17.27792 s 0.11233 }
+  FLAKE { x 0.43534 y -0.01882 z -0.32545 rz -56.37101 ry 2.91058 rx 68.29839 s 0.10733 }
+}
+rule HANAFUBUKI {
+  GUST_1 { x 0.37682 y -1.96603 }
+  GUST_2 { x 1.07548 y -1.8968 }
+  GUST_3 { x -0.95625 y -1.54225 }
+  GUST_4 { x -0.44973 y -1.32616 }
+  GUST_5 { x -0.11808 y -2.09704 }
+  GUST_6 { x -1.31109 y -0.66154 }
+  GUST_7 { x -0.00948 y -1.87404 }
+  GUST_8 { x -0.16052 y -0.8605 }
+  GUST_9 { x -1.30867 y -1.74922 }
+  GUST_10 { x 0.09024 y -0.93955 }
+}
+
+// Bamboo is split lengthwise on the receiving side.
+rule CHANNEL {
+  MOVETO { s .124 }
+  LINETO(HALF_PIPE) { z 4.355 }
+}
+
+rule HALF_PIPE {
+  VERTEX { x -0.5 y -0.86603 rz -120 ry 90 }
+  VERTEX { x 0 y -1 rz -90 ry 90 }
+  VERTEX { x 0.5 y -0.86603 rz -60 ry 90 }
+  VERTEX { x 0.86603 y -0.5 rz -30 ry 90 }
+  VERTEX { x 1 rz 0 ry 90 }
+  VERTEX { x 0.86603 y 0.5 rz 30 ry 90 }
+  VERTEX { x 0.5 y 0.86603 rz 60 ry 90 }
+  VERTEX { x 0 y 1 rz 90 ry 90 }
+  VERTEX { x -0.5 y 0.86603 rz 120 ry 90 }
+}
+
+// Thin strips of morning mist and the distant flight over the ridge
+rule MORNING {
+  VEIL { x 2.45 y 11.84 z 3.402 s 1.061 }
+  VEIL { x 1.08 y 11.79 z 3.235 s .552 }
+  VEIL { x -.98 y 11.58 z 2.258 s 1.672 }
+  VEIL { x 4.66 y 11.4 z 3.998 s 1.38 }
+  SWALLOWS {}
+}
+rule VEIL {
+  VERTEX { x -1.32 rx 104 R .853 G .686 B .682 }
+  VERTEX { x .98 rx 104 R .939 G .755 B .696 }
+  VERTEX { x .128 z .06 rx 104 R .955 G .767 B .743 }
+}
+rule SWALLOWS : PASS {
+  SWALLOW { R .152 G .094 B .153 }
+  SWALLOW { x -.514 z -.162 s .756 R .242 G .153 B .179 }
+  SWALLOW { x -.823 z -.507 s .571 R .325 G .198 B .239 }
+}
+rule SWALLOW {
+  LEFT {}
+  RIGHT {}
+}
+rule LEFT : FLUTTER { FEATHER {} }
+rule RIGHT : RETURN { FEATHER { rz 180 } }
+rule FEATHER {
+  VERTEX { z -.053 rx 100 }
+  VERTEX { x .124 z .048 rx 100 }
+  VERTEX { x .294 z .096 rx 100 }
+  VERTEX { z -.053 rx 100 }
+  VERTEX { x .294 z .096 rx 100 }
+  VERTEX { x .124 z -.008 rx 100 }
+}
+
+// Common sections and solids
+rule ORB {
+  MOVETO { x 1 rx -90 }
+  10*{} LINETO(ORB_ARC) { ry -18 z 0.61803 ry -18 }
+}
+rule ORB_ARC {
+  VERTEX { x -1 y -1 rz -90 ry 90 }
+  VERTEX { x -0.5 y -0.86603 rz -60 ry 90 }
+  VERTEX { x -0.13397 y -0.5 rz -30 ry 90 }
+  VERTEX { rz 0 ry 90 }
+  VERTEX { x -0.13397 y 0.5 rz 30 ry 90 }
+  VERTEX { x -0.5 y 0.86603 rz 60 ry 90 }
+  VERTEX { x -1 y 1 rz 90 ry 90 }
+}
+rule BEAD {
+  MOVETO { x 1 rx -90 }
+  7*{} LINETO(BEAD_ARC) { ry -25.71429 z 0.86777 ry -25.71429 }
+}
+rule BEAD_ARC {
+  VERTEX { x -1 y -1 rz -90 ry 90 }
+  VERTEX { x -0.29289 y -0.70711 rz -45 ry 90 }
+  VERTEX { rz 0 ry 90 }
+  VERTEX { x -0.29289 y 0.70711 rz 45 ry 90 }
+  VERTEX { x -1 y 1 rz 90 ry 90 }
+}
+rule SPINDLE {
+  MOVETO { x 1 rx -90 }
+  8*{} LINETO(SPINDLE_ARC) { ry -22.5 z 0.76537 ry -22.5 }
+}
+rule SPINDLE_ARC {
+  VERTEX { x -1 y -1.8 rz -90 ry 90 }
+  VERTEX { x -0.5 y -1.55885 rz -43.89789 ry 90 }
+  VERTEX { x -0.13397 y -0.9 rz -17.78365 ry 90 }
+  VERTEX { rz 0 ry 90 }
+  VERTEX { x -0.13397 y 0.9 rz 17.78365 ry 90 }
+  VERTEX { x -0.5 y 1.55885 rz 43.89789 ry 90 }
+  VERTEX { x -1 y 1.8 rz 90 ry 90 }
+}
+rule RING { 10*{rz 36} VERTEX { x 1 ry 90 } CLOSE CAP }
+rule OCTAGON { 8*{rz 45} VERTEX { x 1 ry 90 } CLOSE CAP }
+rule HEXAGON { 6*{rz 60} VERTEX { x 1 ry 90 } CLOSE CAP }
+rule SQUARE { 4*{rz 90} VERTEX { x 1 y 1 rz 45 ry 90 } CLOSE CAP }
+rule POSE { FRAME {} }
+// Animation cycles. Each closes on its first pose at 24 seconds.
+rule BREEZE fps 4 { 4*{} BREEZE_CYCLE {} POSE { ry 3 rx 4 } }
+rule BREEZE_CYCLE {
+  POSE { ry 3 rx 4 }
+  POSE { ry 4.40981 rx 3.8637 }
+  POSE { ry 5 rx 3.4641 }
+  POSE { ry 4.94975 rx 2.82843 }
+  POSE { ry 4.56218 rx 2 }
+  POSE { ry 4.1634 rx 1.03528 }
+  POSE { ry 4 rx 0 }
+  POSE { ry 4.1634 rx -1.03528 }
+  POSE { ry 4.56218 rx -2 }
+  POSE { ry 4.94975 rx -2.82843 }
+  POSE { ry 5 rx -3.4641 }
+  POSE { ry 4.40981 rx -3.8637 }
+  POSE { ry 3 rx -4 }
+  POSE { ry 0.78634 rx -3.8637 }
+  POSE { ry -2 rx -3.4641 }
+  POSE { ry -4.94975 rx -2.82843 }
+  POSE { ry -7.56218 rx -2 }
+  POSE { ry -9.35956 rx -1.03528 }
+  POSE { ry -10 rx 0 }
+  POSE { ry -9.35956 rx 1.03528 }
+  POSE { ry -7.56218 rx 2 }
+  POSE { ry -4.94975 rx 2.82843 }
+  POSE { ry -2 rx 3.4641 }
+  POSE { ry 0.78634 rx 3.8637 }
+}
+rule TIP fps 6 { 4*{} TIP_CYCLE {} POSE { ry 67 } }
+rule TIP_CYCLE {
+  POSE { ry 67 }
+  POSE { ry 67.06837 }
+  POSE { ry 67.27138 }
+  POSE { ry 67.60289 }
+  POSE { ry 68.0528 }
+  POSE { ry 68.60746 }
+  POSE { ry 69.25 }
+  POSE { ry 69.96091 }
+  POSE { ry 70.71858 }
+  POSE { ry 71.5 }
+  POSE { ry 72.28142 }
+  POSE { ry 73.03909 }
+  POSE { ry 73.75 }
+  POSE { ry 74.39254 }
+  POSE { ry 74.9472 }
+  POSE { ry 75.39711 }
+  POSE { ry 75.72862 }
+  POSE { ry 75.93164 }
+  POSE { ry 76.00001 }
+  POSE { ry 75.93184 }
+  POSE { ry 75.73109 }
+  POSE { ry 75.41941 }
+  POSE { ry 75.09774 }
+  POSE { ry 75.15259 }
+  POSE { ry 76.62014 }
+  POSE { ry 81.14553 }
+  POSE { ry 89.40605 }
+  POSE { ry 98.5568 }
+  POSE { ry 102.6925 }
+  POSE { ry 98.22139 }
+  POSE { ry 87.93218 }
+  POSE { ry 77.84465 }
+  POSE { ry 71.46879 }
+  POSE { ry 68.54772 }
+  POSE { ry 67.46685 }
+  POSE { ry 67.09861 }
+}
+rule UNDULATE fps 9 { 12*{} UNDULATE_CYCLE {} POSE { x -.275 rz 0 x .275 } }
+rule UNDULATE_CYCLE {
+  POSE { x -.275 rz 0 x .275 }
+  POSE { x -.275 rz 12.21296 x .275 }
+  POSE { x -.275 rz 18.71135 x .275 }
+  POSE { x -.275 rz 16.45448 x .275 }
+  POSE { x -.275 rz 6.49838 x .275 }
+  POSE { x -.275 rz -6.49838 x .275 }
+  POSE { x -.275 rz -16.45448 x .275 }
+  POSE { x -.275 rz -18.71135 x .275 }
+  POSE { x -.275 rz -12.21296 x .275 }
+  POSE { x -.275 rz 0 x .275 }
+  POSE { x -.275 rz 12.21296 x .275 }
+  POSE { x -.275 rz 18.71135 x .275 }
+  POSE { x -.275 rz 16.45448 x .275 }
+  POSE { x -.275 rz 6.49838 x .275 }
+  POSE { x -.275 rz -6.49838 x .275 }
+  POSE { x -.275 rz -16.45448 x .275 }
+  POSE { x -.275 rz -18.71135 x .275 }
+  POSE { x -.275 rz -12.21296 x .275 }
+}
+rule FLICK fps 9 { 12*{} FLICK_CYCLE {} POSE { rz -14.62292 } }
+rule FLICK_CYCLE {
+  POSE { rz -14.62292 }
+  POSE { rz -2.43134 }
+  POSE { rz 10.89789 }
+  POSE { rz 19.12788 }
+  POSE { rz 18.40771 }
+  POSE { rz 9.07438 }
+  POSE { rz -4.50496 }
+  POSE { rz -15.97638 }
+  POSE { rz -19.97227 }
+  POSE { rz -14.62292 }
+  POSE { rz -2.43134 }
+  POSE { rz 10.89789 }
+  POSE { rz 19.12788 }
+  POSE { rz 18.40771 }
+  POSE { rz 9.07438 }
+  POSE { rz -4.50496 }
+  POSE { rz -15.97638 }
+  POSE { rz -19.97227 }
+}
+rule NEAR_POOL fps 4 { 2*{} NEAR_POOL_CYCLE {} POSE { x -0.454 y -3.31173 z 0.053 rz -36.44936 } }
+rule NEAR_POOL_CYCLE {
+  POSE { x -0.454 y -3.31173 z 0.053 rz -36.44936 }
+  POSE { x -0.34418 y -3.38081 z 0.053 rz -23.92687 }
+  POSE { x -0.22846 y -3.43037 z 0.053 rz -13.10186 }
+  POSE { x -0.10884 y -3.45956 z 0.053 rz -5.02604 }
+  POSE { x 0.01265 y -3.46789 z 0.053 rz 1.02877 }
+  POSE { x 0.13392 y -3.4552 z 0.053 rz 7.05784 }
+  POSE { x 0.2529 y -3.42173 z 0.053 rz 15.06181 }
+  POSE { x 0.36755 y -3.36803 z 0.053 rz 25.78243 }
+  POSE { x 0.47591 y -3.29503 z 0.053 rz 38.18446 }
+  POSE { x 0.57613 y -3.20398 z 0.053 rz 49.99758 }
+  POSE { x 0.66649 y -3.09644 z 0.053 rz 59.00954 }
+  POSE { x 0.74545 y -2.97424 z 0.053 rz 64.35521 }
+  POSE { x 0.81165 y -2.83948 z 0.053 rz 67.04158 }
+  POSE { x 0.86397 y -2.69446 z 0.053 rz 69.39322 }
+  POSE { x 0.9015 y -2.54167 z 0.053 rz 73.73551 }
+  POSE { x 0.92361 y -2.38372 z 0.053 rz 81.08177 }
+  POSE { x 0.92991 y -2.2233 z 0.053 rz 90.59009 }
+  POSE { x 0.92031 y -2.06317 z 0.053 rz 100.10705 }
+  POSE { x 0.89495 y -1.90607 z 0.053 rz 107.47937 }
+  POSE { x 0.85429 y -1.75468 z 0.053 rz 111.86558 }
+  POSE { x 0.79901 y -1.6116 z 0.053 rz 114.27944 }
+  POSE { x 0.73005 y -1.47926 z 0.053 rz 117.04649 }
+  POSE { x 0.64861 y -1.35995 z 0.053 rz 122.49047 }
+  POSE { x 0.55606 y -1.25569 z 0.053 rz 131.61557 }
+  POSE { x 0.454 y -1.16827 z 0.053 rz 143.55064 }
+  POSE { x 0.34418 y -1.09919 z 0.053 rz 156.07313 }
+  POSE { x 0.22846 y -1.04963 z 0.053 rz 166.89814 }
+  POSE { x 0.10884 y -1.02044 z 0.053 rz 174.97396 }
+  POSE { x -0.01265 y -1.01211 z 0.053 rz -178.97123 }
+  POSE { x -0.13392 y -1.0248 z 0.053 rz -172.94216 }
+  POSE { x -0.2529 y -1.05827 z 0.053 rz -164.93819 }
+  POSE { x -0.36755 y -1.11197 z 0.053 rz -154.21757 }
+  POSE { x -0.47591 y -1.18497 z 0.053 rz -141.81554 }
+  POSE { x -0.57613 y -1.27602 z 0.053 rz -130.00242 }
+  POSE { x -0.66649 y -1.38356 z 0.053 rz -120.99046 }
+  POSE { x -0.74545 y -1.50576 z 0.053 rz -115.64479 }
+  POSE { x -0.81165 y -1.64052 z 0.053 rz -112.95842 }
+  POSE { x -0.86397 y -1.78554 z 0.053 rz -110.60678 }
+  POSE { x -0.9015 y -1.93833 z 0.053 rz -106.26449 }
+  POSE { x -0.92361 y -2.09628 z 0.053 rz -98.91823 }
+  POSE { x -0.92991 y -2.2567 z 0.053 rz -89.40991 }
+  POSE { x -0.92031 y -2.41683 z 0.053 rz -79.89295 }
+  POSE { x -0.89495 y -2.57393 z 0.053 rz -72.52063 }
+  POSE { x -0.85429 y -2.72532 z 0.053 rz -68.13442 }
+  POSE { x -0.79901 y -2.8684 z 0.053 rz -65.72056 }
+  POSE { x -0.73005 y -3.00074 z 0.053 rz -62.95351 }
+  POSE { x -0.64861 y -3.12005 z 0.053 rz -57.50953 }
+  POSE { x -0.55606 y -3.22431 z 0.053 rz -48.38443 }
+}
+rule FAR_POOL fps 4 { 2*{} FAR_POOL_CYCLE {} POSE { x 0.92322 y -2.38798 z 0.053 rz 84.74755 } }
+rule FAR_POOL_CYCLE {
+  POSE { x 0.92322 y -2.38798 z 0.053 rz 84.74755 }
+  POSE { x 0.92995 y -2.22759 z 0.053 rz 94.25679 }
+  POSE { x 0.92077 y -2.06742 z 0.053 rz 101.53568 }
+  POSE { x 0.89583 y -1.9102 z 0.053 rz 105.7412 }
+  POSE { x 0.85557 y -1.75863 z 0.053 rz 107.8848 }
+  POSE { x 0.80066 y -1.61529 z 0.053 rz 110.29045 }
+  POSE { x 0.73206 y -1.48264 z 0.053 rz 115.28367 }
+  POSE { x 0.65093 y -1.36294 z 0.053 rz 123.87807 }
+  POSE { x 0.55866 y -1.25826 z 0.053 rz 135.22524 }
+  POSE { x 0.45684 y -1.17037 z 0.053 rz 147.14459 }
+  POSE { x 0.3472 y -1.10079 z 0.053 rz 157.41494 }
+  POSE { x 0.23161 y -1.05069 z 0.053 rz 165.06358 }
+  POSE { x 0.11207 y -1.02095 z 0.053 rz 170.89389 }
+  POSE { x -0.0094 y -1.01206 z 0.053 rz -183.05402 }
+  POSE { x -0.1307 y -1.02419 z 0.053 rz -174.7843 }
+  POSE { x -0.24977 y -1.05711 z 0.053 rz -163.60739 }
+  POSE { x -0.36456 y -1.11028 z 0.053 rz -150.63633 }
+  POSE { x -0.47311 y -1.18278 z 0.053 rz -138.21872 }
+  POSE { x -0.57357 y -1.27336 z 0.053 rz -128.62674 }
+  POSE { x -0.66422 y -1.38049 z 0.053 rz -122.76363 }
+  POSE { x -0.7435 y -1.50232 z 0.053 rz -119.64227 }
+  POSE { x -0.81006 y -1.63678 z 0.053 rz -116.94574 }
+  POSE { x -0.86276 y -1.78155 z 0.053 rz -112.34958 }
+  POSE { x -0.9007 y -1.93417 z 0.053 rz -104.8386 }
+  POSE { x -0.92322 y -2.09202 z 0.053 rz -95.25245 }
+  POSE { x -0.92995 y -2.25241 z 0.053 rz -85.74321 }
+  POSE { x -0.92077 y -2.41258 z 0.053 rz -78.46432 }
+  POSE { x -0.89583 y -2.5698 z 0.053 rz -74.2588 }
+  POSE { x -0.85557 y -2.72137 z 0.053 rz -72.1152 }
+  POSE { x -0.80066 y -2.86471 z 0.053 rz -69.70955 }
+  POSE { x -0.73206 y -2.99736 z 0.053 rz -64.71633 }
+  POSE { x -0.65093 y -3.11706 z 0.053 rz -56.12193 }
+  POSE { x -0.55866 y -3.22174 z 0.053 rz -44.77476 }
+  POSE { x -0.45684 y -3.30963 z 0.053 rz -32.85541 }
+  POSE { x -0.3472 y -3.37921 z 0.053 rz -22.58506 }
+  POSE { x -0.23161 y -3.42931 z 0.053 rz -14.93642 }
+  POSE { x -0.11207 y -3.45905 z 0.053 rz -9.10611 }
+  POSE { x 0.0094 y -3.46794 z 0.053 rz -3.05402 }
+  POSE { x 0.1307 y -3.45581 z 0.053 rz 5.2157 }
+  POSE { x 0.24977 y -3.42289 z 0.053 rz 16.39261 }
+  POSE { x 0.36456 y -3.36972 z 0.053 rz 29.36367 }
+  POSE { x 0.47311 y -3.29722 z 0.053 rz 41.78128 }
+  POSE { x 0.57357 y -3.20664 z 0.053 rz 51.37326 }
+  POSE { x 0.66422 y -3.09951 z 0.053 rz 57.23637 }
+  POSE { x 0.7435 y -2.97768 z 0.053 rz 60.35773 }
+  POSE { x 0.81006 y -2.84322 z 0.053 rz 63.05426 }
+  POSE { x 0.86276 y -2.69845 z 0.053 rz 67.65042 }
+  POSE { x 0.9007 y -2.54583 z 0.053 rz 75.1614 }
+}
+rule NORTH_POOL fps 4 { 2*{} NORTH_POOL_CYCLE {} POSE { x -0.48325 y -1.1908 z 0.053 rz -141.2338 } }
+rule NORTH_POOL_CYCLE {
+  POSE { x -0.48325 y -1.1908 z 0.053 rz -141.2338 }
+  POSE { x -0.58283 y -1.28306 z 0.053 rz -129.46174 }
+  POSE { x -0.67244 y -1.3917 z 0.053 rz -120.48749 }
+  POSE { x -0.75054 y -1.51485 z 0.053 rz -115.17431 }
+  POSE { x -0.8158 y -1.65041 z 0.053 rz -112.5144 }
+  POSE { x -0.8671 y -1.79606 z 0.053 rz -110.18297 }
+  POSE { x -0.90357 y -1.94931 z 0.053 rz -105.85469 }
+  POSE { x -0.92457 y -2.10752 z 0.053 rz -98.51644 }
+  POSE { x -0.92976 y -2.26801 z 0.053 rz -89.01022 }
+  POSE { x -0.91904 y -2.42801 z 0.053 rz -79.48952 }
+  POSE { x -0.89259 y -2.5848 z 0.053 rz -72.10754 }
+  POSE { x -0.85087 y -2.73569 z 0.053 rz -67.70561 }
+  POSE { x -0.79459 y -2.87809 z 0.053 rz -65.26982 }
+  POSE { x -0.72471 y -3.00958 z 0.053 rz -62.47458 }
+  POSE { x -0.64244 y -3.1279 z 0.053 rz -56.99653 }
+  POSE { x -0.54917 y -3.23103 z 0.053 rz -47.83255 }
+  POSE { x -0.44651 y -3.31721 z 0.053 rz -35.856 }
+  POSE { x -0.33621 y -3.38495 z 0.053 rz -23.29316 }
+  POSE { x -0.22015 y -3.4331 z 0.053 rz -12.43398 }
+  POSE { x -0.10033 y -3.46083 z 0.053 rz -4.33576 }
+  POSE { x 0.02121 y -3.46768 z 0.053 rz 1.72536 }
+  POSE { x 0.14239 y -3.45352 z 0.053 rz 7.74336 }
+  POSE { x 0.26113 y -3.4186 z 0.053 rz 15.72114 }
+  POSE { x 0.3754 y -3.36351 z 0.053 rz 26.4053 }
+  POSE { x 0.48325 y -3.2892 z 0.053 rz 38.7662 }
+  POSE { x 0.58283 y -3.19694 z 0.053 rz 50.53826 }
+  POSE { x 0.67244 y -3.0883 z 0.053 rz 59.51251 }
+  POSE { x 0.75054 y -2.96515 z 0.053 rz 64.82569 }
+  POSE { x 0.8158 y -2.82959 z 0.053 rz 67.4856 }
+  POSE { x 0.8671 y -2.68394 z 0.053 rz 69.81703 }
+  POSE { x 0.90357 y -2.53069 z 0.053 rz 74.14531 }
+  POSE { x 0.92457 y -2.37248 z 0.053 rz 81.48356 }
+  POSE { x 0.92976 y -2.21199 z 0.053 rz 90.98978 }
+  POSE { x 0.91904 y -2.05199 z 0.053 rz 100.51048 }
+  POSE { x 0.89259 y -1.8952 z 0.053 rz 107.89246 }
+  POSE { x 0.85087 y -1.74431 z 0.053 rz 112.29439 }
+  POSE { x 0.79459 y -1.60191 z 0.053 rz 114.73018 }
+  POSE { x 0.72471 y -1.47042 z 0.053 rz 117.52542 }
+  POSE { x 0.64244 y -1.3521 z 0.053 rz 123.00347 }
+  POSE { x 0.54917 y -1.24897 z 0.053 rz 132.16745 }
+  POSE { x 0.44651 y -1.16279 z 0.053 rz 144.144 }
+  POSE { x 0.33621 y -1.09505 z 0.053 rz 156.70684 }
+  POSE { x 0.22015 y -1.0469 z 0.053 rz 167.56602 }
+  POSE { x 0.10033 y -1.01917 z 0.053 rz 175.66424 }
+  POSE { x -0.02121 y -1.01232 z 0.053 rz -178.27464 }
+  POSE { x -0.14239 y -1.02648 z 0.053 rz -172.25664 }
+  POSE { x -0.26113 y -1.0614 z 0.053 rz -164.27886 }
+  POSE { x -0.3754 y -1.11649 z 0.053 rz -153.5947 }
+}
+rule WAVE fps 6 { 4*{} WAVE_CYCLE {} POSE { z -0.11 s 0.193 } }
+rule WAVE_CYCLE {
+  POSE { z -0.11 s 0.193 }
+  POSE { z -0.11 s 0.193 }
+  POSE { z -0.11 s 0.193 }
+  POSE { z -0.11 s 0.193 }
+  POSE { z -0.11 s 0.193 }
+  POSE { z -0.11 s 0.193 }
+  POSE { z -0.11 s 0.193 }
+  POSE { z -0.11 s 0.193 }
+  POSE { z -0.11 s 0.193 }
+  POSE { z -0.11 s 0.193 }
+  POSE { z -0.11 s 0.193 }
+  POSE { z -0.11 s 0.193 }
+  POSE { z -0.11 s 0.193 }
+  POSE { z -0.11 s 0.193 }
+  POSE { z -0.11 s 0.193 }
+  POSE { z -0.11 s 0.193 }
+  POSE { z -0.11 s 0.193 }
+  POSE { z -0.11 s 0.193 }
+  POSE { z -0.11 s 0.193 }
+  POSE { z -0.11 s 0.193 }
+  POSE { z -0.11 s 0.193 }
+  POSE { z -0.11 s 0.193 }
+  POSE { z -0.11 s 0.193 }
+  POSE { z -0.11 s 0.193 }
+  POSE { z -0.11 s 0.193 }
+  POSE { z -0.11 s 0.193 }
+  POSE { z -0.11 s 0.193 }
+  POSE { z -0.11 s 0.193 }
+  POSE { z -0.11 s 0.193 }
+  POSE { z 0.021 s 0.193 }
+  POSE { z 0.021 s 0.193 }
+  POSE { z 0.021 s 0.193 }
+  POSE { z 0.021 s 0.193 }
+  POSE { z 0.021 s 0.193 }
+  POSE { z -0.11 s 0.193 }
+  POSE { z -0.11 s 0.193 }
+}
+rule ECHO fps 6 { 4*{} ECHO_CYCLE {} POSE { z -0.11 s 0.354 } }
+rule ECHO_CYCLE {
+  POSE { z -0.11 s 0.354 }
+  POSE { z -0.11 s 0.354 }
+  POSE { z -0.11 s 0.354 }
+  POSE { z -0.11 s 0.354 }
+  POSE { z -0.11 s 0.354 }
+  POSE { z -0.11 s 0.354 }
+  POSE { z -0.11 s 0.354 }
+  POSE { z -0.11 s 0.354 }
+  POSE { z -0.11 s 0.354 }
+  POSE { z -0.11 s 0.354 }
+  POSE { z -0.11 s 0.354 }
+  POSE { z -0.11 s 0.354 }
+  POSE { z -0.11 s 0.354 }
+  POSE { z -0.11 s 0.354 }
+  POSE { z -0.11 s 0.354 }
+  POSE { z -0.11 s 0.354 }
+  POSE { z -0.11 s 0.354 }
+  POSE { z -0.11 s 0.354 }
+  POSE { z -0.11 s 0.354 }
+  POSE { z -0.11 s 0.354 }
+  POSE { z -0.11 s 0.354 }
+  POSE { z -0.11 s 0.354 }
+  POSE { z -0.11 s 0.354 }
+  POSE { z -0.11 s 0.354 }
+  POSE { z -0.11 s 0.354 }
+  POSE { z -0.11 s 0.354 }
+  POSE { z -0.11 s 0.354 }
+  POSE { z -0.11 s 0.354 }
+  POSE { z -0.11 s 0.354 }
+  POSE { z -0.11 s 0.354 }
+  POSE { z -0.11 s 0.354 }
+  POSE { z 0.021 s 0.354 }
+  POSE { z 0.021 s 0.354 }
+  POSE { z 0.021 s 0.354 }
+  POSE { z 0.021 s 0.354 }
+  POSE { z -0.11 s 0.354 }
+}
+rule EDDY fps 3 { 2*{} EDDY_CYCLE {} POSE { x 0.078 } }
+rule EDDY_CYCLE {
+  POSE { x 0.078 }
+  POSE { x 0.07682 y 0.01736 rz 0.3473 }
+  POSE { x 0.0733 y 0.0342 rz 0.68404 }
+  POSE { x 0.06755 y 0.05 rz 1 }
+  POSE { x 0.05975 y 0.06428 rz 1.28558 }
+  POSE { x 0.05014 y 0.0766 rz 1.53209 }
+  POSE { x 0.039 y 0.0866 rz 1.73205 }
+  POSE { x 0.02668 y 0.09397 rz 1.87939 }
+  POSE { x 0.01354 y 0.09848 rz 1.96962 }
+  POSE { x 0 y 0.1 rz 2 }
+  POSE { x -0.01354 y 0.09848 rz 1.96962 }
+  POSE { x -0.02668 y 0.09397 rz 1.87939 }
+  POSE { x -0.039 y 0.0866 rz 1.73205 }
+  POSE { x -0.05014 y 0.0766 rz 1.53209 }
+  POSE { x -0.05975 y 0.06428 rz 1.28558 }
+  POSE { x -0.06755 y 0.05 rz 1 }
+  POSE { x -0.0733 y 0.0342 rz 0.68404 }
+  POSE { x -0.07682 y 0.01736 rz 0.3473 }
+  POSE { x -0.078 y 0 rz 0 }
+  POSE { x -0.07682 y -0.01736 rz -0.3473 }
+  POSE { x -0.0733 y -0.0342 rz -0.68404 }
+  POSE { x -0.06755 y -0.05 rz -1 }
+  POSE { x -0.05975 y -0.06428 rz -1.28558 }
+  POSE { x -0.05014 y -0.0766 rz -1.53209 }
+  POSE { x -0.039 y -0.0866 rz -1.73205 }
+  POSE { x -0.02668 y -0.09397 rz -1.87939 }
+  POSE { x -0.01354 y -0.09848 rz -1.96962 }
+  POSE { x 0 y -0.1 rz -2 }
+  POSE { x 0.01354 y -0.09848 rz -1.96962 }
+  POSE { x 0.02668 y -0.09397 rz -1.87939 }
+  POSE { x 0.039 y -0.0866 rz -1.73205 }
+  POSE { x 0.05014 y -0.0766 rz -1.53209 }
+  POSE { x 0.05975 y -0.06428 rz -1.28558 }
+  POSE { x 0.06755 y -0.05 rz -1 }
+  POSE { x 0.0733 y -0.0342 rz -0.68404 }
+  POSE { x 0.07682 y -0.01736 rz -0.3473 }
+}
+rule WIND_1 fps 4 { 3*{} WIND_1_CYCLE {} POSE { x -2.635 y 0.23 z 6.793 ry 18 } }
+rule WIND_1_CYCLE {
+  POSE { x -2.635 y 0.23 z 6.793 ry 18 }
+  POSE { x -2.29129 y 0.21249 z 6.58215 rz 35.00092 ry 12.72792 rx 29.69848 }
+  POSE { x -1.97142 y 0.16263 z 6.33572 rz 58.20441 ry 0 rx 42 }
+  POSE { x -1.69557 y 0.08802 z 6.03013 rz 61.78947 ry -12.72792 rx 29.69848 }
+  POSE { x -1.47725 y 0 z 5.66173 rz 44.54773 ry -18 rx 0 }
+  POSE { x -1.3212 y -0.08802 z 5.24804 rz 12.29069 ry -12.72792 rx -29.69848 }
+  POSE { x -1.22267 y -0.16263 z 4.82185 rz -24.10906 ry 0 rx -42 }
+  POSE { x -1.16817 y -0.21249 z 4.42018 rz -52.38259 ry 12.72792 rx -29.69848 }
+  POSE { x -1.1375 y -0.23 z 4.07175 rz -63 ry 18 rx 0 }
+  POSE { x -1.10683 y -0.21249 z 3.78736 rz -52.38259 ry 12.72792 rx 29.69848 }
+  POSE { x -1.05233 y -0.16263 z 3.55623 rz -24.10906 ry 0 rx 42 }
+  POSE { x -0.9538 y -0.08802 z 3.3496 rz 12.29069 ry -12.72792 rx 29.69848 }
+  POSE { x -0.79775 y 0 z 3.13048 rz 44.54773 ry -18 rx 0 }
+  POSE { x -0.57943 y 0.08802 z 2.86607 rz 61.78947 ry -12.72792 rx -29.69848 }
+  POSE { x -0.30358 y 0.16263 z 2.53885 rz 58.20441 ry 0 rx -42 }
+  POSE { x 0.01629 y 0.21249 z 2.15246 rz 35.00092 ry 12.72792 rx -29.69848 }
+  POSE { x 0.36 y 0.23 z 1.7305 rz 0 ry 18 rx 0 }
+  POSE { x 0.70371 y 0.21249 z 1.30854 rz -35.00092 ry 12.72792 rx 29.69848 }
+  POSE { x 1.02358 y 0.16263 z 0.92215 rz -58.20441 ry 0 rx 42 }
+  POSE { x 1.29943 y 0.08802 z 0.59493 rz -61.78947 ry -12.72792 rx 29.69848 }
+  POSE { x 1.51775 y 0 z 0.33052 rz -44.54773 ry -18 rx 0 }
+  POSE { x 1.6738 y -0.08802 z 0.1114 rz -12.29069 ry -12.72792 rx -29.69848 }
+  POSE { x 1.77233 y -0.16263 z -0.09523 rz 24.10906 ry 0 rx -42 }
+  POSE { x 1.82683 y -0.21249 z -0.32636 rz 52.38259 ry 12.72792 rx -29.69848 }
+  POSE { x 1.8575 y -0.23 z -0.61075 rz 63 ry 18 rx 0 }
+  POSE { x 1.88817 y -0.21249 z -0.95918 rz 52.38259 ry 12.72792 rx 29.69848 }
+  POSE { x -7 y -0.02 z -1.28 }
+  POSE { x -7 y -0.02 z -1.28 }
+  POSE { x -7 z 6.79 }
+  POSE { x -7 z 6.79 }
+  POSE { x -2.554 z 6.765 }
+  POSE { x -2.554 z 6.765 }
+}
+rule WIND_2 fps 4 { 2*{} WIND_2_CYCLE {} POSE { x -1.69184 y 0.23 z 5.7805 ry 18 } }
+rule WIND_2_CYCLE {
+  POSE { x -1.69184 y 0.23 z 5.7805 ry 18 }
+  POSE { x -1.52158 y 0.22216 z 5.64227 rz 24.10906 ry 15.58846 rx 21 }
+  POSE { x -1.37787 y 0.19919 z 5.49298 rz 44.54773 ry 9 rx 36.37307 }
+  POSE { x -1.26201 y 0.16263 z 5.32322 rz 58.20441 ry 0 rx 42 }
+  POSE { x -1.17338 y 0.115 z 5.12675 rz 63 ry -9 rx 36.37307 }
+  POSE { x -1.10951 y 0.05953 z 4.90135 rz 58.20441 ry -15.58846 rx 21 }
+  POSE { x -1.06627 y 0 z 4.64923 rz 44.54773 ry -18 rx 0 }
+  POSE { x -1.03808 y -0.05953 z 4.37665 rz 24.10906 ry -15.58846 rx -21 }
+  POSE { x -1.01837 y -0.115 z 4.093 rz 0 ry -9 rx -36.37307 }
+  POSE { x -0.99997 y -0.16263 z 3.80935 rz -24.10906 ry 0 rx -42 }
+  POSE { x -0.97564 y -0.19919 z 3.53677 rz -44.54773 ry 9 rx -36.37307 }
+  POSE { x -0.93853 y -0.22216 z 3.28465 rz -58.20441 ry 15.58846 rx -21 }
+  POSE { x -0.88266 y -0.23 z 3.05925 rz -63 ry 18 rx 0 }
+  POSE { x -0.80334 y -0.22216 z 2.86278 rz -58.20441 ry 15.58846 rx 21 }
+  POSE { x -0.69746 y -0.19919 z 2.69302 rz -44.54773 ry 9 rx 36.37307 }
+  POSE { x -0.56374 y -0.16263 z 2.54373 rz -24.10906 ry 0 rx 42 }
+  POSE { x -0.40279 y -0.115 z 2.4055 rz 0 ry -9 rx 36.37307 }
+  POSE { x -0.21707 y -0.05953 z 2.26727 rz 24.10906 ry -15.58846 rx 21 }
+  POSE { x -0.01073 y 0 z 2.11798 rz 44.54773 ry -18 rx 0 }
+  POSE { x 0.21066 y 0.05953 z 1.94822 rz 58.20441 ry -15.58846 rx -21 }
+  POSE { x 0.44054 y 0.115 z 1.75175 rz 63 ry -9 rx -36.37307 }
+  POSE { x 0.67172 y 0.16263 z 1.52635 rz 58.20441 ry 0 rx -42 }
+  POSE { x 0.89698 y 0.19919 z 1.27423 rz 44.54773 ry 9 rx -36.37307 }
+  POSE { x 1.10945 y 0.22216 z 1.00165 rz 24.10906 ry 15.58846 rx -21 }
+  POSE { x 1.30316 y 0.23 z 0.718 rz 0 ry 18 rx 0 }
+  POSE { x 1.47342 y 0.22216 z 0.43435 rz -24.10906 ry 15.58846 rx 21 }
+  POSE { x 1.61713 y 0.19919 z 0.16177 rz -44.54773 ry 9 rx 36.37307 }
+  POSE { x 1.73299 y 0.16263 z -0.09035 rz -58.20441 ry 0 rx 42 }
+  POSE { x 1.82162 y 0.115 z -0.31575 rz -63 ry -9 rx 36.37307 }
+  POSE { x 1.88549 y 0.05953 z -0.51222 rz -58.20441 ry -15.58846 rx 21 }
+  POSE { x 1.92873 y 0 z -0.68198 rz -44.54773 ry -18 rx 0 }
+  POSE { x 1.95692 y -0.05953 z -0.83127 rz -24.10906 ry -15.58846 rx -21 }
+  POSE { x 1.97663 y -0.115 z -0.9695 rz 0 ry -9 rx -36.37307 }
+  POSE { x 1.99503 y -0.16263 z -1.10773 rz 24.10906 ry 0 rx -42 }
+  POSE { x -7 y -0.02 z -1.28 }
+  POSE { x -7 y -0.02 z -1.28 }
+  POSE { x -7 y -0.02 z -1.28 }
+  POSE { x -7 z 6.79 }
+  POSE { x -7 z 6.79 }
+  POSE { x -7 z 6.79 }
+  POSE { x -2.554 z 6.765 }
+  POSE { x -2.554 z 6.765 }
+  POSE { x -2.554 z 6.765 }
+  POSE { x -2.554 z 6.765 }
+  POSE { x -2.55446 y 0.115 z 6.43425 rz -63 ry -9 rx -36.37307 }
+  POSE { x -2.32328 y 0.16263 z 6.23778 rz -58.20441 ry 0 rx -42 }
+  POSE { x -2.09802 y 0.19919 z 6.06802 rz -44.54773 ry 9 rx -36.37307 }
+  POSE { x -1.88555 y 0.22216 z 5.91873 rz -24.10906 ry 15.58846 rx -21 }
+}
+rule WIND_3 fps 4 { 3*{} WIND_3_CYCLE {} POSE { x -1.0651 y 0.23 z 4.768 ry 18 } }
+rule WIND_3_CYCLE {
+  POSE { x -1.0651 y 0.23 z 4.768 ry 18 }
+  POSE { x -0.97135 y 0.21249 z 4.55715 rz 35.00092 ry 12.72792 rx 29.69848 }
+  POSE { x -0.92 y 0.16263 z 4.31072 rz 58.20441 ry 0 rx 42 }
+  POSE { x -0.89036 y 0.08802 z 4.00513 rz 61.78947 ry -12.72792 rx 29.69848 }
+  POSE { x -0.85845 y 0 z 3.63673 rz 44.54773 ry -18 rx 0 }
+  POSE { x -0.80063 y -0.08802 z 3.22304 rz 12.29069 ry -12.72792 rx -29.69848 }
+  POSE { x -0.6972 y -0.16263 z 2.79685 rz -24.10906 ry 0 rx -42 }
+  POSE { x -0.53542 y -0.21249 z 2.39518 rz -52.38259 ry 12.72792 rx -29.69848 }
+  POSE { x -0.3114 y -0.23 z 2.04675 rz -63 ry 18 rx 0 }
+  POSE { x -0.03077 y -0.21249 z 1.76236 rz -52.38259 ry 12.72792 rx 29.69848 }
+  POSE { x 0.29225 y -0.16263 z 1.53123 rz -24.10906 ry 0 rx 42 }
+  POSE { x 0.63699 y -0.08802 z 1.3246 rz 12.29069 ry -12.72792 rx 29.69848 }
+  POSE { x 0.97945 y 0 z 1.10548 rz 44.54773 ry -18 rx 0 }
+  POSE { x 1.29601 y 0.08802 z 0.84107 rz 61.78947 ry -12.72792 rx -29.69848 }
+  POSE { x 1.56695 y 0.16263 z 0.51385 rz 58.20441 ry 0 rx -42 }
+  POSE { x 1.77954 y 0.21249 z 0.12746 rz 35.00092 ry 12.72792 rx -29.69848 }
+  POSE { x 1.9299 y 0.23 z -0.2945 rz 0 ry 18 rx 0 }
+  POSE { x 2.02365 y 0.21249 z -0.71646 rz -35.00092 ry 12.72792 rx 29.69848 }
+  POSE { x 2.075 y 0.16263 z -1.10285 rz -58.20441 ry 0 rx 42 }
+  POSE { x 2.10464 y 0.08802 z -1.43007 rz -61.78947 ry -12.72792 rx 29.69848 }
+  POSE { x -7 y -0.02 z -1.28 }
+  POSE { x -7 y -0.02 z -1.28 }
+  POSE { x -7 z 6.79 }
+  POSE { x -7 z 6.79 }
+  POSE { x -2.554 z 6.765 }
+  POSE { x -2.554 z 6.765 }
+  POSE { x -2.70275 y -0.16263 z 6.73915 rz 24.10906 ry 0 rx 42 }
+  POSE { x -2.35801 y -0.08802 z 6.31296 rz -12.29069 ry -12.72792 rx 29.69848 }
+  POSE { x -2.01555 y 0 z 5.89927 rz -44.54773 ry -18 rx 0 }
+  POSE { x -1.69899 y 0.08802 z 5.53087 rz -61.78947 ry -12.72792 rx -29.69848 }
+  POSE { x -1.42805 y 0.16263 z 5.22528 rz -58.20441 ry 0 rx -42 }
+  POSE { x -1.21546 y 0.21249 z 4.97885 rz -35.00092 ry 12.72792 rx -29.69848 }
+}
+rule WIND_4 fps 4 { 2*{} WIND_4_CYCLE {} POSE { x -0.78028 y 0.23 z 3.7555 ry 18 } }
+rule WIND_4_CYCLE {
+  POSE { x -0.78028 y 0.23 z 3.7555 ry 18 }
+  POSE { x -0.76225 y 0.22216 z 3.61727 rz 24.10906 ry 15.58846 rx 21 }
+  POSE { x -0.74088 y 0.19919 z 3.46798 rz 44.54773 ry 9 rx 36.37307 }
+  POSE { x -0.70912 y 0.16263 z 3.29822 rz 58.20441 ry 0 rx 42 }
+  POSE { x -0.66063 y 0.115 z 3.10175 rz 63 ry -9 rx 36.37307 }
+  POSE { x -0.59021 y 0.05953 z 2.87635 rz 58.20441 ry -15.58846 rx 21 }
+  POSE { x -0.49416 y 0 z 2.62423 rz 44.54773 ry -18 rx 0 }
+  POSE { x -0.37051 y -0.05953 z 2.35165 rz 24.10906 ry -15.58846 rx -21 }
+  POSE { x -0.21919 y -0.115 z 2.068 rz 0 ry -9 rx -36.37307 }
+  POSE { x -0.042 y -0.16263 z 1.78435 rz -24.10906 ry 0 rx -42 }
+  POSE { x 0.15748 y -0.19919 z 1.51177 rz -44.54773 ry 9 rx -36.37307 }
+  POSE { x 0.37416 y -0.22216 z 1.25965 rz -58.20441 ry 15.58846 rx -21 }
+  POSE { x 0.60178 y -0.23 z 1.03425 rz -63 ry 18 rx 0 }
+  POSE { x 0.83334 y -0.22216 z 0.83778 rz -58.20441 ry 15.58846 rx 21 }
+  POSE { x 1.06155 y -0.19919 z 0.66802 rz -44.54773 ry 9 rx 36.37307 }
+  POSE { x 1.27937 y -0.16263 z 0.51873 rz -24.10906 ry 0 rx 42 }
+  POSE { x 1.48047 y -0.115 z 0.3805 rz 0 ry -9 rx 36.37307 }
+  POSE { x 1.65963 y -0.05953 z 0.24227 rz 24.10906 ry -15.58846 rx 21 }
+  POSE { x 1.81316 y 0 z 0.09298 rz 44.54773 ry -18 rx 0 }
+  POSE { x 1.93909 y 0.05953 z -0.07678 rz 58.20441 ry -15.58846 rx -21 }
+  POSE { x 2.03735 y 0.115 z -0.27325 rz 63 ry -9 rx -36.37307 }
+  POSE { x 2.10975 y 0.16263 z -0.49865 rz 58.20441 ry 0 rx -42 }
+  POSE { x 2.15986 y 0.19919 z -0.75077 rz 44.54773 ry 9 rx -36.37307 }
+  POSE { x 2.19276 y 0.22216 z -1.02335 rz 24.10906 ry 15.58846 rx -21 }
+  POSE { x -7 y -0.02 z -1.28 }
+  POSE { x -7 y -0.02 z -1.28 }
+  POSE { x -7 y -0.02 z -1.28 }
+  POSE { x -7 z 6.79 }
+  POSE { x -7 z 6.79 }
+  POSE { x -7 z 6.79 }
+  POSE { x -7 z 6.79 }
+  POSE { x -2.554 z 6.765 }
+  POSE { x -2.554 z 6.765 }
+  POSE { x -2.554 z 6.765 }
+  POSE { x -2.83752 y -0.19919 z 6.84298 rz 44.54773 ry 9 rx -36.37307 }
+  POSE { x -2.62084 y -0.22216 z 6.67322 rz 58.20441 ry 15.58846 rx -21 }
+  POSE { x -2.39322 y -0.23 z 6.47675 rz 63 ry 18 rx 0 }
+  POSE { x -2.16166 y -0.22216 z 6.25135 rz 58.20441 ry 15.58846 rx 21 }
+  POSE { x -1.93345 y -0.19919 z 5.99923 rz 44.54773 ry 9 rx 36.37307 }
+  POSE { x -1.71563 y -0.16263 z 5.72665 rz 24.10906 ry 0 rx 42 }
+  POSE { x -1.51453 y -0.115 z 5.443 rz 0 ry -9 rx 36.37307 }
+  POSE { x -1.33537 y -0.05953 z 5.15935 rz -24.10906 ry -15.58846 rx 21 }
+  POSE { x -1.18184 y 0 z 4.88677 rz -44.54773 ry -18 rx 0 }
+  POSE { x -1.05591 y 0.05953 z 4.63465 rz -58.20441 ry -15.58846 rx -21 }
+  POSE { x -0.95765 y 0.115 z 4.40925 rz -63 ry -9 rx -36.37307 }
+  POSE { x -0.88525 y 0.16263 z 4.21278 rz -58.20441 ry 0 rx -42 }
+  POSE { x -0.83514 y 0.19919 z 4.04302 rz -44.54773 ry 9 rx -36.37307 }
+  POSE { x -0.80224 y 0.22216 z 3.89373 rz -24.10906 ry 15.58846 rx -21 }
+}
+rule WIND_5 fps 4 { 3*{} WIND_5_CYCLE {} POSE { x -0.54853 y 0.23 z 2.743 ry 18 } }
+rule WIND_5_CYCLE {
+  POSE { x -0.54853 y 0.23 z 2.743 ry 18 }
+  POSE { x -0.44009 y 0.21249 z 2.53215 rz 35.00092 ry 12.72792 rx 29.69848 }
+  POSE { x -0.27254 y 0.16263 z 2.28572 rz 58.20441 ry 0 rx 42 }
+  POSE { x -0.04288 y 0.08802 z 1.98013 rz 61.78947 ry -12.72792 rx 29.69848 }
+  POSE { x 0.24241 y 0 z 1.61173 rz 44.54773 ry -18 rx 0 }
+  POSE { x 0.5684 y -0.08802 z 1.19804 rz 12.29069 ry -12.72792 rx -29.69848 }
+  POSE { x 0.91396 y -0.16263 z 0.77185 rz -24.10906 ry 0 rx -42 }
+  POSE { x 1.25498 y -0.21249 z 0.37018 rz -52.38259 ry 12.72792 rx -29.69848 }
+  POSE { x 1.56803 y -0.23 z 0.02175 rz -63 ry 18 rx 0 }
+  POSE { x 1.83396 y -0.21249 z -0.26264 rz -52.38259 ry 12.72792 rx 29.69848 }
+  POSE { x 2.04079 y -0.16263 z -0.49377 rz -24.10906 ry 0 rx 42 }
+  POSE { x 2.18551 y -0.08802 z -0.7004 rz 12.29069 ry -12.72792 rx 29.69848 }
+  POSE { x 2.27459 y 0 z -0.91952 rz 44.54773 ry -18 rx 0 }
+  POSE { x -7 y -0.02 z -1.28 }
+  POSE { x -7 y -0.02 z -1.28 }
+  POSE { x -7 z 6.79 }
+  POSE { x -7 z 6.79 }
+  POSE { x -2.554 z 6.765 }
+  POSE { x -2.554 z 6.765 }
+  POSE { x -2.554 z 6.765 }
+  POSE { x -2.75259 y 0 z 6.40552 rz -44.54773 ry -18 rx 0 }
+  POSE { x -2.4266 y -0.08802 z 6.1864 rz -12.29069 ry -12.72792 rx -29.69848 }
+  POSE { x -2.08104 y -0.16263 z 5.97977 rz 24.10906 ry 0 rx -42 }
+  POSE { x -1.74002 y -0.21249 z 5.74864 rz 52.38259 ry 12.72792 rx -29.69848 }
+  POSE { x -1.42697 y -0.23 z 5.46425 rz 63 ry 18 rx 0 }
+  POSE { x -1.16104 y -0.21249 z 5.11582 rz 52.38259 ry 12.72792 rx 29.69848 }
+  POSE { x -0.95421 y -0.16263 z 4.71415 rz 24.10906 ry 0 rx 42 }
+  POSE { x -0.80949 y -0.08802 z 4.28796 rz -12.29069 ry -12.72792 rx 29.69848 }
+  POSE { x -0.72041 y 0 z 3.87427 rz -44.54773 ry -18 rx 0 }
+  POSE { x -0.67203 y 0.08802 z 3.50587 rz -61.78947 ry -12.72792 rx -29.69848 }
+  POSE { x -0.64321 y 0.16263 z 3.20028 rz -58.20441 ry 0 rx -42 }
+  POSE { x -0.60985 y 0.21249 z 2.95385 rz -35.00092 ry 12.72792 rx -29.69848 }
+}
+rule WIND_6 fps 4 { 2*{} WIND_6_CYCLE {} POSE { x -0.0322 y 0.23 z 1.7305 ry 18 } }
+rule WIND_6_CYCLE {
+  POSE { x -0.0322 y 0.23 z 1.7305 ry 18 }
+  POSE { x 0.13598 y 0.22216 z 1.59227 rz 24.10906 ry 15.58846 rx 21 }
+  POSE { x 0.32794 y 0.19919 z 1.44298 rz 44.54773 ry 9 rx 36.37307 }
+  POSE { x 0.53908 y 0.16263 z 1.27322 rz 58.20441 ry 0 rx 42 }
+  POSE { x 0.76354 y 0.115 z 1.07675 rz 63 ry -9 rx 36.37307 }
+  POSE { x 0.99451 y 0.05953 z 0.85135 rz 58.20441 ry -15.58846 rx 21 }
+  POSE { x 1.22477 y 0 z 0.59923 rz 44.54773 ry -18 rx 0 }
+  POSE { x 1.44712 y -0.05953 z 0.32665 rz 24.10906 ry -15.58846 rx -21 }
+  POSE { x 1.65491 y -0.115 z 0.043 rz 0 ry -9 rx -36.37307 }
+  POSE { x 1.84249 y -0.16263 z -0.24065 rz -24.10906 ry 0 rx -42 }
+  POSE { x 2.00558 y -0.19919 z -0.51323 rz -44.54773 ry 9 rx -36.37307 }
+  POSE { x 2.14157 y -0.22216 z -0.76535 rz -58.20441 ry 15.58846 rx -21 }
+  POSE { x 2.2497 y -0.23 z -0.99075 rz -63 ry 18 rx 0 }
+  POSE { x 2.3311 y -0.22216 z -1.18722 rz -58.20441 ry 15.58846 rx 21 }
+  POSE { x 2.38873 y -0.19919 z -1.35698 rz -44.54773 ry 9 rx 36.37307 }
+  POSE { x -7 y -0.02 z -1.28 }
+  POSE { x -7 y -0.02 z -1.28 }
+  POSE { x -7 y -0.02 z -1.28 }
+  POSE { x -7 z 6.79 }
+  POSE { x -7 z 6.79 }
+  POSE { x -7 z 6.79 }
+  POSE { x -2.554 z 6.765 }
+  POSE { x -2.554 z 6.765 }
+  POSE { x -2.554 z 6.765 }
+  POSE { x -3.0272 y 0.23 z 6.793 rz 0 ry 18 rx 0 }
+  POSE { x -2.85902 y 0.22216 z 6.50935 rz -24.10906 ry 15.58846 rx 21 }
+  POSE { x -2.66706 y 0.19919 z 6.23677 rz -44.54773 ry 9 rx 36.37307 }
+  POSE { x -2.45592 y 0.16263 z 5.98465 rz -58.20441 ry 0 rx 42 }
+  POSE { x -2.23146 y 0.115 z 5.75925 rz -63 ry -9 rx 36.37307 }
+  POSE { x -2.00049 y 0.05953 z 5.56278 rz -58.20441 ry -15.58846 rx 21 }
+  POSE { x -1.77023 y 0 z 5.39302 rz -44.54773 ry -18 rx 0 }
+  POSE { x -1.54788 y -0.05953 z 5.24373 rz -24.10906 ry -15.58846 rx -21 }
+  POSE { x -1.34009 y -0.115 z 5.1055 rz 0 ry -9 rx -36.37307 }
+  POSE { x -1.15251 y -0.16263 z 4.96727 rz 24.10906 ry 0 rx -42 }
+  POSE { x -0.98942 y -0.19919 z 4.81798 rz 44.54773 ry 9 rx -36.37307 }
+  POSE { x -0.85343 y -0.22216 z 4.64822 rz 58.20441 ry 15.58846 rx -21 }
+  POSE { x -0.7453 y -0.23 z 4.45175 rz 63 ry 18 rx 0 }
+  POSE { x -0.6639 y -0.22216 z 4.22635 rz 58.20441 ry 15.58846 rx 21 }
+  POSE { x -0.60627 y -0.19919 z 3.97423 rz 44.54773 ry 9 rx 36.37307 }
+  POSE { x -0.56783 y -0.16263 z 3.70165 rz 24.10906 ry 0 rx 42 }
+  POSE { x -0.54271 y -0.115 z 3.418 rz 0 ry -9 rx 36.37307 }
+  POSE { x -0.5241 y -0.05953 z 3.13435 rz -24.10906 ry -15.58846 rx 21 }
+  POSE { x -0.50477 y 0 z 2.86177 rz -44.54773 ry -18 rx 0 }
+  POSE { x -0.47753 y 0.05953 z 2.60965 rz -58.20441 ry -15.58846 rx -21 }
+  POSE { x -0.43574 y 0.115 z 2.38425 rz -63 ry -9 rx -36.37307 }
+  POSE { x -0.37374 y 0.16263 z 2.18778 rz -58.20441 ry 0 rx -42 }
+  POSE { x -0.28725 y 0.19919 z 2.01802 rz -44.54773 ry 9 rx -36.37307 }
+  POSE { x -0.17366 y 0.22216 z 1.86873 rz -24.10906 ry 15.58846 rx -21 }
+}
+rule WIND_7 fps 4 { 3*{} WIND_7_CYCLE {} POSE { x 0.84472 y 0.23 z 0.718 ry 18 } }
+rule WIND_7_CYCLE {
+  POSE { x 0.84472 y 0.23 z 0.718 ry 18 }
+  POSE { x 1.19089 y 0.21249 z 0.50715 rz 35.00092 ry 12.72792 rx 29.69848 }
+  POSE { x 1.53025 y 0.16263 z 0.26072 rz 58.20441 ry 0 rx 42 }
+  POSE { x 1.83965 y 0.08802 z -0.04487 rz 61.78947 ry -12.72792 rx 29.69848 }
+  POSE { x 2.10046 y 0 z -0.41327 rz 44.54773 ry -18 rx 0 }
+  POSE { x 2.30149 y -0.08802 z -0.82696 rz 12.29069 ry -12.72792 rx -29.69848 }
+  POSE { x 2.44062 y -0.16263 z -1.25315 rz -24.10906 ry 0 rx -42 }
+  POSE { x -7 y -0.02 z -1.28 }
+  POSE { x -7 y -0.02 z -1.28 }
+  POSE { x -7 z 6.79 }
+  POSE { x -7 z 6.79 }
+  POSE { x -2.554 z 6.765 }
+  POSE { x -2.554 z 6.765 }
+  POSE { x -3.00411 y 0.08802 z 6.91607 rz 61.78947 ry -12.72792 rx -29.69848 }
+  POSE { x -2.76887 y 0.16263 z 6.58885 rz 58.20441 ry 0 rx -42 }
+  POSE { x -2.47905 y 0.21249 z 6.20246 rz 35.00092 ry 12.72792 rx -29.69848 }
+  POSE { x -2.15028 y 0.23 z 5.7805 rz 0 ry 18 rx 0 }
+  POSE { x -1.80411 y 0.21249 z 5.35854 rz -35.00092 ry 12.72792 rx 29.69848 }
+  POSE { x -1.46475 y 0.16263 z 4.97215 rz -58.20441 ry 0 rx 42 }
+  POSE { x -1.15535 y 0.08802 z 4.64493 rz -61.78947 ry -12.72792 rx 29.69848 }
+  POSE { x -0.89454 y 0 z 4.38052 rz -44.54773 ry -18 rx 0 }
+  POSE { x -0.69351 y -0.08802 z 4.1614 rz -12.29069 ry -12.72792 rx -29.69848 }
+  POSE { x -0.55438 y -0.16263 z 3.95477 rz 24.10906 ry 0 rx -42 }
+  POSE { x -0.46982 y -0.21249 z 3.72364 rz 52.38259 ry 12.72792 rx -29.69848 }
+  POSE { x -0.42422 y -0.23 z 3.43925 rz 63 ry 18 rx 0 }
+  POSE { x -0.39601 y -0.21249 z 3.09082 rz 52.38259 ry 12.72792 rx 29.69848 }
+  POSE { x -0.361 y -0.16263 z 2.68915 rz 24.10906 ry 0 rx 42 }
+  POSE { x -0.29602 y -0.08802 z 2.26296 rz -12.29069 ry -12.72792 rx 29.69848 }
+  POSE { x -0.18246 y 0 z 1.84927 rz -44.54773 ry -18 rx 0 }
+  POSE { x -0.00911 y 0.08802 z 1.48087 rz -61.78947 ry -12.72792 rx -29.69848 }
+  POSE { x 0.22613 y 0.16263 z 1.17528 rz -58.20441 ry 0 rx -42 }
+  POSE { x 0.51595 y 0.21249 z 0.92885 rz -35.00092 ry 12.72792 rx -29.69848 }
+}
+rule WIND_8 fps 4 { 2*{} WIND_8_CYCLE {} POSE { x 1.82671 y 0.23 z -0.2945 ry 18 } }
+rule WIND_8_CYCLE {
+  POSE { x 1.82671 y 0.23 z -0.2945 ry 18 }
+  POSE { x 2.02215 y 0.22216 z -0.43273 rz 24.10906 ry 15.58846 rx 21 }
+  POSE { x 2.19446 y 0.19919 z -0.58202 rz 44.54773 ry 9 rx 36.37307 }
+  POSE { x 2.34041 y 0.16263 z -0.75178 rz 58.20441 ry 0 rx 42 }
+  POSE { x 2.45856 y 0.115 z -0.94825 rz 63 ry -9 rx 36.37307 }
+  POSE { x -7 y -0.02 z -1.28 }
+  POSE { x -7 y -0.02 z -1.28 }
+  POSE { x -7 y -0.02 z -1.28 }
+  POSE { x -7 z 6.79 }
+  POSE { x -7 z 6.79 }
+  POSE { x -7 z 6.79 }
+  POSE { x -7 z 6.79 }
+  POSE { x -2.554 z 6.765 }
+  POSE { x -2.554 z 6.765 }
+  POSE { x -2.554 z 6.765 }
+  POSE { x -2.96816 y -0.16263 z 6.59373 rz -24.10906 ry 0 rx 42 }
+  POSE { x -2.83672 y -0.115 z 6.4555 rz 0 ry -9 rx 36.37307 }
+  POSE { x -2.67793 y -0.05953 z 6.31727 rz 24.10906 ry -15.58846 rx 21 }
+  POSE { x -2.4941 y 0 z 6.16798 rz 44.54773 ry -18 rx 0 }
+  POSE { x -2.28925 y 0.05953 z 5.99822 rz 58.20441 ry -15.58846 rx -21 }
+  POSE { x -2.06885 y 0.115 z 5.80175 rz 63 ry -9 rx -36.37307 }
+  POSE { x -1.8394 y 0.16263 z 5.57635 rz 58.20441 ry 0 rx -42 }
+  POSE { x -1.60805 y 0.19919 z 5.32423 rz 44.54773 ry 9 rx -36.37307 }
+  POSE { x -1.38205 y 0.22216 z 5.05165 rz 24.10906 ry 15.58846 rx -21 }
+  POSE { x -1.16829 y 0.23 z 4.768 rz 0 ry 18 rx 0 }
+  POSE { x -0.97285 y 0.22216 z 4.48435 rz -24.10906 ry 15.58846 rx 21 }
+  POSE { x -0.80054 y 0.19919 z 4.21177 rz -44.54773 ry 9 rx 36.37307 }
+  POSE { x -0.65459 y 0.16263 z 3.95965 rz -58.20441 ry 0 rx 42 }
+  POSE { x -0.53644 y 0.115 z 3.73425 rz -63 ry -9 rx 36.37307 }
+  POSE { x -0.44566 y 0.05953 z 3.53778 rz -58.20441 ry -15.58846 rx 21 }
+  POSE { x -0.3799 y 0 z 3.36802 rz -44.54773 ry -18 rx 0 }
+  POSE { x -0.33517 y -0.05953 z 3.21873 rz -24.10906 ry -15.58846 rx -21 }
+  POSE { x -0.30598 y -0.115 z 3.0805 rz 0 ry -9 rx -36.37307 }
+  POSE { x -0.28585 y -0.16263 z 2.94227 rz 24.10906 ry 0 rx -42 }
+  POSE { x -0.26762 y -0.19919 z 2.79298 rz 44.54773 ry 9 rx -36.37307 }
+  POSE { x -0.24404 y -0.22216 z 2.62322 rz 58.20441 ry 15.58846 rx -21 }
+  POSE { x -0.20821 y -0.23 z 2.42675 rz 63 ry 18 rx 0 }
+  POSE { x -0.15407 y -0.22216 z 2.20135 rz 58.20441 ry 15.58846 rx 21 }
+  POSE { x -0.0768 y -0.19919 z 1.94923 rz 44.54773 ry 9 rx 36.37307 }
+  POSE { x 0.02684 y -0.16263 z 1.67665 rz 24.10906 ry 0 rx 42 }
+  POSE { x 0.15828 y -0.115 z 1.393 rz 0 ry -9 rx 36.37307 }
+  POSE { x 0.31707 y -0.05953 z 1.10935 rz -24.10906 ry -15.58846 rx 21 }
+  POSE { x 0.5009 y 0 z 0.83677 rz -44.54773 ry -18 rx 0 }
+  POSE { x 0.70575 y 0.05953 z 0.58465 rz -58.20441 ry -15.58846 rx -21 }
+  POSE { x 0.92615 y 0.115 z 0.35925 rz -63 ry -9 rx -36.37307 }
+  POSE { x 1.1556 y 0.16263 z 0.16278 rz -58.20441 ry 0 rx -42 }
+  POSE { x 1.38695 y 0.19919 z -0.00698 rz -44.54773 ry 9 rx -36.37307 }
+  POSE { x 1.61295 y 0.22216 z -0.15627 rz -24.10906 ry 15.58846 rx -21 }
+}
+rule WIND_9 fps 4 { 3*{} WIND_9_CYCLE {} POSE { x -7 y -0.02 z -1.28 } }
+rule WIND_9_CYCLE {
+  POSE { x -7 y -0.02 z -1.28 }
+  POSE { x -7 y -0.02 z -1.28 }
+  POSE { x -7 z 6.79 }
+  POSE { x -7 z 6.79 }
+  POSE { x -7 z 6.79 }
+  POSE { x -2.554 z 6.765 }
+  POSE { x -2.554 z 6.765 }
+  POSE { x -2.91931 y -0.21249 z 6.44518 rz -52.38259 ry 12.72792 rx -29.69848 }
+  POSE { x -2.74015 y -0.23 z 6.09675 rz -63 ry 18 rx 0 }
+  POSE { x -2.49938 y -0.21249 z 5.81236 rz -52.38259 ry 12.72792 rx 29.69848 }
+  POSE { x -2.20517 y -0.16263 z 5.58123 rz -24.10906 ry 0 rx 42 }
+  POSE { x -1.87381 y -0.08802 z 5.3746 rz 12.29069 ry -12.72792 rx 29.69848 }
+  POSE { x -1.52724 y 0 z 5.15548 rz 44.54773 ry -18 rx 0 }
+  POSE { x -1.18973 y 0.08802 z 4.89107 rz 61.78947 ry -12.72792 rx -29.69848 }
+  POSE { x -0.88417 y 0.16263 z 4.56385 rz 58.20441 ry 0 rx -42 }
+  POSE { x -0.62857 y 0.21249 z 4.17746 rz 35.00092 ry 12.72792 rx -29.69848 }
+  POSE { x -0.43335 y 0.23 z 3.7555 rz 0 ry 18 rx 0 }
+  POSE { x -0.29974 y 0.21249 z 3.33354 rz -35.00092 ry 12.72792 rx 29.69848 }
+  POSE { x -0.21958 y 0.16263 z 2.94715 rz -58.20441 ry 0 rx 42 }
+  POSE { x -0.17657 y 0.08802 z 2.61993 rz -61.78947 ry -12.72792 rx 29.69848 }
+  POSE { x -0.14876 y 0 z 2.35552 rz -44.54773 ry -18 rx 0 }
+  POSE { x -0.11189 y -0.08802 z 2.1364 rz -12.29069 ry -12.72792 rx -29.69848 }
+  POSE { x -0.04308 y -0.16263 z 1.92977 rz 24.10906 ry 0 rx -42 }
+  POSE { x 0.07569 y -0.21249 z 1.69864 rz 52.38259 ry 12.72792 rx -29.69848 }
+  POSE { x 0.25485 y -0.23 z 1.41425 rz 63 ry 18 rx 0 }
+  POSE { x 0.49562 y -0.21249 z 1.06582 rz 52.38259 ry 12.72792 rx 29.69848 }
+  POSE { x 0.78983 y -0.16263 z 0.66415 rz 24.10906 ry 0 rx 42 }
+  POSE { x 1.12119 y -0.08802 z 0.23796 rz -12.29069 ry -12.72792 rx 29.69848 }
+  POSE { x 1.46776 y 0 z -0.17573 rz -44.54773 ry -18 rx 0 }
+  POSE { x 1.80527 y 0.08802 z -0.54413 rz -61.78947 ry -12.72792 rx -29.69848 }
+  POSE { x 2.11083 y 0.16263 z -0.84972 rz -58.20441 ry 0 rx -42 }
+  POSE { x 2.36643 y 0.21249 z -1.09615 rz -35.00092 ry 12.72792 rx -29.69848 }
+}
+rule WIND_10 fps 4 { 2*{} WIND_10_CYCLE {} POSE { x -7 z 6.79 } }
+rule WIND_10_CYCLE {
+  POSE { x -7 z 6.79 }
+  POSE { x -7 z 6.79 }
+  POSE { x -2.554 z 6.765 }
+  POSE { x -2.554 z 6.765 }
+  POSE { x -2.554 z 6.765 }
+  POSE { x -2.92637 y 0.05953 z 6.92635 rz 58.20441 ry -15.58846 rx 21 }
+  POSE { x -2.8579 y 0 z 6.67423 rz 44.54773 ry -18 rx 0 }
+  POSE { x -2.76404 y -0.05953 z 6.40165 rz 24.10906 ry -15.58846 rx -21 }
+  POSE { x -2.64267 y -0.115 z 6.118 rz 0 ry -9 rx -36.37307 }
+  POSE { x -2.49357 y -0.16263 z 5.83435 rz -24.10906 ry 0 rx -42 }
+  POSE { x -2.31838 y -0.19919 z 5.56177 rz -44.54773 ry 9 rx -36.37307 }
+  POSE { x -2.12055 y -0.22216 z 5.30965 rz -58.20441 ry 15.58846 rx -21 }
+  POSE { x -1.90506 y -0.23 z 5.08425 rz -63 ry 18 rx 0 }
+  POSE { x -1.67807 y -0.22216 z 4.88778 rz -58.20441 ry 15.58846 rx 21 }
+  POSE { x -1.44656 y -0.19919 z 4.71802 rz -44.54773 ry 9 rx 36.37307 }
+  POSE { x -1.21781 y -0.16263 z 4.56873 rz -24.10906 ry 0 rx 42 }
+  POSE { x -0.99889 y -0.115 z 4.4305 rz 0 ry -9 rx 36.37307 }
+  POSE { x -0.79621 y -0.05953 z 4.29227 rz 24.10906 ry -15.58846 rx 21 }
+  POSE { x -0.6151 y 0 z 4.14298 rz 44.54773 ry -18 rx 0 }
+  POSE { x -0.45938 y 0.05953 z 3.97322 rz 58.20441 ry -15.58846 rx -21 }
+  POSE { x -0.33116 y 0.115 z 3.77675 rz 63 ry -9 rx -36.37307 }
+  POSE { x -0.23068 y 0.16263 z 3.55135 rz 58.20441 ry 0 rx -42 }
+  POSE { x -0.15628 y 0.19919 z 3.29923 rz 44.54773 ry 9 rx -36.37307 }
+  POSE { x -0.10453 y 0.22216 z 3.02665 rz 24.10906 ry 15.58846 rx -21 }
+  POSE { x -0.07044 y 0.23 z 2.743 rz 0 ry 18 rx 0 }
+  POSE { x -0.04784 y 0.22216 z 2.45935 rz -24.10906 ry 15.58846 rx 21 }
+  POSE { x -0.02977 y 0.19919 z 2.18677 rz -44.54773 ry 9 rx 36.37307 }
+  POSE { x -0.00894 y 0.16263 z 1.93465 rz -58.20441 ry 0 rx 42 }
+  POSE { x 0.02172 y 0.115 z 1.70925 rz -63 ry -9 rx 36.37307 }
+  POSE { x 0.06863 y 0.05953 z 1.51278 rz -58.20441 ry -15.58846 rx 21 }
+  POSE { x 0.1371 y 0 z 1.34302 rz -44.54773 ry -18 rx 0 }
+  POSE { x 0.23096 y -0.05953 z 1.19373 rz -24.10906 ry -15.58846 rx -21 }
+  POSE { x 0.35233 y -0.115 z 1.0555 rz 0 ry -9 rx -36.37307 }
+  POSE { x 0.50143 y -0.16263 z 0.91727 rz 24.10906 ry 0 rx -42 }
+  POSE { x 0.67662 y -0.19919 z 0.76798 rz 44.54773 ry 9 rx -36.37307 }
+  POSE { x 0.87445 y -0.22216 z 0.59822 rz 58.20441 ry 15.58846 rx -21 }
+  POSE { x 1.08994 y -0.23 z 0.40175 rz 63 ry 18 rx 0 }
+  POSE { x 1.31693 y -0.22216 z 0.17635 rz 58.20441 ry 15.58846 rx 21 }
+  POSE { x 1.54844 y -0.19919 z -0.07577 rz 44.54773 ry 9 rx 36.37307 }
+  POSE { x 1.77719 y -0.16263 z -0.34835 rz 24.10906 ry 0 rx 42 }
+  POSE { x 1.99611 y -0.115 z -0.632 rz 0 ry -9 rx 36.37307 }
+  POSE { x 2.19879 y -0.05953 z -0.91565 rz -24.10906 ry -15.58846 rx 21 }
+  POSE { x 2.3799 y 0 z -1.18823 rz -44.54773 ry -18 rx 0 }
+  POSE { x 2.53562 y 0.05953 z -1.44035 rz -58.20441 ry -15.58846 rx -21 }
+  POSE { x -7 y -0.02 z -1.28 }
+  POSE { x -7 y -0.02 z -1.28 }
+  POSE { x -7 y -0.02 z -1.28 }
+  POSE { x -7 z 6.79 }
+}
+rule PASS fps 2 {
+  POSE { x 1.452 y 9.679 z 3.015 }
+  POSE { x 2.19339 y 9.679 z 3.19897 }
+  POSE { x 2.92209 y 9.679 z 3.36651 }
+  POSE { x 3.62564 y 9.679 z 3.50348 }
+  POSE { x 4.292 y 9.679 z 3.6 }
+  POSE { x 4.90976 y 9.679 z 3.65178 }
+  POSE { x 5.46837 y 9.679 z 3.66059 }
+  POSE { x 5.95825 y 9.679 z 3.63379 }
+  POSE { x 6.37102 y 9.679 z 3.58311 }
+  POSE { x 6.69964 y 9.679 z 3.52272 }
+  POSE { x 6.93846 y 9.679 z 3.46692 }
+  POSE { x 7.08341 y 9.679 z 3.42795 }
+  POSE { x 7.132 y 9.679 z 3.414 }
+  POSE { x 7.08341 y 9.679 z 3.42795 }
+  POSE { x 6.93846 y 9.679 z 3.46692 }
+  POSE { x 6.69964 y 9.679 z 3.52272 }
+  POSE { x 6.37102 y 9.679 z 3.58311 }
+  POSE { x 5.95825 y 9.679 z 3.63379 }
+  POSE { x 5.46837 y 9.679 z 3.66059 }
+  POSE { x 4.90976 y 9.679 z 3.65178 }
+  POSE { x 4.292 y 9.679 z 3.6 }
+  POSE { x 3.62564 y 9.679 z 3.50348 }
+  POSE { x 2.92209 y 9.679 z 3.36651 }
+  POSE { x 2.19339 y 9.679 z 3.19897 }
+  POSE { x 1.452 y 9.679 z 3.015 }
+  POSE { x 0.71061 y 9.679 z 2.83103 }
+  POSE { x -0.01809 y 9.679 z 2.66349 }
+  POSE { x -0.72164 y 9.679 z 2.52652 }
+  POSE { x -1.388 y 9.679 z 2.43 }
+  POSE { x -2.00576 y 9.679 z 2.37822 }
+  POSE { x -2.56437 y 9.679 z 2.36941 }
+  POSE { x -3.05425 y 9.679 z 2.39621 }
+  POSE { x -3.46702 y 9.679 z 2.44689 }
+  POSE { x -3.79564 y 9.679 z 2.50728 }
+  POSE { x -4.03446 y 9.679 z 2.56308 }
+  POSE { x -4.17941 y 9.679 z 2.60205 }
+  POSE { x -4.228 y 9.679 z 2.616 }
+  POSE { x -4.17941 y 9.679 z 2.60205 }
+  POSE { x -4.03446 y 9.679 z 2.56308 }
+  POSE { x -3.79564 y 9.679 z 2.50728 }
+  POSE { x -3.46702 y 9.679 z 2.44689 }
+  POSE { x -3.05425 y 9.679 z 2.39621 }
+  POSE { x -2.56437 y 9.679 z 2.36941 }
+  POSE { x -2.00576 y 9.679 z 2.37822 }
+  POSE { x -1.388 y 9.679 z 2.43 }
+  POSE { x -0.72164 y 9.679 z 2.52652 }
+  POSE { x -0.01809 y 9.679 z 2.66349 }
+  POSE { x 0.71061 y 9.679 z 2.83103 }
+  POSE { x 1.452 y 9.679 z 3.015 }
+}
+rule FLUTTER fps 8 { 24*{} FLUTTER_CYCLE {} POSE {} }
+rule FLUTTER_CYCLE {
+  POSE {}
+  POSE { ry 12.02082 }
+  POSE { ry 17 }
+  POSE { ry 12.02082 }
+  POSE { ry 0 }
+  POSE { ry -12.02082 }
+  POSE { ry -17 }
+  POSE { ry -12.02082 }
+}
+rule RETURN fps 8 { 24*{} RETURN_CYCLE {} POSE {} }
+rule RETURN_CYCLE {
+  POSE {}
+  POSE { ry -12.02082 }
+  POSE { ry -17 }
+  POSE { ry -12.02082 }
+  POSE { ry 0 }
+  POSE { ry 12.02082 }
+  POSE { ry 17 }
+  POSE { ry 12.02082 }
+}
+rule POUR_A fps 20 { 4*{} POUR_A_CYCLE {} POSE { z 0.802 } }
+rule POUR_A_CYCLE {
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { x 0.09622 z 0.81807 }
+  POSE { x 0.19345 z 0.82738 }
+  POSE { x 0.2915 z 0.82811 }
+  POSE { x 0.38986 z 0.81883 }
+  POSE { x 0.48777 z 0.79888 }
+  POSE { x 0.58438 z 0.76869 }
+  POSE { x 0.67908 z 0.72999 }
+  POSE { x 0.77176 z 0.68588 }
+  POSE { x 0.86304 z 0.64061 }
+  POSE { x 0.87129 z 0.60636 }
+  POSE { x 0.87954 z 0.53561 }
+  POSE { x 0.88779 z 0.42836 }
+  POSE { x 0.89604 z 0.28461 }
+  POSE { x 0.90429 z 0.10436 }
+  POSE { x 0.91254 z -0.11239 }
+  POSE { x 0.92079 z -0.36564 }
+  POSE { x 0.92904 z -0.65539 }
+  POSE { x 0.92804 z -0.153 }
+  POSE { x -0.526 z -0.153 }
+  POSE { x -0.526 z -0.153 }
+  POSE { x -0.526 z -0.153 }
+  POSE { x -0.526 z 0.67317 }
+  POSE { x -0.526 z 0.65259 }
+  POSE { x -0.526 z 0.63536 }
+  POSE { x -0.526 z 0.62136 }
+  POSE { x -0.526 z 0.61029 }
+  POSE { x -0.526 z 0.60175 }
+  POSE { x -0.41689 z 0.63818 }
+  POSE { x -0.32114 z 0.67289 }
+  POSE { x -0.22616 z 0.70956 }
+  POSE { x -0.1317 z 0.74753 }
+  POSE { x -0.03758 z 0.78632 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+}
+rule POUR_B fps 20 { 4*{} POUR_B_CYCLE {} POSE { z 0.802 } }
+rule POUR_B_CYCLE {
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { x 0.09746 z 0.80621 }
+  POSE { x 0.19511 z 0.80075 }
+  POSE { x 0.29219 z 0.78534 }
+  POSE { x 0.38805 z 0.76085 }
+  POSE { x 0.48235 z 0.72942 }
+  POSE { x 0.57536 z 0.69441 }
+  POSE { x 0.66797 z 0.66004 }
+  POSE { x 0.76149 z 0.63103 }
+  POSE { x 0.85722 z 0.61209 }
+  POSE { x 0.86547 z 0.57784 }
+  POSE { x 0.87372 z 0.50709 }
+  POSE { x 0.88197 z 0.39984 }
+  POSE { x 0.89022 z 0.25609 }
+  POSE { x 0.89847 z 0.07584 }
+  POSE { x 0.90672 z -0.14091 }
+  POSE { x 0.91497 z -0.39416 }
+  POSE { x 0.92322 z -0.68391 }
+  POSE { x 0.92222 z -0.153 }
+  POSE { x -0.526 z -0.153 }
+  POSE { x -0.526 z -0.153 }
+  POSE { x -0.526 z -0.153 }
+  POSE { x -0.526 z 0.62136 }
+  POSE { x -0.526 z 0.61029 }
+  POSE { x -0.526 z 0.60175 }
+  POSE { x -0.526 z 0.59531 }
+  POSE { x -0.526 z 0.59052 }
+  POSE { x -0.526 z 0.58701 }
+  POSE { x -0.41392 z 0.63081 }
+  POSE { x -0.31944 z 0.66875 }
+  POSE { x -0.22528 z 0.70745 }
+  POSE { x -0.13133 z 0.74664 }
+  POSE { x -0.03751 z 0.78614 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+}
+rule POUR_C fps 20 { 4*{} POUR_C_CYCLE {} POSE { z 0.802 } }
+rule POUR_C_CYCLE {
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { z 0.802 }
+  POSE { x 0.09701 z 0.79171 }
+  POSE { x 0.19294 z 0.77297 }
+  POSE { x 0.28768 z 0.7482 }
+  POSE { x 0.3817 z 0.72088 }
+  POSE { x 0.47593 z 0.69514 }
+  POSE { x 0.57148 z 0.67539 }
+  POSE { x 0.66916 z 0.66578 }
+  POSE { x 0.76915 z 0.66973 }
+  POSE { x 0.87077 z 0.68954 }
+  POSE { x 0.87902 z 0.65529 }
+  POSE { x 0.88727 z 0.58454 }
+  POSE { x 0.89552 z 0.47729 }
+  POSE { x 0.90377 z 0.33354 }
+  POSE { x 0.91202 z 0.15329 }
+  POSE { x 0.92027 z -0.06346 }
+  POSE { x 0.92852 z -0.31671 }
+  POSE { x 0.93577 z -0.153 }
+  POSE { x 0.93577 z -0.153 }
+  POSE { x -0.526 z -0.153 }
+  POSE { x -0.526 z -0.153 }
+  POSE { x -0.526 z -0.153 }
+  POSE { x -0.526 z 0.59531 }
+  POSE { x -0.526 z 0.59052 }
+  POSE { x -0.526 z 0.58701 }
+  POSE { x -0.526 z 0.58445 }
+  POSE { x -0.526 z 0.58259 }
+  POSE { x -0.526 z 0.58125 }
+  POSE { x -0.41275 z 0.62802 }
+  POSE { x -0.31879 z 0.66721 }
+  POSE { x -0.22496 z 0.70669 }
+  POSE { x -0.1312 z 0.74634 }
+}

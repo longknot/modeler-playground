@@ -1,0 +1,774 @@
+// Chronos | a skeleton regulator with a deadbeat anchor.
+// The right-hand chapter ring reads seconds. One full loop is a minute.
+startshape CHRONOS
+duration 60
+fps 24
+background .012 .025 .049 1
+camerarule CAMERA
+cameratarget FOCUS
+lightrule STUDIO
+rule CAMERA { FRAME { x .061 y .017 z .388 } }
+rule FOCUS { FRAME { y -.003 } }
+rule STUDIO {
+  LIGHT { x -.182 y .09 z .165 s 0 R .77 G .689 B .578 }
+  LIGHT { x .19 y -.133 z .143 s 0 R .321 G .407 B .546 }
+  LIGHT { x .044 y .049 z .231 s 0 R .224 G .219 B .208 }
+  LIGHT { x .064 y .192 z -.102 s 0 R .43 G .58 B .76 }
+}
+rule CHRONOS { WORKS { s .032 } }
+rule WORKS {
+  FRAMEWORK {}
+  REGULATOR { y 2.75 }
+  ESCAPE { y 1.11 }
+  LEFT { x -1.45492268 y .27 }
+  RIGHT { x 1.45492268 y .27 }
+  IDLER { x -2.29492268 y 1.72492268 }
+  IDLER { x 2.29492268 y 1.72492268 }
+  CHAPTER { x 1.45492268 y .27 s .899 z .047 }
+}
+
+// Each second has ten held intervals, four intervals of travel,
+// then ten more held intervals. The two gear tracks share this timing.
+rule TICK { 60*{rz 12} ADVANCE { rz -12 } FRAME {} }
+rule ADVANCE {
+  11*{} FRAME {}
+  FRAME { rz 1.5 } FRAME { rz 4.5 } FRAME { rz 4.5 } FRAME { rz 1.5 }
+  9*{} FRAME {}
+}
+rule SECONDS { 60*{rz -6} RETURN { rz 6 } FRAME {} }
+rule RETURN {
+  11*{} FRAME {}
+  FRAME { rz -.75 } FRAME { rz -2.25 } FRAME { rz -2.25 } FRAME { rz -.75 }
+  9*{} FRAME {}
+}
+rule SWING { 30*{} CYCLE {} K { rz -8 } }
+rule REGULATOR : SWING {
+  PENDULUM { z -.744 }
+  ANCHOR {}
+  STONES { R .936 G .054 B .105 }
+}
+rule ESCAPE : TICK {
+  PINION { R .34 G .535 B .711 }
+  TURNING { z .436 s .906 R .727 G .392 B .096 }
+  ESCAPEMENT { R .979 G .666 B .196 }
+  AXLE {}
+  JEWEL { z .436 s .2 }
+}
+rule LEFT : SECONDS {
+  TURNING { z .089 R 1 G .741 B .33 }
+  GREAT_WHEEL { rz 5.625 R .874 G .485 B .109 }
+  AXLE {}
+  SHAFT_EXT { z .287 R .56 G .327 B .11 }
+  WINDER { z .505 rz -31 }
+}
+rule RIGHT : SECONDS {
+  TURNING { z .089 R 1 G .741 B .33 }
+  GREAT_WHEEL { rz 5.625 R .84 G .435 B .096 }
+  AXLE {}
+  POINTER { z .717 s .951 R .83 G .063 B .061 }
+  JEWEL { z .752 s .126 }
+}
+rule IDLER : TICK {
+  PINION { R .432 G .59 B .706 }
+  AXLE {}
+  JEWEL { z .449 s .141 }
+}
+
+// The 16 and 32 tooth wheels share module .07 and a 20 degree pressure angle.
+rule AXLE { MOVETO { z -.41 R .565 G .694 B .805 } LINETO(PIVOT) { z .86 } }
+rule PIVOT { 24*{rz 15} VERTEX { x .087 ry 90 } CLOSE CAP }
+rule GREAT_WHEEL { MOVETO { z -.056 } LINETO(GREAT) { z .148 } }
+rule GREAT {
+  CONTOUR { 32*{rz 11.25} WHEEL_TOOTH {} CLOSE }
+  6*{rz 60} SPOKES {}
+  CAP BEVEL { width .009 depth .012 segments 1 }
+}
+rule PINION { MOVETO { z -.079 } LINETO(SMALL) { z .19 } }
+rule SMALL {
+  CONTOUR { 16*{rz 22.5} PINION_TOOTH {} CLOSE }
+  5*{rz 72} PIERCE {}
+  CAP BEVEL { width .005 depth .009 segments 1 }
+}
+rule PINION_TOOTH {
+  VERTEX { rz -7.4640991 x 0.4725 ry 90 }
+  VERTEX { rz -6.6140991 x 0.485 ry 90 }
+  VERTEX { rz -6.2640991 x 0.5262279 ry 90 }
+  VERTEX { rz -6.1073249 x 0.537 ry 90 }
+  VERTEX { rz -5.4101408 x 0.56 ry 90 }
+  VERTEX { rz -4.0008915 x 0.592 ry 90 }
+  VERTEX { rz -2.200675 x 0.625 ry 90 }
+  VERTEX { rz -1.5441324 x 0.63 ry 90 }
+  VERTEX { rz 1.5441324 x 0.63 ry 90 }
+  VERTEX { rz 2.200675 x 0.625 ry 90 }
+  VERTEX { rz 4.0008915 x 0.592 ry 90 }
+  VERTEX { rz 5.4101408 x 0.56 ry 90 }
+  VERTEX { rz 6.1073249 x 0.537 ry 90 }
+  VERTEX { rz 6.2640991 x 0.5262279 ry 90 }
+  VERTEX { rz 6.6140991 x 0.485 ry 90 }
+  VERTEX { rz 7.4640991 x 0.4725 ry 90 }
+}
+rule WHEEL_TOOTH {
+  VERTEX { rz -4.1590287 x 1.0325 ry 90 }
+  VERTEX { rz -3.7340287 x 1.045 ry 90 }
+  VERTEX { rz -3.5326156 x 1.059 ry 90 }
+  VERTEX { rz -3.0973779 x 1.097 ry 90 }
+  VERTEX { rz -2.7050704 x 1.12 ry 90 }
+  VERTEX { rz -2.050549 x 1.152 ry 90 }
+  VERTEX { rz -1.2708423 x 1.185 ry 90 }
+  VERTEX { rz -0.9647742 x 1.19 ry 90 }
+  VERTEX { rz 0.9647742 x 1.19 ry 90 }
+  VERTEX { rz 1.2708423 x 1.185 ry 90 }
+  VERTEX { rz 2.050549 x 1.152 ry 90 }
+  VERTEX { rz 2.7050704 x 1.12 ry 90 }
+  VERTEX { rz 3.0973779 x 1.097 ry 90 }
+  VERTEX { rz 3.5326156 x 1.059 ry 90 }
+  VERTEX { rz 3.7340287 x 1.045 ry 90 }
+  VERTEX { rz 4.1590287 x 1.0325 ry 90 }
+}
+rule CYCLE {
+  K { rz -8 } K { rz -7.9315589 } K { rz -7.7274066 } K { rz -7.3910363 }
+  K { rz -6.9282032 } K { rz -6.3468267 } K { rz -5.6568542 } K { rz -4.8700914 }
+  K { rz -4 } K { rz -3.0614675 } K { rz -2.0705524 } K { rz -1.0442095 }
+  K { rz 0 } K { rz 1.0442095 } K { rz 2.0705524 } K { rz 3.0614675 }
+  K { rz 4 } K { rz 4.8700914 } K { rz 5.6568542 } K { rz 6.3468267 }
+  K { rz 6.9282032 } K { rz 7.3910363 } K { rz 7.7274066 } K { rz 7.9315589 }
+  K { rz 8 } K { rz 7.9315589 } K { rz 7.7274066 } K { rz 7.3910363 }
+  K { rz 6.9282032 } K { rz 6.3468267 } K { rz 5.6568542 } K { rz 4.8700914 }
+  K { rz 4 } K { rz 3.0614675 } K { rz 2.0705524 } K { rz 1.0442095 }
+  K { rz 0 } K { rz -1.0442095 } K { rz -2.0705524 } K { rz -3.0614675 }
+  K { rz -4 } K { rz -4.8700914 } K { rz -5.6568542 } K { rz -6.3468267 }
+  K { rz -6.9282032 } K { rz -7.3910363 } K { rz -7.7274066 } K { rz -7.9315589 }
+}
+rule K { FRAME {} }
+
+// The pallet locking surfaces are circular about the suspension pin.
+// The two tooth contacts are at 48 and 132 degrees on the escape wheel.
+rule STONES { MOVETO { z .293 } LINETO(PALLETS) { z .231 } }
+rule PALLETS {
+  CONTOUR {
+    VERTEX { x 0.780256 y -0.7765186 }
+    VERTEX { x 0.7998537 y -0.7563165 }
+    VERTEX { x 0.8189284 y -0.73562 }
+    VERTEX { x 0.8374678 y -0.7144426 }
+    VERTEX { x 0.8554597 y -0.6927981 }
+    VERTEX { x 0.8728924 y -0.6707007 }
+    VERTEX { x 0.8897544 y -0.6481649 }
+    VERTEX { x 0.9060347 y -0.6252053 }
+    VERTEX { x 0.9217227 y -0.601837 }
+    VERTEX { x 0.8488764 y -0.5542721 }
+    VERTEX { x 0.8344283 y -0.5757936 }
+    VERTEX { x 0.8194346 y -0.5969386 }
+    VERTEX { x 0.8039053 y -0.6176934 }
+    VERTEX { x 0.7878504 y -0.6380443 }
+    VERTEX { x 0.7712804 y -0.6579782 }
+    VERTEX { x 0.7542063 y -0.6774819 }
+    VERTEX { x 0.736639 y -0.6965427 }
+    VERTEX { x 0.7185902 y -0.7151481 }
+    CLOSE
+  }
+  CONTOUR {
+    VERTEX { x -0.7816736 y -0.7779294 }
+    VERTEX { x -0.8013069 y -0.7576906 }
+    VERTEX { x -0.8204163 y -0.7369565 }
+    VERTEX { x -0.8389894 y -0.7157406 }
+    VERTEX { x -0.857014 y -0.6940568 }
+    VERTEX { x -0.8744783 y -0.6719193 }
+    VERTEX { x -0.8913709 y -0.6493425 }
+    VERTEX { x -0.9076808 y -0.6263412 }
+    VERTEX { x -0.9233974 y -0.6029304 }
+    VERTEX { x -0.9962437 y -0.6504953 }
+    VERTEX { x -0.9792873 y -0.6757529 }
+    VERTEX { x -0.9616907 y -0.7005687 }
+    VERTEX { x -0.9434654 y -0.7249266 }
+    VERTEX { x -0.9246233 y -0.7488106 }
+    VERTEX { x -0.9051768 y -0.772205 }
+    VERTEX { x -0.8851385 y -0.7950946 }
+    VERTEX { x -0.8645216 y -0.8174644 }
+    VERTEX { x -0.8433394 y -0.8392998 }
+    CLOSE
+  }
+  CAP
+}
+
+// Five radial windows leave a thin rim below the ratchet teeth.
+rule ESCAPEMENT { MOVETO { z .307 } LINETO(SAW) { z .131 } }
+rule SAW {
+  CONTOUR { 15*{rz 24} POINT {} CLOSE }
+  5*{rz 72} LIGHTEN {}
+  CAP BEVEL { width .004 depth .008 segments 1 }
+}
+rule POINT {
+  VERTEX { rz -15 x 0.918 ry 90 }
+  VERTEX { rz -10 x 0.947 ry 90 }
+  VERTEX { rz -1.3 x 1.119 ry 90 }
+  VERTEX { rz 0 x 1.12 ry 90 }
+  VERTEX { rz -2.2 x 0.951 ry 90 }
+  VERTEX { rz 1.2 x 0.918 ry 90 }
+}
+rule LIGHTEN {
+  CONTOUR {
+    VERTEX { x 0.7261703 y 0.3700023 }
+    VERTEX { x 0.7646259 y 0.2820854 }
+    VERTEX { x 0.7924815 y 0.190258 }
+    VERTEX { x 0.8093508 y 0.095793 }
+    VERTEX { x 0.815 y 0 }
+    VERTEX { x 0.8093508 y -0.095793 }
+    VERTEX { x 0.7924815 y -0.190258 }
+    VERTEX { x 0.7646259 y -0.2820854 }
+    VERTEX { x 0.7261703 y -0.3700023 }
+    VERTEX { x 0.2467803 y -0.0849733 }
+    VERTEX { x 0.2574205 y -0.0430774 }
+    VERTEX { x 0.261 y 0 }
+    VERTEX { x 0.2574205 y 0.0430774 }
+    VERTEX { x 0.2467803 y 0.0849733 }
+    CLOSE
+  }
+}
+rule SPOKES {
+  CONTOUR {
+    VERTEX { x 0.8431824 y 0.3579097 }
+    VERTEX { x 0.8786025 y 0.2590629 }
+    VERTEX { x 0.9024777 y 0.156812 }
+    VERTEX { x 0.9144942 y 0.0525006 }
+    VERTEX { x 0.9144942 y -0.0525006 }
+    VERTEX { x 0.9024777 y -0.156812 }
+    VERTEX { x 0.8786025 y -0.2590629 }
+    VERTEX { x 0.8431824 y -0.3579097 }
+    VERTEX { x 0.2416036 y -0.0602386 }
+    VERTEX { x 0.2481745 y -0.0202583 }
+    VERTEX { x 0.2481745 y 0.0202583 }
+    VERTEX { x 0.2416036 y 0.0602386 }
+    CLOSE
+  }
+}
+rule PIERCE {
+  CONTOUR {
+    VERTEX { x 0.3608505 y 0.160661 }
+    VERTEX { x 0.3774513 y 0.1164283 }
+    VERTEX { x 0.3886522 y 0.07053 }
+    VERTEX { x 0.394293 y 0.0236226 }
+    VERTEX { x 0.394293 y -0.0236226 }
+    VERTEX { x 0.3886522 y -0.07053 }
+    VERTEX { x 0.3774513 y -0.1164283 }
+    VERTEX { x 0.3608505 y -0.160661 }
+    VERTEX { x 0.1672595 y -0.0479609 }
+    VERTEX { x 0.1732467 y -0.0161733 }
+    VERTEX { x 0.1732467 y 0.0161733 }
+    VERTEX { x 0.1672595 y 0.0479609 }
+    CLOSE
+  }
+}
+
+// Pendulum scale and the crown of the frame.
+rule ARC { MOVETO {} LINETO(SCALE_ARC) { z .065 } }
+rule SCALE_ARC {
+  CONTOUR {
+    41*{rz .9} VERTEX { rz -108.9 x 5.96 ry 90 }
+    41*{rz -.9} VERTEX { rz -108 x 5.67 ry -90 }
+    CLOSE
+  }
+  CAP BEVEL { width .018 depth .015 segments 1 }
+}
+rule BRIDGE_ARC {
+  CONTOUR {
+    47*{rz 2} VERTEX { rz 42 x 4.49 ry 90 }
+    47*{rz -2} VERTEX { rz 44 x 4.27 ry -90 }
+    CLOSE
+  }
+  CAP
+}
+rule INLAY_ARC {
+  CONTOUR {
+    47*{rz 2} VERTEX { rz 42 x 4.394 ry 90 }
+    47*{rz -2} VERTEX { rz 44 x 4.366 ry -90 }
+    CLOSE
+  }
+  CAP
+}
+
+// Blued steel anchor with gold cheeks. Each stone extends behind
+// the yoke into the plane of the wheel.
+rule ANCHOR {
+  YOKE { z .485 R .075 G .204 B .325 }
+  CHEEK { z .609 R .92 G .534 B .135 }
+  JEWEL { z .613 s .163 }
+  STUD { x .825 y -.66 z .61 s .067 }
+  STUD { x -.91 y -.68 z .61 s .067 }
+  STEM { z -.744 s .127 R .49 G .62 B .72 }
+}
+rule YOKE { MOVETO {} LINETO(ANCHOR_SHAPE) { z .127 } }
+rule ANCHOR_SHAPE {
+  CONTOUR {
+    VERTEX { x -1.019 y -.715 }
+    VERTEX { x -.865 y -.796 }
+    VERTEX { x -.729 y -.505 }
+    VERTEX { x -.466 y -.286 }
+    VERTEX { x -.18 y -.153 }
+    VERTEX { x .18 y -.153 }
+    VERTEX { x .466 y -.286 }
+    VERTEX { x .704 y -.506 }
+    VERTEX { x .754 y -.744 }
+    VERTEX { x .929 y -.652 }
+    VERTEX { x .846 y -.37 }
+    VERTEX { x .564 y -.135 }
+    VERTEX { x .22 y .046 }
+    VERTEX { x .123 y .172 }
+    VERTEX { x -.123 y .172 }
+    VERTEX { x -.22 y .046 }
+    VERTEX { x -.564 y -.135 }
+    VERTEX { x -.877 y -.38 }
+    CLOSE
+  }
+  CAP BEVEL { width .021 depth .021 segments 1 }
+}
+rule CHEEK { MOVETO {} LINETO(CHEEK_SHAPE) { z .015 } }
+rule CHEEK_SHAPE {
+  CONTOUR {
+    VERTEX { x -.85 y -.526 }
+    VERTEX { x -.504 y -.226 }
+    VERTEX { y .012 }
+    VERTEX { x .504 y -.226 }
+    VERTEX { x .808 y -.526 }
+    VERTEX { x .519 y -.169 }
+    VERTEX { y .077 }
+    VERTEX { x -.519 y -.169 }
+    CLOSE
+  }
+  CAP
+}
+
+// Three rods carry a turned brass lens and its index needle.
+rule PENDULUM {
+  ROD { rx 90 s .056 R .939 G .58 B .177 }
+  WIRE { x -.112 rx 90 s .023 R .658 G .741 B .82 }
+  WIRE { x .112 rx 90 s .023 R .658 G .741 B .82 }
+  SHOE { y -3.08 }
+  SHOE { y -3.79 }
+  BOB { y -4.74 }
+  TAIL { y -5.34 }
+}
+rule WIRE { MOVETO {} LINETO(ROUND) { z 205 } }
+rule ROD { MOVETO {} LINETO(ROUND) { z 85 } }
+rule SHOE {
+  CROSSBAR { x -.158 ry 90 R .882 G .515 B .121 }
+  STUD { z .064 s .065 }
+}
+rule CROSSBAR { MOVETO {} LINETO(BAR) { z .316 } }
+rule BAR { 16*{rz 22.5} VERTEX { x .066 ry 90 } CLOSE CAP }
+rule BOB {
+  LENS { R .93 G .478 B .086 }
+  DISK { z .211 s .578 R .071 G .179 B .278 }
+  DISK { z .306 s .522 R .925 G .557 B .138 }
+  DISK { z .394 s .484 R .033 G .087 B .152 }
+  12*{rz 30} RAY { z .48 R .971 G .615 B .172 }
+  JEWEL { z .476 s .162 }
+}
+rule LENS {
+  MOVETO { z -.168 s .613 }
+  LINETO(FINE) { z .127 s 1.15 }
+  LINETO(FINE) { z .146 }
+  LINETO(FINE) { z .131 s .955 }
+  LINETO(FINE) { z .094 s .91 }
+  LINETO(FINE) { z .071 s .897 }
+}
+rule RAY { MOVETO {} LINETO(STAR) { z .023 } }
+rule STAR {
+  VERTEX { x .084 }
+  VERTEX { x .196 y -.043 }
+  VERTEX { x .442 }
+  VERTEX { x .196 y .043 }
+  CLOSE CAP
+}
+rule TAIL {
+  FINIAL { rx 90 R .902 G .515 B .095 }
+  STUD { y -.061 z .317 s .045 }
+  BRIDGE_PIN { z .04 R .91 G .531 B .152 }
+  NEEDLE { z .29 R .925 G .077 B .052 }
+}
+rule BRIDGE_PIN { MOVETO {} LINETO(BAR) { z .26 } }
+rule FINIAL { MOVETO {} LINETO(BAR) { z .332 } }
+rule NEEDLE { MOVETO {} LINETO(TIP) { z .032 } }
+rule TIP { VERTEX { x -.089 } VERTEX { y -.486 } VERTEX { x .089 } CLOSE CAP }
+
+// An ivory chapter ring sits above the train. The hand is keyed
+// to the right-hand arbor and advances clockwise in one-second steps.
+rule CHAPTER {
+  DIAL { z .575 R .933 G .871 B .666 }
+  12*{rz 30} HOURS { z .64 }
+  60*{rz 6} DIVISION { z .64 R .044 G .092 B .132 }
+  SHAFT_EXT { z .441 R .719 G .451 B .16 }
+}
+rule SHAFT_EXT { MOVETO {} LINETO(PIVOT) { z .298 } }
+rule DIAL { MOVETO {} LINETO(ENAMEL) { z .069 } }
+rule ENAMEL {
+  CONTOUR { 96*{rz 3.75} VERTEX { x .924 ry 90 } CLOSE }
+  CONTOUR { 96*{rz -3.75} VERTEX { x .726 ry -90 } CLOSE }
+  CAP BEVEL { width .013 depth .014 segments 1 }
+}
+rule HOURS { BLOCK { x .744 R .033 G .072 B .107 } }
+rule DIVISION { BLOCK { x .846 s .46 } }
+rule BLOCK { MOVETO {} LINETO(BATON) { z .019 } }
+rule BATON {
+  VERTEX { y -.026 } VERTEX { x .112 y -.026 }
+  VERTEX { x .112 y .026 } VERTEX { y .026 } CLOSE CAP
+}
+rule POINTER { MOVETO {} LINETO(HAND) { z .04 } }
+rule HAND {
+  CONTOUR {
+    VERTEX { x -.041 y -.242 } VERTEX { y -.335 }
+    VERTEX { x .041 y -.242 } VERTEX { x .024 y -.112 }
+    VERTEX { x .026 y .472 } VERTEX { x .056 y .563 }
+    VERTEX { y .854 } VERTEX { x -.056 y .563 }
+    VERTEX { x -.026 y .472 } VERTEX { x -.024 y -.112 }
+    CLOSE
+  }
+  CAP
+}
+rule WINDER {
+  BOW { x .436 R .937 G .667 B .242 }
+  BOW { x -.436 R .937 G .667 B .242 }
+  DISK { s .327 R .111 G .237 B .366 }
+  DISK { s .256 z .054 R .96 G .536 B .09 }
+  JEWEL { z .098 s .143 }
+  3*{rz 120} STUD { x .287 z .057 s .034 }
+}
+
+// Reusable steel pivots, ruby bearings and slotted screws.
+rule STEM { MOVETO {} LINETO(ROUND) { z 10.1 } }
+rule DISK { MOVETO {} LINETO(FINE) { z .18 } }
+rule FINE { 64*{rz 5.625} VERTEX { x 1 ry 90 } CLOSE CAP }
+rule ROUND { 20*{rz 18} VERTEX { x 1 ry 90 } CLOSE CAP }
+rule BUTTON { MOVETO {} LINETO(ROUND) { z .26 } }
+rule SCREW_SLOT { MOVETO {} LINETO(SLOT) { z .026 } }
+rule SLOT { VERTEX { x -.658 y -.085 } VERTEX { x .658 y -.085 } VERTEX { x .658 y .085 } VERTEX { x -.658 y .085 } CLOSE CAP }
+rule STUD {
+  BUTTON { R .086 G .136 B .205 }
+  BUTTON { z .23 s .79 R .658 G .786 B .914 }
+  SCREW_SLOT { rz 45 z .429 R .023 G .049 B .084 }
+}
+rule JEWEL {
+  DISK { R .024 G .051 B .094 }
+  BUTTON { z .163 s .803 R 1 G .636 B .185 }
+  CUT_STONE { z .358 R .682 G .016 B .061 }
+}
+rule CUT_STONE {
+  MOVETO { s .552 }
+  LINETO(ROUND) { z .184 }
+  LINETO(ROUND) { z .339 s .573 }
+}
+
+// Two open plates, turned columns and a stepped ebonized base.
+rule FRAMEWORK {
+  PLINTH { y -3.549 }
+  SIGN { y -3.471 z .751 }
+  FEET { x -2.874 y -3.884 }
+  FEET { x 2.874 y -3.884 }
+  PILLAR { x -3.163 y -3.406 }
+  PILLAR { x 3.163 y -3.406 }
+  ARCH { y -.94 z -.434 }
+  ARCH { y -.94 z .31 }
+  BACKPLATE { z -.467 }
+  GRADUATIONS { y 2.75 z -.528 }
+  FRONT {}
+  BRACKETS {}
+}
+rule ARCH {
+  SPAN { R .051 G .142 B .229 }
+  TRACERY { z .097 R .955 G .582 B .164 }
+}
+rule SPAN { MOVETO {} LINETO(BRIDGE_ARC) { z .101 } }
+rule TRACERY { MOVETO {} LINETO(INLAY_ARC) { z .017 } }
+rule BACKPLATE {
+  BRACE { x -3.163 y .27 }
+  BRACE { x 3.163 y .27 rz 180 }
+  BRACE { x -2.29492268 y 1.72492268 rz -60 }
+  BRACE { x 2.29492268 y 1.72492268 rz -120 }
+  BRACE { x -1.45492268 y .27 rz 30 }
+  BRACE { x 1.45492268 y .27 rz 150 }
+  BRACE { y 1.11 rz 90 }
+  BRACE { x -3.163 y 2.155 rz -26.353 s .609 }
+  BRACE { x 3.163 y 2.155 rz 206.353 s .609 }
+  CAPSTONE { y 2.75 }
+}
+rule CAPSTONE {
+  BRACE { rz 90 s .44 }
+  DISK { z .026 s .257 R .168 G .297 B .438 }
+}
+rule BRACE {
+  BEAM { R .15 G .292 B .415 }
+  FILLET { z .114 R .562 G .68 B .768 }
+}
+rule BEAM { MOVETO {} LINETO(WEB) { z .118 } }
+rule WEB {
+  VERTEX { y -.104 } VERTEX { x 1.706 y -.104 }
+  VERTEX { x 1.706 y .104 } VERTEX { y .104 }
+  CLOSE CAP BEVEL { width .017 depth .017 segments 1 }
+}
+rule FILLET { MOVETO {} LINETO(LINE) { z .012 } }
+rule LINE {
+  VERTEX { y -.019 } VERTEX { x 1.695 y -.019 }
+  VERTEX { x 1.695 y .019 } VERTEX { y .019 } CLOSE CAP
+}
+
+rule PILLAR {
+  POST { rx -90 R .091 G .177 B .256 }
+  CORE { z .167 rx -90 R .906 G .504 B .132 }
+  CAPITAL { rx -90 }
+  CAPITAL { y 5.675 rx 90 }
+  CAPITAL { y 3.522 rx -90 s .67 }
+  CAPITAL { y 1.33 rx -90 s .73 }
+  CAPITAL { y .512 rx -90 s .72 }
+}
+rule POST { MOVETO {} LINETO(COLUMN) { z 5.67 } }
+rule COLUMN { 32*{rz 11.25} VERTEX { x .172 ry 90 } CLOSE CAP }
+rule CORE { MOVETO {} LINETO(THREAD) { z 5.573 } }
+rule THREAD { 12*{rz 30} VERTEX { x .026 ry 90 } CLOSE CAP }
+rule CAPITAL {
+  SOCKET { R .13 G .216 B .328 }
+  BAND { z .05 R .965 G .539 B .116 }
+  BAND { z .327 s .815 R .965 G .539 B .116 }
+}
+rule SOCKET {
+  MOVETO { s .297 }
+  LINETO(ROUND) { z .44 }
+  LINETO(ROUND) { z .21 s .82 }
+  LINETO(ROUND) { z .625 }
+  LINETO(ROUND) { z .325 s .745 }
+}
+rule BAND { MOVETO {} LINETO(BAND_PROFILE) { z .066 } }
+rule BAND_PROFILE { 32*{rz 11.25} VERTEX { x .31 ry 90 } CLOSE CAP }
+
+rule PLINTH {
+  STEP { z -.76 R .037 G .087 B .142 }
+  STEP { y .172 s .968 z -.76 R .135 G .229 B .318 }
+  EDGE { y .077 z -.77 R .949 G .53 B .121 }
+  EDGE { y .261 z -.758 s .969 R .949 G .53 B .121 }
+}
+rule STEP { MOVETO {} LINETO(SLAB) { z 1.52 } }
+rule SLAB {
+  VERTEX { x -3.611 y -.104 } VERTEX { x 3.611 y -.104 }
+  VERTEX { x 3.611 y .104 } VERTEX { x -3.611 y .104 }
+  CLOSE CAP BEVEL { width .033 depth .033 segments 1 }
+}
+rule EDGE { MOVETO {} LINETO(STRIP) { z 1.54 } }
+rule STRIP {
+  VERTEX { x -3.543 y -.022 } VERTEX { x 3.543 y -.022 }
+  VERTEX { x 3.543 y .022 } VERTEX { x -3.543 y .022 }
+  CLOSE CAP
+}
+rule FEET { FOOT { rx -90 R .619 G .313 B .088 } }
+rule FOOT {
+  MOVETO { s .347 }
+  LINETO(ROUND) { z .161 }
+  LINETO(ROUND) { z .336 s .77 }
+  LINETO(ROUND) { z .364 s 1.231 }
+}
+
+rule GRADUATIONS {
+  ARC { R .068 G .164 B .246 }
+  LONG_TICKS {}
+  37*{rz 1} TALLY { rz -19 }
+}
+rule LONG_TICKS { 7*{rz 5} BLOCK { rz -20 y -5.881 z .067 rz 90 s 1.548 R .985 G .565 B .101 } }
+rule TALLY { BLOCK { y -5.908 z .064 rz 90 s .577 R .769 G .819 B .851 } }
+
+// Pierced brackets support the graduated arc on both sides.
+rule BRACKETS {
+  SPANDREL { x 3.163 y -1.505 z -.466 }
+  SPANDREL { x -3.163 y -1.505 z -.466 ry 180 }
+  PEDESTAL { x 1.65 y -3.377 z -.487 }
+  PEDESTAL { x -1.65 y -3.377 z -.487 }
+}
+rule PEDESTAL {
+  FOOT_POST { rx -90 R .121 G .239 B .37 }
+  DISK { y .589 s .135 R .85 G .435 B .091 }
+  STUD { y .589 z .034 s .091 }
+}
+rule FOOT_POST { MOVETO {} LINETO(PIVOT) { z .582 } }
+rule SPANDREL {
+  BRACKET { z -.053 R .1 G .197 B .293 }
+  REED { z .048 R .976 G .55 B .126 }
+  REED { z -.058 R .976 G .55 B .126 }
+}
+rule BRACKET { MOVETO {} LINETO(CURVE) { z .106 } }
+rule CURVE {
+  CONTOUR {
+    VERTEX { x .055 y .453 }
+    VERTEX { x -.117 y .169 }
+    VERTEX { x -.249 y -.103 }
+    VERTEX { x -.472 y -.394 }
+    VERTEX { x -.769 y -.674 }
+    VERTEX { x -1.102 y -.894 }
+    VERTEX { x -1.563 y -1.112 }
+    VERTEX { x -1.54 y -1.424 }
+    VERTEX { x -1.229 y -1.35 }
+    VERTEX { x -.79 y -1.141 }
+    VERTEX { x -.49 y -1.061 }
+    VERTEX { x -.244 y -1.084 }
+    VERTEX { y -1.377 }
+    CLOSE
+  }
+  CONTOUR {
+    VERTEX { x -.255 y -.493 }
+    VERTEX { x -.247 y -.894 }
+    VERTEX { x -.649 y -.917 }
+    CLOSE
+  }
+  CAP BEVEL { width .021 depth .021 segments 1 }
+}
+rule REED { MOVETO {} LINETO(FLOURISH) { z .01 } }
+rule FLOURISH {
+  CONTOUR {
+    VERTEX { x -.117 y -.06 }
+    VERTEX { x -.404 y -.457 }
+    VERTEX { x -.712 y -.747 }
+    VERTEX { x -1.055 y -.98 }
+    VERTEX { x -1.44 y -1.166 }
+    VERTEX { x -1.419 y -1.219 }
+    VERTEX { x -1.037 y -1.03 }
+    VERTEX { x -.68 y -.782 }
+    VERTEX { x -.378 y -.489 }
+    CLOSE
+  }
+  CAP
+}
+
+// Turned brass trim and matching front bearings.
+rule FRONT {
+  TOP_BEARING { x -3.163 y 2.155 rz -26.353 }
+  TOP_BEARING { x 3.163 y 2.155 rz 206.353 }
+  STRUT { x -3.163 y .27 }
+  STRUT { x 3.163 y .27 rz 180 }
+  STRUT { x -3.163 y .27 rz 60 s .996 }
+  STRUT { x 3.163 y .27 rz 120 s .996 }
+  PIER { x -3.163 y .27 }
+  PIER { x 3.163 y .27 }
+  PIER { x -3.163 y 2.155 }
+  PIER { x 3.163 y 2.155 }
+  BEZEL { x -2.29492268 y 1.72492268 }
+  BEZEL { x 2.29492268 y 1.72492268 }
+  BEZEL { x -1.45492268 y .27 }
+  BEZEL { x 1.45492268 y .27 }
+  DIAL_SUPPORT { x 1.45492268 y .27 }
+  CROWN { y 3.441 }
+}
+rule PIER {
+  PIN { z -.424 R .091 G .166 B .279 }
+  STUD { z .422 s .098 }
+}
+rule PIN { MOVETO {} LINETO(PIVOT) { z .859 } }
+rule BEZEL {
+  DISK { z .198 s .214 R .11 G .231 B .353 }
+  DISK { z .233 s .176 R .948 G .574 B .176 }
+}
+rule TOP_BEARING { STRUT { s .58 } }
+rule STRUT {
+  BEAM { z .178 s .996 R .071 G .166 B .284 }
+  FILLET { z .299 R .957 G .562 B .141 }
+}
+rule DIAL_SUPPORT {
+  3*{rz 120} RIB { rz 90 }
+}
+rule RIB {
+  BEAM { z .497 s .469 R .133 G .245 B .374 }
+  BUTTON { x .752 z .54 s .111 R .229 G .36 B .459 }
+}
+rule CROWN {
+  FINISH { rx -90 R .885 G .493 B .136 }
+  DISK { z .375 s .187 R .099 G .195 B .319 }
+  JEWEL { z .405 s .124 }
+}
+rule FINISH {
+  MOVETO { s .159 }
+  LINETO(ROUND) { z .544 s .775 }
+  LINETO(ROUND) { z .487 s 1.34 }
+  LINETO(ROUND) { z .755 s .95 }
+  LINETO(ROUND) { z .568 s .568 }
+  LINETO(ROUND) { z .806 s .1 }
+}
+
+// Polished turning lines and a two-lobed winding key.
+rule TURNING { MOVETO {} LINETO(THREAD_SECTION) { z .025 } }
+rule THREAD_SECTION {
+  CONTOUR { 96*{rz 3.75} VERTEX { x .98 ry 90 } CLOSE }
+  CONTOUR { 96*{rz -3.75} VERTEX { x .947 ry -90 } CLOSE }
+  CAP BEVEL { width .005 depth .005 segments 1 }
+}
+rule BOW {
+  MOVETO { z .017 }
+  LINETO(KEY_SECTION) { z .073 }
+}
+rule KEY_SECTION {
+  CONTOUR { 32*{rz 11.25} VERTEX { x .211 ry 90 } CLOSE }
+  CONTOUR { 32*{rz -11.25} VERTEX { x .133 ry -90 } CLOSE }
+  CAP BEVEL { width .012 depth .012 segments 1 }
+}
+
+// Gold lettering on the maker's plate uses only local outline geometry.
+rule SIGN {
+  PLAQUE { R .939 G .595 B .124 }
+  FIELD { z .031 R .028 G .065 B .113 }
+  STUD { x -1.087 z .055 s .059 }
+  STUD { x 1.087 z .055 s .059 }
+  LETTERS { z .054 R .974 G .699 B .252 }
+}
+rule PLAQUE { MOVETO {} LINETO(BORDER) { z .032 } }
+rule BORDER {
+  VERTEX { x -1.19 y -.149 } VERTEX { x 1.19 y -.149 }
+  VERTEX { x 1.19 y .149 } VERTEX { x -1.19 y .149 }
+  CLOSE CAP BEVEL { width .009 depth .009 segments 1 }
+}
+rule FIELD { MOVETO {} LINETO(FIELD_EDGE) { z .025 } }
+rule FIELD_EDGE {
+  VERTEX { x -1.159 y -.126 } VERTEX { x 1.159 y -.126 }
+  VERTEX { x 1.159 y .126 } VERTEX { x -1.159 y .126 } CLOSE CAP
+}
+rule LETTERS {
+  LETTER_C { x -.846 }
+  LETTER_H { x -.564 }
+  LETTER_R { x -.282 }
+  LETTER_O {}
+  LETTER_N { x .282 }
+  LETTER_O { x .564 }
+  LETTER_S { x .846 }
+}
+rule STROKE { MOVETO {} LINETO(PEN) { z .014 } }
+rule PEN {
+  VERTEX { x -.009 y -.003 } VERTEX { x .169 y -.003 }
+  VERTEX { x .169 y .01 } VERTEX { x -.009 y .01 } CLOSE CAP
+}
+rule LETTER_C {
+  STROKE { x -.064 y -.08 rz 90 }
+  STROKE { x -.064 y -.08 s .8 }
+  STROKE { x -.064 y .08 s .8 }
+}
+rule LETTER_H {
+  STROKE { x -.063 y -.08 rz 90 }
+  STROKE { x .063 y -.08 rz 90 }
+  STROKE { x -.063 s .79 }
+}
+rule LETTER_R {
+  STROKE { x -.061 y -.08 rz 90 }
+  STROKE { x -.061 y .08 s .733 }
+  STROKE { x .056 y .08 rz -90 s .48 }
+  STROKE { x -.061 s .733 }
+  STROKE { rz -51 s .652 }
+}
+rule LETTER_O { MOVETO {} LINETO(OVAL) { z .014 } }
+rule OVAL {
+  CONTOUR { 24*{rz 15} VERTEX { x .089 ry 90 } CLOSE }
+  CONTOUR { 24*{rz -15} VERTEX { x .066 ry -90 } CLOSE }
+  CAP
+}
+rule LETTER_N {
+  STROKE { x -.064 y -.08 rz 90 }
+  STROKE { x .064 y -.08 rz 90 }
+  STROKE { x -.062 y .077 rz -51.34 s 1.235 }
+}
+rule LETTER_S {
+  STROKE { x -.062 y .08 s .777 }
+  STROKE { x -.062 y .08 rz -90 s .5 }
+  STROKE { x -.062 s .777 }
+  STROKE { x .062 rz -90 s .5 }
+  STROKE { x -.062 y -.08 s .777 }
+}

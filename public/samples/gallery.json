@@ -34,8 +34,28 @@
       "manifest": "./mechanical/meridian.scene.json"
     },
     {
+      "sample": "mechanical/helios.mdg",
+      "manifest": "./mechanical/helios.scene.json"
+    },
+    {
+      "sample": "mechanical/vanguard.mdg",
+      "manifest": "./mechanical/vanguard.scene.json"
+    },
+    {
+      "sample": "mechanical/chronos.mdg",
+      "manifest": "./mechanical/chronos.scene.json"
+    },
+    {
       "sample": "nature/rainforest-pool.mdg",
       "manifest": "./nature/rainforest-pool.scene.json"
+    },
+    {
+      "sample": "nature/coral-cathedral.mdg",
+      "manifest": "./nature/coral-cathedral.scene.json"
+    },
+    {
+      "sample": "nature/sakura.mdg",
+      "manifest": "./nature/sakura.scene.json"
     },
     {
       "sample": "bones/01-mechanical-centipede.mdg",

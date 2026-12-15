@@ -1,0 +1,738 @@
+// Vanguard | seven-cylinder radial, cut away on the propeller side.
+// The number one cylinder is at twelve o'clock. All seven share one throw.
+startshape VANGUARD
+duration 12
+fps 24
+background .017 .031 .056 1
+camerarule CAMERA
+cameratarget FOCUS
+lightrule STUDIO
+rule CAMERA { FRAME { x .206 y -.249 z 1.257 } }
+rule FOCUS { FRAME { x .0155 y -.0112 z -.006 } }
+rule STUDIO {
+  LIGHT { x -.6 y -.3 z .5 s 0 R .765 G .68 B .57 }
+  LIGHT { x .6 y .3 z .4 s 0 R .41 G .51 B .675 }
+  LIGHT { x -.2 y .3 z .7 s 0 R .22 G .212 B .19 }
+  LIGHT { x .2 y .5 z -.3 s 0 R .64 G .81 B .97 }
+}
+
+rule VANGUARD { ENGINE { rz 90 s .1 } }
+rule ENGINE {
+  CRANKCASE {}
+  COLLECTOR { R .398 G .176 B .083 }
+  7*{rz 51.42857142857} BARREL {}
+  ROTOR { rz 32 }
+  BORE_ONE {}
+  BORE_TWO { rz 51.42857143 }
+  BORE_THREE { rz 102.85714286 }
+  BORE_FOUR { rz 154.28571429 }
+  BORE_FIVE { rz 205.71428571 }
+  BORE_SIX { rz 257.14285714 }
+  BORE_SEVEN { rz 308.57142857 }
+}
+
+// The crank turns three times. Cancel its rotation at the eccentric
+// before applying the master rod's rocking motion about the crankpin.
+rule TURN { FRAME {} 288*{rz 3.75} FRAME {} }
+rule UNTURN { FRAME { rz -32 } 288*{rz -3.75} FRAME {} }
+rule ROTOR : TURN {
+  COUNTERWEIGHT { R .27 G .386 B .51 }
+  BALANCE { x -.808 z -.191 }
+  BALANCE { x -.676 y .409 z -.191 }
+  BALANCE { x -.676 y -.409 z -.191 }
+  MAIN_SHAFT { z -.93 R .33 G .45 B .57 }
+  BIG_END { x .45 }
+}
+rule BIG_END : UNTURN : SWING1 {
+  SPIDER { R .855 G .393 B .093 }
+  CONNECTOR { x .55 R .9 G .451 B .11 }
+  BEARING {}
+  TWO { rz 51.42857143 x .515 }
+  THREE { rz 102.85714286 x .515 }
+  FOUR { rz 154.28571429 x .515 }
+  FIVE { rz 205.71428571 x .515 }
+  SIX { rz 257.14285714 x .515 }
+  SEVEN { rz 308.57142857 x .515 }
+}
+rule TWO : SWING2 { LINK {} }
+rule THREE : SWING3 { LINK {} }
+rule FOUR : SWING4 { LINK {} }
+rule FIVE : SWING5 { LINK {} }
+rule SIX : SWING6 { LINK {} }
+rule SEVEN : SWING7 { LINK {} }
+rule LINK {
+  CONNECTOR { z .126 R .96 G .57 B .185 }
+  KNUCKLE {}
+}
+rule BORE_ONE : SLIDE1 { PISTON {} }
+rule BORE_TWO : SLIDE2 { PISTON {} }
+rule BORE_THREE : SLIDE3 { PISTON {} }
+rule BORE_FOUR : SLIDE4 { PISTON {} }
+rule BORE_FIVE : SLIDE5 { PISTON {} }
+rule BORE_SIX : SLIDE6 { PISTON {} }
+rule BORE_SEVEN : SLIDE7 { PISTON {} }
+
+// All rods have a shallow, dark central flute and a rounded big end.
+rule CONNECTOR {
+  MOVETO { z -.046 }
+  LINETO(BEAM) { z .092 }
+  FLUTE { z .045 }
+}
+rule BEAM {
+  CONTOUR {
+    VERTEX { x -.107 y -.063 }
+    VERTEX { x -.048 y -.11 }
+    VERTEX { x .068 y -.11 }
+    VERTEX { x .245 y -.087 }
+    VERTEX { x 1.704 y -.07 }
+    VERTEX { x 1.88 y -.106 }
+    VERTEX { x 1.982 y -.085 }
+    VERTEX { x 1.982 y .085 }
+    VERTEX { x 1.88 y .106 }
+    VERTEX { x 1.704 y .07 }
+    VERTEX { x .245 y .087 }
+    VERTEX { x .068 y .11 }
+    VERTEX { x -.048 y .11 }
+    VERTEX { x -.107 y .063 }
+    CLOSE
+  }
+  CAP BEVEL { width .012 depth .012 segments 1 }
+}
+rule FLUTE { INSET { R -.694 G -.391 B -.108 } }
+rule INSET { MOVETO {} LINETO(SLOT) { z .004 } }
+rule SLOT {
+  VERTEX { x .225 y -.04 }
+  VERTEX { x 1.668 y -.03 }
+  VERTEX { x 1.706 }
+  VERTEX { x 1.668 y .03 }
+  VERTEX { x .225 y .04 }
+  VERTEX { x .19 }
+  CLOSE CAP
+}
+rule SPIDER { MOVETO { z -.094 } LINETO(PLATE) { z .164 } }
+rule PLATE {
+  56*{rz 6.42857142857} VERTEX { x .628 ry 90 }
+  CLOSE CAP BEVEL { width .021 depth .021 segments 2 }
+}
+rule KNUCKLE {
+  BUTTON { z .17 s .115 R .2 G .26 B .32 }
+  BOLT { z .191 s .076 }
+}
+rule BEARING {
+  BUSH { z -.31 R .13 G .211 B .312 }
+  BUTTON { z .196 s .29 R .49 G .625 B .74 }
+  BUTTON { z .244 s .233 R .028 G .07 B .124 }
+  BOLT { z .282 s .168 }
+  7*{rz 51.42857142857} STUD { rz 25.714285714 x .45 z .07 }
+}
+rule STUD { BUTTON { s .044 R .146 G .211 B .307 } }
+rule BUSH { MOVETO {} LINETO(BUSH_SECTION) { z .52 } }
+rule BUSH_SECTION { 48*{rz 7.5} VERTEX { x .34 ry 90 } CLOSE CAP }
+rule MAIN_SHAFT { MOVETO {} LINETO(SHAFT) { z .67 } }
+rule SHAFT { 32*{rz 11.25} VERTEX { x .275 ry 90 } CLOSE CAP }
+rule BALANCE {
+  BUTTON { s .102 R .026 G .075 B .13 }
+  BUTTON { z .017 s .074 R .123 G .204 B .306 }
+}
+rule COUNTERWEIGHT { MOVETO { z -.386 } LINETO(LOBE) { z .193 } }
+rule LOBE {
+  CONTOUR {
+    VERTEX { x -.99 y -.41 }
+    VERTEX { x -.78 y -.74 }
+    VERTEX { x -.51 y -.833 }
+    VERTEX { x -.195 y -.328 }
+    VERTEX { x .51 y -.31 }
+    VERTEX { x .76 y -.15 }
+    VERTEX { x .76 y .15 }
+    VERTEX { x .51 y .31 }
+    VERTEX { x -.195 y .328 }
+    VERTEX { x -.51 y .833 }
+    VERTEX { x -.78 y .74 }
+    VERTEX { x -.99 y .41 }
+    VERTEX { x -1.064 }
+    CLOSE
+  }
+  CAP BEVEL { width .03 depth .03 segments 1 }
+}
+
+// Pistons slide along local X. The front skirt is sectioned at the pin.
+rule PISTON {
+  SKIRT { x -.258 ry 90 R .477 G .585 B .68 }
+  CROWN { x .128 ry 90 R .91 G .47 B .125 }
+  WRIST {}
+}
+rule SKIRT { MOVETO {} LINETO(HALF) { z .404 } }
+rule HALF {
+  25*{rz 7.5} EDGE { rz -97.5 }
+  CLOSE CAP
+}
+rule EDGE { VERTEX { x .42 ry 90 } }
+rule CROWN {
+  MOVETO {}
+  LINETO(PISTON_FACE) { z .049 }
+  LINETO(PISTON_FACE) { z .025 R -.837 G -.376 B .015 }
+  LINETO(PISTON_FACE) { z .043 R .837 G .376 B -.015 }
+  LINETO(PISTON_FACE) { z .022 R -.837 G -.376 B .015 }
+  LINETO(PISTON_FACE) { z .057 R .837 G .376 B -.015 }
+  LINETO(PISTON_FACE) { z .016 s .96 }
+}
+rule PISTON_FACE { 36*{rz 10} VERTEX { x .421 ry 90 } CLOSE CAP }
+rule WRIST {
+  PIN { z -.38 R .218 G .306 B .428 }
+  BUTTON { z .214 s .147 R .615 G .693 B .79 }
+  BUTTON { z .239 s .104 R .05 G .096 B .163 }
+  BOLT { z .255 s .069 }
+}
+rule PIN { MOVETO {} LINETO(PIN_SECTION) { z .602 } }
+rule PIN_SECTION { 24*{rz 15} VERTEX { x .122 ry 90 } CLOSE CAP }
+
+// Machined crankcase, with open scallops at the mouths of the bores.
+rule CRANKCASE {
+  BACK { z -.73 R .052 G .105 B .172 }
+  FLANGE { z -.627 R .136 G .215 B .298 }
+  SEAL { z -.419 R .657 G .313 B .097 }
+  7*{rz 51.42857142857} LUG { rz 25.714285714 }
+}
+rule BACK { MOVETO {} LINETO(PAN) { z .256 } }
+rule PAN {
+  CONTOUR { 112*{rz 3.214285714286} VERTEX { x 1.65 ry 90 } CLOSE }
+  CONTOUR { 36*{rz -10} VERTEX { x .278 ry -90 } CLOSE }
+  CAP BEVEL { width .049 depth .049 segments 1 }
+}
+rule FLANGE { MOVETO {} LINETO(RIM) { z .21 } }
+rule RIM {
+  CONTOUR { 112*{rz 3.214285714286} VERTEX { x 1.69 ry 90 } CLOSE }
+  CONTOUR { 112*{rz -3.214285714286} VERTEX { x 1.22 ry -90 } CLOSE }
+  CAP
+}
+rule SEAL { MOVETO {} LINETO(GASKET) { z .009 } }
+rule GASKET {
+  CONTOUR { 112*{rz 3.214285714286} VERTEX { x 1.28 ry 90 } CLOSE }
+  CONTOUR { 112*{rz -3.214285714286} VERTEX { x 1.248 ry -90 } CLOSE }
+  CAP
+}
+rule LUG {
+  MOUNT { x 1.48 z -.446 R .094 G .184 B .296 }
+  BUTTON { x 1.48 z .189 s .168 R .41 G .55 B .695 }
+  BOLT { x 1.48 z .217 s .122 }
+}
+rule MOUNT { MOVETO {} LINETO(PAD) { z .644 } }
+rule PAD { 24*{rz 15} VERTEX { x .175 ry 90 } CLOSE CAP }
+
+// The fins and sleeve form a U channel open to the observer.
+rule BARREL {
+  EXHAUST {}
+  LINER { x 1.516 ry 90 R .119 G .207 B .308 }
+  FIN_STACK {}
+  FOOT { x 1.49 ry 90 R .14 G .239 B .345 }
+  CAP_UNIT { x 3.346 ry 90 }
+  TIE { x 1.48 y .552 z .16 }
+  TIE { x 1.48 y -.552 z .16 }
+}
+rule FIN_STACK { 13*{x .133} FIN { x 1.421 ry 90 R .608 G .68 B .751 } }
+rule LINER { MOVETO {} LINETO(SLEEVE) { z 1.85 } }
+rule SLEEVE {
+  CONTOUR {
+    23*{rz 10} VERTEX { rz -120 x .54 ry 90 }
+    23*{rz -10} VERTEX { rz -110 x .439 ry -90 }
+    CLOSE
+  }
+  CAP
+}
+rule FIN { MOVETO {} LINETO(FIN_SECTION) { z .046 } }
+rule FIN_SECTION {
+  CONTOUR {
+    21*{rz 10} VERTEX { rz -110 x .709 ry 90 }
+    21*{rz -10} VERTEX { rz -100 x .515 ry -90 }
+    CLOSE
+  }
+  CAP
+}
+rule FOOT { MOVETO {} LINETO(FOOT_SECTION) { z .102 } }
+rule FOOT_SECTION {
+  CONTOUR {
+    21*{rz 10} VERTEX { rz -110 x .626 ry 90 }
+    21*{rz -10} VERTEX { rz -100 x .461 ry -90 }
+    CLOSE
+  }
+  CAP
+}
+rule TIE {
+  PUSHROD { ry 90 R .954 G .471 B .117 }
+  FERRULE { ry 90 R .48 G .63 B .756 }
+  FERRULE { x 1.708 ry 90 R .48 G .63 B .756 }
+}
+rule PUSHROD { MOVETO {} LINETO(WIRE) { z 1.852 } }
+rule WIRE { 12*{rz 30} VERTEX { x .037 ry 90 } CLOSE CAP }
+rule FERRULE { MOVETO {} LINETO(TUBE) { z .18 } }
+rule TUBE { 16*{rz 22.5} VERTEX { x .068 ry 90 } CLOSE CAP }
+
+// Copper exhaust elbows turn aft into a common collector behind the engine.
+rule EXHAUST {
+  PORT { x 3.494 y .548 z -.162 rx -90 }
+  PIPE { x 3.494 y .691 z -.162 rx -90 R .806 G .287 B .091 }
+  CLAMP { x 2.98 y 1.106 z -.162 ry -90 }
+  CLAMP { x 2.38 y 1.106 z -.78 ry 180 }
+}
+rule PORT {
+  SOCKET { R .193 G .279 B .373 }
+  BAND { z .177 R .519 G .612 B .689 }
+}
+rule SOCKET { MOVETO {} LINETO(SLEEVE_ROUND) { z .204 } }
+rule CLAMP { BAND { R .35 G .455 B .552 } }
+rule BAND { MOVETO {} LINETO(SLEEVE_ROUND) { z .068 } }
+rule SLEEVE_ROUND { 16*{rz 22.5} VERTEX { x .166 ry 90 } CLOSE CAP }
+rule PIPE {
+  MOVETO {}
+  LINETO(COPPER) { z .125 }
+  8*{} LINETO(COPPER) { ry -5.625 z .05684994 ry -5.625 }
+  LINETO(COPPER) { z .524 }
+  8*{} LINETO(COPPER) { rx -5.625 z .0588103 rx -5.625 }
+  LINETO(COPPER) { z .573 }
+}
+rule COPPER { 16*{rz 22.5} VERTEX { x .132 ry 90 } CLOSE }
+rule COLLECTOR {
+  MOVETO { x 2.625 z -1.08 rx -90 }
+  84*{} LINETO(PIPE_SECTION) { ry -2.14285714286 z .196303 ry -2.14285714286 }
+}
+rule PIPE_SECTION { 20*{rz 18} VERTEX { x .187 ry 90 } CLOSE }
+
+// Cylinder heads and rocker covers.
+rule CAP_UNIT {
+  HEAD { R .136 G .226 B .323 }
+  HEAD_STACK {}
+  CASE_TOP { y .345 }
+  CASE_TOP { y -.345 }
+  PLUG { z .34 x -.235 }
+}
+rule HEAD_STACK { 4*{z .088} HEAD_FIN { z -.056 R .48 G .61 B .721 } }
+rule HEAD { MOVETO {} LINETO(DRUM) { z .36 } }
+rule DRUM { 32*{rz 11.25} VERTEX { x .632 ry 90 } CLOSE CAP }
+rule HEAD_FIN { MOVETO {} LINETO(WIDE) { z .039 } }
+rule WIDE { 32*{rz 11.25} VERTEX { x .736 ry 90 } CLOSE CAP }
+rule CASE_TOP {
+  BOX_TOP { z .283 R .766 G .095 B .046 }
+  BOLT { x -.695 z .466 ry -90 s .107 }
+  HOOD { x -.528 z .211 R .766 G .095 B .046 }
+}
+rule HOOD { MOVETO {} LINETO(ROCKER) { z .16 } }
+rule ROCKER {
+  16*{rz 22.5} VERTEX { x .183 ry 90 } CLOSE CAP
+  BEVEL { width .024 depth .021 segments 1 }
+}
+rule BOX_TOP { MOVETO {} LINETO(COVER) { z .32 } }
+rule COVER {
+  VERTEX { x -.704 y -.196 }
+  VERTEX { x .286 y -.196 }
+  VERTEX { x .303 y -.114 }
+  VERTEX { x .303 y .114 }
+  VERTEX { x .286 y .196 }
+  VERTEX { x -.704 y .196 }
+  CLOSE CAP
+  BEVEL { width .053 depth .053 segments 2 }
+}
+rule PLUG {
+  HEX { R .66 G .742 B .837 s .146 }
+  CERAMIC { z .068 R .854 G .855 B .733 }
+  FERRULE { z .234 s .72 R .779 G .345 B .071 }
+}
+rule CERAMIC { MOVETO {} LINETO(INSULATOR) { z .198 } }
+rule INSULATOR { 12*{rz 30} VERTEX { x .074 ry 90 } CLOSE CAP }
+
+rule BOLT {
+  BUTTON { R .044 G .09 B .155 }
+  HEX { z .15 s .757 R .6 G .722 B .836 }
+  HEX { z .456 s .344 R .032 G .074 B .121 }
+}
+rule BUTTON { MOVETO {} LINETO(CIRCLE) { z .18 } }
+rule CIRCLE { 24*{rz 15} VERTEX { x 1 ry 90 } CLOSE CAP }
+rule HEX { MOVETO {} LINETO(HEX_SECTION) { z .415 } }
+rule HEX_SECTION {
+  6*{rz 60} VERTEX { x 1 ry 90 } CLOSE CAP
+  BEVEL { width .076 depth .074 segments 1 }
+}
+
+// Slider-crank poses in the master cylinder's coordinate system.
+// Throw .45, master length 2.46, knuckle radius .515, link length 1.945.
+// For each pin (u,v) in its bore frame, the wrist lies at
+// x = u + sqrt(L*L - v*v). Link angle = asin(-v/L) minus master tilt.
+// Each track repeats 96 absolute keys three times and closes on the first.
+rule K { FRAME {} }
+rule SLIDE1 { 3*{} SLIDE1_TURN {} K { x 2.8300365 } }
+rule SLIDE1_TURN {
+  K { x 2.8300365 } K { x 2.8111186 } K { x 2.7905218 } K { x 2.7683675 }
+  K { x 2.7447851 } K { x 2.7199102 } K { x 2.6938842 } K { x 2.6668523 }
+  K { x 2.6389631 } K { x 2.6103667 } K { x 2.5812137 } K { x 2.5516543 }
+  K { x 2.5218368 } K { x 2.4919069 } K { x 2.4620064 } K { x 2.4322726 }
+  K { x 2.4028375 } K { x 2.3738268 } K { x 2.34536 } K { x 2.3175494 }
+  K { x 2.2905 } K { x 2.2643096 } K { x 2.2390682 } K { x 2.2148584 }
+  K { x 2.1917554 } K { x 2.1698274 } K { x 2.1491355 } K { x 2.1297343 }
+  K { x 2.111672 } K { x 2.0949913 } K { x 2.0797293 } K { x 2.0659181 }
+  K { x 2.0535853 } K { x 2.0427542 } K { x 2.0334444 } K { x 2.025672 }
+  K { x 2.0194498 } K { x 2.0147879 } K { x 2.0116936 } K { x 2.0101715 }
+  K { x 2.010224 } K { x 2.011851 } K { x 2.01505 } K { x 2.0198162 }
+  K { x 2.0261421 } K { x 2.0340174 } K { x 2.0434292 } K { x 2.054361 }
+  K { x 2.0667932 } K { x 2.080702 } K { x 2.0960596 } K { x 2.1128336 }
+  K { x 2.1309865 } K { x 2.1504754 } K { x 2.1712515 } K { x 2.1932598 }
+  K { x 2.2164387 } K { x 2.2407197 } K { x 2.266027 } K { x 2.2922776 }
+  K { x 2.3193809 } K { x 2.3472386 } K { x 2.3757452 } K { x 2.404788 }
+  K { x 2.434247 } K { x 2.4639961 } K { x 2.4939028 } K { x 2.5238297 }
+  K { x 2.5536346 } K { x 2.5831715 } K { x 2.6122921 } K { x 2.6408461 }
+  K { x 2.6686828 } K { x 2.6956521 } K { x 2.7216059 } K { x 2.746399 }
+  K { x 2.7698904 } K { x 2.7919447 } K { x 2.8124333 } K { x 2.8312351 }
+  K { x 2.8482381 } K { x 2.8633401 } K { x 2.8764494 } K { x 2.8874862 }
+  K { x 2.8963829 } K { x 2.9030847 } K { x 2.9075502 } K { x 2.9097517 }
+  K { x 2.9096757 } K { x 2.9073227 } K { x 2.9027071 } K { x 2.8958575 }
+  K { x 2.8868163 } K { x 2.8756391 } K { x 2.8623943 } K { x 2.8471627 }
+}
+rule SWING1 { 3*{} SWING1_TURN {} K { rz -5.5627848 } }
+rule SWING1_TURN {
+  K { rz -5.5627848 } K { rz -6.1352006 } K { rz -6.6818301 } K { rz -7.2002956 }
+  K { rz -7.6883227 } K { rz -8.1437521 } K { rz -8.5645511 } K { rz -8.9488255 }
+  K { rz -9.2948318 } K { rz -9.6009875 } K { rz -9.8658825 } K { rz -10.0882889 }
+  K { rz -10.2671699 } K { rz -10.4016876 } K { rz -10.4912096 } K { rz -10.5353137 }
+  K { rz -10.5337917 } K { rz -10.4866509 } K { rz -10.3941138 } K { rz -10.2566165 }
+  K { rz -10.0748055 } K { rz -9.8495321 } K { rz -9.5818461 } K { rz -9.2729879 }
+  K { rz -8.9243794 } K { rz -8.5376139 } K { rz -8.1144458 } K { rz -7.6567785 }
+  K { rz -7.1666536 } K { rz -6.6462385 } K { rz -6.0978149 } K { rz -5.5237669 }
+  K { rz -4.9265695 } K { rz -4.3087779 } K { rz -3.6730162 } K { rz -3.0219674 }
+  K { rz -2.3583633 } K { rz -1.6849753 } K { rz -1.0046046 } K { rz -0.3200738 }
+  K { rz 0.3657819 } K { rz 1.0501234 } K { rz 1.7301162 } K { rz 2.4029388 }
+  K { rz 3.0657917 } K { rz 3.7159058 } K { rz 4.3505524 } K { rz 4.967052 }
+  K { rz 5.5627848 } K { rz 6.1352006 } K { rz 6.6818301 } K { rz 7.2002956 }
+  K { rz 7.6883227 } K { rz 8.1437521 } K { rz 8.5645511 } K { rz 8.9488255 }
+  K { rz 9.2948318 } K { rz 9.6009875 } K { rz 9.8658825 } K { rz 10.0882889 }
+  K { rz 10.2671699 } K { rz 10.4016876 } K { rz 10.4912096 } K { rz 10.5353137 }
+  K { rz 10.5337917 } K { rz 10.4866509 } K { rz 10.3941138 } K { rz 10.2566165 }
+  K { rz 10.0748055 } K { rz 9.8495321 } K { rz 9.5818461 } K { rz 9.2729879 }
+  K { rz 8.9243794 } K { rz 8.5376139 } K { rz 8.1144458 } K { rz 7.6567785 }
+  K { rz 7.1666536 } K { rz 6.6462385 } K { rz 6.0978149 } K { rz 5.5237669 }
+  K { rz 4.9265695 } K { rz 4.3087779 } K { rz 3.6730162 } K { rz 3.0219674 }
+  K { rz 2.3583633 } K { rz 1.6849753 } K { rz 1.0046046 } K { rz 0.3200738 }
+  K { rz -0.3657819 } K { rz -1.0501234 } K { rz -1.7301162 } K { rz -2.4029388 }
+  K { rz -3.0657917 } K { rz -3.7159058 } K { rz -4.3505524 } K { rz -4.967052 }
+}
+rule SLIDE2 { 3*{} SLIDE2_TURN {} K { x 2.8716808 } }
+rule SLIDE2_TURN {
+  K { x 2.8716808 } K { x 2.8822687 } K { x 2.8907627 } K { x 2.8971082 }
+  K { x 2.9012633 } K { x 2.9031991 } K { x 2.9028997 } K { x 2.900363 }
+  K { x 2.8956002 } K { x 2.8886359 } K { x 2.8795077 } K { x 2.8682665 }
+  K { x 2.8549753 } K { x 2.8397093 } K { x 2.8225551 } K { x 2.8036097 }
+  K { x 2.7829804 } K { x 2.7607832 } K { x 2.7371424 } K { x 2.7121893 }
+  K { x 2.6860614 } K { x 2.658901 } K { x 2.6308544 } K { x 2.6020707 }
+  K { x 2.5727004 } K { x 2.5428945 } K { x 2.5128036 } K { x 2.4825763 }
+  K { x 2.4523586 } K { x 2.4222927 } K { x 2.3925163 } K { x 2.3631618 }
+  K { x 2.3343555 } K { x 2.306217 } K { x 2.278859 } K { x 2.2523866 }
+  K { x 2.2268973 } K { x 2.202481 } K { x 2.1792195 } K { x 2.157187 }
+  K { x 2.1364502 } K { x 2.1170684 } K { x 2.0990938 } K { x 2.082572 }
+  K { x 2.0675422 } K { x 2.0540378 } K { x 2.0420866 } K { x 2.0317113 }
+  K { x 2.0229296 } K { x 2.0157551 } K { x 2.0101973 } K { x 2.0062617 }
+  K { x 2.0039504 } K { x 2.0032622 } K { x 2.0041926 } K { x 2.006734 }
+  K { x 2.010876 } K { x 2.0166049 } K { x 2.0239042 } K { x 2.0327543 }
+  K { x 2.0431322 } K { x 2.0550118 } K { x 2.0683632 } K { x 2.0831532 }
+  K { x 2.0993443 } K { x 2.1168949 } K { x 2.1357592 } K { x 2.1558864 }
+  K { x 2.1772209 } K { x 2.1997018 } K { x 2.223263 } K { x 2.2478324 }
+  K { x 2.2733321 } K { x 2.2996782 } K { x 2.3267807 } K { x 2.3545435 }
+  K { x 2.382864 } K { x 2.411634 } K { x 2.4407391 } K { x 2.4700596 }
+  K { x 2.4994705 } K { x 2.5288423 } K { x 2.5580411 } K { x 2.5869301 }
+  K { x 2.6153697 } K { x 2.6432187 } K { x 2.6703353 } K { x 2.6965778 }
+  K { x 2.7218062 } K { x 2.745883 } K { x 2.7686743 } K { x 2.7900513 }
+  K { x 2.8098907 } K { x 2.8280767 } K { x 2.8445013 } K { x 2.8590656 }
+}
+rule SWING2 { 3*{} SWING2_TURN {} K { rz 11.4531582 } }
+rule SWING2_TURN {
+  K { rz 11.4531582 } K { rz 11.3460978 } K { rz 11.1916325 } K { rz 10.990345 }
+  K { rz 10.7429768 } K { rz 10.4504291 } K { rz 10.1137657 } K { rz 9.7342148 }
+  K { rz 9.3131722 } K { rz 8.8522038 } K { rz 8.3530478 } K { rz 7.8176167 }
+  K { rz 7.2479967 } K { rz 6.6464479 } K { rz 6.0154003 } K { rz 5.3574503 }
+  K { rz 4.6753526 } K { rz 3.972012 } K { rz 3.2504709 } K { rz 2.5138958 }
+  K { rz 1.7655609 } K { rz 1.0088292 } K { rz 0.2471323 } K { rz -0.5160514 }
+  K { rz -1.2772205 } K { rz -2.032874 } K { rz -2.7795364 } K { rz -3.5137813 }
+  K { rz -4.2322557 } K { rz -4.9317017 } K { rz -5.6089786 } K { rz -6.2610812 }
+  K { rz -6.885157 } K { rz -7.4785209 } K { rz -8.038667 } K { rz -8.5632778 }
+  K { rz -9.0502309 } K { rz -9.4976032 } K { rz -9.9036727 } K { rz -10.2669182 }
+  K { rz -10.5860173 } K { rz -10.8598432 } K { rz -11.0874603 } K { rz -11.2681188 }
+  K { rz -11.4012496 } K { rz -11.4864593 } K { rz -11.5235248 } K { rz -11.5123892 }
+  K { rz -11.4531582 } K { rz -11.3460978 } K { rz -11.1916325 } K { rz -10.990345 }
+  K { rz -10.7429768 } K { rz -10.4504291 } K { rz -10.1137657 } K { rz -9.7342148 }
+  K { rz -9.3131722 } K { rz -8.8522038 } K { rz -8.3530478 } K { rz -7.8176167 }
+  K { rz -7.2479967 } K { rz -6.6464479 } K { rz -6.0154003 } K { rz -5.3574503 }
+  K { rz -4.6753526 } K { rz -3.972012 } K { rz -3.2504709 } K { rz -2.5138958 }
+  K { rz -1.7655609 } K { rz -1.0088292 } K { rz -0.2471323 } K { rz 0.5160514 }
+  K { rz 1.2772205 } K { rz 2.032874 } K { rz 2.7795364 } K { rz 3.5137813 }
+  K { rz 4.2322557 } K { rz 4.9317017 } K { rz 5.6089786 } K { rz 6.2610812 }
+  K { rz 6.885157 } K { rz 7.4785209 } K { rz 8.038667 } K { rz 8.5632778 }
+  K { rz 9.0502309 } K { rz 9.4976032 } K { rz 9.9036727 } K { rz 10.2669182 }
+  K { rz 10.5860173 } K { rz 10.8598432 } K { rz 11.0874603 } K { rz 11.2681188 }
+  K { rz 11.4012496 } K { rz 11.4864593 } K { rz 11.5235248 } K { rz 11.5123892 }
+}
+rule SLIDE3 { 3*{} SLIDE3_TURN {} K { x 2.546238 } }
+rule SLIDE3_TURN {
+  K { x 2.546238 } K { x 2.5745643 } K { x 2.6025932 } K { x 2.6301868 }
+  K { x 2.6572033 } K { x 2.6834983 } K { x 2.7089258 } K { x 2.7333397 }
+  K { x 2.7565952 } K { x 2.7785499 } K { x 2.7990654 } K { x 2.8180087 }
+  K { x 2.8352533 } K { x 2.8506807 } K { x 2.8641817 } K { x 2.8756572 }
+  K { x 2.8850196 } K { x 2.8921935 } K { x 2.8971164 } K { x 2.8997401 }
+  K { x 2.9000304 } K { x 2.8979682 } K { x 2.8935495 } K { x 2.8867859 }
+  K { x 2.8777045 } K { x 2.8663476 } K { x 2.8527732 } K { x 2.8370539 }
+  K { x 2.8192769 } K { x 2.7995431 } K { x 2.7779666 } K { x 2.7546736 }
+  K { x 2.7298014 } K { x 2.7034972 } K { x 2.675917 } K { x 2.6472241 }
+  K { x 2.6175877 } K { x 2.5871812 } K { x 2.5561807 } K { x 2.5247636 }
+  K { x 2.4931068 } K { x 2.461385 } K { x 2.4297695 } K { x 2.3984263 }
+  K { x 2.3675155 } K { x 2.3371891 } K { x 2.307591 } K { x 2.2788552 }
+  K { x 2.2511058 } K { x 2.2244561 } K { x 2.1990082 } K { x 2.1748532 }
+  K { x 2.1520709 } K { x 2.1307302 } K { x 2.110889 } K { x 2.0925951 }
+  K { x 2.0758865 } K { x 2.0607921 } K { x 2.047332 } K { x 2.0355187 }
+  K { x 2.0253574 } K { x 2.0168471 } K { x 2.009981 } K { x 2.0047473 }
+  K { x 2.0011297 } K { x 1.9991086 } K { x 1.9986609 } K { x 1.9997613 }
+  K { x 2.0023821 } K { x 2.0064943 } K { x 2.0120674 } K { x 2.0190703 }
+  K { x 2.027471 } K { x 2.0372371 } K { x 2.048336 } K { x 2.0607348 }
+  K { x 2.0744002 } K { x 2.0892985 } K { x 2.1053955 } K { x 2.122656 }
+  K { x 2.1410437 } K { x 2.1605205 } K { x 2.1810465 } K { x 2.2025789 }
+  K { x 2.2250718 } K { x 2.2484754 } K { x 2.2727354 } K { x 2.2977926 }
+  K { x 2.323582 } K { x 2.3500324 } K { x 2.3770658 } K { x 2.4045973 }
+  K { x 2.4325346 } K { x 2.4607781 } K { x 2.4892205 } K { x 2.5177476 }
+}
+rule SWING3 { 3*{} SWING3_TURN {} K { rz 19.699473 } }
+rule SWING3_TURN {
+  K { rz 19.699473 } K { rz 20.1065963 } K { rz 20.4270609 } K { rz 20.6596296 }
+  K { rz 20.8034582 } K { rz 20.8580924 } K { rz 20.823463 } K { rz 20.699879 }
+  K { rz 20.4880203 } K { rz 20.1889285 } K { rz 19.8039973 } K { rz 19.3349627 }
+  K { rz 18.783893 } K { rz 18.1531775 } K { rz 17.4455168 } K { rz 16.6639109 }
+  K { rz 15.8116492 } K { rz 14.8922981 } K { rz 13.9096898 } K { rz 12.8679097 }
+  K { rz 11.7712832 } K { rz 10.6243626 } K { rz 9.431912 } K { rz 8.1988924 }
+  K { rz 6.9304447 } K { rz 5.6318734 } K { rz 4.3086272 } K { rz 2.9662802 }
+  K { rz 1.6105114 } K { rz 0.2470826 } K { rz -1.1181839 } K { rz -2.4794293 }
+  K { rz -3.8307837 } K { rz -5.1663914 } K { rz -6.4804387 } K { rz -7.7671813 }
+  K { rz -9.020973 } K { rz -10.2362949 } K { rz -11.4077846 } K { rz -12.530265 }
+  K { rz -13.5987735 } K { rz -14.6085894 } K { rz -15.5552603 } K { rz -16.4346272 }
+  K { rz -17.2428465 } K { rz -17.9764105 } K { rz -18.6321647 } K { rz -19.2073218 }
+  K { rz -19.699473 } K { rz -20.1065963 } K { rz -20.4270609 } K { rz -20.6596296 }
+  K { rz -20.8034582 } K { rz -20.8580924 } K { rz -20.823463 } K { rz -20.699879 }
+  K { rz -20.4880203 } K { rz -20.1889285 } K { rz -19.8039973 } K { rz -19.3349627 }
+  K { rz -18.783893 } K { rz -18.1531775 } K { rz -17.4455168 } K { rz -16.6639109 }
+  K { rz -15.8116492 } K { rz -14.8922981 } K { rz -13.9096898 } K { rz -12.8679097 }
+  K { rz -11.7712832 } K { rz -10.6243626 } K { rz -9.431912 } K { rz -8.1988924 }
+  K { rz -6.9304447 } K { rz -5.6318734 } K { rz -4.3086272 } K { rz -2.9662802 }
+  K { rz -1.6105114 } K { rz -0.2470826 } K { rz 1.1181839 } K { rz 2.4794293 }
+  K { rz 3.8307837 } K { rz 5.1663914 } K { rz 6.4804387 } K { rz 7.7671813 }
+  K { rz 9.020973 } K { rz 10.2362949 } K { rz 11.4077846 } K { rz 12.530265 }
+  K { rz 13.5987735 } K { rz 14.6085894 } K { rz 15.5552603 } K { rz 16.4346272 }
+  K { rz 17.2428465 } K { rz 17.9764105 } K { rz 18.6321647 } K { rz 19.2073218 }
+}
+rule SLIDE4 { 3*{} SLIDE4_TURN {} K { x 2.169004 } }
+rule SLIDE4_TURN {
+  K { x 2.169004 } K { x 2.1892209 } K { x 2.2105899 } K { x 2.2330851 }
+  K { x 2.2566717 } K { x 2.2813056 } K { x 2.3069321 } K { x 2.3334849 }
+  K { x 2.360886 } K { x 2.3890449 } K { x 2.4178585 } K { x 2.4472112 }
+  K { x 2.4769752 } K { x 2.5070114 } K { x 2.5371696 } K { x 2.5672904 }
+  K { x 2.5972059 } K { x 2.6267418 } K { x 2.6557187 } K { x 2.683954 }
+  K { x 2.7112639 } K { x 2.7374657 } K { x 2.7623791 } K { x 2.7858287 }
+  K { x 2.8076459 } K { x 2.8276705 } K { x 2.8457528 } K { x 2.8617547 }
+  K { x 2.8755519 } K { x 2.8870347 } K { x 2.8961093 } K { x 2.9026992 }
+  K { x 2.9067453 } K { x 2.9082074 } K { x 2.9070639 } K { x 2.9033127 }
+  K { x 2.8969711 } K { x 2.8880756 } K { x 2.8766818 } K { x 2.8628639 }
+  K { x 2.8467141 } K { x 2.8283415 } K { x 2.8078717 } K { x 2.785445 }
+  K { x 2.7612153 } K { x 2.7353486 } K { x 2.7080213 } K { x 2.6794184 }
+  K { x 2.6497314 } K { x 2.6191567 } K { x 2.5878931 } K { x 2.5561399 }
+  K { x 2.5240948 } K { x 2.4919519 } K { x 2.4598995 } K { x 2.4281184 }
+  K { x 2.3967804 } K { x 2.3660464 } K { x 2.3360657 } K { x 2.3069743 }
+  K { x 2.2788947 } K { x 2.2519355 } K { x 2.2261906 } K { x 2.20174 }
+  K { x 2.1786494 } K { x 2.1569715 } K { x 2.1367462 } K { x 2.1180017 }
+  K { x 2.1007553 } K { x 2.0850151 } K { x 2.0707803 } K { x 2.0580433 }
+  K { x 2.0467904 } K { x 2.037003 } K { x 2.0286589 } K { x 2.0217335 }
+  K { x 2.0162005 } K { x 2.0120329 } K { x 2.0092041 } K { x 2.0076883 }
+  K { x 2.0074614 } K { x 2.0085013 } K { x 2.0107883 } K { x 2.0143056 }
+  K { x 2.0190394 } K { x 2.0249787 } K { x 2.0321156 } K { x 2.040445 }
+  K { x 2.0499641 } K { x 2.0606724 } K { x 2.0725707 } K { x 2.0856607 }
+  K { x 2.0999444 } K { x 2.1154227 } K { x 2.132095 } K { x 2.1499579 }
+}
+rule SWING4 { 3*{} SWING4_TURN {} K { rz 18.3458144 } }
+rule SWING4_TURN {
+  K { rz 18.3458144 } K { rz 19.5238359 } K { rz 20.6190561 } K { rz 21.6263922 }
+  K { rz 22.541119 } K { rz 23.3589057 } K { rz 24.075851 } K { rz 24.6885165 }
+  K { rz 25.1939561 } K { rz 25.5897426 } K { rz 25.8739887 } K { rz 26.0453633 }
+  K { rz 26.1031017 } K { rz 26.0470096 } K { rz 25.8774621 } K { rz 25.5953955 }
+  K { rz 25.2022943 } K { rz 24.7001735 } K { rz 24.091556 } K { rz 23.3794464 }
+  K { rz 22.5673023 } K { rz 21.6590036 } K { rz 20.6588202 } K { rz 19.5713797 }
+  K { rz 18.4016346 } K { rz 17.1548309 } K { rz 15.8364772 } K { rz 14.4523158 }
+  K { rz 13.0082952 } K { rz 11.5105444 } K { rz 9.9653495 } K { rz 8.3791317 }
+  K { rz 6.7584274 } K { rz 5.1098697 } K { rz 3.4401708 } K { rz 1.7561063 }
+  K { rz 0.0644993 } K { rz -1.6277946 } K { rz -3.3139028 } K { rz -4.9869514 }
+  K { rz -6.6400815 } K { rz -8.2664678 } K { rz -9.8593369 } K { rz -11.4119894 }
+  K { rz -12.9178229 } K { rz -14.3703576 } K { rz -15.7632644 } K { rz -17.0903949 }
+  K { rz -18.3458144 } K { rz -19.5238359 } K { rz -20.6190561 } K { rz -21.6263922 }
+  K { rz -22.541119 } K { rz -23.3589057 } K { rz -24.075851 } K { rz -24.6885165 }
+  K { rz -25.1939561 } K { rz -25.5897426 } K { rz -25.8739887 } K { rz -26.0453633 }
+  K { rz -26.1031017 } K { rz -26.0470096 } K { rz -25.8774621 } K { rz -25.5953955 }
+  K { rz -25.2022943 } K { rz -24.7001735 } K { rz -24.091556 } K { rz -23.3794464 }
+  K { rz -22.5673023 } K { rz -21.6590036 } K { rz -20.6588202 } K { rz -19.5713797 }
+  K { rz -18.4016346 } K { rz -17.1548309 } K { rz -15.8364772 } K { rz -14.4523158 }
+  K { rz -13.0082952 } K { rz -11.5105444 } K { rz -9.9653495 } K { rz -8.3791317 }
+  K { rz -6.7584274 } K { rz -5.1098697 } K { rz -3.4401708 } K { rz -1.7561063 }
+  K { rz -0.0644993 } K { rz 1.6277946 } K { rz 3.3139028 } K { rz 4.9869514 }
+  K { rz 6.6400815 } K { rz 8.2664678 } K { rz 9.8593369 } K { rz 11.4119894 }
+  K { rz 12.9178229 } K { rz 14.3703576 } K { rz 15.7632644 } K { rz 17.0903949 }
+}
+rule SLIDE5 { 3*{} SLIDE5_TURN {} K { x 2.007749 } }
+rule SLIDE5_TURN {
+  K { x 2.007749 } K { x 2.0093515 } K { x 2.0122688 } K { x 2.0165265 }
+  K { x 2.0221516 } K { x 2.0291708 } K { x 2.0376103 } K { x 2.0474948 }
+  K { x 2.0588461 } K { x 2.0716826 } K { x 2.0860175 } K { x 2.1018583 }
+  K { x 2.1192049 } K { x 2.1380488 } K { x 2.1583719 } K { x 2.1801453 }
+  K { x 2.2033283 } K { x 2.2278675 } K { x 2.253696 } K { x 2.280733 }
+  K { x 2.3088835 } K { x 2.3380382 } K { x 2.3680735 } K { x 2.3988525 }
+  K { x 2.4302252 } K { x 2.4620298 } K { x 2.494094 } K { x 2.5262363 }
+  K { x 2.558268 } K { x 2.5899947 } K { x 2.6212186 } K { x 2.6517403 }
+  K { x 2.6813611 } K { x 2.7098849 } K { x 2.7371205 } K { x 2.7628835 }
+  K { x 2.786998 } K { x 2.8092989 } K { x 2.8296331 } K { x 2.8478612 }
+  K { x 2.8638588 } K { x 2.8775177 } K { x 2.8887471 } K { x 2.8974738 }
+  K { x 2.9036437 } K { x 2.9072213 } K { x 2.9081908 } K { x 2.9065556 }
+  K { x 2.9023384 } K { x 2.8955809 } K { x 2.8863431 } K { x 2.8747029 }
+  K { x 2.8607552 } K { x 2.8446105 } K { x 2.8263944 } K { x 2.8062455 }
+  K { x 2.7843144 } K { x 2.7607618 } K { x 2.735757 } K { x 2.7094757 }
+  K { x 2.6820984 } K { x 2.6538079 } K { x 2.6247881 } K { x 2.5952214 }
+  K { x 2.5652868 } K { x 2.5351584 } K { x 2.5050034 } K { x 2.4749809 }
+  K { x 2.44524 } K { x 2.4159194 } K { x 2.387146 } K { x 2.3590346 }
+  K { x 2.3316874 } K { x 2.305194 } K { x 2.2796318 } K { x 2.2550661 }
+  K { x 2.231551 } K { x 2.2091299 } K { x 2.187837 } K { x 2.1676976 }
+  K { x 2.1487301 } K { x 2.1309464 } K { x 2.1143536 } K { x 2.098955 }
+  K { x 2.084751 } K { x 2.0717404 } K { x 2.0599215 } K { x 2.0492925 }
+  K { x 2.0398527 } K { x 2.0316027 } K { x 2.0245454 } K { x 2.0186862 }
+  K { x 2.0140331 } K { x 2.0105974 } K { x 2.0083929 } K { x 2.0074369 }
+}
+rule SWING5 { 3*{} SWING5_TURN {} K { rz 8.4860253 } }
+rule SWING5_TURN {
+  K { rz 8.4860253 } K { rz 10.0697104 } K { rz 11.6119408 } K { rz 13.1063035 }
+  K { rz 14.5465223 } K { rz 15.9264795 } K { rz 17.2402393 } K { rz 18.4820745 }
+  K { rz 19.6464927 } K { rz 20.7282667 } K { rz 21.7224647 } K { rz 22.6244818 }
+  K { rz 23.4300731 } K { rz 24.135386 } K { rz 24.736992 } K { rz 25.2319178 }
+  K { rz 25.6176736 } K { rz 25.8922792 } K { rz 26.054286 } K { rz 26.1027947 }
+  K { rz 26.0374683 } K { rz 25.8585388 } K { rz 25.566809 } K { rz 25.1636475 }
+  K { rz 24.6509782 } K { rz 24.0312635 } K { rz 23.3074831 } K { rz 22.4831074 }
+  K { rz 21.5620674 } K { rz 20.5487212 } K { rz 19.4478191 } K { rz 18.2644663 }
+  K { rz 17.0040862 } K { rz 15.6723834 } K { rz 14.275308 } K { rz 12.8190213 }
+  K { rz 11.3098634 } K { rz 9.7543232 } K { rz 8.1590102 } K { rz 6.5306296 }
+  K { rz 4.8759587 } K { rz 3.2018259 } K { rz 1.5150914 } K { rz -0.1773704 }
+  K { rz -1.8686876 } K { rz -3.5520062 } K { rz -5.2205059 } K { rz -6.8674148 }
+  K { rz -8.4860253 } K { rz -10.0697104 } K { rz -11.6119408 } K { rz -13.1063035 }
+  K { rz -14.5465223 } K { rz -15.9264795 } K { rz -17.2402393 } K { rz -18.4820745 }
+  K { rz -19.6464927 } K { rz -20.7282667 } K { rz -21.7224647 } K { rz -22.6244818 }
+  K { rz -23.4300731 } K { rz -24.135386 } K { rz -24.736992 } K { rz -25.2319178 }
+  K { rz -25.6176736 } K { rz -25.8922792 } K { rz -26.054286 } K { rz -26.1027947 }
+  K { rz -26.0374683 } K { rz -25.8585388 } K { rz -25.566809 } K { rz -25.1636475 }
+  K { rz -24.6509782 } K { rz -24.0312635 } K { rz -23.3074831 } K { rz -22.4831074 }
+  K { rz -21.5620674 } K { rz -20.5487212 } K { rz -19.4478191 } K { rz -18.2644663 }
+  K { rz -17.0040862 } K { rz -15.6723834 } K { rz -14.275308 } K { rz -12.8190213 }
+  K { rz -11.3098634 } K { rz -9.7543232 } K { rz -8.1590102 } K { rz -6.5306296 }
+  K { rz -4.8759587 } K { rz -3.2018259 } K { rz -1.5150914 } K { rz 0.1773704 }
+  K { rz 1.8686876 } K { rz 3.5520062 } K { rz 5.2205059 } K { rz 6.8674148 }
+}
+rule SLIDE6 { 3*{} SLIDE6_TURN {} K { x 2.1214698 } }
+rule SLIDE6_TURN {
+  K { x 2.1214698 } K { x 2.1042858 } K { x 2.0882676 } K { x 2.0734505 }
+  K { x 2.0598685 } K { x 2.0475553 } K { x 2.0365442 } K { x 2.0268681 }
+  K { x 2.0185596 } K { x 2.0116511 } K { x 2.0061743 } K { x 2.0021607 }
+  K { x 1.9996403 } K { x 1.9986423 } K { x 1.9991941 } K { x 2.001321 }
+  K { x 2.0050457 } K { x 2.0103878 } K { x 2.0173632 } K { x 2.0259834 }
+  K { x 2.0362548 } K { x 2.0481782 } K { x 2.0617477 } K { x 2.0769505 }
+  K { x 2.0937657 } K { x 2.112164 } K { x 2.1321068 } K { x 2.1535456 }
+  K { x 2.1764217 } K { x 2.2006655 } K { x 2.2261964 } K { x 2.2529228 }
+  K { x 2.2807416 } K { x 2.3095388 } K { x 2.3391898 } K { x 2.3695597 }
+  K { x 2.4005042 } K { x 2.4318705 } K { x 2.4634984 } K { x 2.4952212 }
+  K { x 2.5268675 } K { x 2.5582623 } K { x 2.5892287 } K { x 2.6195894 }
+  K { x 2.6491683 } K { x 2.6777922 } K { x 2.7052923 } K { x 2.7315058 }
+  K { x 2.7562772 } K { x 2.7794599 } K { x 2.8009174 } K { x 2.8205241 }
+  K { x 2.8381669 } K { x 2.8537458 } K { x 2.8671745 } K { x 2.8783812 }
+  K { x 2.8873093 } K { x 2.8939173 } K { x 2.898179 } K { x 2.9000841 }
+  K { x 2.8996375 } K { x 2.8968593 } K { x 2.8917846 } K { x 2.8844628 }
+  K { x 2.874957 } K { x 2.8633436 } K { x 2.849711 } K { x 2.8341589 }
+  K { x 2.8167973 } K { x 2.7977452 } K { x 2.7771295 } K { x 2.7550838 }
+  K { x 2.7317466 } K { x 2.7072605 } K { x 2.6817707 } K { x 2.6554231 }
+  K { x 2.6283636 } K { x 2.6007366 } K { x 2.5726836 } K { x 2.5443423 }
+  K { x 2.5158455 } K { x 2.4873204 } K { x 2.4588878 } K { x 2.4306615 }
+  K { x 2.4027482 } K { x 2.3752471 } K { x 2.34825 } K { x 2.3218413 }
+  K { x 2.2960986 } K { x 2.2710926 } K { x 2.2468879 } K { x 2.2235434 }
+  K { x 2.201113 } K { x 2.1796463 } K { x 2.159189 } K { x 2.1397835 }
+}
+rule SWING6 { 3*{} SWING6_TURN {} K { rz -2.3889225 } }
+rule SWING6_TURN {
+  K { rz -2.3889225 } K { rz -1.0272263 } K { rz 0.3380997 } K { rz 1.7011984 }
+  K { rz 3.0562509 } K { rz 4.3975001 } K { rz 5.7192735 } K { rz 7.0160046 }
+  K { rz 8.2822537 } K { rz 9.5127268 } K { rz 10.7022943 } K { rz 11.8460079 }
+  K { rz 12.9391171 } K { rz 13.9770845 } K { rz 14.9556 } K { rz 15.8705948 }
+  K { rz 16.7182541 } K { rz 17.4950294 } K { rz 18.1976506 } K { rz 18.823137 }
+  K { rz 19.3688085 } K { rz 19.8322969 } K { rz 20.2115558 } K { rz 20.5048716 }
+  K { rz 20.7108737 } K { rz 20.8285445 } K { rz 20.8572285 } K { rz 20.7966416 }
+  K { rz 20.6468786 } K { rz 20.4084196 } K { rz 20.0821349 } K { rz 19.669288 }
+  K { rz 19.1715358 } K { rz 18.5909264 } K { rz 17.929894 } K { rz 17.1912509 }
+  K { rz 16.3781755 } K { rz 15.4941985 } K { rz 14.5431851 } K { rz 13.5293148 }
+  K { rz 12.4570584 } K { rz 11.3311538 } K { rz 10.1565788 } K { rz 8.9385235 }
+  K { rz 7.6823618 } K { rz 6.393622 } K { rz 5.0779577 } K { rz 3.7411187 }
+  K { rz 2.3889225 } K { rz 1.0272263 } K { rz -0.3380997 } K { rz -1.7011984 }
+  K { rz -3.0562509 } K { rz -4.3975001 } K { rz -5.7192735 } K { rz -7.0160046 }
+  K { rz -8.2822537 } K { rz -9.5127268 } K { rz -10.7022943 } K { rz -11.8460079 }
+  K { rz -12.9391171 } K { rz -13.9770845 } K { rz -14.9556 } K { rz -15.8705948 }
+  K { rz -16.7182541 } K { rz -17.4950294 } K { rz -18.1976506 } K { rz -18.823137 }
+  K { rz -19.3688085 } K { rz -19.8322969 } K { rz -20.2115558 } K { rz -20.5048716 }
+  K { rz -20.7108737 } K { rz -20.8285445 } K { rz -20.8572285 } K { rz -20.7966416 }
+  K { rz -20.6468786 } K { rz -20.4084196 } K { rz -20.0821349 } K { rz -19.669288 }
+  K { rz -19.1715358 } K { rz -18.5909264 } K { rz -17.929894 } K { rz -17.1912509 }
+  K { rz -16.3781755 } K { rz -15.4941985 } K { rz -14.5431851 } K { rz -13.5293148 }
+  K { rz -12.4570584 } K { rz -11.3311538 } K { rz -10.1565788 } K { rz -8.9385235 }
+  K { rz -7.6823618 } K { rz -6.393622 } K { rz -5.0779577 } K { rz -3.7411187 }
+}
+rule SLIDE7 { 3*{} SLIDE7_TURN {} K { x 2.4681007 } }
+rule SLIDE7_TURN {
+  K { x 2.4681007 } K { x 2.4387907 } K { x 2.4097043 } K { x 2.3809608 }
+  K { x 2.3526741 } K { x 2.3249523 } K { x 2.2978972 } K { x 2.2716048 }
+  K { x 2.2461646 } K { x 2.2216601 } K { x 2.1981687 } K { x 2.1757622 }
+  K { x 2.1545063 } K { x 2.1344617 } K { x 2.1156835 } K { x 2.0982221 }
+  K { x 2.0821232 } K { x 2.067428 } K { x 2.0541736 } K { x 2.0423933 }
+  K { x 2.0321165 } K { x 2.0233691 } K { x 2.0161739 } K { x 2.0105503 }
+  K { x 2.0065146 } K { x 2.0040803 } K { x 2.0032576 } K { x 2.004054 }
+  K { x 2.0064735 } K { x 2.0105174 } K { x 2.0161832 } K { x 2.0234652 }
+  K { x 2.0323535 } K { x 2.0428346 } K { x 2.0548901 } K { x 2.0684971 }
+  K { x 2.0836274 } K { x 2.1002473 } K { x 2.1183173 } K { x 2.1377911 }
+  K { x 2.1586163 } K { x 2.1807328 } K { x 2.2040737 } K { x 2.2285642 }
+  K { x 2.2541218 } K { x 2.2806564 } K { x 2.3080698 } K { x 2.3362564 }
+  K { x 2.3651031 } K { x 2.3944897 } K { x 2.4242896 } K { x 2.4543699 }
+  K { x 2.4845928 } K { x 2.5148156 } K { x 2.5448921 } K { x 2.5746736 }
+  K { x 2.6040095 } K { x 2.6327488 } K { x 2.6607409 } K { x 2.687837 }
+  K { x 2.713891 } K { x 2.7387608 } K { x 2.7623094 } K { x 2.7844058 }
+  K { x 2.8049264 } K { x 2.8237555 } K { x 2.8407868 } K { x 2.8559237 }
+  K { x 2.8690804 } K { x 2.8801826 } K { x 2.889168 } K { x 2.8959866 }
+  K { x 2.9006016 } K { x 2.9029893 } K { x 2.9031394 } K { x 2.9010551 }
+  K { x 2.8967529 } K { x 2.8902627 } K { x 2.8816273 } K { x 2.870902 }
+  K { x 2.8581544 } K { x 2.8434631 } K { x 2.8269179 } K { x 2.8086183 }
+  K { x 2.7886726 } K { x 2.7671975 } K { x 2.7443164 } K { x 2.7201586 }
+  K { x 2.6948583 } K { x 2.6685531 } K { x 2.6413834 } K { x 2.6134906 }
+  K { x 2.5850166 } K { x 2.5561026 } K { x 2.526888 } K { x 2.4975096 }
+}
+rule SWING7 { 3*{} SWING7_TURN {} K { rz -6.2184489 } }
+rule SWING7_TURN {
+  K { rz -6.2184489 } K { rz -5.5645776 } K { rz -4.8857277 } K { rz -4.1849139 }
+  K { rz -3.4652857 } K { rz -2.7301077 } K { rz -1.9827386 } K { rz -1.2266088 }
+  K { rz -0.4651964 } K { rz 0.297997 } K { rz 1.0594707 } K { rz 1.8157487 }
+  K { rz 2.5634034 } K { rz 3.299077 } K { rz 4.0195019 } K { rz 4.7215196 }
+  K { rz 5.4020962 } K { rz 6.0583367 } K { rz 6.6874966 } K { rz 7.2869907 }
+  K { rz 7.8543997 } K { rz 8.3874756 } K { rz 8.8841432 } K { rz 9.3425021 }
+  K { rz 9.7608254 } K { rz 10.1375587 } K { rz 10.4713174 } K { rz 10.7608844 }
+  K { rz 11.0052068 } K { rz 11.2033941 } K { rz 11.3547155 } K { rz 11.4585987 }
+  K { rz 11.5146299 } K { rz 11.5225536 } K { rz 11.4822749 } K { rz 11.3938617 }
+  K { rz 11.2575482 } K { rz 11.0737394 } K { rz 10.8430164 } K { rz 10.5661411 }
+  K { rz 10.2440617 } K { rz 9.8779179 } K { rz 9.4690454 } K { rz 9.0189785 }
+  K { rz 8.5294529 } K { rz 8.0024048 } K { rz 7.43997 } K { rz 6.8444786 }
+  K { rz 6.2184489 } K { rz 5.5645776 } K { rz 4.8857277 } K { rz 4.1849139 }
+  K { rz 3.4652857 } K { rz 2.7301077 } K { rz 1.9827386 } K { rz 1.2266088 }
+  K { rz 0.4651964 } K { rz -0.297997 } K { rz -1.0594707 } K { rz -1.8157487 }
+  K { rz -2.5634034 } K { rz -3.299077 } K { rz -4.0195019 } K { rz -4.7215196 }
+  K { rz -5.4020962 } K { rz -6.0583367 } K { rz -6.6874966 } K { rz -7.2869907 }
+  K { rz -7.8543997 } K { rz -8.3874756 } K { rz -8.8841432 } K { rz -9.3425021 }
+  K { rz -9.7608254 } K { rz -10.1375587 } K { rz -10.4713174 } K { rz -10.7608844 }
+  K { rz -11.0052068 } K { rz -11.2033941 } K { rz -11.3547155 } K { rz -11.4585987 }
+  K { rz -11.5146299 } K { rz -11.5225536 } K { rz -11.4822749 } K { rz -11.3938617 }
+  K { rz -11.2575482 } K { rz -11.0737394 } K { rz -10.8430164 } K { rz -10.5661411 }
+  K { rz -10.2440617 } K { rz -9.8779179 } K { rz -9.4690454 } K { rz -9.0189785 }
+  K { rz -8.5294529 } K { rz -8.0024048 } K { rz -7.43997 } K { rz -6.8444786 }
+}

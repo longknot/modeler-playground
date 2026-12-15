@@ -1129,6 +1129,46 @@
       "time": 0,
       "width": 192,
       "height": 192
+    },
+    "mechanical/helios.mdg": {
+      "sourceSHA256": "94f631459376017b027d939f753cd0fd4037f0f144c1ff27daa8c512dbfdeb45",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "mechanical/vanguard.mdg": {
+      "sourceSHA256": "31eedcb772df1be76b56114593005a7e5ce5c63acfeef2baaee527435eab853e",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "mechanical/chronos.mdg": {
+      "sourceSHA256": "5d4a38ebfa1cef3dcfa9271533888cb2c6ee2c49cd41b02af80aedead7f2baed",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "nature/coral-cathedral.mdg": {
+      "sourceSHA256": "7b003fb1397c83629caa33eb77f6a885078ac7d4275d80947f98fc0aca32785b",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
+    },
+    "nature/sakura.mdg": {
+      "sourceSHA256": "38e95aaf1cfab99da7a9dfca00f89b46fd2d95a9f84e9b95847a2a7b04c54352",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192
     }
   }
 }
