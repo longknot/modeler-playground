@@ -16,7 +16,7 @@ async function checkPages(base) {
   const types = {
     '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css',
     '.json': 'application/json', '.ttf': 'font/ttf', '.otf': 'font/otf',
-    '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml',
+    '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml',
   };
   const server = createServer(async (request, response) => {
     try {
@@ -71,6 +71,7 @@ async function checkPages(base) {
     const catalog = JSON.parse(new TextDecoder().decode(await get(catalogURL)));
     const selected = catalog.entries[0];
     for (const entry of catalog.entries) {
+      await get(new URL(entry.thumbnail, catalogURL).href, /^image\/webp\b/i);
       const url = new URL(entry.manifest, catalogURL);
       const manifest = JSON.parse(new TextDecoder().decode(await get(url.href)));
       if (!manifest.source.startsWith('data:')) await get(new URL(manifest.source, url).href);
@@ -150,6 +151,10 @@ rule SCENE {
     }
     await page.waitForFunction(() => document.querySelector('#gallery-pane')?.getAttribute('data-loaded') === 'true');
     assert.equal(await page.locator('.gallery-card').count(), catalog.entries.length);
+    if (selected) await page.waitForFunction(() => {
+      const image = document.querySelector('.gallery-card img');
+      return image?.naturalWidth === 192 && image.naturalHeight === 192;
+    });
     await page.waitForFunction(() => document.documentElement.classList.contains('icons-ready'));
     const github = page.getByRole('link', { name: 'GitHub', exact: true });
     const docs = page.getByRole('menuitem', { name: 'Documentation', exact: true });

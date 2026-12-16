@@ -9,6 +9,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test:tracer-adapter": "node test/tracer-adapter.test.mjs",
+    "gallery:index": "node --experimental-strip-types scripts/generate-gallery.mjs --index-only",
     "gallery:generate": "npm run build && node --experimental-strip-types scripts/generate-gallery.mjs && npm run build",
     "traceability": "tsx ../modeler-v2/scripts/traceability.ts --project webapp",
     "test:conformance": "vitest run",

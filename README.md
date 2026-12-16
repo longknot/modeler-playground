@@ -31,12 +31,19 @@ give Preview the whole workspace. Both buttons are unselected in this state;
 click either to show its pane. Every reload returns to Gallery, including direct
 sample links.
 
-Gallery metadata is in `public/samples/gallery.json` and the referenced scene
-manifests. Each manifest has a title, description, tags and scene-level thumbnail
-pointing to an `image` resource. Bundled thumbnails are actual 192×192 engine renders
-embedded as PNG data URIs; external PNG/JPEG/WebP/GIF resources also work. Browsing
-loads metadata/images only, with no background model compilation or HDR/font loads.
-Missing previews keep usable cards; catalog/metadata errors offer **Retry library**.
+The gallery reads titles, descriptions, tags and preview URLs from
+`public/samples/gallery.json`. All cards are searchable immediately. The grid
+loads 192×192 WebP previews within 200 pixels of its visible area. The startup
+preview and opening a card load their own scene manifests. Each portable
+manifest still includes its original rendered PNG. Missing previews keep the
+card usable and **Retry library** reloads the catalog.
+
+Run `npm run gallery:index` to rebuild the index and WebPs from existing PNGs
+without rendering models or changing scene files. The generator checks PNG
+and WebP hashes, reuses unchanged derivatives, and removes obsolete hashed files
+from `public/samples/thumbnails/`. Ship this directory with the catalog and
+provenance. A changed image gets a new URL. After editing a model, regenerate
+its rendered preview first.
 
 Regenerate thumbnails explicitly with `npm run gallery:generate` (Node.js 24 and
 the native browser harness described below). It builds first, renders every sample

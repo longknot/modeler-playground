@@ -3,6 +3,7 @@ import { SAMPLES } from './sample-library';
 export interface GalleryCatalogEntry {
   sample: string;
   manifest: string;
+  metadata?: { title: string; description: string; tags: string[]; alt: string; thumbnail: string };
 }
 export interface GalleryMetadata {
   sample: string;
@@ -21,19 +22,22 @@ export function parseGalleryCatalog(json: string): {
     typeof catalog !== 'object' ||
     !('version' in catalog) ||
     catalog.version !== 1 ||
+    ('indexed' in catalog && typeof catalog.indexed !== 'boolean') ||
     !('entries' in catalog) ||
     !Array.isArray(catalog.entries)
   )
     throw Error('Invalid gallery catalog');
   const entries: GalleryCatalogEntry[] = [];
   const errors: string[] = [];
+  const registered = new Set(SAMPLES);
+  const indexed = 'indexed' in catalog && catalog.indexed === true;
   const seen = new Set<string>();
   for (const item of catalog.entries) {
     if (
       !item ||
       typeof item !== 'object' ||
       typeof item.sample !== 'string' ||
-      !SAMPLES.includes(item.sample) ||
+      !registered.has(item.sample) ||
       typeof item.manifest !== 'string' ||
       !item.manifest.trim() ||
       seen.has(item.sample)
@@ -41,8 +45,21 @@ export function parseGalleryCatalog(json: string): {
       errors.push('Invalid, unknown or duplicate gallery entry');
       continue;
     }
+    const entry: GalleryCatalogEntry = { sample: item.sample, manifest: item.manifest };
+    if (indexed) {
+      const { title, description, tags, alt, thumbnail } = item;
+      if (typeof title !== 'string' || typeof description !== 'string' ||
+          !Array.isArray(tags) || !tags.every((tag: unknown) => typeof tag === 'string' && tag.trim().length > 0) ||
+          typeof alt !== 'string') {
+        errors.push('Invalid gallery metadata for ' + item.sample);
+        continue;
+      }
+      const valid = typeof thumbnail === 'string' && /^\.\/thumbnails\/[a-f0-9]{64}\.webp$/.test(thumbnail);
+      if (!valid) errors.push('Preview unavailable for ' + item.sample);
+      entry.metadata = { title, description, tags, alt, thumbnail: valid ? thumbnail : '' };
+    }
     seen.add(item.sample);
-    entries.push({ sample: item.sample, manifest: item.manifest });
+    entries.push(entry);
   }
   return { entries, errors };
 }

@@ -11,10 +11,11 @@ it('[RND-R139] ships one validated manifest and rendered PNG with source provena
   const root = new URL('../../../public/samples/', import.meta.url);
   const catalog = JSON.parse(await readFile(new URL('gallery.json', root), 'utf8'));
   const provenance = JSON.parse(await readFile(new URL('gallery-provenance.json', root), 'utf8'));
+  expect(catalog.indexed).toBe(true);
   expect(catalog.entries.map((entry: { sample: string }) => entry.sample)).toEqual(SAMPLES);
   expect(new Set(SAMPLES).size).toBe(SAMPLES.length);
   expect(Object.keys(provenance.entries).sort()).toEqual([...SAMPLES].sort());
-  for (const entry of catalog.entries as { sample: string; manifest: string }[]) {
+  for (const entry of catalog.entries as { sample: string; manifest: string; thumbnail: string }[]) {
     const url = new URL(entry.manifest, new URL('gallery.json', root));
     const parsed = parseSceneManifest(await readFile(url, 'utf8'));
     if (!parsed.ok) throw Error(`${entry.sample}: invalid manifest`);
@@ -44,6 +45,18 @@ it('[RND-R139] ships one validated manifest and rendered PNG with source provena
     const data = new DataView(image.value.buffer, image.value.byteOffset);
     expect(data.getUint32(16)).toBe(192);
     expect(data.getUint32(20)).toBe(192);
+    expect(entry).toMatchObject({
+      title: parsed.value.title, description: parsed.value.description, tags: parsed.value.tags,
+      alt: parsed.value.thumbnail?.alt,
+    });
+    expect(entry.thumbnail).toMatch(/^\.\/thumbnails\/[a-f0-9]{64}\.webp$/);
+    const webp = await readFile(new URL(entry.thumbnail, root));
+    expect(webp.toString('ascii', 0, 4)).toBe('RIFF');
+    expect(webp.toString('ascii', 8, 12)).toBe('WEBP');
+    expect(entry.thumbnail).toBe('./thumbnails/' + createHash('sha256').update(webp).digest('hex') + '.webp');
+    expect(provenance.entries[entry.sample].thumbnail).toEqual({
+      pngSHA256: createHash('sha256').update(image.value).digest('hex'), webp: entry.thumbnail,
+    });
     expect(image.value.byteLength).toBeGreaterThan(200);
   }
 });

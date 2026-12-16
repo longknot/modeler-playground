@@ -33,7 +33,17 @@ export function createGallery(open: (sample: string) => void) {
   let disposed = false;
   let generation = 0;
   const imageURLs = new Set<string>();
+  const pending = new WeakMap<Element, () => void>();
+  const observer = new IntersectionObserver(records => {
+    for (const record of records) {
+      if (!record.isIntersecting) continue;
+      observer.unobserve(record.target);
+      pending.get(record.target)?.();
+      pending.delete(record.target);
+    }
+  }, { root: grid, rootMargin: '200px 0px' });
   function revokeImages() {
+    observer.disconnect();
     for (const url of imageURLs) URL.revokeObjectURL(url);
     imageURLs.clear();
   }
@@ -107,21 +117,32 @@ export function createGallery(open: (sample: string) => void) {
       const errors = [...catalog.errors];
       const results: (Entry | undefined)[] = new Array(catalog.entries.length);
       let next = 0;
-      // Each worker finishes an entry (including its image) before taking another.
+      // Only legacy catalogs need the bounded manifest request pool.
       async function worker() {
         while (!disposed && version === generation) {
           const index = next++;
           const item = catalog.entries[index];
           if (!item) return;
           try {
-            const requestURL = new URL(item.manifest, response.url).href;
-            const reply = await fetch(requestURL);
-            if (!reply.ok) throw Error(`HTTP ${reply.status}`);
-            const baseURL = reply.url;
-            const parsed = parseSceneManifest(await reply.text());
-            if (!parsed.ok) throw Error(parsed.diagnostics[0]?.message);
-            if (disposed || version !== generation) return;
-            const manifest = parsed.value;
+            let manifest: SceneManifest;
+            let baseURL = response.url;
+            if (item.metadata) {
+              // Reuse the scene resource loader's validation and byte limits.
+              const { title, description, tags, alt, thumbnail } = item.metadata;
+              manifest = {
+                version: 1, source: item.sample, title, description, tags,
+                thumbnail: { resource: 'preview', alt },
+                resources: { preview: { kind: 'image', uri: thumbnail } },
+              };
+            } else {
+              const reply = await fetch(new URL(item.manifest, response.url));
+              if (!reply.ok) throw Error(`HTTP ${reply.status}`);
+              baseURL = reply.url;
+              const parsed = parseSceneManifest(await reply.text());
+              if (!parsed.ok) throw Error(parsed.diagnostics[0]?.message);
+              if (disposed || version !== generation) return;
+              manifest = parsed.value;
+            }
             const title = manifest.title?.trim() || humanizeSample(item.sample);
             const card = document.createElement('button');
             card.type = 'button';
@@ -153,8 +174,22 @@ export function createGallery(open: (sample: string) => void) {
               baseURL,
             };
             results[index] = entry;
-            const imageError = await thumbnail(entry, image, version);
-            if (imageError) errors.push(`${item.sample}: ${imageError}`);
+            if (item.metadata) {
+              if (!item.metadata.thumbnail) continue;
+              image.textContent = 'Loading preview…';
+              pending.set(image, async () => {
+                if (disposed || version !== generation) return;
+                const error = await thumbnail(entry, image, version);
+                if (!error || disposed || version !== generation) return;
+                image.textContent = error;
+                status.textContent = `${entry.title}: ${error}`;
+                retry.hidden = false;
+              });
+              observer.observe(image);
+            } else {
+              const imageError = await thumbnail(entry, image, version);
+              if (imageError) errors.push(`${item.sample}: ${imageError}`);
+            }
           } catch (error) {
             errors.push(
               `${item.sample}: ${error instanceof Error ? error.message : 'Could not load metadata'}`,

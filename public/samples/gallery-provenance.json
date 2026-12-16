@@ -8,7 +8,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "e5398c1db724c2613ff3b6a7878bb384486995c76de24c6ea5f94c0a30398ecd",
+        "webp": "./thumbnails/b89d5414cfb49b9e777172b26ef51d178d2a7401a9a9dd228fc0947d77bbad1a.webp"
+      }
     },
     "sphere.mdg": {
       "sourceSHA256": "1cddff37e34bf2b79cfb038cb359fa7a60f2a11167c5bb86d0138a5a0db97c44",
@@ -16,7 +20,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "68fe7a0641328db03f6a0aa1175d77b64531816d493df6e26951570ad536cbc0",
+        "webp": "./thumbnails/f547c06dcc3f860af6ffda00f53a30d15fe5a4d4c805ecadc7eae51c94fecb05.webp"
+      }
     },
     "breathing-ring.mdg": {
       "sourceSHA256": "46b2167e927da325990f9bffb20f262fba0ebd02a742c5573c0655e396efd543",
@@ -24,7 +32,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "26bef122138b6fde6e045018d6978f0d170b6ecb145833ca635214a50953d3cf",
+        "webp": "./thumbnails/69f7649bfe4686e22d98dc62cf6ac290d65f1cb61476cf551f21e2d1571add39.webp"
+      }
     },
     "rigid-motion.mdg": {
       "sourceSHA256": "3cb45ca65d21b33ae86d52e267e7b1762bedb5e4d6cde3cfd6926e96eec10bc7",
@@ -32,7 +44,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "9248c18eaf86cbd12987d3f555faa4d785970c543efb625240dad821f7ea99c3",
+        "webp": "./thumbnails/fb9414e11f3320eb35afb9f27442f7734ba60aef6f4c43e8ab65eb85e74cfa62.webp"
+      }
     },
     "bone-table-256.mdg": {
       "sourceSHA256": "c9aad3aa88551d9c62a9046c39b363354c080389cbf486dfa44799b33b23e4c7",
@@ -40,7 +56,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "a934ea4595da88e0f5c1a25c24663e532922a760da8d2a721565e68752146960",
+        "webp": "./thumbnails/bead2bfb9b9795ce8eda063ddc9b875ce132cfd1b82d60cb06ff30fcbf8764b3.webp"
+      }
     },
     "bones/01-mechanical-centipede.mdg": {
       "sourceSHA256": "39e2a4d568ae90e2c465062a7514f50249a261a45135338150091db052e40560",
@@ -48,7 +68,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "a3c9f66d19b02dd16954377ed2de3c13cec044369d892cf956ec5cd3ec4cf151",
+        "webp": "./thumbnails/3e15d947befce9c756fe26f486bad4f1b9339cf56fe9fc6eca107da52c00a43e.webp"
+      }
     },
     "bones/02-kinetic-canopy.mdg": {
       "sourceSHA256": "0b5456720705a476d40e2c7abb3afc488c9b1657084e2051d160584441798194",
@@ -56,7 +80,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "d31ca616348a4d7e035f9e1e5c263c8bb5c15da5df767df492e1dbf5f9bfb5d3",
+        "webp": "./thumbnails/7469263750bbe02b8b7dceb561d832af2d276a39b32fae1323fbbc353d02c56d.webp"
+      }
     },
     "bones/03-clockwork-aviary.mdg": {
       "sourceSHA256": "524a2b6796132f82b0aedd04e4edcc3c4dbf2b03b0ec86902c8e28bfe1145c7b",
@@ -64,7 +92,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "b42c0dd8d895f3fef620dae6cc245443f4bd7ea931addf36699b2698d1a9e81e",
+        "webp": "./thumbnails/0a4f029e9c306c1e79bf56790c3f0212158520d6667c13479ad2282babcbed09.webp"
+      }
     },
     "bones/04-aurora-humanoid.mdg": {
       "sourceSHA256": "47cbb344793cd387b2feba9f2f7f5814172863aaca2d83ef9950516690d00303",
@@ -72,7 +104,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "6265297dbb2d91810ec15e337689b7b11b40acb76751f7ce36a28d38b04a0271",
+        "webp": "./thumbnails/8cd191c255d2d691c1fa73017b9a6ea40bb3151722147361c7cc9fd82c862f98.webp"
+      }
     },
     "solar-system.mdg": {
       "sourceSHA256": "503de18412a0df9b208bb540e4ba9b22de7568a09e15528f7560672304bf70c8",
@@ -80,7 +116,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "6ff83974402b2d4ddfaa1fcc25980be5fcba0ea97154668b1b0db7261d1e5a5e",
+        "webp": "./thumbnails/c3a320f9f38a650c9d01d3f30a6a34b112d4d4e82c240facf4f163a900eaf3f3.webp"
+      }
     },
     "ring.mdg": {
       "sourceSHA256": "b76637a4bd2b0ba728e06a93607f29be84a68766e5849eefc8c873517ee97068",
@@ -88,7 +128,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "3de6edc9b18ed9d143ebf37486740cee679ad630750aba1cebc5d824092f6907",
+        "webp": "./thumbnails/149ed8f01d0e1f71476dd913f18504112ac377446f3320606ad4691cc661f65f.webp"
+      }
     },
     "extruded-text.mdg": {
       "sourceSHA256": "c5968ced403d2cb0a86a69c3fa1c54b09fbec0549fc0925c2ae177f07d131fd5",
@@ -98,7 +142,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "0b2d95458b57fd7d188b3f24d5bf651b790eab53cc0dca17e8206e8ce927c67f",
+        "webp": "./thumbnails/897b6654c8b15052bd30612786c848ebf7dcc1cb8751f140b408dc8bc1948016.webp"
+      }
     },
     "text-cutout-circle.mdg": {
       "sourceSHA256": "097b652268fe1cb76f382171a5e296389658407b1792bed71385917c855f4c14",
@@ -108,7 +156,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "eb2df16e4656efebc3289312442751f132f0d1e9b9d8cae8ddd982761785558e",
+        "webp": "./thumbnails/944ae5d8f065fc0c9e3a5393f6638229a29e240861f3768fab61850b75bb0713.webp"
+      }
     },
     "two-rail-text.mdg": {
       "sourceSHA256": "9db9b40c488497252953f3337022c98e67ca37ca12e37f83c3e2744abd9253f5",
@@ -118,7 +170,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "9c3af233368a85c9e30aa1282315a5fb8081667537ab78d059ed7d6e88f74fb6",
+        "webp": "./thumbnails/d912ae58e07d2f3cc1f7db34e78aee9f9b51a16c01a06f235d8a8026b1bff26f.webp"
+      }
     },
     "continuation-track.mdg": {
       "sourceSHA256": "3a2820ee18a4f5f8a29407c53d90e4402d053e2bdd12bb44ebd2d1ed88ac9382",
@@ -126,7 +182,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "98811510581a282dbfae8eb0c4f3b94774a4f7bb2d49fade897cb0ddcaf62c4f",
+        "webp": "./thumbnails/e89c06d825257fbf0ff12b3e190ce9c163a5ce7973b634d56e1b5145396a6d3f.webp"
+      }
     },
     "rollercoaster.mdg": {
       "sourceSHA256": "3d1c44ff85d3969e0212c9526cc97077c426dff04c68dba5a914d618254e6a62",
@@ -134,7 +194,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "bf3d40601bc794ccb3dfcc8fdcb5f25f5df79fbd4d0e623544e7552f8b9c2559",
+        "webp": "./thumbnails/9357c119964a4dca278420abe7f6fcdccfca063096a35e7b63f1ae1ddce00869.webp"
+      }
     },
     "rollercoaster-pov.mdg": {
       "sourceSHA256": "fc9a9bf3c347265c585f571c654dbba97ccda72e9eb793de8c907ed4929581bf",
@@ -142,7 +206,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "02c9adc7eded74e314b8beb6524ea3898103e34eb1139c3287585e944ea7a903",
+        "webp": "./thumbnails/a722a1172b4faa3362812ea7a6208570d94b7660bc22e21671219a184622518f.webp"
+      }
     },
     "color-tints.mdg": {
       "sourceSHA256": "ecdfcdc7c6d3663abcaccda135a79f450dd09c0639cc05bd2a5e81ccf8f5b8c7",
@@ -150,7 +218,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "d11eb857499ca58975d3d2bbef92c4a8af1ceea549813a8ba061c57ad04d8771",
+        "webp": "./thumbnails/e96e1f780f8d7cfa8593fd4a168dbef8ea9a9dc400326e27febeb1b1afd6de00.webp"
+      }
     },
     "legacy/knots.mdg": {
       "sourceSHA256": "45dad3104c521c893278f0582e0c2bd8c6e3fe2603ef488df11953db6c694b81",
@@ -158,7 +230,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "6b8815e4ab3a21587ac4c0397a4a502bc9c1f4d092e2122f98aa73be7b9a3302",
+        "webp": "./thumbnails/b45d245087399d80af7ce65577078f11099c92c0ac3012f5bd298a1a3629e732.webp"
+      }
     },
     "legacy/tendrils.mdg": {
       "sourceSHA256": "6dfb4ef2d2647e472b3dc428fbce9dc88ac22d657bda4fbc4be4e6acee530e60",
@@ -166,7 +242,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "5a3156be32d4aa58c41492ea4ce659d2148dba02625fbdeef311a3e0ec2c8a0f",
+        "webp": "./thumbnails/939f7f65b70a7e69c5eeed31eebba929d1e859594094fabcda4963deb8a86070.webp"
+      }
     },
     "experimental/01-branching-coral.mdg": {
       "sourceSHA256": "5e93e3927cb3e62f12ca14105ff08954f7dbe989b9bd379f511e8b67ca808ed7",
@@ -174,7 +254,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "65d92e3377d757b04ff460e1af0ede84cc52015cade1b55a3da2b01079652ad0",
+        "webp": "./thumbnails/9d6837ecffa7ccf3f88ede9a370ebeabded16640587ddee45d7914184b8bb54d.webp"
+      }
     },
     "experimental/02-recursive-fern.mdg": {
       "sourceSHA256": "60932e3b1383a4c9169b5c039d9c7daad4ce285cd6e2241c89e85037431730f5",
@@ -182,7 +266,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "c769fd28d094254c4fb938ade94d5a88a06c0fc605bc1f2938eddc19b19b5965",
+        "webp": "./thumbnails/7fcb8ded7c26c4f5ba926bf8c9c6f4e2e156af001631733d92cfa8fc9e1b98f1.webp"
+      }
     },
     "experimental/03-romanesco-spires.mdg": {
       "sourceSHA256": "f47735d91b3dff9b9ce15217f3a40cad1e2a146ca045bc674e18b9c3ee42c655",
@@ -190,7 +278,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "a9bb27376a76b274fa2328a8a5bfb222f95eb578e4ccd7f204621585cd672829",
+        "webp": "./thumbnails/e01b7dfbc7ca0f223aa3bb4fc32f2e6013e294846810fc665ae50bf5c89e494c.webp"
+      }
     },
     "experimental/04-sierpinski-crystal.mdg": {
       "sourceSHA256": "dce7d7e8742a8b954c32e96d3ef2b2301e22aa91335c855935b1448f171367ec",
@@ -198,7 +290,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "44844074fa92c24609353d5da11c8977be28432c292f6fc4b4001ba7b76863f7",
+        "webp": "./thumbnails/5eb29c96522cfbfcce23f092a7172bc2aa2d9c039b194ead5bf34e4b62ac4cdf.webp"
+      }
     },
     "experimental/05-infinite-pagoda.mdg": {
       "sourceSHA256": "634454aa52f85e659381455df031876cc1b2edd752692d6f7a6094d62c087cf7",
@@ -206,7 +302,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "f368373a2c8f824f08fc8b1cfc1c1daa2daa069aaa3c29ee0f0e3f87b0efcf70",
+        "webp": "./thumbnails/c178bf43837656d749f106c8e3793f0f129e42975e1d6867c4964c36b5926a30.webp"
+      }
     },
     "experimental/06-chambered-nautilus.mdg": {
       "sourceSHA256": "5ed0beb9afef9a0b991fbe68bc8d88bb17bb376699084cb6d873a357755cc89b",
@@ -214,7 +314,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "64b9038a5cc7c72248a18062d2ff397cc2aa1a288197e87c46cb90c5cf9677ac",
+        "webp": "./thumbnails/cfeb031306d8dc9f2a3ba3d931c555077bbe5db2409018b3586e684b798b3fce.webp"
+      }
     },
     "experimental/07-orbital-relays.mdg": {
       "sourceSHA256": "26e50252c9bfe4a4572ec5c8bc34a56e0a08ca5da06b4e8f840d5a1fb68b132a",
@@ -222,7 +326,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "11162f6ce54663a9ba4aa05bdf8780c186be5063c0504e77c7f04658d31b007f",
+        "webp": "./thumbnails/48ae9decac8a1b8406e598f76bf8a9943251f2f4bd0280f9e977e5b5a70726d5.webp"
+      }
     },
     "experimental/08-woven-vortex.mdg": {
       "sourceSHA256": "d654f4dce363fe549b5ad98a6d3d03cd45b74ceb411c74080d8363f3d723645c",
@@ -230,7 +338,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "950c763c746158b5ed4b813451bab30888e3188882448f047a07f18f6c9ce9d7",
+        "webp": "./thumbnails/333cfec2dfc191d0d07be451dd1ecbb5a4c64705a177dec8a37b887f0e127f1f.webp"
+      }
     },
     "experimental/09-terraced-city.mdg": {
       "sourceSHA256": "402fc60bb1cea8b4ff7a8da397db8e77379546c88c101c4fb4b680b62ae182c1",
@@ -238,7 +350,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "110de9a877fcc3cebd2fc7e3a8f1f3484dddc9d043680e97a90f59e90331620d",
+        "webp": "./thumbnails/e1e8213e91146b905bd21d5b62b1e1fff669ac856986cfa569187aaa822e2b28.webp"
+      }
     },
     "experimental/10-frost-dendrites.mdg": {
       "sourceSHA256": "a606035da738c0a6c321a8d85fba5916cdc3e4f929ee7abc6ce164d3333a3de4",
@@ -246,7 +362,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "bb540c48f66bb7751427ebdc3b32617b052fd0177ad8835dc7f7c12e8c01cacb",
+        "webp": "./thumbnails/da7d5b305785afc46de7e6472f1ae2c0990ceaf7753895ee2f1716f79e5b5def.webp"
+      }
     },
     "experimental/lathe-vase.mdg": {
       "sourceSHA256": "228b569ac894cb6a78e953bf9c03a530e0734e69e86944989fdbd87acb9fe862",
@@ -254,7 +374,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "6e7ccae1696d70c0dabd69c511fa087f6a77b5b508f49926be9d53a71a138b89",
+        "webp": "./thumbnails/c2f2263d2d114c3b2733220f9414cf17f30e8ddf7e47a8cd3d07afc40b398432.webp"
+      }
     },
     "experimental/maple-leaf.mdg": {
       "sourceSHA256": "ed147d89dc439e9c5156cdb5841855df32808450d799f7f64dd9dc112f98869a",
@@ -262,7 +386,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "9ee5a24feced64998ac1a7311319c88e32fc36830a1dae9097791f9060b4f38f",
+        "webp": "./thumbnails/9860781d4236612ecba591329f4a22184734927648be537a99d094e9ec3b05ec.webp"
+      }
     },
     "experimental/flower.mdg": {
       "sourceSHA256": "9174b296ac7c38f3b41eecd6c8585b24fe5a7b93f4f14947f8bad68adb46a964",
@@ -270,7 +398,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "ea022c0270ce39eaf641b39e92de45ccea33e0adde41f9ce78503da20afdb4a3",
+        "webp": "./thumbnails/d5aef0a3d0d01d356405f35ca313957e61c9d6665015bcd8a7dd7fe949f9ce16.webp"
+      }
     },
     "experimental/beveled-disc.mdg": {
       "sourceSHA256": "416fd112e1b6dfb8cb323e58ccd829c2060c73f3575a31243e8f97a5b5f49c06",
@@ -278,7 +410,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "fe2ad2857205a7c55a039e097acf5e5acddf60b506b6bce4837964f261914448",
+        "webp": "./thumbnails/69fad33456307af6cb9a5a74b0387cbd77383748fe1d2804438fc2ca240cf494.webp"
+      }
     },
     "biology/01-dna-double-helix.mdg": {
       "sourceSHA256": "f9a04dc25cdb731a40772b4654b770981ff858870c3ea2a126a8451027439fe6",
@@ -286,7 +422,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "0c1ef485c68b5cbe7b7e90885341b2bb0444f3a1e3b8ca8c2a9e9eb49336d2d7",
+        "webp": "./thumbnails/71c7a8e43b2fc84db0cb8d285aab635c416de47ba732c8bbac694802b687d62d.webp"
+      }
     },
     "biology/02-pyramidal-neuron.mdg": {
       "sourceSHA256": "418597dd55d59e423092b499e865fc62d2ea21e2eb2566d3c20c06005d52e0cc",
@@ -294,7 +434,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "be3cd44f176b36cf7ae0e384319095c44273fd730b5c9e40c9235b9e5e4239e3",
+        "webp": "./thumbnails/8c5ee08c26f952662692698e12171150f31210153f5fb900121c4b2cb381f0b4.webp"
+      }
     },
     "biology/03-fern-frond.mdg": {
       "sourceSHA256": "2443d7ee66a37d85fcacd666de8c42af83d271cef7022d8877765b7f71a92b4a",
@@ -302,7 +446,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "2642d9a830ba32b4a72309954815f3bd9df057278c8f8f2445a5514437f9cd42",
+        "webp": "./thumbnails/04341b9174d7ecac5ed6e98f204ff0b5663c06e239840bb9d0b84433115a35c8.webp"
+      }
     },
     "biology/04-branching-coral.mdg": {
       "sourceSHA256": "ecafa2eb40f3a88258399b87b76f778b283c37fac7644701292daf5476fd5b5f",
@@ -310,7 +458,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "6dc37e73982babafd238d2fd23e91afffd79da35ba3a24ed58b4eced231c8f07",
+        "webp": "./thumbnails/418ff853641a0cfab8d50dcd27af76ce3ea7ef9bf8da44e3b35e87e1e0ce1f5c.webp"
+      }
     },
     "biology/05-mushroom-colony.mdg": {
       "sourceSHA256": "1d5a2d58592450078ac563bf389e07217927bf06250710e7a0b58f0888598f65",
@@ -318,7 +470,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "1e1fa5347ef9cf91cdd97894278d4d3b74fe7d53ca981364a1240dcd1c592895",
+        "webp": "./thumbnails/a0c1c1870426ffc3b946848d410e6154f7ab48603eeae3a9ec8ea3d40d86d43f.webp"
+      }
     },
     "biology/06-sunflower-phyllotaxis.mdg": {
       "sourceSHA256": "b5ae618c22325ea1eccc35d347c5ea42f5813c604cbeed1245f2efb7fe9209b9",
@@ -326,7 +482,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "566d6f492e4fb857360770b4282711a488604ed975281eaa311e52775d5ed6be",
+        "webp": "./thumbnails/a894c34f721122917d2b61c0c5b3250204cb9e2469164cbca47fb20c4d101bd2.webp"
+      }
     },
     "biology/07-diatom-shell.mdg": {
       "sourceSHA256": "4a5f5ad999ffdcc5d2fcdeeae82c922f28ecf136ce491899493bb1dcf22ab202",
@@ -334,7 +494,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "3423e40cfe20dbee728142266590c477364752a64aaeceb6fdeb1e61d3c813c9",
+        "webp": "./thumbnails/dfcf94325789a295918875e8afe808e1c4b1b4e58423fa9e849f832da17c0ac2.webp"
+      }
     },
     "biology/08-virus-capsid.mdg": {
       "sourceSHA256": "272b7b9e19230243b9210432b58cfc5c8afe128d77f0ece3027047825fa1f0f9",
@@ -342,7 +506,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "019d579cc59534e788ef36d7d46d4a3e3fdef1f53c34d3889f38c7b240b8e063",
+        "webp": "./thumbnails/ca19e5e72e71e4bc247963946e9ba5ecc3835d59e692baf61ee3472fa0318004.webp"
+      }
     },
     "biology/09-mycelium-network.mdg": {
       "sourceSHA256": "8be27356d20e9e8548ac4fd3a1ef17080deacc1f34cd3a6d8282b34f6311571f",
@@ -350,7 +518,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "13d4ef11cc17814a2def46f615c4cc988cc3eb90020468f3f22910a2bd10de14",
+        "webp": "./thumbnails/33bc41ac06a8316daea550f25075232d0273597f7bf4ea2b20b49a0501e87baa.webp"
+      }
     },
     "biology/10-jellyfish-medusa.mdg": {
       "sourceSHA256": "2c20469c1aa1e08cb01d7b1953e35f1f8571243729259c064a0b7963876e76aa",
@@ -358,7 +530,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "561bff51340cd1ece43f4ddfb64f152dd18ce0d8e61150d12a59c076b1a75157",
+        "webp": "./thumbnails/bdde7f11a749621797ffb776e88e922c498c3cc4fe3c76e913911f1927dd0e22.webp"
+      }
     },
     "sci-fi/01-orbital-ring-station.mdg": {
       "sourceSHA256": "c09cb528141b1c24eb1e15f68945d512163ff4eccb0490ddc24d5cc3cd3d1924",
@@ -366,7 +542,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "bb965540a830ba5c22e1519ef265e95a521fd1088d5660c883bf9b4f5f47fe80",
+        "webp": "./thumbnails/0f345b0e3e437ec6106556f6177688486018f248d3e76ac09258c8857e24fabf.webp"
+      }
     },
     "sci-fi/02-deep-space-explorer.mdg": {
       "sourceSHA256": "e8b61f3f18b3a19a539fad94de9f42bfbed3f46508bf45bef532ae5a839301da",
@@ -374,7 +554,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "93e33f9df8d343370b226a5c29ea4565984789f333813a5910da00901837c5a2",
+        "webp": "./thumbnails/e9a6def996bb77875e580b68459101efbf1b2a854a3d88c79e7068ff9a9d0937.webp"
+      }
     },
     "sci-fi/03-warp-gate.mdg": {
       "sourceSHA256": "068d12f9e9b0f3dfe3e9dd0e4ffe03e317ba33af11f2c99a4db5a89b10a27add",
@@ -382,7 +566,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "27997ea230c20a640716870f6efe6cfdaceb93022e3e9957439628e1cf27d91f",
+        "webp": "./thumbnails/9789b449991b7c546e612e20ceeff92ef7f7cb4c4de3f714fd2663b0893167ba.webp"
+      }
     },
     "sci-fi/04-neon-megacity.mdg": {
       "sourceSHA256": "470d399980efe61ea8bbb0f2e0d854eede771733d44649bf7756f3568d009e8c",
@@ -390,7 +578,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "9aa20669dce50f6fe247030a1242595b1ee33cabad5c5c33086d64c6277247f7",
+        "webp": "./thumbnails/74eab990d782482ee9b261272c225c4850f07a4cc18395113ac905996ad3e018.webp"
+      }
     },
     "sci-fi/05-fusion-reactor.mdg": {
       "sourceSHA256": "4ed604693b17b7af76519ef420b2a8996e0ca17fef4e61a019de21769bd229fa",
@@ -398,7 +590,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "e338191d481c0afd2baebbf2399023fff56985f0faa8a7e859f130cb3184902d",
+        "webp": "./thumbnails/3990ff2a6e463e613bdea7d8802bfa1bb4f0633796a90bf79b93f2c61e33de19.webp"
+      }
     },
     "sci-fi/06-survey-mech.mdg": {
       "sourceSHA256": "1eac371efd18833b5f94b80255a86db7fa23f77d79c014bae5608c4e4b90b31b",
@@ -406,7 +602,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "d568408bf316f07988d936e91b0a7af0d3ff5bfa3701520047fc0ea4b0f275b9",
+        "webp": "./thumbnails/369be3018cc0b750ae1d39e5f991673f116fd39bc30779d05d2bc15e403c7692.webp"
+      }
     },
     "sci-fi/07-lunar-outpost.mdg": {
       "sourceSHA256": "3be244b96c68a5cbc2efa58ababb16ef787845953010f8e65d2f5ca5a5d2b269",
@@ -414,7 +614,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "310fa5036c6310242f3a37028e932c8178dbe44af61620d6bc014b13e97a1e78",
+        "webp": "./thumbnails/7afb00d5fdff292c70a1762beceb0e4792b406214f3256b9a372b25d59b69fe5.webp"
+      }
     },
     "sci-fi/08-dyson-swarm.mdg": {
       "sourceSHA256": "ea343b968b2853ba5033ef0438d1526443a87f6bed83b844d6b59ccfd3ed1c3b",
@@ -422,7 +626,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "2cb990bf3aa5ca5f469b813917cd14dcf1f76a3514edc5e14cdf58cd96b86e9f",
+        "webp": "./thumbnails/db6e36e5c66580c294152ec36bb225620de21d9b07031d22b99afa57309761f4.webp"
+      }
     },
     "sci-fi/09-quantum-computer.mdg": {
       "sourceSHA256": "b2ac72b45aab51f9c749a7ca2a1b23f9b516d283020afa3df93196e7f0de1e1d",
@@ -430,7 +638,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "8f7178a4e7ec39729426356fed0a57c2342461c88671b71240d65b6e7bd9ef44",
+        "webp": "./thumbnails/9318cea21ed3299b935ba945290effc7d19ec45eab3a8ad346379a2f9e843872.webp"
+      }
     },
     "sci-fi/10-holographic-star-map.mdg": {
       "sourceSHA256": "018ecd6f7e04745fe9db6442aeb93236a7225107c96aa009a16113e04d8e8513",
@@ -438,7 +650,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "21056ded27f1705739a489dea2d20e4fc5f6cc34a71042f9b5a152b871aed4fa",
+        "webp": "./thumbnails/f5ea86cfb78662dbfdf0ebd0bbfdc07b9906b93f9acb044e8fd56c6b0b851b87.webp"
+      }
     },
     "sacred-geometry/01-seed-of-life.mdg": {
       "sourceSHA256": "c7ad2e2f2e946d946f8b261f68252e4faed7bfa4c8db2cea6f0dfb41150945c6",
@@ -446,7 +662,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "51457b7adf87c9270f2bfcc961efefe0e85862d9f6e460afc5bc75f38da0fa3e",
+        "webp": "./thumbnails/93538b08e5fb7932eb140d7479b24adf4f3b7324ded4254f051bc8814feb7ee9.webp"
+      }
     },
     "sacred-geometry/02-flower-of-life.mdg": {
       "sourceSHA256": "3d878dc4bf1bc6b3ce194e1ea5a2f1dd30c508c88f60f40ca80457dc60d51907",
@@ -454,7 +674,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "16368c7c9fb16147d10a85bd9f0e011e93991402f4c857b44a46416913c6c684",
+        "webp": "./thumbnails/8625edf3eb0dbe99a9d1e5abdf28dafb57637fa23d562bc0ea675058804c7c6b.webp"
+      }
     },
     "sacred-geometry/03-vesica-piscis.mdg": {
       "sourceSHA256": "b200563dfe1e77c86f377ca5034ba0fbc3ad2a574a33bf162f51cf612d12107f",
@@ -462,7 +686,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "95c09224885f3da94e258648bbc9ff1f2c761a17d985a31cecceb251ac00169e",
+        "webp": "./thumbnails/59f482c4612efa30f289540430da7eb93b3723ee46a29bdc4ed5e646dfa6d845.webp"
+      }
     },
     "sacred-geometry/04-metatrons-cube.mdg": {
       "sourceSHA256": "5fe224a132c58ca9c1fe67acc452a4dcb0ab184438298fd19bec7be194af9749",
@@ -470,7 +698,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "e1d053e6fc87950c6144b3d8fb9f164f7ab9fdeddda0eb2784f115b6ba24b645",
+        "webp": "./thumbnails/7dac2f33bea60469cc318fef8a566d362846f80e847422e69455fa2cfad3392d.webp"
+      }
     },
     "sacred-geometry/05-merkaba-star-tetrahedron.mdg": {
       "sourceSHA256": "c70e8ed920367312c5aaca67bbc86140b9308fe54d1e432611b73bf7ae3a42c0",
@@ -478,7 +710,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "082a5a250ca68bb8420fd4e6b66eeaea11190bb65a4fa076cee5a21381588f72",
+        "webp": "./thumbnails/4cd4f2dede402fc8066cec82a6ddc5e09c23f258830f033d39fda4e42ab5b704.webp"
+      }
     },
     "sacred-geometry/06-platonic-solids.mdg": {
       "sourceSHA256": "dc9667c6f33b000c6e36ea695f314772e36a744deb7dad2a8ba134984df61368",
@@ -486,7 +722,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "f60ffa6c6edcd88d1eed68e37d6d16ad91e63d87132fbf1f2dedb1184b7c6884",
+        "webp": "./thumbnails/45ae87558000d4d7631d9a1e85b53d7221e849e3dc88d40558121c78c2ed9288.webp"
+      }
     },
     "sacred-geometry/07-golden-spiral.mdg": {
       "sourceSHA256": "e85c3ef692d6dff755dad3823ed6859a004fa4102fb5d2384b25f82a9bba1d20",
@@ -494,7 +734,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "24c5559673b3d76911a654f0326b4f16399411f0c80f8313ca7a3e653ad40643",
+        "webp": "./thumbnails/bff6e964d0f8b7c2016147cb9a0f25450c17a544a866e235cedae38a8e6557a4.webp"
+      }
     },
     "sacred-geometry/08-toroidal-weave.mdg": {
       "sourceSHA256": "54e95acfc5de8150b7c6ab99560f2f0635ab38bed7ce0785c5ed7b6f02d4e7dc",
@@ -502,7 +746,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "f123e2bb079b96ae79d683f20e726224f57dee57bb27debb1ddc5009ebfb9148",
+        "webp": "./thumbnails/23156875daf2ef54183f7664c98746263f13b0f533c0ca23925c05f04da2ad3c.webp"
+      }
     },
     "sacred-geometry/09-sierpinski-tetrahedron.mdg": {
       "sourceSHA256": "2db9f48eb102054b1f0d851084a6485424455b4090ae2645cd826e07b43e2e07",
@@ -510,7 +758,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "c8e6da23432c27b585864e347353f14166ae7f432cef0bb1caa9341617b816ab",
+        "webp": "./thumbnails/ca281dc46be0703b25c43aabf74fab7829600a5895dcbe9bcbd7b3c4d2010de2.webp"
+      }
     },
     "sacred-geometry/10-yantra-inspired-relief.mdg": {
       "sourceSHA256": "3fdebfdce397f49f93215f43494277eacb9d4789f5d4b978887832c1c006d7cb",
@@ -518,7 +770,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "0adf809d02b286bb111f28bce648fcd3eed277e853e8be1520baebdc62255fb8",
+        "webp": "./thumbnails/44fd4015fc04596a3e9aa18215864ac99d9eac10a7157e9d5e521c2ada457b9d.webp"
+      }
     },
     "chemistry/01-water-hydrogen-bonds.mdg": {
       "sourceSHA256": "1a7f52674604e09ebb1fc55430b58f7017d9adcff40d3d75c6211154c00c1800",
@@ -526,7 +782,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "876ce5dce1589f21af1c4395653b3956766a959205ef3ec7a4d4af609a52a3d9",
+        "webp": "./thumbnails/7127225bf2ecd01209c8bcc3954c4893f62c354d399c18c49da0059a15688358.webp"
+      }
     },
     "chemistry/02-methane-tetrahedron.mdg": {
       "sourceSHA256": "4bb36cfa5ae7193b3dc730ae6819e5861d680a5a95a9443028017aa18fb57ec6",
@@ -534,7 +794,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "2f80541138a29d8d4767ae0b4794f180ec9c87bbe7e27ec863565d0a86d3e538",
+        "webp": "./thumbnails/fbe50625a576c62c91e6a6c2a4ef5c944d51db2cf824af4d38b7aa96322b0801.webp"
+      }
     },
     "chemistry/03-benzene-ring.mdg": {
       "sourceSHA256": "64dd509c468150437c7bf5dd5ff257230b9e6cadcb93b1941d1880eef837851c",
@@ -542,7 +806,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "bc004e8958d8140d068d67b189f36be742ed7205c762811354bcf7cb2ca02066",
+        "webp": "./thumbnails/8dc4b7fc284d80699f0608cd485c3826a2352e30dbec3487089af15518686485.webp"
+      }
     },
     "chemistry/04-ethanol.mdg": {
       "sourceSHA256": "081a0e715f90ed960bcfd30a7b4db6c1fcc8e35e3974682263b64d8a78644131",
@@ -550,7 +818,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "25b896b916e8d98a4aa6699ee2819275a1e5f29539ebeff2fb9aa36b12ccc819",
+        "webp": "./thumbnails/873d55eb094d6a4c76ce1d6310861855e11897316cd94b7195c4f8f683e8353e.webp"
+      }
     },
     "chemistry/05-buckminsterfullerene.mdg": {
       "sourceSHA256": "050fe69f1b4a8f419e5aecf2bcfcb61e824f62d0c46459f6ddcc554b51c726f3",
@@ -558,7 +830,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "4e0ad0b737a8a6cab49d9bacb522b998aba49b9372f58dbba9e7d3cc17116839",
+        "webp": "./thumbnails/796c7f88a8263fbac9e6d471519db08de16ec150586012398c5fc786247aad87.webp"
+      }
     },
     "chemistry/06-diamond-cubic.mdg": {
       "sourceSHA256": "1f5c8918aa06650b98c43adb0629ec1a92cc170ec9477f33c33e49945a5dd33c",
@@ -566,7 +842,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "2465b842f3d58995816425d4c86284c7c7fb02f41869a18e46bb012345bc4326",
+        "webp": "./thumbnails/8ccaba69e045a0c3d7d57db2d5ecc32daf211319375bf7432e7e11a27c51fc8d.webp"
+      }
     },
     "chemistry/07-graphene-sheet.mdg": {
       "sourceSHA256": "5716449a9a341a93804e67c8d0be5d89880595e637c89300e0ae5345703cf828",
@@ -574,7 +854,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "28d09bb68aa60f7fe8af7722dd0c88d9b06f509a1583ad82f3fb903e6ea88fd5",
+        "webp": "./thumbnails/e3fd7b712d82905f97864a1d639537527898224e33b8351bc2f6f40f10a5140c.webp"
+      }
     },
     "chemistry/08-sodium-chloride.mdg": {
       "sourceSHA256": "4ca9e815abd3d0aaa8b794c0aee0d4abe6d3a89e9af570dc86d2406c1c8beb77",
@@ -582,7 +866,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "2320ab3a6dc1d0f5cd107e5291aec15e943387484e409dc631057173861287f0",
+        "webp": "./thumbnails/faa5320c002a96b726827146eaf638ee6ad0ece17de435a99d42f669cd9c3d36.webp"
+      }
     },
     "chemistry/09-silicon-carbide.mdg": {
       "sourceSHA256": "7145312bc9134130519b5805b9f06c0b83a7a902f06860a10d69370dee53c682",
@@ -590,7 +878,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "8cf71c4049d6af71eceb093da95e02c6d64fc533f6aaa1431f04144b609b5f08",
+        "webp": "./thumbnails/f4ed518e3b937f76223bdf20912ee81f16a6bfd0b6480994c3f111b3df997e4c.webp"
+      }
     },
     "chemistry/10-hexaamminecobalt.mdg": {
       "sourceSHA256": "f8d4a81889dfbebcef3c533de9a97ec295129bd7af871eece834fe823befab19",
@@ -598,7 +890,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "1192f8099c40ae171d58b8d6a36e7f786e97238e2c93328710fe56c17dc1a2c1",
+        "webp": "./thumbnails/8cbbf206657f197df859cf16a64e30aac623bf5666d96958a3105c65f2e111d2.webp"
+      }
     },
     "architecture/01-spiral-terrace-tower.mdg": {
       "sourceSHA256": "f868654f160b38c089b7eb6a1e846c02dcbf3f1a197374efdeaa532b3cf82812",
@@ -606,7 +902,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "30d235a7ca1fd671f9f0fa475fcd63c013b6945a137f2bafa5051d17a64e6c50",
+        "webp": "./thumbnails/13e3257467db36f92a4e7a625e290f825c4b11fe43eaea8487988a80daf2ca2d.webp"
+      }
     },
     "architecture/02-desert-courtyard-riad.mdg": {
       "sourceSHA256": "fb8d5afa6418520b3554ef0392582b8b09348423c4337785e2ea25990245feef",
@@ -614,7 +914,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "7e13becd942be4528f4233d24a7eeace48f5f224f22830fc8ae89a1c3e1d6c3e",
+        "webp": "./thumbnails/0d8407845b7045d4660fba8136874d5981f5e73d6ff3b2bd70f3ba8290decaf2.webp"
+      }
     },
     "architecture/03-cliffside-dwellings.mdg": {
       "sourceSHA256": "0e9655aa815cd94c9f5956cff7d8f0c9e16510036f70a3780a17eb672492cb2f",
@@ -622,7 +926,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "327f37d5b3070a657f5e731ceddd09e8d01ca6d6bc51872790c1b55a27a30890",
+        "webp": "./thumbnails/7e6b7cf4e457f04c38eee777b8e915662e3a39f0667adeb20e729a2322f6a345.webp"
+      }
     },
     "architecture/04-lotus-pavilion.mdg": {
       "sourceSHA256": "fa9bf4c378c18aa3129913c145b96a8f3fb3ca3f40138d55d5d26b41bbee0d15",
@@ -630,7 +938,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "38224975caef25ee2e718e836f687d46f1ad91c1a78e6e6026a4503eaadd4e56",
+        "webp": "./thumbnails/a2026c1a1f185ecc08b0c4ca98d1722b3f206effb2f7f56cb489ac416cdccb36.webp"
+      }
     },
     "architecture/05-suspension-footbridge.mdg": {
       "sourceSHA256": "55c0057750ae076d6b4f6261d667501305ff97bfe3aec42230c080bb2a788dfd",
@@ -638,7 +950,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "b6e6dfe8b9721ea72e7907971207ca2b25530e4aa14eda0d61f72eb0f0279659",
+        "webp": "./thumbnails/94000e4131a09ab667e105deda66e4d88b03b6732d9af872d3b09b464f58aadf.webp"
+      }
     },
     "architecture/06-brutalist-library.mdg": {
       "sourceSHA256": "9ac740618a64f5396489812bd6c3009707a4ab2e5ea7f801e52dc751463d2e0e",
@@ -646,7 +962,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "290a85f3a700f0a5d1bc04832815c20eeacf209e66f73c3bd68e0a8fd1533de0",
+        "webp": "./thumbnails/59d712a15ae44dccd320cc96b5cdc32065c4d7a1b375ca7d16414c6db985288d.webp"
+      }
     },
     "architecture/07-bamboo-canopy-market.mdg": {
       "sourceSHA256": "2f41d0489f98ac7aa4c22b4de565ddace484e34c5855b97a283ec714ed84403a",
@@ -654,7 +974,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "3a6891661e9500d9bfc3706c039f7f48f27cd8903fbdc40c4b64f424a21aeede",
+        "webp": "./thumbnails/f0c5a8b968e8df6d380b9cd4f22501089b7f1410f8488959609ffacd4cd326c6.webp"
+      }
     },
     "architecture/08-tidal-observatory.mdg": {
       "sourceSHA256": "82bf32fad68580cf3265a894c794c55f7a3ba1be31a81aba836e7fe2b4b2721e",
@@ -662,7 +986,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "ce9942f87fc20986c1d358702e521753098a39e00464e7d4339cdbc1048b7b6c",
+        "webp": "./thumbnails/181679247b759915ec561b81564cad42529a64db2e97a53e022a992ecb010189.webp"
+      }
     },
     "architecture/09-cascading-hanging-gardens.mdg": {
       "sourceSHA256": "e9d4a628cdb89b53510af9f3cc816c65ccd0a2a74dd2c8ec1a621bf07d7421d1",
@@ -670,7 +998,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "fa9251e8e583ad3eb4f3cd3177c73ef9d641f096615d78dc77fe1986559c52f0",
+        "webp": "./thumbnails/9da40fd100cf7fcbbb94d3b0a7fd6761f8d4e1839bdb79f66e4602d9a93c5b29.webp"
+      }
     },
     "architecture/10-hyperboloid-atrium.mdg": {
       "sourceSHA256": "864ec3cab4501ce3f89071083bfd053c8ae720ca1bbbcf720ebd5d90d113d54c",
@@ -678,7 +1010,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "bb5b02957fe761de33b7e9630c9c2c1dec8a8d9c208e99f36d207d97a098fcbd",
+        "webp": "./thumbnails/4aca7bce0c725498425995031aa249c096be5181370f4ba6c85f958854fce00a.webp"
+      }
     },
     "mandala/01-angular-seed.mdg": {
       "sourceSHA256": "de86dad203339f95936529b7765b3c2594b9e7375b5453f3b0f8b9f1b083c7cd",
@@ -686,7 +1022,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "da8dcbb674e8661433948a31b086c7af4e34697b2531454197a5bb9e69a2ed1a",
+        "webp": "./thumbnails/f3e69cf0b66204e29d424afa0a630d7c3b5edf98136ef3ce03b738d449bb6e2e.webp"
+      }
     },
     "mandala/02-counterpoint.mdg": {
       "sourceSHA256": "cc3abb69e8bf7c15cec6d7a8e8b73103516df6c46faf7bbd34d1cca95b0a6192",
@@ -694,7 +1034,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "197182692efc5d0ec0ca11ac39f1d2b7746152d322fa9cf1d17bae83725fd487",
+        "webp": "./thumbnails/6f44a8d70d11c0f0b176f8aed1181ec96f597d946bb21aece7701960efc54fd2.webp"
+      }
     },
     "mandala/03-astral-filigree.mdg": {
       "sourceSHA256": "286960cbcdf6ba045bd5b3087cfbac2f0fd241c2ddc840bd74a4276b85b2336a",
@@ -702,7 +1046,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "0a517613af1ef3f4993557c4ccfad167ddbab7e2c60229880be7f679ff468633",
+        "webp": "./thumbnails/f6d68b533213d6b9f6b6ebad895d170ab5af7a936a7cc9a206e6ae46fc474793.webp"
+      }
     },
     "mandala/04-astral-relief.mdg": {
       "sourceSHA256": "33eeb7bafa48a0d0c73b868de19b34ae56ab9a3bb30e408c7fd82ac79c56a399",
@@ -710,7 +1058,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "2393d231d91dc2f99219321b696e6018dac351aa7d66e077cb11b8f42ca61b57",
+        "webp": "./thumbnails/ea0c159d688c03e2a140ba36b8a8ce2214b75f56efb214350b03577f9f2d15de.webp"
+      }
     },
     "mandala/06-silken-orbits.mdg": {
       "sourceSHA256": "635eaf103656203457f4cb2b5a6051bc43caef7b8f7d2a3a874fde6d7928527b",
@@ -718,7 +1070,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "e6f70d002df971a7aadb6ad1a731d2a55bcadfe0d7e113de129f21c506f2c2a2",
+        "webp": "./thumbnails/89805dac23f5ebc8a0381db402ffcdddce75d113e79246be058f063d65f3a982.webp"
+      }
     },
     "mandala/07-moonwater-lotus.mdg": {
       "sourceSHA256": "679c347c8192b2bff5412923e1ac715199c2ea5db93e8f46644cc9b7f4871a6f",
@@ -726,7 +1082,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "9fab1b9c3fc187f99949194ab3915f1ca536e5571b02d8606041c5ad78081d23",
+        "webp": "./thumbnails/91769fad9a9c8e0bbb3a06649f48e9ae785d8a0fb66f47ce9ee9f3f2e9b4be6b.webp"
+      }
     },
     "mandala/08-rooted-spirals.mdg": {
       "sourceSHA256": "3fa6ab39a4151490a9ed2085e134f3bcf9f485d220212eabff2c698751eb8b33",
@@ -734,7 +1094,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "7b92a5767808ede71c85cc19830dbf4a6f429ed73797eab9bca861e21b37900d",
+        "webp": "./thumbnails/ea36ac7f727dc03d8bf98c8086d42cb747899fc54aacc8f6293b85e8fbb217fd.webp"
+      }
     },
     "mandala/09-branching-arabesque.mdg": {
       "sourceSHA256": "3c15370862863fdff052381c63daf10dd9cbe7c97b3528bfbdb5549e547f4d5c",
@@ -742,7 +1106,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "d95d2281bbb952a566aa1e435a877b81226761bb634ac9e8113e23ff23b4e9ec",
+        "webp": "./thumbnails/623ea7614e51651f29b9decf36878a7265927125bd8ab3d8b00e7b569d7e326f.webp"
+      }
     },
     "mandala/10-wild-canopy.mdg": {
       "sourceSHA256": "da73fe5107ba106826c0819dcb33d7025353e038ccff04dc1581caf10eafb107",
@@ -750,7 +1118,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "d1d184575ef8b4f33c02ed9c6eb75584c3a55b7d385bf9fa7ffbcb3517deff80",
+        "webp": "./thumbnails/cc601b342b02fb87c0f984b1c88d817c44cdd82df2728f981c8804c2742ff24f.webp"
+      }
     },
     "mandala/11-feral-rosette.mdg": {
       "sourceSHA256": "5828438b007d2e2ba60c1af1a559e2285baedf75cb2bc14d3be2f872ce338df9",
@@ -758,7 +1130,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "c42cfbcf86a2a81f594d50d31e7c89ba15a55bc15993cca6f6d32ce1ebd40aff",
+        "webp": "./thumbnails/a105fe8664a4296dff0fffc78905d7273c4c616c1ec779c789ebec14c330aeb3.webp"
+      }
     },
     "mandala/trace-05-astral-relief.mdg": {
       "sourceSHA256": "47a1481171cc93956d0b5cfe59715f7d5c95ec41dcf6c93a92c69d15b71c0d68",
@@ -769,7 +1145,11 @@
       "height": 192,
       "samples": 8,
       "interactions": 3,
-      "resolution": 128
+      "resolution": 128,
+      "thumbnail": {
+        "pngSHA256": "c968487b5e08a0ef5899ca50103d8af8d8f3620bdc99b2c03df87ce3e4fe1540",
+        "webp": "./thumbnails/487e6bb7b3c0792f3fac7789a32fda5a197fb3a51840e77b4f5b4df731370d32.webp"
+      }
     },
     "pathtracer/trace-shadows.mdg": {
       "sourceSHA256": "3a6115ac897d60e8cf6c654ade3185ae41990a7a2ddda600ea6313d5152cb977",
@@ -780,7 +1160,11 @@
       "height": 192,
       "samples": 8,
       "interactions": 3,
-      "resolution": 128
+      "resolution": 128,
+      "thumbnail": {
+        "pngSHA256": "03916ed486e299e7e2277c16b01960eae5e09a9953e3b2b75cf384889dab4097",
+        "webp": "./thumbnails/7732626410e301409d9e584f49434bbd3d16bba519c3a61cf50779dd0c3e33be.webp"
+      }
     },
     "pathtracer/trace-emission.mdg": {
       "sourceSHA256": "589d4acc6a15385200647d4660190e7cfca7212f3a2affaa1369a2ec23ca237b",
@@ -791,7 +1175,11 @@
       "height": 192,
       "samples": 8,
       "interactions": 3,
-      "resolution": 128
+      "resolution": 128,
+      "thumbnail": {
+        "pngSHA256": "8e284094157e64a626cd630efb2766040820a506160480797757b0ae167b91f7",
+        "webp": "./thumbnails/e60509f10a8a28f6866a3fd2e5cdac1f39f3ce46b542af0ce072f5c7dade03da.webp"
+      }
     },
     "pathtracer/trace-balls.mdg": {
       "sourceSHA256": "563b2707459dea7266f8fc883c46ce163613cab57a8243f948452439f895a016",
@@ -802,7 +1190,11 @@
       "height": 192,
       "samples": 8,
       "interactions": 3,
-      "resolution": 128
+      "resolution": 128,
+      "thumbnail": {
+        "pngSHA256": "c9e380460f89a27c659094623459f8b6cf42dd926bf70839fb68cb890b61d20a",
+        "webp": "./thumbnails/92c94635e58f02018b43c9cc5fc162ba9974873474bb13f433292af4ab2c6720.webp"
+      }
     },
     "pathtracer/trace-glass.mdg": {
       "sourceSHA256": "3b28ae9d83167df2414935e6e518a4b43ac48517c8ca0dfa2d8d2d8fc75817f9",
@@ -813,7 +1205,11 @@
       "height": 192,
       "samples": 8,
       "interactions": 3,
-      "resolution": 128
+      "resolution": 128,
+      "thumbnail": {
+        "pngSHA256": "10709d13900335f0b007011a67c5aeeaf5475bed8d10f935380e73e8fe4787b3",
+        "webp": "./thumbnails/bfd5b047b524b9575f6b7646913b90d4c4ecb3b5a9c3236116e054cb0fce7670.webp"
+      }
     },
     "pathtracer/trace-materials.mdg": {
       "sourceSHA256": "583e8d5a9fc178834b7b376af976155860f66cbca8f1a6f60361050071126d5c",
@@ -824,7 +1220,11 @@
       "height": 192,
       "samples": 8,
       "interactions": 3,
-      "resolution": 128
+      "resolution": 128,
+      "thumbnail": {
+        "pngSHA256": "e8f5e5fcfbabd69de5efb9dcbad7f093d6e62cc11317d35fc27d72efbaeea5de",
+        "webp": "./thumbnails/6fd3045cca51b53adef2f994a191f712d2110d447b83789ff78053f95c21ce8d.webp"
+      }
     },
     "pathtracer/trace-glossiness.mdg": {
       "sourceSHA256": "c8bb35e868a88aa0f40d6409a9b07ca94ee0d63eb4ba47bf8aaac382de437465",
@@ -835,7 +1235,11 @@
       "height": 192,
       "samples": 8,
       "interactions": 3,
-      "resolution": 128
+      "resolution": 128,
+      "thumbnail": {
+        "pngSHA256": "163fbaf3cd3363edc91a60d24dcc61988e660514dfa7cc5fb0d910fd3b577744",
+        "webp": "./thumbnails/69456f15d526c5a39e3b4005fb1979fdd6dcb1552c7d9332500807c4ed822a30.webp"
+      }
     },
     "pathtracer/trace-normal-maps.mdg": {
       "sourceSHA256": "31bb7118807127f93ea693ded16064dacc5dc00f06fd5f0493a9761bce46e574",
@@ -846,7 +1250,11 @@
       "height": 192,
       "samples": 8,
       "interactions": 3,
-      "resolution": 128
+      "resolution": 128,
+      "thumbnail": {
+        "pngSHA256": "699fd2499d1b6fc1294dfc4f2cb787137eaca8f114b1cbbdce1549641338b9a0",
+        "webp": "./thumbnails/80735af8c391b5bb51173f0fbfb4176cff961ad4655daa367b15c29068aaae9a.webp"
+      }
     },
     "pathtracer/trace-mirror-targets.mdg": {
       "sourceSHA256": "db18fa7e7d862707ef1f72c9bdfab5c59d15b87922841dc10d730b69508f6b17",
@@ -857,7 +1265,11 @@
       "height": 192,
       "samples": 8,
       "interactions": 3,
-      "resolution": 128
+      "resolution": 128,
+      "thumbnail": {
+        "pngSHA256": "510f2c511e88c779d46ad312d947d773194cfdc7ba6ebc2fe60a6c476142105c",
+        "webp": "./thumbnails/dacef6d27f4da8a850e3cbf1c9d4716e57ca58b3efdf415369da16a5822cbb71.webp"
+      }
     },
     "pathtracer/trace-mirror-spheres-64.mdg": {
       "sourceSHA256": "5b1a247f3bc5d9261fcc663b4a789cffd00a7b6ea08256c2e67eb23bc7afae56",
@@ -868,7 +1280,11 @@
       "height": 192,
       "samples": 8,
       "interactions": 3,
-      "resolution": 128
+      "resolution": 128,
+      "thumbnail": {
+        "pngSHA256": "6e2316511212dd641875177a3ab8a3cb198fceceda519a9c1494da7c67872e09",
+        "webp": "./thumbnails/c9494cd84a49ce10025199b4c80c68aa0324c4334b64058b58a529eb2ac2812f.webp"
+      }
     },
     "pathtracer/trace-metallic-tendrils.mdg": {
       "sourceSHA256": "f77c786c8b85f3005f97332dd07e25c6022eaffa19843229a809c113872d1088",
@@ -879,7 +1295,11 @@
       "height": 192,
       "samples": 8,
       "interactions": 3,
-      "resolution": 128
+      "resolution": 128,
+      "thumbnail": {
+        "pngSHA256": "7f5c45370cd1804f52fe55075c753a103bbf6f322233c4d129c9a66f83680e57",
+        "webp": "./thumbnails/538cbef7b323f59056a2901d6d848fbc039ea0b0da446e7a1d6a5600e1c2079d.webp"
+      }
     },
     "pathtracer/trace-tendrils-mirrors.mdg": {
       "sourceSHA256": "6d0b496f5be7c860fb149ee3febefbd57d40dfeec44a32b3eb9dd60e49d6b61d",
@@ -890,7 +1310,11 @@
       "height": 192,
       "samples": 8,
       "interactions": 3,
-      "resolution": 128
+      "resolution": 128,
+      "thumbnail": {
+        "pngSHA256": "5b500d8446928a0515532aaff70666472d239bbfdc0b182f013615645a5b5926",
+        "webp": "./thumbnails/ece157c2c58e92e426d23a0be777f2401c93a01c9dfee97729cc92131651b6a7.webp"
+      }
     },
     "environments/01-studio-metals.scene.json": {
       "sourceSHA256": "b7351d91025861a564df5c0f4dbe09ea58bb63ba63a30c0d0e33e12a348009d4",
@@ -900,7 +1324,11 @@
       "renderer": "webgpu",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "b6d77cc86ea2d22d2fcfc84390e576bd33ba717328032ac5129fe08c0a5833a5",
+        "webp": "./thumbnails/f206d8a8103f87d090e7b0876e884a13b0d6fe0a0cafc0c25a06b6d9381b77ce.webp"
+      }
     },
     "environments/02-daylight-diffuse.scene.json": {
       "sourceSHA256": "2df65be0aa39eb785f391e6acb457532bafdbe4ccc771f587d1e11221b92d74b",
@@ -910,7 +1338,11 @@
       "renderer": "webgpu",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "1288b394ca61869f1581583c1190f89af18d736a7ebe42b5b27a4bafad625757",
+        "webp": "./thumbnails/137eb4a3d9e18bdaacb368f7883195958ec36d74f14b251f804efbdad0d59e19.webp"
+      }
     },
     "environments/03-glass-gallery.scene.json": {
       "sourceSHA256": "7f44ae8b11e0239be26f4409eba86234b4716fe53975a244ac9a871d6f3cc0b9",
@@ -920,7 +1352,11 @@
       "renderer": "webgpu",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "7a4b914bab26a4ef78ede5e4d33692c12c5880ddf31c876c10aebeeae6e6ca2e",
+        "webp": "./thumbnails/20bb0303bd99e5f28619baf433d567d3c08c09bdd89cf2ce62f9c2f76a2f2632.webp"
+      }
     },
     "christmas-tree.mdg": {
       "sourceSHA256": "7f83f688d34b643e34cf50885ab0b655fdc9e9097b7b20dd33d3390343f98e75",
@@ -928,7 +1364,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "a6abf877119c12d2a9473bf6477babeafef1e38aa33c53a71c4b26dc8c2faee7",
+        "webp": "./thumbnails/80823891541abfe78927aeddf637f3b635d3b818c97a35d70a216a60a05880ae.webp"
+      }
     },
     "skirt-dancer.mdg": {
       "sourceSHA256": "3e6ecbacea158334fa1882454f4dbd82bc9a6b39708b99af36b3326264a20046",
@@ -936,7 +1376,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "2945f2aff688366429d70217f5be494bc71d39bacade3311a6545a8b14a26953",
+        "webp": "./thumbnails/cfa2d19998d00a104d1ae0c52e99c74dabaa5925aa2d62403dfeebefa96b0e74.webp"
+      }
     },
     "textures/material-quads.scene.json": {
       "sourceSHA256": "a04da0fb3a7fde3aae2cc095ffa0affaa30d330e6364a6f89b26e448881700e8",
@@ -947,7 +1391,11 @@
       "renderer": "webgpu",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "410d5dff96b43d55ef705f68ed08911c63dcb4bd2ad5ac9630075e7605f16aa0",
+        "webp": "./thumbnails/1d0a53ffcb8fa89ae7235c10d6dafb4627eb6fc8ff8d2376a8ccf43a2c554d6b.webp"
+      }
     },
     "textures/uv-ribbon.scene.json": {
       "sourceSHA256": "f94ec2ab9c5d13ed3a7a2f19a718ef91a0b87c6ccb3264fabd22aa4590785390",
@@ -957,7 +1405,11 @@
       "renderer": "webgpu",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "5c3a50bf1b2d6d8af93b068ac5e2271a8ce72377d7069dd7a3042f1e659ece78",
+        "webp": "./thumbnails/7864cb5642a8ff8bcc1888a94c729d76780b4e675e6e53eeb91857f7373a1d8f.webp"
+      }
     },
     "meshes/imported-meshes.scene.json": {
       "sourceSHA256": "1eae4ea8fd19df6d5081a098ffae5b7a7dc1c23b4708c5498ebade122a4162da",
@@ -968,7 +1420,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "d699aa25981bd46f133cd739578635be64ea8b301ce62d2b6047bd58a274d0f8",
+        "webp": "./thumbnails/591f7d5fa4d00f9e93c2f567cb6447b56be3c8bbf8bd79257ecc0e9c0de16062.webp"
+      }
     },
     "fantasy/01-floating-citadel.mdg": {
       "sourceSHA256": "54a1861808c172118025e438425539d573afcc26938d910d3eedc2fe43949ab7",
@@ -976,7 +1432,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "45309df671e7d5814d986db06ce7b709db5f81ac48650c0bd2fcc44c2c48f825",
+        "webp": "./thumbnails/1ba12ba408ee8aa50668506afe7a044fdb6565aeb9d07c1cf038daf4f1165098.webp"
+      }
     },
     "fantasy/02-moonlit-portal.mdg": {
       "sourceSHA256": "d9378578528107921301e3eae6dc984675e49b903e16778a4d5466e93d1e236d",
@@ -984,7 +1444,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "7643cd2d3880e84d3f19fc5b4be19dd28a9943cc9e9ad621c5eef204762ce102",
+        "webp": "./thumbnails/0b6c87ec29b1e5e04decda82da64546ed48fc08ba11d711ee1b6962515bd48ee.webp"
+      }
     },
     "fantasy/03-crystal-sanctuary.mdg": {
       "sourceSHA256": "679227ffd727f850c7b104415bf98de5fcc3838fc1e6a70554790f1232b824c4",
@@ -992,7 +1456,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "55f3cc71be9a19ad1aa33a4036cb1be0ee9e75989fe22f0915ef4beb22c332cc",
+        "webp": "./thumbnails/5e34d91c86325455e1926abc0ec8ce2452f69d9592b800428774f4279cac4603.webp"
+      }
     },
     "fantasy/04-fey-mushroom-grove.mdg": {
       "sourceSHA256": "b9c7962d1bf8b469fec7232e5ebb0dbfe2b1b40db8609d2bc4a07ae3778a3a90",
@@ -1000,7 +1468,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "7cbe0f41204ea2878116517d1fe186d0191476c83e2c4bbf227fa4dc3e0a1614",
+        "webp": "./thumbnails/c8396560a1ce15588ceaedaf6e83f13ead17ba33d18336230dc27a2f00fb49f1.webp"
+      }
     },
     "fantasy/05-arcane-observatory.mdg": {
       "sourceSHA256": "9b01c4c507cf72e28066bb77e9162b836ec8f8d84dd961e4f92f0443aa455569",
@@ -1008,7 +1480,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "d3e8690493cfabe7eccdb585a31e6b6fe975aea17178a16fc3347c666601633f",
+        "webp": "./thumbnails/93d8fd11ab2bef09d5ac7e200185997dbc038b74a9b151c6fcbe7bcbb1712ac6.webp"
+      }
     },
     "fantasy/06-jade-dragon.mdg": {
       "sourceSHA256": "b2adde31af11bf2a885b20db330ca5cd4d1c43b072cf589e211225489dae7281",
@@ -1016,7 +1492,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "b0b35d87c61917c0d9120002f3b6ed974ffac11599ae79339035ee2b2aec5826",
+        "webp": "./thumbnails/43459c7f9feccec1309a7851caf4b369db2842cbc8916ac4aa07b68795b3d141.webp"
+      }
     },
     "bones/05-orbital-orrery.mdg": {
       "sourceSHA256": "5677b86fed45bf3d8cc4ca2596508c7043a9f05a5813c1c0650a234a8e796cbc",
@@ -1024,7 +1504,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "445ccd0586a342d1bd97d02b3a3fe4eb38f8f3837651775e5e5b90bc2627d034",
+        "webp": "./thumbnails/035372c4ca405335bacd5c9f0bb564be21eccdea0219ab29edfad8a3242e0b2e.webp"
+      }
     },
     "bones/06-clockwork-manta.mdg": {
       "sourceSHA256": "1c6ffdc8880f3a57662fae4bb920a2d3afbc1ff4b95d276435dea6efd17f507e",
@@ -1032,7 +1516,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "c69d2b0256c91e57d818a9d4f1ec1fc3aaa17f3a91175dbe5240ba079908127d",
+        "webp": "./thumbnails/8cd67f3d31dfd5bc26c00806329cb87c512a471ab24e434e53d85f9f94508429.webp"
+      }
     },
     "bones/07-mechanical-lotus.mdg": {
       "sourceSHA256": "1b9b9427540518d64833621f775211ba834e0d4c3c36d8abb821b352f92aee1e",
@@ -1040,7 +1528,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "5f878f688adc25ee67ee2fd68321c3382eb76ea3bcaf1708658f1b1a24c1cddd",
+        "webp": "./thumbnails/be97dc1f104d9f7bd12b88b3f25f29f777bebe8865dd3466b55930d82b33d3c5.webp"
+      }
     },
     "bones/08-robotic-gripper.mdg": {
       "sourceSHA256": "5a25e5d51462252eea4fd2600dd7d068d754db74f63c4a112c431250b4478d30",
@@ -1048,7 +1540,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "2a5644e80ca5cd47d119190bb6a129991e6313fd960451277c03ce1dedf68be2",
+        "webp": "./thumbnails/1348dd1ae99128cf79a8d4eaa186712f70d6c71841a1f57aaf78041eaa01d3de.webp"
+      }
     },
     "bones/09-concertina.mdg": {
       "sourceSHA256": "12c0f23c24d33ad0b085059ac32649fd8c3dca4d8124cd7877edf451fa8e1c10",
@@ -1056,7 +1552,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "5db32084f247da54fa6727df9c969d7bd7c21652002cba8501a76f667049fa37",
+        "webp": "./thumbnails/7c829197dd0b94ec4fba8ff570f91e4a907f50ccdf04c01da3e3b21acaab70f1.webp"
+      }
     },
     "bones/10-pendulum-mobile.mdg": {
       "sourceSHA256": "a6415aae80c0b145e12f9641b062e10ddcf131640b2f9857bbc750ccf5509aeb",
@@ -1064,7 +1564,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "622ea807391a64332ea39003d0cdcc01cbc6e4d5f123a9915e1243a06832eb9b",
+        "webp": "./thumbnails/68dd961f47e674f098ec9dc55c6b96b6c9607fee392ad5c7caa05bb2c09c96b7.webp"
+      }
     },
     "city/bus-on-road.mdg": {
       "sourceSHA256": "014bade14dd5d63f7d4141ac6c17a0242fff6e8441d139306a5398847d97bdd6",
@@ -1072,7 +1576,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "b478be219aa8b69848f7938a1a5fc9beb201cc6b36cdecc1b2efee75712f7691",
+        "webp": "./thumbnails/aaa6ef7ed7a49d03a817cc21de00636ffd073283c508bf6d6f4fb91aa9ea311b.webp"
+      }
     },
     "city/skyscraper-city.mdg": {
       "sourceSHA256": "076a1a544f5442555dcb8294830364cb5d6f77b0f52831c00a05f4a9195d99ac",
@@ -1080,7 +1588,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "eb26711469d17fa02c3c2309c320330e1593b6f77bbde1e6aa56deff7bbb1342",
+        "webp": "./thumbnails/142f00a121ae82bd41384bff8c3b29f88dcee839e0b372cd870b56324ee23aab.webp"
+      }
     },
     "city/train-on-track.mdg": {
       "sourceSHA256": "4e5aa00193ad8cef5c40939292c9abcfbec6ae4b7f34e26726c72d14f17c94d9",
@@ -1088,7 +1600,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "336670bc4b930cdfc06522ea6e7a41a5e8b49a172db27d1d210fe1c84048b1c6",
+        "webp": "./thumbnails/2452941b2aa26e4e34be606dc13e0a8bce4fb958274e0a31e854329615805d99.webp"
+      }
     },
     "city/canal-city.mdg": {
       "sourceSHA256": "8f6440b7a7a9d6d4ce7532ce328ec450afd5fc1f40d6a95de6c2917e339a9523",
@@ -1096,7 +1612,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "9b355140d52b8bb4bf9aaf3c49cf7837e142d7f972328905f9231bd3d365f0a4",
+        "webp": "./thumbnails/84cd1740b29615b42e3e935124e8e5e57527e3286e4b487239c0db279cfd5671.webp"
+      }
     },
     "city/international-airport.mdg": {
       "sourceSHA256": "b33961fde1c9eef163c1e7e815349c36f16f3305a933b99c61d5172a2741ec5a",
@@ -1104,7 +1624,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "792f864117fea7686288e03553b6417094e463f9c11683a707179253ffa7b925",
+        "webp": "./thumbnails/4a4dcafdcc880dd4d69f52ad8ff2ca6327cd31fe846f437ec5bfdf83124a3a62.webp"
+      }
     },
     "city/industrial-harbor.mdg": {
       "sourceSHA256": "a0b3a5da723116ca2cc371423ea8515d9a5dd0c588e45c64a58fdf54d6c88fec",
@@ -1112,7 +1636,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "45777bb420ac14b96bb3dbdfca34d3be232329aafc3e599d29670e937a2d6f8e",
+        "webp": "./thumbnails/eb903feefd1d864b0980410e800eacc1d568fce8d71c28d88ffd967ba86e4f73.webp"
+      }
     },
     "mechanical/meridian.mdg": {
       "sourceSHA256": "984b6289c51aee64683224bec512a032914ee61027aba46fa20d482961f05bb5",
@@ -1120,7 +1648,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "0d7f5ad9c5771471c6a42d3d6f02abf7e898f1eca35905bcd845b2c85e2a2581",
+        "webp": "./thumbnails/9ddfbb16c3f5e6e90f446b5b2149a67240be5743ca2ec5a5b2e1c968d79f0d6c.webp"
+      }
     },
     "nature/rainforest-pool.mdg": {
       "sourceSHA256": "a244c3a1bc06bdf5e59ed8d83d791f84f2f94b74a88b24a3d41a1f4347647bfa",
@@ -1128,7 +1660,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "d3cd6f882bad31faf0c08acf39e3c84a689ced5e67eb88261a8dab819926d5bb",
+        "webp": "./thumbnails/98cf8ee7e6041bfcd1a3ee9f76e9ee9cc67cb231dbe8ad9d21d32d66f322cf8f.webp"
+      }
     },
     "mechanical/helios.mdg": {
       "sourceSHA256": "94f631459376017b027d939f753cd0fd4037f0f144c1ff27daa8c512dbfdeb45",
@@ -1136,7 +1672,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "e9f7f08dd6ce51d6363a41e02e3c0fa86bd45a1eeec77f02deeabb56e2246b72",
+        "webp": "./thumbnails/8e0bc91b47b8138b4f73831e0ccff454f32f0bf0e1a4357e96b03121fa048ab2.webp"
+      }
     },
     "mechanical/vanguard.mdg": {
       "sourceSHA256": "31eedcb772df1be76b56114593005a7e5ce5c63acfeef2baaee527435eab853e",
@@ -1144,7 +1684,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "66d2e7c630bf41a9e10384fef3293a32fe110405f7b14933de3af17c14dc9ac0",
+        "webp": "./thumbnails/b09f6f5495c6fa26c93f7eb969a97e4a0c0b3f1eeea933c9c76b00cf57bb0587.webp"
+      }
     },
     "mechanical/chronos.mdg": {
       "sourceSHA256": "5d4a38ebfa1cef3dcfa9271533888cb2c6ee2c49cd41b02af80aedead7f2baed",
@@ -1152,7 +1696,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "4933037212b21012976520502d455fda86ec1e9d715750f63914b8427d535a98",
+        "webp": "./thumbnails/81e93bf104550ca1c532281874d0f243cde53de1d30b1ab7c70bde2cdb272b63.webp"
+      }
     },
     "nature/coral-cathedral.mdg": {
       "sourceSHA256": "7b003fb1397c83629caa33eb77f6a885078ac7d4275d80947f98fc0aca32785b",
@@ -1160,7 +1708,11 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "64964907a992ab75c04cf308faf02baaae2a52c65cdaafc77bca4e3756b22eb2",
+        "webp": "./thumbnails/3e821aedd28c33a98f3664bfbf78536c6a0996bc128bde7f8822b8751874b66a.webp"
+      }
     },
     "nature/sakura.mdg": {
       "sourceSHA256": "38e95aaf1cfab99da7a9dfca00f89b46fd2d95a9f84e9b95847a2a7b04c54352",
@@ -1168,7 +1720,35 @@
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
-      "height": 192
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "5a36e6d78f11a72ecd4c4f66a3de465395fa78b828af5e40e6060a8414993050",
+        "webp": "./thumbnails/f4288dc984a45bca3f0df1b233dc936a5ee7aa7992c86bccb39f27a19994e6a1.webp"
+      }
+    },
+    "city/sunbreak.mdg": {
+      "sourceSHA256": "65d12ddeedd0db955b199efd4faf50ff0a52d3ccef64e258979882634ab1fa71",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "3a5c29c5a798184eef955c0ab21228584d7cfb6aa0440d90a012a6efdc8e13f0",
+        "webp": "./thumbnails/9b24b126aab119b51f30677a71038b178e68ab51e31f2c252648d3ff4ec6b00e.webp"
+      }
+    },
+    "fantasy/07-highmere.mdg": {
+      "sourceSHA256": "66486cbf5dd47b753c49d7d20a38c302617734f4ce7cd6b13b2107828cec4c3e",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "0bee29d54740ff8c9364688566f7c458492b26deed4a649a7c13d4840c977051",
+        "webp": "./thumbnails/f79d5f2cce58197b87f102f9f52272095762dc0b358f9fb419bf74cb38c072f1.webp"
+      }
     }
   }
 }

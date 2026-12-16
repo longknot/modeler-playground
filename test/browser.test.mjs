@@ -2699,6 +2699,53 @@ test(`[${variant.requirement}] retained ${variant.name} groups animate and captu
 
 }
 
+test('[RND-R139] [RND-R143] scene gallery indexes before previews and defers distant cards until filtered', async () => {
+  const entries = SAMPLES.map((sample, i) => ({
+    sample, manifest: './example.scene.json', title: 'Card ' + i,
+    description: 'Example', tags: ['unique-' + i], alt: 'Preview',
+    thumbnail: './thumbnails/' + i.toString(16).padStart(64, '0') + '.webp',
+  }));
+  const last = entries.at(-1);
+  const requested = [], manifests = [];
+  let release;
+  const delayed = new Promise(resolve => { release = resolve; });
+  let fail = true;
+  const app = await openPage({}, async page => {
+    page.on('request', request => {
+      if (request.url().endsWith('.scene.json')) manifests.push(new URL(request.url()).pathname);
+    });
+    const body = Buffer.from(await page.evaluate(() => {
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 192;
+      return canvas.toDataURL('image/webp').split(',')[1];
+    }), 'base64');
+    await page.route('**/samples/gallery.json', route => route.fulfill({ json: {version:1, indexed:true, entries} }));
+    await page.route('**/thumbnails/*.webp', async route => {
+      const url = route.request().url();
+      requested.push(url);
+      await delayed;
+      await route.fulfill({ status: fail && url.endsWith(last.thumbnail.slice(1)) ? 404 : 200, contentType:'image/webp', body });
+    });
+  });
+  const { page } = app;
+  try {
+    await page.click('#show-gallery');
+    await page.waitForFunction(count => document.querySelectorAll('.gallery-card').length === count, entries.length);
+    assert.deepEqual(manifests, ['/samples/primitives.scene.json']);
+    assert.ok(!requested.some(url => url.endsWith(last.thumbnail.slice(1))));
+    await page.fill('#gallery-search', last.tags[0]);
+    assert.equal(await page.locator('.gallery-card:visible').count(), 1);
+    release();
+    await page.locator('#gallery-retry').waitFor();
+    assert.match(await page.locator('.gallery-card:visible .gallery-thumbnail').textContent(), /unavailable/);
+    fail = false;
+    await page.click('#gallery-retry');
+    await page.waitForFunction(() => document.querySelector('.gallery-card:not([hidden]) img')?.naturalWidth === 192);
+    assert.equal(manifests.length, 1);
+    assert.deepEqual(app.errors, []);
+  } finally { release(); await app.close(); }
+});
+
 test('[RND-R139] [RND-R140] [RND-R141] [RND-R143] scene gallery browses thumbnails and preserves editor and responsive panes', { timeout: 120000 }, async () => {
   const app = await openPage({}, async page => {
     await page.addInitScript(() => {

@@ -1,0 +1,1279 @@
+// HIGHMERE   |   A castle on the water
+// One unit is the radius of a corner tower. The south gate faces +Z.
+startshape DIORAMA
+param int Drawbridge = 0 [0, 76]
+param int Turrets = 5 [3, 6]
+minsize 0.0001
+maxiter 160000
+camerarule CAMERA
+cameratarget FOCUS
+lightrule STUDIO
+
+rule DIORAMA { HIGHMERE {s .155} }
+rule CAMERA { FRAME {x 1.6895 y 2.6738 z 5.146} }
+rule FOCUS { FRAME {y .6634} }
+rule STUDIO {
+  KEY {}
+  FILL {}
+  RIM {}
+}
+rule KEY { R 1 G .95 B .85 LIGHT {x 3 y 4 z 5} }
+rule FILL { R .4 G .5 B .7 LIGHT {x -4 y 2 z 3} }
+rule RIM { R .7 G .8 B 1 LIGHT {x 0 y 3 z -5} }
+
+
+rule HIGHMERE {
+  ISLAND {}
+  BAILEY {}
+  PALACE {z -1.05}
+  GATEHOUSE {z 4.18}
+  LANDSCAPE {}
+}
+
+// Windows are shallow reliefs. Local +Z points out from the masonry.
+
+rule LANCET {
+  HOOD {z -0.055 R 0.98 G 0.83 B 0.57}
+  RECESS {y 0.068 z 0.025 R 0.012 G 0.045 B 0.089}
+  BLOCK_0p033_0p83_0p03 {y 0.075 z 0.069 R 0.68 G 0.288 B 0.041}
+  BLOCK_0p33_0p034_0p03 {y 0.64 z 0.069 R 0.68 G 0.288 B 0.041}
+  BLOCK_0p54_0p075_0p18 {y -0.035 z 0.035 R 0.85 G 0.72 B 0.53}
+}
+
+rule BANNER {
+  PENNANT {R 0.72 G 0.026 B 0.046}
+  BLOCK_0p74_0p055_0p098 {z 0.013 R 1 G 0.52 B 0.082}
+  BLOCK_0p23_0p23_0p025 {y -0.56 z 0.05 rz 45 R 1 G 0.52 B 0.082}
+  BLOCK_0p086_0p34_0p02 {y -0.77 z 0.053 R 1 G 0.52 B 0.082}
+}
+
+rule STANDARD {
+  DRUM_8_40p88235_1 {s 0.034 R 0.68 G 0.288 B 0.041}
+  DRUM_8_1p17284_0p5 {y 1.32 s 0.081 R 1 G 0.52 B 0.082}
+  SWALLOWTAIL {y 0.765 R 0.72 G 0.026 B 0.046}
+  BLOCK_0p063_0p52_0p045 {x 0.084 y 0.775 R 1 G 0.52 B 0.082}
+  BLOCK_0p17_0p17_0p052 {x 0.42 y 0.94 rz 45 R 1 G 0.52 B 0.082}
+}
+
+// Each spire has overlapping courses, a gilded collar and a finial.
+
+rule SPIRE {
+  DRUM_24_0p11009_1p03 {s 1.09 R 0.018 G 0.046 B 0.09}
+  DRUM_24_0p07456_0p958 {y 0.11 s 1.14 R 0.045 G 0.24 B 0.34}
+  DRUM_24_0p58182_0p69 {y 0.19 s 1.1 R 0.027 G 0.116 B 0.22}
+  DRUM_24_0p06875_0p98 {y 0.81 s 0.8 R 0.045 G 0.24 B 0.34}
+  DRUM_24_0p9219_0p615 {y 0.856 s 0.781 R 0.027 G 0.116 B 0.22}
+  DRUM_24_0p11373_0p965 {y 1.55 s 0.51 R 0.045 G 0.24 B 0.34}
+  DRUM_24_1p70732_0p27 {y 1.603 s 0.492 R 0.027 G 0.116 B 0.22}
+  DRUM_24_0p58442_0p85 {y 2.4 s 0.154 R 1 G 0.52 B 0.082}
+  DRUM_24_3p20312_0p08 {y 2.49 s 0.128 R 0.027 G 0.116 B 0.22}
+  DRUM_10_1p64789_0p52 {y 2.82 s 0.071 R 1 G 0.52 B 0.082}
+}
+
+rule FOOTING {
+  DRUM_24_0p23581_1 {s 1.145 R 0.31 G 0.27 B 0.25}
+  DRUM_24_0p37555_0p876 {y 0.27 s 1.145 R 0.45 G 0.34 B 0.25}
+  DRUM_24_0p10048_1 {y 0.7 s 1.045 R 0.85 G 0.72 B 0.53}
+}
+
+rule CORNICE {
+  DRUM_24_0p21_1p12 {R 0.45 G 0.34 B 0.25}
+  DRUM_24_0p11404_1 {y 0.21 s 1.14 R 0.98 G 0.83 B 0.57}
+  DRUM_24_0p05963_1 {y 0.34 s 1.09 R 0.31 G 0.27 B 0.25}
+}
+
+rule BATTLEMENT {
+  CORNICE {}
+  DRUM_24_0p1982_1 {y 0.4 s 1.11 R 0.77 G 0.62 B 0.44}
+  12*{ry 30} BLOCK_0p333_0p41_0p265 {y 0.62 z 0.979 R 0.85 G 0.72 B 0.53}
+}
+
+rule LOW_TOWER {
+  FOOTING {}
+  DRUM_24_3p05_1 {y 0.764 R 0.77 G 0.62 B 0.44}
+  DRUM_24_0p08_1 {y 2.205 s 1.025 R 0.85 G 0.72 B 0.53}
+  8*{ry 45} LANCET {y 2.58 z 1 s 0.69}
+  BATTLEMENT {y 3.79}
+  4*{ry 90} BANNER {y 2.08 z 1.008 s 1.04}
+}
+
+rule HIGH_TOWER {
+  FOOTING {}
+  DRUM_24_4p7_1 {y 0.76 R 0.77 G 0.62 B 0.44}
+  DRUM_24_0p10628_1 {y 3.65 s 1.035 R 0.98 G 0.83 B 0.57}
+  8*{ry 45} LANCET {y 4.03 z 0.991}
+  CORNICE {y 5.43}
+  SPIRE {y 5.82 s 1.045}
+}
+
+// Curtain walls with a continuous wall walk and sloping stone foot.
+
+rule BAY {
+  BLOCK_1_2p26_0p55 {R 0.77 G 0.62 B 0.44}
+  BLOCK_1_0p38_0p74 {R 0.45 G 0.34 B 0.25}
+  BLOCK_1_0p13_0p72 {y 2.14 R 0.45 G 0.34 B 0.25}
+  BLOCK_1_0p17_0p8 {y 2.27 R 0.85 G 0.72 B 0.53}
+  BLOCK_1_0p25_0p25 {y 2.44 z 0.274 R 0.77 G 0.62 B 0.44}
+  BLOCK_0p54_0p46_0p265 {y 2.69 z 0.274 R 0.85 G 0.72 B 0.53}
+  BLOCK_0p086_0p49_0p045 {y 1.35 z 0.275 R 0.012 G 0.045 B 0.089}
+}
+
+rule BUTTRESS {
+  BLOCK_0p42_1p7_0p54 {z 0.315 R 0.85 G 0.72 B 0.53}
+  BLOCK_0p52_0p46_0p64 {z 0.315 R 0.45 G 0.34 B 0.25}
+  BLOCK_0p44_0p27_0p57_T0p48 {y 1.7 z 0.315 R 0.98 G 0.83 B 0.57}
+}
+
+rule FLANK_ROW_1 { 8*{x 1} BAY {x -3.5} }
+
+rule FLANK_ROW_2 { 3*{x 2} BUTTRESS {x -2} }
+
+rule FLANK {
+  FLANK_ROW_1 {x -1}
+  FLANK_ROW_2 {x -2}
+}
+
+rule BAILEY_ROW_4 { 3*{x 1} BAY {x -4.5 z 4} }
+
+rule BAILEY_ROW_5 { 3*{x 1} BAY {x 2.5 z 4} }
+
+rule BAILEY_ROW_6 { 2*{x 6} BUTTRESS {x -3 z 4} }
+
+rule BAILEY_ROW_7 { 2*{x 10} LOW_TOWER {x -5 z 4} }
+
+rule BAILEY_ROW_8 { 2*{x 10} HIGH_TOWER {x -5 z -4} }
+
+rule BAILEY {
+  FLANK {x 5 ry 90}
+  FLANK {x -5 ry -90}
+  FLANK {z -4 ry 180}
+  BAILEY_ROW_4 {x -1}
+  BAILEY_ROW_5 {x -1}
+  BAILEY_ROW_6 {x -6}
+  BAILEY_ROW_7 {x -10}
+  BAILEY_ROW_8 {x -10}
+}
+
+// The great hall and the lantern tower. A single parameter spaces the satellite spires.
+
+rule TURRET {
+  DRUM_24_1p12245_1p21 {s 0.49 R 0.45 G 0.34 B 0.25}
+  DRUM_24_3p4958_1 {y 0.54 s 0.595 R 0.85 G 0.72 B 0.53}
+  DRUM_24_0p15016_1 {y 1.4 s 0.626 R 0.98 G 0.83 B 0.57}
+  6*{ry 60} LANCET {y 1.63 z 0.585 s 0.655}
+  CORNICE {y 2.6 s 0.597}
+  SPIRE {y 2.835 s 0.706}
+}
+
+rule LANTERN {
+  DRUM_24_1p90291_1 {s 1.03 R 0.85 G 0.72 B 0.53}
+  DRUM_24_0p11982_1 {y 0.359 s 1.085 R 1 G 0.52 B 0.082}
+  10*{ry 36} LANCET {y 0.66 z 1.015 s 0.87}
+  CORNICE {y 1.89 s 1.035}
+  SPIRE {y 2.3 s 1.155}
+  STANDARD {y 5.48 s 1.22}
+}
+
+rule GALLERY {
+  LANCET {x -0.225 z 2.366 s 0.785}
+  LANCET {x 0.225 z 2.366 s 0.785}
+}
+
+rule PALACE_ROW_18 { 2*{y 1.01} BLOCK_1p13_0p089_0p054 {y 0.38 z 2.504 R 0.68 G 0.288 B 0.041} }
+
+rule PALACE {
+  DRUM_32_0p18533_0p93 {s 2.59 R 0.45 G 0.34 B 0.25}
+  DRUM_32_2p3527_1 {y 0.465 s 2.393 R 0.85 G 0.72 B 0.53}
+  DRUM_32_0p06708_1 {y 2.5 s 2.445 R 0.98 G 0.83 B 0.57}
+  16*{ry 22.5} LANCET {y 2.93 z 2.377 s 1.067}
+  DRUM_32_0p05061_1 {y 4.335 s 2.47 R 0.45 G 0.34 B 0.25}
+  DRUM_32_0p04_1 {y 4.46 s 2.475 R 0.98 G 0.83 B 0.57}
+  16*{ry 22.5} GALLERY {y 4.88}
+  DRUM_32_0p1216_1p045 {y 5.99 s 2.426 R 0.77 G 0.62 B 0.44}
+  DRUM_32_0p06815_1 {y 6.275 s 2.568 R 0.98 G 0.83 B 0.57}
+  DRUM_32_0p05811_1 {y 6.447 s 2.65 R 0.018 G 0.046 B 0.09}
+  DRUM_32_0p58131_0p33 {y 6.599 s 2.675 R 0.027 G 0.116 B 0.22}
+  DRUM_32_0p03212_0p97 {y 7.17 s 2.055 R 0.045 G 0.24 B 0.34}
+  LANTERN {y 7.69}
+  $Turrets/$Turrets*[ry 360] TURRET {y 4.93 z 2.284}
+  HALL_DOOR {y 0.01 z 2.22 R 0.45 G 0.34 B 0.25}
+  OAK_DOOR {y 0.01 z 2.43 R 0.35 G 0.126 B 0.041}
+  BLOCK_0p053_2p05_0p04 {z 2.499 R 0.039 G 0.061 B 0.084}
+  PALACE_ROW_18 {y -1.01}
+}
+
+// Gatehouse. Each stone of the arch is a separate wedge around the passage.
+
+rule ARCH {
+  15*{rz 12} VOUSSOIR {z -0.675 rz -12 R 0.98 G 0.83 B 0.57}
+  KEYSTONE {z -0.72 rz 180 R 1 G 0.52 B 0.082}
+}
+
+rule GATE_TOWER {
+  DRUM_24_5p63179_1 {s 0.736 R 0.85 G 0.72 B 0.53}
+  FOOTING {s 0.737}
+  CORNICE {y 4.05 s 0.742}
+  SPIRE {y 4.33 s 0.803}
+  BANNER {y 2.57 z 0.738}
+  6*{ry 60} LANCET {y 2.926 z 0.736 s 0.78}
+}
+
+rule GATEHOUSE_ROW_1 { 2*{x 3.474} GATE_TOWER {x -1.737} }
+
+rule GATEHOUSE_ROW_3 { 2*{x 2.3} BLOCK_0p38_1p577_1p313 {x -1.15 R 0.77 G 0.62 B 0.44} }
+
+rule GATEHOUSE_ROW_4 { 2*{x 2.3} BLOCK_0p43_0p11_1p415 {x -1.15 y 1.443 R 0.98 G 0.83 B 0.57} }
+
+rule GATEHOUSE_ROW_19 { 4*{x .66} BLOCK_0p34_0p414_0p32 {x -0.99 y 3.348 z 0.462 R 0.85 G 0.72 B 0.53} }
+
+rule GATEHOUSE {
+  GATEHOUSE_ROW_1 {x -3.474}
+  ARCH {y 1.565}
+  GATEHOUSE_ROW_3 {x -2.3}
+  GATEHOUSE_ROW_4 {x -2.3}
+  BLOCK_0p205_1p637_1p085 {x -1.2 y 1.55 R 0.77 G 0.62 B 0.44}
+  BLOCK_0p205_0p97368_1p085 {x -1 y 2.21332 R 0.77 G 0.62 B 0.44}
+  BLOCK_0p205_0p74257_1p085 {x -0.8 y 2.44443 R 0.77 G 0.62 B 0.44}
+  BLOCK_0p205_0p59777_1p085 {x -0.6 y 2.58923 R 0.77 G 0.62 B 0.44}
+  BLOCK_0p205_0p50563_1p085 {x -0.4 y 2.68137 R 0.77 G 0.62 B 0.44}
+  BLOCK_0p205_0p45378_1p085 {x -0.2 y 2.73322 R 0.77 G 0.62 B 0.44}
+  BLOCK_0p205_0p437_1p085 {y 2.75 R 0.77 G 0.62 B 0.44}
+  BLOCK_0p205_0p45378_1p085 {x 0.2 y 2.73322 R 0.77 G 0.62 B 0.44}
+  BLOCK_0p205_0p50563_1p085 {x 0.4 y 2.68137 R 0.77 G 0.62 B 0.44}
+  BLOCK_0p205_0p59777_1p085 {x 0.6 y 2.58923 R 0.77 G 0.62 B 0.44}
+  BLOCK_0p205_0p74257_1p085 {x 0.8 y 2.44443 R 0.77 G 0.62 B 0.44}
+  BLOCK_0p205_0p97368_1p085 {x 1 y 2.21332 R 0.77 G 0.62 B 0.44}
+  BLOCK_0p205_1p637_1p085 {x 1.2 y 1.55 R 0.77 G 0.62 B 0.44}
+  BLOCK_2p675_0p168_1p28 {y 3.18 R 0.98 G 0.83 B 0.57}
+  GATEHOUSE_ROW_19 {x -0.66}
+  BRIDGE {y 0.075 z 0.719 ry 180 rx $Drawbridge}
+}
+
+rule BRIDGE_ROW_1 { 12*{z -.263} BLOCK_1p75_0p142_0p25 {y -0.096 z -0.131 R 0.58 G 0.27 B 0.085} }
+
+rule BRIDGE_ROW_2 { 2*{x 1.548} BLOCK_0p155_0p2_3p165 {x -0.774 y -0.197 z -1.572 R 0.35 G 0.126 B 0.041} }
+
+rule BRIDGE_ROW_3 { 2*{x 1.422} BLOCK_0p089_0p043_3p158 {x -0.711 y 0.047 z -1.572 R 0.039 G 0.061 B 0.084} }
+
+rule BRIDGE_ROW_4 { 2*{x 1.418} STUDS {x -0.709} }
+
+rule BRIDGE {
+  BRIDGE_ROW_1 {z 0.263}
+  BRIDGE_ROW_2 {x -1.548}
+  BRIDGE_ROW_3 {x -1.422}
+  BRIDGE_ROW_4 {x -1.418}
+}
+
+rule STUDS_ROW_1 { 6*{z -.537} DRUM_8_1p02273_0p86 {y 0.089 z -0.171 s 0.044 R 1 G 0.52 B 0.082} }
+
+rule STUDS {
+  STUDS_ROW_1 {z 0.537}
+}
+
+// A cut-corner plinth under a shallow, turquoise moat.
+
+rule ISLAND_ROW_8 { 7*{z .452} BLOCK_1p785_0p021_0p428 {y 0.116 z 1.646 R 0.85 G 0.72 B 0.53} }
+
+rule ISLAND_ROW_11 { 2*{x 2.23} POST {x -1.115 z 8.251} }
+
+rule ISLAND {
+  PLINTH {y -1.71 z 0.55 R 0.018 G 0.046 B 0.09}
+  RIM {y -1.307 z 0.55 rx -90 R 1 G 0.52 B 0.082}
+  POOL {y -1.216 z 0.55 rx -90 R 0.024 G 0.36 B 0.46}
+  SHORE {y -0.856 R 0.265 G 0.28 B 0.275}
+  LAWN {y -0.167 rx -90 R 0.23 G 0.41 B 0.154}
+  COURTYARD {y -0.02 rx -90 R 0.57 G 0.54 B 0.42}
+  BLOCK_2_0p062_3p9 {y 0.053 z 2.814 R 0.45 G 0.34 B 0.25}
+  ISLAND_ROW_8 {z -0.452}
+  BLOCK_2p771_0p855_1p041 {y -0.813 z 8.522 R 0.265 G 0.28 B 0.275}
+  BLOCK_2p84_0p134_1p053 {y 0.039 z 8.522 R 0.85 G 0.72 B 0.53}
+  ISLAND_ROW_11 {x -2.23}
+}
+
+rule POST {
+  BLOCK_0p31_0p746_0p31 {y 0.163 R 0.77 G 0.62 B 0.44}
+  BLOCK_0p384_0p086_0p384 {y 0.909 R 0.98 G 0.83 B 0.57}
+  DRUM_8_1p69266_0p12 {y 0.995 s 0.218 R 1 G 0.52 B 0.082}
+}
+
+rule FIR {
+  DRUM_7_6p48421_1 {y 0.01 s 0.095 R 0.35 G 0.126 B 0.041}
+  DRUM_9_1p8447_0p076 {y 0.298 s 0.528 R 0.017 G 0.13 B 0.106}
+  DRUM_9_2p04721_0p069 {y 0.72 s 0.466 R 0.045 G 0.235 B 0.125}
+  DRUM_9_2p75145_0p03 {y 1.118 s 0.346 R 0.105 G 0.305 B 0.133}
+}
+
+rule GROVE {
+  FIR {x -0.44 z 0.125 s 0.68}
+  FIR {z -0.255 s 1.111}
+  FIR {x 0.486 z 0.137 s 0.792}
+}
+
+rule BOULDER {
+  DRUM_7_0p91158_0p839 {s 0.475 R 0.265 G 0.28 B 0.275}
+  DRUM_7_0p45274_0p54 {y 0.432 s 0.402 R 0.38 G 0.38 B 0.32}
+}
+
+rule SHOAL {
+  BOULDER {rz 13}
+  BOULDER {x 0.464 z 0.201 rz -16 s 0.712}
+  BOULDER {x -0.193 z 0.425 s 0.509}
+}
+
+rule RIPPLES {
+  BLOCK_0p736_0p009_0p054 {R 0.28 G 0.75 B 0.73}
+  BLOCK_0p43_0p009_0p057 {x 0.469 z 0.193 R 0.28 G 0.75 B 0.73}
+  BLOCK_0p256_0p009_0p041 {x -0.435 z 0.28 R 0.28 G 0.75 B 0.73}
+}
+
+rule LANDSCAPE {
+  GROVE {x -3.628 y 0.031 z 4.817 ry 20 s 0.924}
+  GROVE {x 2.916 y 0.031 z 4.796 ry -11 s 0.789}
+  GROVE {x 5.992 y 0.031 z 1.48 ry 95 s 1.006}
+  GROVE {x 5.878 y 0.031 z -2.015 ry 93 s 0.773}
+  GROVE {x -5.892 y 0.031 z -0.664 ry 85 s 1.286}
+  GROVE {x -2.817 y 0.031 z -4.78 ry 174 s 0.856}
+  GROVE {x 1.953 y 0.031 z -4.724 ry 185 s 1.062}
+  GROVE {x -3.721 y 0.031 z -1.933 ry 14 s 1.04}
+  GROVE {x 3.5 y 0.031 z -1.778 ry 45 s 1.339}
+  SHOAL {x -5.661 y -0.905 z 5.555 ry 21 s 1.05}
+  SHOAL {x 4.071 y -0.905 z 5.792 ry -19 s 0.818}
+  SHOAL {x 7.025 y -0.905 z 2.96 ry 94 s 1.016}
+  SHOAL {x 6.994 y -0.905 z -2.988 ry 145 s 1.21}
+  SHOAL {x -7.215 y -0.905 z 0.31 ry 38 s 0.96}
+  SHOAL {x -4 y -0.905 z -5.917 ry 182 s 1.3}
+  SHOAL {x 2.575 y -0.905 z -5.75 ry -124 s 1.086}
+  RIPPLES {x -3.619 y -0.81 z 6.628 s 1.33}
+  RIPPLES {x -5.2 y -0.81 z 7.982 s 0.831}
+  RIPPLES {x 2.69 y -0.81 z 7.802 s 0.839}
+  RIPPLES {x 5.118 y -0.81 z 6.862 s 1.195}
+  RIPPLES {x 7.515 y -0.81 z 4.882 s 1.016}
+  RIPPLES {x 8.027 y -0.81 z 1.476 s 0.864}
+  RIPPLES {x 7.529 y -0.81 z -2.114 s 0.816}
+  RIPPLES {x -7.667 y -0.81 z -3 s 1.01}
+  RIPPLES {x -7.762 y -0.81 z 3 s 0.917}
+  RIPPLES {x -1.38 y -0.81 z -6.483 s 1.1}
+  RIPPLES {x 3.191 y -0.81 z -7.012 s 0.824}
+}
+
+// Reusable straight sweeps. Dimensions in block names are width, height and depth.
+
+rule HOOD { MOVETO {} LINETO(HOOD_PROFILE) {z 0.09} }
+
+rule RECESS { MOVETO {} LINETO(RECESS_PROFILE) {z 0.046} }
+
+rule BLOCK_0p033_0p83_0p03 { MOVETO {rx -90} LINETO(RECT_0p033_0p03) {z 0.83} }
+
+rule BLOCK_0p33_0p034_0p03 { MOVETO {rx -90} LINETO(RECT_0p33_0p03) {z 0.034} }
+
+rule BLOCK_0p54_0p075_0p18 { MOVETO {rx -90} LINETO(RECT_0p54_0p18) {z 0.075} }
+
+rule PENNANT { MOVETO {} LINETO(PENNANT_PROFILE) {z 0.045} }
+
+rule BLOCK_0p74_0p055_0p098 { MOVETO {rx -90} LINETO(RECT_0p74_0p098) {z 0.055} }
+
+rule BLOCK_0p23_0p23_0p025 { MOVETO {rx -90} LINETO(RECT_0p23_0p025) {z 0.23} }
+
+rule BLOCK_0p086_0p34_0p02 { MOVETO {rx -90} LINETO(RECT_0p086_0p02) {z 0.34} }
+
+rule DRUM_8_40p88235_1 { MOVETO {rx -90} LINETO(ROUND_8) {z 40.88235} }
+
+rule DRUM_8_1p17284_0p5 { MOVETO {rx -90} LINETO(ROUND_8) {z 1.17284 s 0.5} }
+
+rule SWALLOWTAIL { MOVETO {} LINETO(SWALLOWTAIL_PROFILE) {z 0.035} }
+
+rule BLOCK_0p063_0p52_0p045 { MOVETO {rx -90} LINETO(RECT_0p063_0p045) {z 0.52} }
+
+rule BLOCK_0p17_0p17_0p052 { MOVETO {rx -90} LINETO(RECT_0p17_0p052) {z 0.17} }
+
+rule DRUM_24_0p11009_1p03 { MOVETO {rx -90} LINETO(ROUND_24) {z 0.11009 s 1.03} }
+
+rule DRUM_24_0p07456_0p958 { MOVETO {rx -90} LINETO(ROUND_24) {z 0.07456 s 0.958} }
+
+rule DRUM_24_0p58182_0p69 { MOVETO {rx -90} LINETO(ROUND_24) {z 0.58182 s 0.69} }
+
+rule DRUM_24_0p06875_0p98 { MOVETO {rx -90} LINETO(ROUND_24) {z 0.06875 s 0.98} }
+
+rule DRUM_24_0p9219_0p615 { MOVETO {rx -90} LINETO(ROUND_24) {z 0.9219 s 0.615} }
+
+rule DRUM_24_0p11373_0p965 { MOVETO {rx -90} LINETO(ROUND_24) {z 0.11373 s 0.965} }
+
+rule DRUM_24_1p70732_0p27 { MOVETO {rx -90} LINETO(ROUND_24) {z 1.70732 s 0.27} }
+
+rule DRUM_24_0p58442_0p85 { MOVETO {rx -90} LINETO(ROUND_24) {z 0.58442 s 0.85} }
+
+rule DRUM_24_3p20312_0p08 { MOVETO {rx -90} LINETO(ROUND_24) {z 3.20312 s 0.08} }
+
+rule DRUM_10_1p64789_0p52 { MOVETO {rx -90} LINETO(ROUND_10) {z 1.64789 s 0.52} }
+
+rule DRUM_24_0p23581_1 { MOVETO {rx -90} LINETO(ROUND_24) {z 0.23581} }
+
+rule DRUM_24_0p37555_0p876 { MOVETO {rx -90} LINETO(ROUND_24) {z 0.37555 s 0.876} }
+
+rule DRUM_24_0p10048_1 { MOVETO {rx -90} LINETO(ROUND_24) {z 0.10048} }
+
+rule DRUM_24_0p21_1p12 { MOVETO {rx -90} LINETO(ROUND_24) {z 0.21 s 1.12} }
+
+rule DRUM_24_0p11404_1 { MOVETO {rx -90} LINETO(ROUND_24) {z 0.11404} }
+
+rule DRUM_24_0p05963_1 { MOVETO {rx -90} LINETO(ROUND_24) {z 0.05963} }
+
+rule DRUM_24_0p1982_1 { MOVETO {rx -90} LINETO(ROUND_24) {z 0.1982} }
+
+rule BLOCK_0p333_0p41_0p265 { MOVETO {rx -90} LINETO(RECT_0p333_0p265) {z 0.41} }
+
+rule DRUM_24_3p05_1 { MOVETO {rx -90} LINETO(ROUND_24) {z 3.05} }
+
+rule DRUM_24_0p08_1 { MOVETO {rx -90} LINETO(ROUND_24) {z 0.08} }
+
+rule DRUM_24_4p7_1 { MOVETO {rx -90} LINETO(ROUND_24) {z 4.7} }
+
+rule DRUM_24_0p10628_1 { MOVETO {rx -90} LINETO(ROUND_24) {z 0.10628} }
+
+rule BLOCK_1_2p26_0p55 { MOVETO {rx -90} LINETO(RECT_1_0p55) {z 2.26} }
+
+rule BLOCK_1_0p38_0p74 { MOVETO {rx -90} LINETO(RECT_1_0p74) {z 0.38} }
+
+rule BLOCK_1_0p13_0p72 { MOVETO {rx -90} LINETO(RECT_1_0p72) {z 0.13} }
+
+rule BLOCK_1_0p17_0p8 { MOVETO {rx -90} LINETO(RECT_1_0p8) {z 0.17} }
+
+rule BLOCK_1_0p25_0p25 { MOVETO {rx -90} LINETO(RECT_1_0p25) {z 0.25} }
+
+rule BLOCK_0p54_0p46_0p265 { MOVETO {rx -90} LINETO(RECT_0p54_0p265) {z 0.46} }
+
+rule BLOCK_0p086_0p49_0p045 { MOVETO {rx -90} LINETO(RECT_0p086_0p045) {z 0.49} }
+
+rule BLOCK_0p42_1p7_0p54 { MOVETO {rx -90} LINETO(RECT_0p42_0p54) {z 1.7} }
+
+rule BLOCK_0p52_0p46_0p64 { MOVETO {rx -90} LINETO(RECT_0p52_0p64) {z 0.46} }
+
+rule BLOCK_0p44_0p27_0p57_T0p48 { MOVETO {rx -90} LINETO(RECT_0p44_0p57) {z 0.27 s 0.48} }
+
+rule DRUM_24_1p12245_1p21 { MOVETO {rx -90} LINETO(ROUND_24) {z 1.12245 s 1.21} }
+
+rule DRUM_24_3p4958_1 { MOVETO {rx -90} LINETO(ROUND_24) {z 3.4958} }
+
+rule DRUM_24_0p15016_1 { MOVETO {rx -90} LINETO(ROUND_24) {z 0.15016} }
+
+rule DRUM_24_1p90291_1 { MOVETO {rx -90} LINETO(ROUND_24) {z 1.90291} }
+
+rule DRUM_24_0p11982_1 { MOVETO {rx -90} LINETO(ROUND_24) {z 0.11982} }
+
+rule DRUM_32_0p18533_0p93 { MOVETO {rx -90} LINETO(ROUND_32) {z 0.18533 s 0.93} }
+
+rule DRUM_32_2p3527_1 { MOVETO {rx -90} LINETO(ROUND_32) {z 2.3527} }
+
+rule DRUM_32_0p06708_1 { MOVETO {rx -90} LINETO(ROUND_32) {z 0.06708} }
+
+rule DRUM_32_0p05061_1 { MOVETO {rx -90} LINETO(ROUND_32) {z 0.05061} }
+
+rule DRUM_32_0p04_1 { MOVETO {rx -90} LINETO(ROUND_32) {z 0.04} }
+
+rule DRUM_32_0p1216_1p045 { MOVETO {rx -90} LINETO(ROUND_32) {z 0.1216 s 1.045} }
+
+rule DRUM_32_0p06815_1 { MOVETO {rx -90} LINETO(ROUND_32) {z 0.06815} }
+
+rule DRUM_32_0p05811_1 { MOVETO {rx -90} LINETO(ROUND_32) {z 0.05811} }
+
+rule DRUM_32_0p58131_0p33 { MOVETO {rx -90} LINETO(ROUND_32) {z 0.58131 s 0.33} }
+
+rule DRUM_32_0p03212_0p97 { MOVETO {rx -90} LINETO(ROUND_32) {z 0.03212 s 0.97} }
+
+rule HALL_DOOR { MOVETO {} LINETO(HALL_DOOR_PROFILE) {z 0.23} }
+
+rule OAK_DOOR { MOVETO {} LINETO(OAK_DOOR_PROFILE) {z 0.065} }
+
+rule BLOCK_0p053_2p05_0p04 { MOVETO {rx -90} LINETO(RECT_0p053_0p04) {z 2.05} }
+
+rule BLOCK_1p13_0p089_0p054 { MOVETO {rx -90} LINETO(RECT_1p13_0p054) {z 0.089} }
+
+rule VOUSSOIR { MOVETO {} LINETO(VOUSSOIR_PROFILE) {z 1.35} }
+
+rule KEYSTONE { MOVETO {} LINETO(KEYSTONE_PROFILE) {z 1.44} }
+
+rule DRUM_24_5p63179_1 { MOVETO {rx -90} LINETO(ROUND_24) {z 5.63179} }
+
+rule BLOCK_0p38_1p577_1p313 { MOVETO {rx -90} LINETO(RECT_0p38_1p313) {z 1.577} }
+
+rule BLOCK_0p43_0p11_1p415 { MOVETO {rx -90} LINETO(RECT_0p43_1p415) {z 0.11} }
+
+rule BLOCK_0p205_1p637_1p085 { MOVETO {rx -90} LINETO(RECT_0p205_1p085) {z 1.637} }
+
+rule BLOCK_0p205_0p97368_1p085 { MOVETO {rx -90} LINETO(RECT_0p205_1p085) {z 0.97368} }
+
+rule BLOCK_0p205_0p74257_1p085 { MOVETO {rx -90} LINETO(RECT_0p205_1p085) {z 0.74257} }
+
+rule BLOCK_0p205_0p59777_1p085 { MOVETO {rx -90} LINETO(RECT_0p205_1p085) {z 0.59777} }
+
+rule BLOCK_0p205_0p50563_1p085 { MOVETO {rx -90} LINETO(RECT_0p205_1p085) {z 0.50563} }
+
+rule BLOCK_0p205_0p45378_1p085 { MOVETO {rx -90} LINETO(RECT_0p205_1p085) {z 0.45378} }
+
+rule BLOCK_0p205_0p437_1p085 { MOVETO {rx -90} LINETO(RECT_0p205_1p085) {z 0.437} }
+
+rule BLOCK_2p675_0p168_1p28 { MOVETO {rx -90} LINETO(RECT_2p675_1p28) {z 0.168} }
+
+rule BLOCK_0p34_0p414_0p32 { MOVETO {rx -90} LINETO(RECT_0p34_0p32) {z 0.414} }
+
+rule BLOCK_1p75_0p142_0p25 { MOVETO {rx -90} LINETO(RECT_1p75_0p25) {z 0.142} }
+
+rule BLOCK_0p155_0p2_3p165 { MOVETO {rx -90} LINETO(RECT_0p155_3p165) {z 0.2} }
+
+rule BLOCK_0p089_0p043_3p158 { MOVETO {rx -90} LINETO(RECT_0p089_3p158) {z 0.043} }
+
+rule DRUM_8_1p02273_0p86 { MOVETO {rx -90} LINETO(ROUND_8) {z 1.02273 s 0.86} }
+
+rule PLINTH { MOVETO {rx -90} LINETO(PLINTH_PROFILE) {z 0.41 s 1.025} }
+
+rule RIM { MOVETO {} LINETO(RIM_PROFILE) {z 0.095} }
+
+rule POOL { MOVETO {} LINETO(POOL_PROFILE) {z 0.41} }
+
+rule SHORE { MOVETO {rx -90} LINETO(SHORE_PROFILE) {z 0.699 s 0.956} }
+
+rule LAWN { MOVETO {} LINETO(LAWN_PROFILE) {z 0.204} }
+
+rule COURTYARD { MOVETO {} LINETO(COURTYARD_PROFILE) {z 0.075} }
+
+rule BLOCK_2_0p062_3p9 { MOVETO {rx -90} LINETO(RECT_2_3p9) {z 0.062} }
+
+rule BLOCK_1p785_0p021_0p428 { MOVETO {rx -90} LINETO(RECT_1p785_0p428) {z 0.021} }
+
+rule BLOCK_2p771_0p855_1p041 { MOVETO {rx -90} LINETO(RECT_2p771_1p041) {z 0.855} }
+
+rule BLOCK_2p84_0p134_1p053 { MOVETO {rx -90} LINETO(RECT_2p84_1p053) {z 0.134} }
+
+rule BLOCK_0p31_0p746_0p31 { MOVETO {rx -90} LINETO(RECT_0p31_0p31) {z 0.746} }
+
+rule BLOCK_0p384_0p086_0p384 { MOVETO {rx -90} LINETO(RECT_0p384_0p384) {z 0.086} }
+
+rule DRUM_8_1p69266_0p12 { MOVETO {rx -90} LINETO(ROUND_8) {z 1.69266 s 0.12} }
+
+rule DRUM_7_6p48421_1 { MOVETO {rx -90} LINETO(ROUND_7) {z 6.48421} }
+
+rule DRUM_9_1p8447_0p076 { MOVETO {rx -90} LINETO(ROUND_9) {z 1.8447 s 0.076} }
+
+rule DRUM_9_2p04721_0p069 { MOVETO {rx -90} LINETO(ROUND_9) {z 2.04721 s 0.069} }
+
+rule DRUM_9_2p75145_0p03 { MOVETO {rx -90} LINETO(ROUND_9) {z 2.75145 s 0.03} }
+
+rule DRUM_7_0p91158_0p839 { MOVETO {rx -90} LINETO(ROUND_7) {z 0.91158 s 0.839} }
+
+rule DRUM_7_0p45274_0p54 { MOVETO {rx -90} LINETO(ROUND_7) {z 0.45274 s 0.54} }
+
+rule BLOCK_0p736_0p009_0p054 { MOVETO {rx -90} LINETO(RECT_0p736_0p054) {z 0.009} }
+
+rule BLOCK_0p43_0p009_0p057 { MOVETO {rx -90} LINETO(RECT_0p43_0p057) {z 0.009} }
+
+rule BLOCK_0p256_0p009_0p041 { MOVETO {rx -90} LINETO(RECT_0p256_0p041) {z 0.009} }
+
+// Cross sections
+
+rule HOOD_PROFILE {
+  VERTEX {x -0.24 rz -135 ry 90}
+  VERTEX {x 0.24 rz -45 ry 90}
+  VERTEX {x 0.24 y 0.84 rz 3.75 ry 90}
+  VERTEX {x 0.23182 y 0.90212 rz 15 ry 90}
+  VERTEX {x 0.20785 y 0.96 rz 30 ry 90}
+  VERTEX {x 0.16971 y 1.00971 rz 45 ry 90}
+  VERTEX {x 0.12 y 1.04785 rz 60 ry 90}
+  VERTEX {x 0.06212 y 1.07182 rz 75 ry 90}
+  VERTEX {x 0 y 1.08 rz 90 ry 90}
+  VERTEX {x -0.06212 y 1.07182 rz 105 ry 90}
+  VERTEX {x -0.12 y 1.04785 rz 120 ry 90}
+  VERTEX {x -0.16971 y 1.00971 rz 135 ry 90}
+  VERTEX {x -0.20785 y 0.96 rz 150 ry 90}
+  VERTEX {x -0.23182 y 0.90212 rz 165 ry 90}
+  VERTEX {x -0.24 y 0.84 rz 176.25 ry 90}
+  CLOSE CAP
+}
+
+rule RECESS_PROFILE {
+  VERTEX {x -0.1725 rz -135 ry 90}
+  VERTEX {x 0.1725 rz -45 ry 90}
+  VERTEX {x 0.1725 y 0.7375 rz 3.75 ry 90}
+  VERTEX {x 0.16662 y 0.78215 rz 15 ry 90}
+  VERTEX {x 0.14939 y 0.82375 rz 30 ry 90}
+  VERTEX {x 0.12198 y 0.85948 rz 45 ry 90}
+  VERTEX {x 0.08625 y 0.88689 rz 60 ry 90}
+  VERTEX {x 0.04465 y 0.90412 rz 75 ry 90}
+  VERTEX {x 0 y 0.91 rz 90 ry 90}
+  VERTEX {x -0.04465 y 0.90412 rz 105 ry 90}
+  VERTEX {x -0.08625 y 0.88689 rz 120 ry 90}
+  VERTEX {x -0.12198 y 0.85948 rz 135 ry 90}
+  VERTEX {x -0.14939 y 0.82375 rz 150 ry 90}
+  VERTEX {x -0.16662 y 0.78215 rz 165 ry 90}
+  VERTEX {x -0.1725 y 0.7375 rz 176.25 ry 90}
+  CLOSE CAP
+}
+
+rule RECT_0p033_0p03 {
+  VERTEX {x -0.0165 y -0.01494 rz 180 ry 90}
+  VERTEX {x -0.01643 y -0.015 rz -90 ry 90}
+  VERTEX {x 0.01643 y -0.015 rz -90 ry 90}
+  VERTEX {x 0.0165 y -0.01494 rz 0 ry 90}
+  VERTEX {x 0.0165 y 0.01494 rz 0 ry 90}
+  VERTEX {x 0.01643 y 0.015 rz 90 ry 90}
+  VERTEX {x -0.01643 y 0.015 rz 90 ry 90}
+  VERTEX {x -0.0165 y 0.01494 rz 180 ry 90}
+  CLOSE CAP
+}
+
+rule RECT_0p33_0p03 {
+  VERTEX {x -0.165 y -0.01494 rz 180 ry 90}
+  VERTEX {x -0.16434 y -0.015 rz -90 ry 90}
+  VERTEX {x 0.16434 y -0.015 rz -90 ry 90}
+  VERTEX {x 0.165 y -0.01494 rz 0 ry 90}
+  VERTEX {x 0.165 y 0.01494 rz 0 ry 90}
+  VERTEX {x 0.16434 y 0.015 rz 90 ry 90}
+  VERTEX {x -0.16434 y 0.015 rz 90 ry 90}
+  VERTEX {x -0.165 y 0.01494 rz 180 ry 90}
+  CLOSE CAP
+}
+
+rule RECT_0p54_0p18 {
+  VERTEX {x -0.27 y -0.08964 rz 180 ry 90}
+  VERTEX {x -0.26892 y -0.09 rz -90 ry 90}
+  VERTEX {x 0.26892 y -0.09 rz -90 ry 90}
+  VERTEX {x 0.27 y -0.08964 rz 0 ry 90}
+  VERTEX {x 0.27 y 0.08964 rz 0 ry 90}
+  VERTEX {x 0.26892 y 0.09 rz 90 ry 90}
+  VERTEX {x -0.26892 y 0.09 rz 90 ry 90}
+  VERTEX {x -0.27 y 0.08964 rz 180 ry 90}
+  CLOSE CAP
+}
+
+rule PENNANT_PROFILE {
+  VERTEX {x -0.29 y -0.92 rz -156.99746 ry 90}
+  VERTEX {y -1.2 rz -90 ry 90}
+  VERTEX {x 0.29 y -0.92 rz -23.00254 ry 90}
+  VERTEX {x 0.29 rz 45 ry 90}
+  VERTEX {x -0.29 rz 135 ry 90}
+  CLOSE CAP
+}
+
+rule RECT_0p74_0p098 {
+  VERTEX {x -0.37 y -0.0488 rz 180 ry 90}
+  VERTEX {x -0.36852 y -0.049 rz -90 ry 90}
+  VERTEX {x 0.36852 y -0.049 rz -90 ry 90}
+  VERTEX {x 0.37 y -0.0488 rz 0 ry 90}
+  VERTEX {x 0.37 y 0.0488 rz 0 ry 90}
+  VERTEX {x 0.36852 y 0.049 rz 90 ry 90}
+  VERTEX {x -0.36852 y 0.049 rz 90 ry 90}
+  VERTEX {x -0.37 y 0.0488 rz 180 ry 90}
+  CLOSE CAP
+}
+
+rule RECT_0p23_0p025 {
+  VERTEX {x -0.115 y -0.01245 rz 180 ry 90}
+  VERTEX {x -0.11454 y -0.0125 rz -90 ry 90}
+  VERTEX {x 0.11454 y -0.0125 rz -90 ry 90}
+  VERTEX {x 0.115 y -0.01245 rz 0 ry 90}
+  VERTEX {x 0.115 y 0.01245 rz 0 ry 90}
+  VERTEX {x 0.11454 y 0.0125 rz 90 ry 90}
+  VERTEX {x -0.11454 y 0.0125 rz 90 ry 90}
+  VERTEX {x -0.115 y 0.01245 rz 180 ry 90}
+  CLOSE CAP
+}
+
+rule RECT_0p086_0p02 {
+  VERTEX {x -0.043 y -0.00996 rz 180 ry 90}
+  VERTEX {x -0.04283 y -0.01 rz -90 ry 90}
+  VERTEX {x 0.04283 y -0.01 rz -90 ry 90}
+  VERTEX {x 0.043 y -0.00996 rz 0 ry 90}
+  VERTEX {x 0.043 y 0.00996 rz 0 ry 90}
+  VERTEX {x 0.04283 y 0.01 rz 90 ry 90}
+  VERTEX {x -0.04283 y 0.01 rz 90 ry 90}
+  VERTEX {x -0.043 y 0.00996 rz 180 ry 90}
+  CLOSE CAP
+}
+
+rule ROUND_8 { 8*{rz 45} VERTEX {x 1 ry 90} CLOSE CAP }
+
+rule SWALLOWTAIL_PROFILE {
+  VERTEX {rz -131.04642 ry 90}
+  VERTEX {x 0.54 y 0.075 rz -89.50814 ry 90}
+  VERTEX {x 1.24 y -0.01 rz -22.1644 ry 90}
+  VERTEX {x 0.9 y 0.25 rz -4.17538 ry 90}
+  VERTEX {x 1.35 y 0.5 rz 11.70703 ry 90}
+  VERTEX {x 0.54 y 0.58 rz 91.39321 ry 90}
+  VERTEX {y 0.5 rz 139.21348 ry 90}
+  CLOSE CAP
+}
+
+rule RECT_0p063_0p045 {
+  VERTEX {x -0.0315 y -0.02241 rz 180 ry 90}
+  VERTEX {x -0.03137 y -0.0225 rz -90 ry 90}
+  VERTEX {x 0.03137 y -0.0225 rz -90 ry 90}
+  VERTEX {x 0.0315 y -0.02241 rz 0 ry 90}
+  VERTEX {x 0.0315 y 0.02241 rz 0 ry 90}
+  VERTEX {x 0.03137 y 0.0225 rz 90 ry 90}
+  VERTEX {x -0.03137 y 0.0225 rz 90 ry 90}
+  VERTEX {x -0.0315 y 0.02241 rz 180 ry 90}
+  CLOSE CAP
+}
+
+rule RECT_0p17_0p052 {
+  VERTEX {x -0.085 y -0.0259 rz 180 ry 90}
+  VERTEX {x -0.08466 y -0.026 rz -90 ry 90}
+  VERTEX {x 0.08466 y -0.026 rz -90 ry 90}
+  VERTEX {x 0.085 y -0.0259 rz 0 ry 90}
+  VERTEX {x 0.085 y 0.0259 rz 0 ry 90}
+  VERTEX {x 0.08466 y 0.026 rz 90 ry 90}
+  VERTEX {x -0.08466 y 0.026 rz 90 ry 90}
+  VERTEX {x -0.085 y 0.0259 rz 180 ry 90}
+  CLOSE CAP
+}
+
+rule ROUND_24 { 24*{rz 15} VERTEX {x 1 ry 90} CLOSE CAP }
+
+rule ROUND_10 { 10*{rz 36} VERTEX {x 1 ry 90} CLOSE CAP }
+
+rule RECT_0p333_0p265 {
+  VERTEX {x -0.1665 y -0.13197 rz 180 ry 90}
+  VERTEX {x -0.16583 y -0.1325 rz -90 ry 90}
+  VERTEX {x 0.16583 y -0.1325 rz -90 ry 90}
+  VERTEX {x 0.1665 y -0.13197 rz 0 ry 90}
+  VERTEX {x 0.1665 y 0.13197 rz 0 ry 90}
+  VERTEX {x 0.16583 y 0.1325 rz 90 ry 90}
+  VERTEX {x -0.16583 y 0.1325 rz 90 ry 90}
+  VERTEX {x -0.1665 y 0.13197 rz 180 ry 90}
+  CLOSE CAP
+}
+
+rule RECT_1_0p55 {
+  VERTEX {x -0.5 y -0.2739 rz 180 ry 90}
+  VERTEX {x -0.498 y -0.275 rz -90 ry 90}
+  VERTEX {x 0.498 y -0.275 rz -90 ry 90}
+  VERTEX {x 0.5 y -0.2739 rz 0 ry 90}
+  VERTEX {x 0.5 y 0.2739 rz 0 ry 90}
+  VERTEX {x 0.498 y 0.275 rz 90 ry 90}
+  VERTEX {x -0.498 y 0.275 rz 90 ry 90}
+  VERTEX {x -0.5 y 0.2739 rz 180 ry 90}
+  CLOSE CAP
+}
+
+rule RECT_1_0p74 {
+  VERTEX {x -0.5 y -0.36852 rz 180 ry 90}
+  VERTEX {x -0.498 y -0.37 rz -90 ry 90}
+  VERTEX {x 0.498 y -0.37 rz -90 ry 90}
+  VERTEX {x 0.5 y -0.36852 rz 0 ry 90}
+  VERTEX {x 0.5 y 0.36852 rz 0 ry 90}
+  VERTEX {x 0.498 y 0.37 rz 90 ry 90}
+  VERTEX {x -0.498 y 0.37 rz 90 ry 90}
+  VERTEX {x -0.5 y 0.36852 rz 180 ry 90}
+  CLOSE CAP
+}
+
+rule RECT_1_0p72 {
+  VERTEX {x -0.5 y -0.35856 rz 180 ry 90}
+  VERTEX {x -0.498 y -0.36 rz -90 ry 90}
+  VERTEX {x 0.498 y -0.36 rz -90 ry 90}
+  VERTEX {x 0.5 y -0.35856 rz 0 ry 90}
+  VERTEX {x 0.5 y 0.35856 rz 0 ry 90}
+  VERTEX {x 0.498 y 0.36 rz 90 ry 90}
+  VERTEX {x -0.498 y 0.36 rz 90 ry 90}
+  VERTEX {x -0.5 y 0.35856 rz 180 ry 90}
+  CLOSE CAP
+}
+
+rule RECT_1_0p8 {
+  VERTEX {x -0.5 y -0.3984 rz 180 ry 90}
+  VERTEX {x -0.498 y -0.4 rz -90 ry 90}
+  VERTEX {x 0.498 y -0.4 rz -90 ry 90}
+  VERTEX {x 0.5 y -0.3984 rz 0 ry 90}
+  VERTEX {x 0.5 y 0.3984 rz 0 ry 90}
+  VERTEX {x 0.498 y 0.4 rz 90 ry 90}
+  VERTEX {x -0.498 y 0.4 rz 90 ry 90}
+  VERTEX {x -0.5 y 0.3984 rz 180 ry 90}
+  CLOSE CAP
+}
+
+rule RECT_1_0p25 {
+  VERTEX {x -0.5 y -0.1245 rz 180 ry 90}
+  VERTEX {x -0.498 y -0.125 rz -90 ry 90}
+  VERTEX {x 0.498 y -0.125 rz -90 ry 90}
+  VERTEX {x 0.5 y -0.1245 rz 0 ry 90}
+  VERTEX {x 0.5 y 0.1245 rz 0 ry 90}
+  VERTEX {x 0.498 y 0.125 rz 90 ry 90}
+  VERTEX {x -0.498 y 0.125 rz 90 ry 90}
+  VERTEX {x -0.5 y 0.1245 rz 180 ry 90}
+  CLOSE CAP
+}
+
+rule RECT_0p54_0p265 {
+  VERTEX {x -0.27 y -0.13197 rz 180 ry 90}
+  VERTEX {x -0.26892 y -0.1325 rz -90 ry 90}
+  VERTEX {x 0.26892 y -0.1325 rz -90 ry 90}
+  VERTEX {x 0.27 y -0.13197 rz 0 ry 90}
+  VERTEX {x 0.27 y 0.13197 rz 0 ry 90}
+  VERTEX {x 0.26892 y 0.1325 rz 90 ry 90}
+  VERTEX {x -0.26892 y 0.1325 rz 90 ry 90}
+  VERTEX {x -0.27 y 0.13197 rz 180 ry 90}
+  CLOSE CAP
+}
+
+rule RECT_0p086_0p045 {
+  VERTEX {x -0.043 y -0.02241 rz 180 ry 90}
+  VERTEX {x -0.04283 y -0.0225 rz -90 ry 90}
+  VERTEX {x 0.04283 y -0.0225 rz -90 ry 90}
+  VERTEX {x 0.043 y -0.02241 rz 0 ry 90}
+  VERTEX {x 0.043 y 0.02241 rz 0 ry 90}
+  VERTEX {x 0.04283 y 0.0225 rz 90 ry 90}
+  VERTEX {x -0.04283 y 0.0225 rz 90 ry 90}
+  VERTEX {x -0.043 y 0.02241 rz 180 ry 90}
+  CLOSE CAP
+}
+
+rule RECT_0p42_0p54 {
+  VERTEX {x -0.21 y -0.26892 rz 180 ry 90}
+  VERTEX {x -0.20916 y -0.27 rz -90 ry 90}
+  VERTEX {x 0.20916 y -0.27 rz -90 ry 90}
+  VERTEX {x 0.21 y -0.26892 rz 0 ry 90}
+  VERTEX {x 0.21 y 0.26892 rz 0 ry 90}
+  VERTEX {x 0.20916 y 0.27 rz 90 ry 90}
+  VERTEX {x -0.20916 y 0.27 rz 90 ry 90}
+  VERTEX {x -0.21 y 0.26892 rz 180 ry 90}
+  CLOSE CAP
+}
+
+rule RECT_0p52_0p64 {
+  VERTEX {x -0.26 y -0.31872 rz 180 ry 90}
+  VERTEX {x -0.25896 y -0.32 rz -90 ry 90}
+  VERTEX {x 0.25896 y -0.32 rz -90 ry 90}
+  VERTEX {x 0.26 y -0.31872 rz 0 ry 90}
+  VERTEX {x 0.26 y 0.31872 rz 0 ry 90}
+  VERTEX {x 0.25896 y 0.32 rz 90 ry 90}
+  VERTEX {x -0.25896 y 0.32 rz 90 ry 90}
+  VERTEX {x -0.26 y 0.31872 rz 180 ry 90}
+  CLOSE CAP
+}
+
+rule RECT_0p44_0p57 {
+  VERTEX {x -0.22 y -0.28386 rz 180 ry 90}
+  VERTEX {x -0.21912 y -0.285 rz -90 ry 90}
+  VERTEX {x 0.21912 y -0.285 rz -90 ry 90}
+  VERTEX {x 0.22 y -0.28386 rz 0 ry 90}
+  VERTEX {x 0.22 y 0.28386 rz 0 ry 90}
+  VERTEX {x 0.21912 y 0.285 rz 90 ry 90}
+  VERTEX {x -0.21912 y 0.285 rz 90 ry 90}
+  VERTEX {x -0.22 y 0.28386 rz 180 ry 90}
+  CLOSE CAP
+}
+
+rule ROUND_32 { 32*{rz 11.25} VERTEX {x 1 ry 90} CLOSE CAP }
+
+rule HALL_DOOR_PROFILE {
+  VERTEX {x -0.66 rz -135 ry 90}
+  VERTEX {x 0.66 rz -45 ry 90}
+  VERTEX {x 0.66 y 1.6 rz 3.75 ry 90}
+  VERTEX {x 0.63751 y 1.77082 rz 15 ry 90}
+  VERTEX {x 0.57158 y 1.93 rz 30 ry 90}
+  VERTEX {x 0.46669 y 2.06669 rz 45 ry 90}
+  VERTEX {x 0.33 y 2.17158 rz 60 ry 90}
+  VERTEX {x 0.17082 y 2.23751 rz 75 ry 90}
+  VERTEX {x 0 y 2.26 rz 90 ry 90}
+  VERTEX {x -0.17082 y 2.23751 rz 105 ry 90}
+  VERTEX {x -0.33 y 2.17158 rz 120 ry 90}
+  VERTEX {x -0.46669 y 2.06669 rz 135 ry 90}
+  VERTEX {x -0.57158 y 1.93 rz 150 ry 90}
+  VERTEX {x -0.63751 y 1.77082 rz 165 ry 90}
+  VERTEX {x -0.66 y 1.6 rz 176.25 ry 90}
+  CLOSE CAP
+}
+
+rule OAK_DOOR_PROFILE {
+  VERTEX {x -0.57 rz -135 ry 90}
+  VERTEX {x 0.57 rz -45 ry 90}
+  VERTEX {x 0.57 y 1.55 rz 3.75 ry 90}
+  VERTEX {x 0.55058 y 1.69753 rz 15 ry 90}
+  VERTEX {x 0.49363 y 1.835 rz 30 ry 90}
+  VERTEX {x 0.40305 y 1.95305 rz 45 ry 90}
+  VERTEX {x 0.285 y 2.04363 rz 60 ry 90}
+  VERTEX {x 0.14753 y 2.10058 rz 75 ry 90}
+  VERTEX {x 0 y 2.12 rz 90 ry 90}
+  VERTEX {x -0.14753 y 2.10058 rz 105 ry 90}
+  VERTEX {x -0.285 y 2.04363 rz 120 ry 90}
+  VERTEX {x -0.40305 y 1.95305 rz 135 ry 90}
+  VERTEX {x -0.49363 y 1.835 rz 150 ry 90}
+  VERTEX {x -0.55058 y 1.69753 rz 165 ry 90}
+  VERTEX {x -0.57 y 1.55 rz 176.25 ry 90}
+  CLOSE CAP
+}
+
+rule RECT_0p053_0p04 {
+  VERTEX {x -0.0265 y -0.01992 rz 180 ry 90}
+  VERTEX {x -0.02639 y -0.02 rz -90 ry 90}
+  VERTEX {x 0.02639 y -0.02 rz -90 ry 90}
+  VERTEX {x 0.0265 y -0.01992 rz 0 ry 90}
+  VERTEX {x 0.0265 y 0.01992 rz 0 ry 90}
+  VERTEX {x 0.02639 y 0.02 rz 90 ry 90}
+  VERTEX {x -0.02639 y 0.02 rz 90 ry 90}
+  VERTEX {x -0.0265 y 0.01992 rz 180 ry 90}
+  CLOSE CAP
+}
+
+rule RECT_1p13_0p054 {
+  VERTEX {x -0.565 y -0.02689 rz 180 ry 90}
+  VERTEX {x -0.56274 y -0.027 rz -90 ry 90}
+  VERTEX {x 0.56274 y -0.027 rz -90 ry 90}
+  VERTEX {x 0.565 y -0.02689 rz 0 ry 90}
+  VERTEX {x 0.565 y 0.02689 rz 0 ry 90}
+  VERTEX {x 0.56274 y 0.027 rz 90 ry 90}
+  VERTEX {x -0.56274 y 0.027 rz 90 ry 90}
+  VERTEX {x -0.565 y 0.02689 rz 180 ry 90}
+  CLOSE CAP
+}
+
+rule VOUSSOIR_PROFILE {
+  VERTEX {x 0.95793 y 0.00839 rz -174 ry 90}
+  VERTEX {x 0.95856 y 0.00803 rz -89.52 ry 90}
+  VERTEX {x 1.25536 y 0.01052 rz -89.52 ry 90}
+  VERTEX {x 1.25591 y 0.011 rz 6 ry 90}
+  VERTEX {x 1.23075 y 0.25036 rz 6 ry 90}
+  VERTEX {x 1.23011 y 0.25072 rz 101.52 ry 90}
+  VERTEX {x 0.93929 y 0.19144 rz 101.52 ry 90}
+  VERTEX {x 0.93874 y 0.19096 rz -174 ry 90}
+  CLOSE CAP
+}
+
+rule KEYSTONE_PROFILE {
+  VERTEX {x -0.09015 y 0.88195 rz -171.24475 ry 90}
+  VERTEX {x -0.08964 y 0.881 rz -90 ry 90}
+  VERTEX {x 0.08964 y 0.881 rz -90 ry 90}
+  VERTEX {x 0.09015 y 0.88195 rz -8.75525 ry 90}
+  VERTEX {x 0.16285 y 1.35405 rz -8.75525 ry 90}
+  VERTEX {x 0.16235 y 1.355 rz 90 ry 90}
+  VERTEX {x -0.16235 y 1.355 rz 90 ry 90}
+  VERTEX {x -0.16285 y 1.35405 rz -171.24475 ry 90}
+  CLOSE CAP
+}
+
+rule RECT_0p38_1p313 {
+  VERTEX {x -0.19 y -0.65387 rz 180 ry 90}
+  VERTEX {x -0.18924 y -0.6565 rz -90 ry 90}
+  VERTEX {x 0.18924 y -0.6565 rz -90 ry 90}
+  VERTEX {x 0.19 y -0.65387 rz 0 ry 90}
+  VERTEX {x 0.19 y 0.65387 rz 0 ry 90}
+  VERTEX {x 0.18924 y 0.6565 rz 90 ry 90}
+  VERTEX {x -0.18924 y 0.6565 rz 90 ry 90}
+  VERTEX {x -0.19 y 0.65387 rz 180 ry 90}
+  CLOSE CAP
+}
+
+rule RECT_0p43_1p415 {
+  VERTEX {x -0.215 y -0.70467 rz 180 ry 90}
+  VERTEX {x -0.21414 y -0.7075 rz -90 ry 90}
+  VERTEX {x 0.21414 y -0.7075 rz -90 ry 90}
+  VERTEX {x 0.215 y -0.70467 rz 0 ry 90}
+  VERTEX {x 0.215 y 0.70467 rz 0 ry 90}
+  VERTEX {x 0.21414 y 0.7075 rz 90 ry 90}
+  VERTEX {x -0.21414 y 0.7075 rz 90 ry 90}
+  VERTEX {x -0.215 y 0.70467 rz 180 ry 90}
+  CLOSE CAP
+}
+
+rule RECT_0p205_1p085 {
+  VERTEX {x -0.1025 y -0.54033 rz 180 ry 90}
+  VERTEX {x -0.10209 y -0.5425 rz -90 ry 90}
+  VERTEX {x 0.10209 y -0.5425 rz -90 ry 90}
+  VERTEX {x 0.1025 y -0.54033 rz 0 ry 90}
+  VERTEX {x 0.1025 y 0.54033 rz 0 ry 90}
+  VERTEX {x 0.10209 y 0.5425 rz 90 ry 90}
+  VERTEX {x -0.10209 y 0.5425 rz 90 ry 90}
+  VERTEX {x -0.1025 y 0.54033 rz 180 ry 90}
+  CLOSE CAP
+}
+
+rule RECT_2p675_1p28 {
+  VERTEX {x -1.3375 y -0.63744 rz 180 ry 90}
+  VERTEX {x -1.33215 y -0.64 rz -90 ry 90}
+  VERTEX {x 1.33215 y -0.64 rz -90 ry 90}
+  VERTEX {x 1.3375 y -0.63744 rz 0 ry 90}
+  VERTEX {x 1.3375 y 0.63744 rz 0 ry 90}
+  VERTEX {x 1.33215 y 0.64 rz 90 ry 90}
+  VERTEX {x -1.33215 y 0.64 rz 90 ry 90}
+  VERTEX {x -1.3375 y 0.63744 rz 180 ry 90}
+  CLOSE CAP
+}
+
+rule RECT_0p34_0p32 {
+  VERTEX {x -0.17 y -0.15936 rz 180 ry 90}
+  VERTEX {x -0.16932 y -0.16 rz -90 ry 90}
+  VERTEX {x 0.16932 y -0.16 rz -90 ry 90}
+  VERTEX {x 0.17 y -0.15936 rz 0 ry 90}
+  VERTEX {x 0.17 y 0.15936 rz 0 ry 90}
+  VERTEX {x 0.16932 y 0.16 rz 90 ry 90}
+  VERTEX {x -0.16932 y 0.16 rz 90 ry 90}
+  VERTEX {x -0.17 y 0.15936 rz 180 ry 90}
+  CLOSE CAP
+}
+
+rule RECT_1p75_0p25 {
+  VERTEX {x -0.875 y -0.1245 rz 180 ry 90}
+  VERTEX {x -0.8715 y -0.125 rz -90 ry 90}
+  VERTEX {x 0.8715 y -0.125 rz -90 ry 90}
+  VERTEX {x 0.875 y -0.1245 rz 0 ry 90}
+  VERTEX {x 0.875 y 0.1245 rz 0 ry 90}
+  VERTEX {x 0.8715 y 0.125 rz 90 ry 90}
+  VERTEX {x -0.8715 y 0.125 rz 90 ry 90}
+  VERTEX {x -0.875 y 0.1245 rz 180 ry 90}
+  CLOSE CAP
+}
+
+rule RECT_0p155_3p165 {
+  VERTEX {x -0.0775 y -1.57617 rz 180 ry 90}
+  VERTEX {x -0.07719 y -1.5825 rz -90 ry 90}
+  VERTEX {x 0.07719 y -1.5825 rz -90 ry 90}
+  VERTEX {x 0.0775 y -1.57617 rz 0 ry 90}
+  VERTEX {x 0.0775 y 1.57617 rz 0 ry 90}
+  VERTEX {x 0.07719 y 1.5825 rz 90 ry 90}
+  VERTEX {x -0.07719 y 1.5825 rz 90 ry 90}
+  VERTEX {x -0.0775 y 1.57617 rz 180 ry 90}
+  CLOSE CAP
+}
+
+rule RECT_0p089_3p158 {
+  VERTEX {x -0.0445 y -1.57268 rz 180 ry 90}
+  VERTEX {x -0.04432 y -1.579 rz -90 ry 90}
+  VERTEX {x 0.04432 y -1.579 rz -90 ry 90}
+  VERTEX {x 0.0445 y -1.57268 rz 0 ry 90}
+  VERTEX {x 0.0445 y 1.57268 rz 0 ry 90}
+  VERTEX {x 0.04432 y 1.579 rz 90 ry 90}
+  VERTEX {x -0.04432 y 1.579 rz 90 ry 90}
+  VERTEX {x -0.0445 y 1.57268 rz 180 ry 90}
+  CLOSE CAP
+}
+
+rule PLINTH_PROFILE {
+  VERTEX {x -5.72616 y -8.34384 rz -135 ry 90}
+  VERTEX {x -5.69712 y -8.35 rz -90 ry 90}
+  VERTEX {x 5.69712 y -8.35 rz -90 ry 90}
+  VERTEX {x 5.72616 y -8.34384 rz -45 ry 90}
+  VERTEX {x 8.79384 y -5.27616 rz -45 ry 90}
+  VERTEX {x 8.8 y -5.24892 rz 0 ry 90}
+  VERTEX {x 8.8 y 5.24892 rz 0 ry 90}
+  VERTEX {x 8.79384 y 5.27616 rz 45 ry 90}
+  VERTEX {x 5.72616 y 8.34384 rz 45 ry 90}
+  VERTEX {x 5.69712 y 8.35 rz 90 ry 90}
+  VERTEX {x -5.69712 y 8.35 rz 90 ry 90}
+  VERTEX {x -5.72616 y 8.34384 rz 135 ry 90}
+  VERTEX {x -8.79384 y 5.27616 rz 135 ry 90}
+  VERTEX {x -8.8 y 5.24892 rz 180 ry 90}
+  VERTEX {x -8.8 y -5.24892 rz 180 ry 90}
+  VERTEX {x -8.79384 y -5.27616 rz -135 ry 90}
+  CLOSE CAP
+}
+
+rule RIM_PROFILE {
+  VERTEX {x -5.9033 y -8.5777 rz -135 ry 90}
+  VERTEX {x -5.87341 y -8.584 rz -90 ry 90}
+  VERTEX {x 5.87341 y -8.584 rz -90 ry 90}
+  VERTEX {x 5.9033 y -8.5777 rz -45 ry 90}
+  VERTEX {x 9.0407 y -5.4403 rz -45 ry 90}
+  VERTEX {x 9.047 y -5.41226 rz 0 ry 90}
+  VERTEX {x 9.047 y 5.41226 rz 0 ry 90}
+  VERTEX {x 9.0407 y 5.4403 rz 45 ry 90}
+  VERTEX {x 5.9033 y 8.5777 rz 45 ry 90}
+  VERTEX {x 5.87341 y 8.584 rz 90 ry 90}
+  VERTEX {x -5.87341 y 8.584 rz 90 ry 90}
+  VERTEX {x -5.9033 y 8.5777 rz 135 ry 90}
+  VERTEX {x -9.0407 y 5.4403 rz 135 ry 90}
+  VERTEX {x -9.047 y 5.41226 rz 180 ry 90}
+  VERTEX {x -9.047 y -5.41226 rz 180 ry 90}
+  VERTEX {x -9.0407 y -5.4403 rz -135 ry 90}
+  CLOSE CAP
+}
+
+rule POOL_PROFILE {
+  VERTEX {x -5.88624 y -8.54376 rz -135 ry 90}
+  VERTEX {x -5.85648 y -8.55 rz -90 ry 90}
+  VERTEX {x 5.85648 y -8.55 rz -90 ry 90}
+  VERTEX {x 5.88624 y -8.54376 rz -45 ry 90}
+  VERTEX {x 8.99376 y -5.43624 rz -45 ry 90}
+  VERTEX {x 9 y -5.40828 rz 0 ry 90}
+  VERTEX {x 9 y 5.40828 rz 0 ry 90}
+  VERTEX {x 8.99376 y 5.43624 rz 45 ry 90}
+  VERTEX {x 5.88624 y 8.54376 rz 45 ry 90}
+  VERTEX {x 5.85648 y 8.55 rz 90 ry 90}
+  VERTEX {x -5.85648 y 8.55 rz 90 ry 90}
+  VERTEX {x -5.88624 y 8.54376 rz 135 ry 90}
+  VERTEX {x -8.99376 y 5.43624 rz 135 ry 90}
+  VERTEX {x -9 y 5.40828 rz 180 ry 90}
+  VERTEX {x -9 y -5.40828 rz 180 ry 90}
+  VERTEX {x -8.99376 y -5.43624 rz -135 ry 90}
+  CLOSE CAP
+}
+
+rule SHORE_PROFILE {
+  VERTEX {x -5.53792 y -5.70308 rz -135 ry 90}
+  VERTEX {x -5.51286 y -5.706 rz -90 ry 90}
+  VERTEX {x 5.51286 y -5.706 rz -90 ry 90}
+  VERTEX {x 5.53792 y -5.70308 rz -45 ry 90}
+  VERTEX {x 6.99208 y -4.24892 rz -45 ry 90}
+  VERTEX {x 6.995 y -4.22902 rz 0 ry 90}
+  VERTEX {x 6.995 y 4.22902 rz 0 ry 90}
+  VERTEX {x 6.99208 y 4.24892 rz 45 ry 90}
+  VERTEX {x 5.53792 y 5.70308 rz 45 ry 90}
+  VERTEX {x 5.51286 y 5.706 rz 90 ry 90}
+  VERTEX {x -5.51286 y 5.706 rz 90 ry 90}
+  VERTEX {x -5.53792 y 5.70308 rz 135 ry 90}
+  VERTEX {x -6.99208 y 4.24892 rz 135 ry 90}
+  VERTEX {x -6.995 y 4.22902 rz 180 ry 90}
+  VERTEX {x -6.995 y -4.22902 rz 180 ry 90}
+  VERTEX {x -6.99208 y -4.24892 rz -135 ry 90}
+  CLOSE CAP
+}
+
+rule LAWN_PROFILE {
+  VERTEX {x -5.2519 y -5.4571 rz -135 ry 90}
+  VERTEX {x -5.228 y -5.46 rz -90 ry 90}
+  VERTEX {x 5.228 y -5.46 rz -90 ry 90}
+  VERTEX {x 5.2519 y -5.4571 rz -45 ry 90}
+  VERTEX {x 6.6961 y -4.0129 rz -45 ry 90}
+  VERTEX {x 6.699 y -3.99396 rz 0 ry 90}
+  VERTEX {x 6.699 y 3.99396 rz 0 ry 90}
+  VERTEX {x 6.6961 y 4.0129 rz 45 ry 90}
+  VERTEX {x 5.2519 y 5.4571 rz 45 ry 90}
+  VERTEX {x 5.228 y 5.46 rz 90 ry 90}
+  VERTEX {x -5.228 y 5.46 rz 90 ry 90}
+  VERTEX {x -5.2519 y 5.4571 rz 135 ry 90}
+  VERTEX {x -6.6961 y 4.0129 rz 135 ry 90}
+  VERTEX {x -6.699 y 3.99396 rz 180 ry 90}
+  VERTEX {x -6.699 y -3.99396 rz 180 ry 90}
+  VERTEX {x -6.6961 y -4.0129 rz -135 ry 90}
+  CLOSE CAP
+}
+
+rule COURTYARD_PROFILE {
+  VERTEX {x -4.37099 y -3.96501 rz -135 ry 90}
+  VERTEX {x -4.35252 y -3.966 rz -90 ry 90}
+  VERTEX {x 4.35252 y -3.966 rz -90 ry 90}
+  VERTEX {x 4.37099 y -3.96501 rz -45 ry 90}
+  VERTEX {x 4.86301 y -3.47299 rz -45 ry 90}
+  VERTEX {x 4.864 y -3.45811 rz 0 ry 90}
+  VERTEX {x 4.864 y 3.45811 rz 0 ry 90}
+  VERTEX {x 4.86301 y 3.47299 rz 45 ry 90}
+  VERTEX {x 4.37099 y 3.96501 rz 45 ry 90}
+  VERTEX {x 4.35252 y 3.966 rz 90 ry 90}
+  VERTEX {x -4.35252 y 3.966 rz 90 ry 90}
+  VERTEX {x -4.37099 y 3.96501 rz 135 ry 90}
+  VERTEX {x -4.86301 y 3.47299 rz 135 ry 90}
+  VERTEX {x -4.864 y 3.45811 rz 180 ry 90}
+  VERTEX {x -4.864 y -3.45811 rz 180 ry 90}
+  VERTEX {x -4.86301 y -3.47299 rz -135 ry 90}
+  CLOSE CAP
+}
+
+rule RECT_2_3p9 {
+  VERTEX {x -1 y -1.9422 rz 180 ry 90}
+  VERTEX {x -0.996 y -1.95 rz -90 ry 90}
+  VERTEX {x 0.996 y -1.95 rz -90 ry 90}
+  VERTEX {x 1 y -1.9422 rz 0 ry 90}
+  VERTEX {x 1 y 1.9422 rz 0 ry 90}
+  VERTEX {x 0.996 y 1.95 rz 90 ry 90}
+  VERTEX {x -0.996 y 1.95 rz 90 ry 90}
+  VERTEX {x -1 y 1.9422 rz 180 ry 90}
+  CLOSE CAP
+}
+
+rule RECT_1p785_0p428 {
+  VERTEX {x -0.8925 y -0.21314 rz 180 ry 90}
+  VERTEX {x -0.88893 y -0.214 rz -90 ry 90}
+  VERTEX {x 0.88893 y -0.214 rz -90 ry 90}
+  VERTEX {x 0.8925 y -0.21314 rz 0 ry 90}
+  VERTEX {x 0.8925 y 0.21314 rz 0 ry 90}
+  VERTEX {x 0.88893 y 0.214 rz 90 ry 90}
+  VERTEX {x -0.88893 y 0.214 rz 90 ry 90}
+  VERTEX {x -0.8925 y 0.21314 rz 180 ry 90}
+  CLOSE CAP
+}
+
+rule RECT_2p771_1p041 {
+  VERTEX {x -1.3855 y -0.51842 rz 180 ry 90}
+  VERTEX {x -1.37996 y -0.5205 rz -90 ry 90}
+  VERTEX {x 1.37996 y -0.5205 rz -90 ry 90}
+  VERTEX {x 1.3855 y -0.51842 rz 0 ry 90}
+  VERTEX {x 1.3855 y 0.51842 rz 0 ry 90}
+  VERTEX {x 1.37996 y 0.5205 rz 90 ry 90}
+  VERTEX {x -1.37996 y 0.5205 rz 90 ry 90}
+  VERTEX {x -1.3855 y 0.51842 rz 180 ry 90}
+  CLOSE CAP
+}
+
+rule RECT_2p84_1p053 {
+  VERTEX {x -1.42 y -0.52439 rz 180 ry 90}
+  VERTEX {x -1.41432 y -0.5265 rz -90 ry 90}
+  VERTEX {x 1.41432 y -0.5265 rz -90 ry 90}
+  VERTEX {x 1.42 y -0.52439 rz 0 ry 90}
+  VERTEX {x 1.42 y 0.52439 rz 0 ry 90}
+  VERTEX {x 1.41432 y 0.5265 rz 90 ry 90}
+  VERTEX {x -1.41432 y 0.5265 rz 90 ry 90}
+  VERTEX {x -1.42 y 0.52439 rz 180 ry 90}
+  CLOSE CAP
+}
+
+rule RECT_0p31_0p31 {
+  VERTEX {x -0.155 y -0.15438 rz 180 ry 90}
+  VERTEX {x -0.15438 y -0.155 rz -90 ry 90}
+  VERTEX {x 0.15438 y -0.155 rz -90 ry 90}
+  VERTEX {x 0.155 y -0.15438 rz 0 ry 90}
+  VERTEX {x 0.155 y 0.15438 rz 0 ry 90}
+  VERTEX {x 0.15438 y 0.155 rz 90 ry 90}
+  VERTEX {x -0.15438 y 0.155 rz 90 ry 90}
+  VERTEX {x -0.155 y 0.15438 rz 180 ry 90}
+  CLOSE CAP
+}
+
+rule RECT_0p384_0p384 {
+  VERTEX {x -0.192 y -0.19123 rz 180 ry 90}
+  VERTEX {x -0.19123 y -0.192 rz -90 ry 90}
+  VERTEX {x 0.19123 y -0.192 rz -90 ry 90}
+  VERTEX {x 0.192 y -0.19123 rz 0 ry 90}
+  VERTEX {x 0.192 y 0.19123 rz 0 ry 90}
+  VERTEX {x 0.19123 y 0.192 rz 90 ry 90}
+  VERTEX {x -0.19123 y 0.192 rz 90 ry 90}
+  VERTEX {x -0.192 y 0.19123 rz 180 ry 90}
+  CLOSE CAP
+}
+
+rule ROUND_7 { 7*{rz 51.42857} VERTEX {x 1 ry 90} CLOSE CAP }
+
+rule ROUND_9 { 9*{rz 40} VERTEX {x 1 ry 90} CLOSE CAP }
+
+rule RECT_0p736_0p054 {
+  VERTEX {x -0.368 y -0.02689 rz 180 ry 90}
+  VERTEX {x -0.36653 y -0.027 rz -90 ry 90}
+  VERTEX {x 0.36653 y -0.027 rz -90 ry 90}
+  VERTEX {x 0.368 y -0.02689 rz 0 ry 90}
+  VERTEX {x 0.368 y 0.02689 rz 0 ry 90}
+  VERTEX {x 0.36653 y 0.027 rz 90 ry 90}
+  VERTEX {x -0.36653 y 0.027 rz 90 ry 90}
+  VERTEX {x -0.368 y 0.02689 rz 180 ry 90}
+  CLOSE CAP
+}
+
+rule RECT_0p43_0p057 {
+  VERTEX {x -0.215 y -0.02839 rz 180 ry 90}
+  VERTEX {x -0.21414 y -0.0285 rz -90 ry 90}
+  VERTEX {x 0.21414 y -0.0285 rz -90 ry 90}
+  VERTEX {x 0.215 y -0.02839 rz 0 ry 90}
+  VERTEX {x 0.215 y 0.02839 rz 0 ry 90}
+  VERTEX {x 0.21414 y 0.0285 rz 90 ry 90}
+  VERTEX {x -0.21414 y 0.0285 rz 90 ry 90}
+  VERTEX {x -0.215 y 0.02839 rz 180 ry 90}
+  CLOSE CAP
+}
+
+rule RECT_0p256_0p041 {
+  VERTEX {x -0.128 y -0.02042 rz 180 ry 90}
+  VERTEX {x -0.12749 y -0.0205 rz -90 ry 90}
+  VERTEX {x 0.12749 y -0.0205 rz -90 ry 90}
+  VERTEX {x 0.128 y -0.02042 rz 0 ry 90}
+  VERTEX {x 0.128 y 0.02042 rz 0 ry 90}
+  VERTEX {x 0.12749 y 0.0205 rz 90 ry 90}
+  VERTEX {x -0.12749 y 0.0205 rz 90 ry 90}
+  VERTEX {x -0.128 y 0.02042 rz 180 ry 90}
+  CLOSE CAP
+}

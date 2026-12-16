@@ -1,561 +1,1947 @@
 {
   "version": 1,
+  "indexed": true,
   "entries": [
     {
       "sample": "primitives.mdg",
-      "manifest": "./primitives.scene.json"
+      "manifest": "./primitives.scene.json",
+      "title": "Primitives",
+      "description": "Five basic solids on a 56 cm cyan display disc. World +Z is up.",
+      "tags": [
+        "basics",
+        "primitives",
+        "animation"
+      ],
+      "alt": "Primitives rendered at the start of the scene",
+      "thumbnail": "./thumbnails/b89d5414cfb49b9e777172b26ef51d178d2a7401a9a9dd228fc0947d77bbad1a.webp"
     },
     {
       "sample": "sphere.mdg",
-      "manifest": "./sphere.scene.json"
+      "manifest": "./sphere.scene.json",
+      "title": "Sphere",
+      "description": "Procedural sphere model.",
+      "tags": [
+        "basics",
+        "sphere",
+        "animation"
+      ],
+      "alt": "Sphere rendered at the start of the scene",
+      "thumbnail": "./thumbnails/f547c06dcc3f860af6ffda00f53a30d15fe5a4d4c805ecadc7eae51c94fecb05.webp"
     },
     {
       "sample": "christmas-tree.mdg",
-      "manifest": "./christmas-tree.scene.json"
+      "manifest": "./christmas-tree.scene.json",
+      "title": "Happy Christmas Tree",
+      "description": "A smiling evergreen with a gold star, colorful baubles and snowy gloves sways and waves hello.",
+      "tags": [
+        "christmas",
+        "tree",
+        "happy",
+        "character",
+        "animation",
+        "holiday"
+      ],
+      "alt": "Happy Christmas Tree smiling and waving with a gold star and white gloves",
+      "thumbnail": "./thumbnails/80823891541abfe78927aeddf637f3b635d3b818c97a35d70a216a60a05880ae.webp"
     },
     {
       "sample": "skirt-dancer.mdg",
-      "manifest": "./skirt-dancer.scene.json"
+      "manifest": "./skirt-dancer.scene.json",
+      "title": "Skirt Dancer",
+      "description": "A dancing girl in a pink skirt, orange trousers and a yellow T-shirt, with a swinging purple ponytail tassel. Built with compact reusable profiles.",
+      "tags": [
+        "girl",
+        "skirt",
+        "dance",
+        "animation",
+        "purple",
+        "pink",
+        "yellow",
+        "orange",
+        "low-poly",
+        "bones"
+      ],
+      "alt": "Skirt Dancer dancing in a pink skirt, orange trousers and yellow T-shirt with a purple hair tassel",
+      "thumbnail": "./thumbnails/cfa2d19998d00a104d1ae0c52e99c74dabaa5925aa2d62403dfeebefa96b0e74.webp"
     },
     {
       "sample": "breathing-ring.mdg",
-      "manifest": "./breathing-ring.scene.json"
+      "manifest": "./breathing-ring.scene.json",
+      "title": "Breathing Ring",
+      "description": "Shape-driven animation: tube thickness changes while the ring centerline stays fixed.",
+      "tags": [
+        "basics",
+        "breathing",
+        "ring",
+        "animation"
+      ],
+      "alt": "Breathing Ring rendered at the start of the scene",
+      "thumbnail": "./thumbnails/69f7649bfe4686e22d98dc62cf6ac290d65f1cb61476cf551f21e2d1571add39.webp"
     },
     {
       "sample": "rigid-motion.mdg",
-      "manifest": "./rigid-motion.scene.json"
+      "manifest": "./rigid-motion.scene.json",
+      "title": "Rigid Motion",
+      "description": "Rigid motion: triangle helpers, beveled shells and a rotating child.",
+      "tags": [
+        "basics",
+        "rigid",
+        "motion",
+        "animation"
+      ],
+      "alt": "Rigid Motion rendered at the start of the scene",
+      "thumbnail": "./thumbnails/fb9414e11f3320eb35afb9f27442f7734ba60aef6f4c43e8ab65eb85e74cfa62.webp"
     },
     {
       "sample": "bone-table-256.mdg",
-      "manifest": "./bone-table-256.scene.json"
+      "manifest": "./bone-table-256.scene.json",
+      "title": "Bone Table 256",
+      "description": "16 by 16 kinetic tiles: 256 independent rigid bindings, plus identity slot zero.",
+      "tags": [
+        "basics",
+        "bone",
+        "table",
+        "256",
+        "animation"
+      ],
+      "alt": "Bone Table 256 rendered at the start of the scene",
+      "thumbnail": "./thumbnails/bead2bfb9b9795ce8eda063ddc9b875ce132cfd1b82d60cb06ff30fcbf8764b3.webp"
     },
     {
       "sample": "mechanical/meridian.mdg",
-      "manifest": "./mechanical/meridian.scene.json"
+      "manifest": "./mechanical/meridian.scene.json",
+      "title": "Meridian",
+      "description": "Two pairs of mitre gears turn on a shared shaft, carrying rotation through two right angles.",
+      "tags": [
+        "mechanical",
+        "gears",
+        "animation"
+      ],
+      "alt": "Meridian rendered at the start of the scene",
+      "thumbnail": "./thumbnails/9ddfbb16c3f5e6e90f446b5b2149a67240be5743ca2ec5a5b2e1c968d79f0d6c.webp"
     },
     {
       "sample": "mechanical/helios.mdg",
-      "manifest": "./mechanical/helios.scene.json"
+      "manifest": "./mechanical/helios.scene.json",
+      "title": "Helios",
+      "description": "Three steel planets orbit a brass sun inside a fixed ring. Watch the blue carrier turn once for every four turns of the sun.",
+      "tags": [
+        "mechanical",
+        "planetary gears",
+        "gearbox",
+        "animation"
+      ],
+      "alt": "Helios rendered at the start of the scene",
+      "thumbnail": "./thumbnails/8e0bc91b47b8138b4f73831e0ccff454f32f0bf0e1a4357e96b03121fa048ab2.webp"
     },
     {
       "sample": "mechanical/vanguard.mdg",
-      "manifest": "./mechanical/vanguard.scene.json"
+      "manifest": "./mechanical/vanguard.scene.json",
+      "title": "Vanguard",
+      "description": "A cutaway seven-cylinder radial engine. Follow the master rod and six linked rods as a single crank drives all seven pistons.",
+      "tags": [
+        "mechanical",
+        "radial engine",
+        "cutaway",
+        "pistons",
+        "animation"
+      ],
+      "alt": "Vanguard rendered at the start of the scene",
+      "thumbnail": "./thumbnails/b09f6f5495c6fa26c93f7eb969a97e4a0c0b3f1eeea933c9c76b00cf57bb0587.webp"
     },
     {
       "sample": "mechanical/chronos.mdg",
-      "manifest": "./mechanical/chronos.scene.json"
+      "manifest": "./mechanical/chronos.scene.json",
+      "title": "Chronos",
+      "description": "A pendulum swings between openwork plates. Each beat releases the brass escape wheel by half a tooth and advances the red seconds hand one mark.",
+      "tags": [
+        "mechanical",
+        "clock",
+        "escapement",
+        "pendulum",
+        "gears",
+        "animation"
+      ],
+      "alt": "Chronos rendered at the start of the scene",
+      "thumbnail": "./thumbnails/81e93bf104550ca1c532281874d0f243cde53de1d30b1ab7c70bde2cdb272b63.webp"
     },
     {
       "sample": "nature/rainforest-pool.mdg",
-      "manifest": "./nature/rainforest-pool.scene.json"
+      "manifest": "./nature/rainforest-pool.scene.json",
+      "title": "Rainforest Pool",
+      "description": "An elephant and calf visit a rainforest pool as a monkey swings overhead and butterflies circle the water.",
+      "tags": [
+        "nature",
+        "elephants",
+        "wildlife",
+        "animation"
+      ],
+      "alt": "Rainforest Pool rendered at the start of the scene",
+      "thumbnail": "./thumbnails/98cf8ee7e6041bfcd1a3ee9f76e9ee9cc67cb231dbe8ad9d21d32d66f322cf8f.webp"
     },
     {
       "sample": "nature/coral-cathedral.mdg",
-      "manifest": "./nature/coral-cathedral.scene.json"
+      "manifest": "./nature/coral-cathedral.scene.json",
+      "title": "Coral Cathedral",
+      "description": "A green sea turtle and a spotted manta ray glide above a coral arch as blue tangs swim through and clownfish weave among the anemones.",
+      "tags": [
+        "nature",
+        "coral reef",
+        "sea turtle",
+        "manta ray",
+        "tropical fish",
+        "animation"
+      ],
+      "alt": "Coral Cathedral rendered at the start of the scene",
+      "thumbnail": "./thumbnails/3e821aedd28c33a98f3664bfbf78536c6a0996bc128bde7f8822b8751874b66a.webp"
     },
     {
       "sample": "nature/sakura.mdg",
-      "manifest": "./nature/sakura.scene.json"
+      "manifest": "./nature/sakura.scene.json",
+      "title": "Sakura",
+      "description": "Cherry petals drift over a vermilion bridge as three koi circle the pond. A bamboo fountain tips beside the irises, and swallows cross the mountain sky.",
+      "tags": [
+        "nature",
+        "Japanese garden",
+        "cherry blossoms",
+        "koi",
+        "spring",
+        "animation"
+      ],
+      "alt": "Sakura rendered at the start of the scene",
+      "thumbnail": "./thumbnails/f4288dc984a45bca3f0df1b233dc936a5ee7aa7992c86bccb39f27a19994e6a1.webp"
     },
     {
       "sample": "bones/01-mechanical-centipede.mdg",
-      "manifest": "./bones/01-mechanical-centipede.scene.json"
+      "manifest": "./bones/01-mechanical-centipede.scene.json",
+      "title": "Mechanical Centipede",
+      "description": "Bones: a twelve-link mechanical centipede with three hinges in each of 24 legs.",
+      "tags": [
+        "bones",
+        "mechanical",
+        "centipede",
+        "animation"
+      ],
+      "alt": "Mechanical Centipede rendered at the start of the scene",
+      "thumbnail": "./thumbnails/3e15d947befce9c756fe26f486bad4f1b9339cf56fe9fc6eca107da52c00a43e.webp"
     },
     {
       "sample": "bones/02-kinetic-canopy.mdg",
-      "manifest": "./bones/02-kinetic-canopy.scene.json"
+      "manifest": "./bones/02-kinetic-canopy.scene.json",
+      "title": "Kinetic Canopy",
+      "description": "Bones: a kinetic copper tree whose forks are nested hinges, not deforming branches.",
+      "tags": [
+        "bones",
+        "kinetic",
+        "canopy",
+        "animation"
+      ],
+      "alt": "Kinetic Canopy rendered at the start of the scene",
+      "thumbnail": "./thumbnails/7469263750bbe02b8b7dceb561d832af2d276a39b32fae1323fbbc353d02c56d.webp"
     },
     {
       "sample": "bones/03-clockwork-aviary.mdg",
-      "manifest": "./bones/03-clockwork-aviary.scene.json"
+      "manifest": "./bones/03-clockwork-aviary.scene.json",
+      "title": "Clockwork Aviary",
+      "description": "Bones: four clockwork birds with eight nested spars per wing and three tail hinges.",
+      "tags": [
+        "bones",
+        "clockwork",
+        "aviary",
+        "animation"
+      ],
+      "alt": "Clockwork Aviary rendered at the start of the scene",
+      "thumbnail": "./thumbnails/0a4f029e9c306c1e79bf56790c3f0212158520d6667c13479ad2282babcbed09.webp"
     },
     {
       "sample": "bones/04-aurora-humanoid.mdg",
-      "manifest": "./bones/04-aurora-humanoid.scene.json"
+      "manifest": "./bones/04-aurora-humanoid.scene.json",
+      "title": "Aurora Humanoid",
+      "description": "Bones: AURORA, a pearl-armored humanoid greeting the audience from a lit plinth.",
+      "tags": [
+        "bones",
+        "aurora",
+        "humanoid",
+        "animation"
+      ],
+      "alt": "Aurora Humanoid rendered at the start of the scene",
+      "thumbnail": "./thumbnails/8cd191c255d2d691c1fa73017b9a6ea40bb3151722147361c7cc9fd82c862f98.webp"
     },
     {
       "sample": "bones/05-orbital-orrery.mdg",
-      "manifest": "./bones/05-orbital-orrery.scene.json"
+      "manifest": "./bones/05-orbital-orrery.scene.json",
+      "title": "The Brass Orrery",
+      "description": "Nested orbital joints carry three jeweled planets and their moons around a faceted sun, above an engraved astronomical plinth.",
+      "tags": [
+        "bones",
+        "animation",
+        "the",
+        "brass",
+        "orrery"
+      ],
+      "alt": "The Brass Orrery rendered at the start of the scene",
+      "thumbnail": "./thumbnails/035372c4ca405335bacd5c9f0bb564be21eccdea0219ab29edfad8a3242e0b2e.webp"
     },
     {
       "sample": "bones/06-clockwork-manta.mdg",
-      "manifest": "./bones/06-clockwork-manta.scene.json"
+      "manifest": "./bones/06-clockwork-manta.scene.json",
+      "title": "The Clockwork Manta",
+      "description": "A hovering mechanical manta swims with four articulated spars per wing, independent tail hinges and golden cephalic fins.",
+      "tags": [
+        "bones",
+        "animation",
+        "the",
+        "clockwork",
+        "manta"
+      ],
+      "alt": "The Clockwork Manta rendered at the start of the scene",
+      "thumbnail": "./thumbnails/8cd67f3d31dfd5bc26c00806329cb87c512a471ab24e434e53d85f9f94508429.webp"
     },
     {
       "sample": "bones/07-mechanical-lotus.mdg",
-      "manifest": "./bones/07-mechanical-lotus.scene.json"
+      "manifest": "./bones/07-mechanical-lotus.scene.json",
+      "title": "The Copper Lotus",
+      "description": "Eight three-joint copper petals unfold around a golden seed on a turquoise stalk, exposing a nested mechanical flower rather than deforming its mesh.",
+      "tags": [
+        "bones",
+        "animation",
+        "the",
+        "copper",
+        "lotus"
+      ],
+      "alt": "The Copper Lotus rendered at the start of the scene",
+      "thumbnail": "./thumbnails/be97dc1f104d9f7bd12b88b3f25f29f777bebe8865dd3466b55930d82b33d3c5.webp"
     },
     {
       "sample": "bones/08-robotic-gripper.mdg",
-      "manifest": "./bones/08-robotic-gripper.scene.json"
+      "manifest": "./bones/08-robotic-gripper.scene.json",
+      "title": "The Jewel Inspector",
+      "description": "A three-link industrial arm swivels its wrist and opens two articulated fingers above a jewel display, with visible gold pivots and teal link armor.",
+      "tags": [
+        "bones",
+        "animation",
+        "the",
+        "jewel",
+        "inspector"
+      ],
+      "alt": "The Jewel Inspector rendered at the start of the scene",
+      "thumbnail": "./thumbnails/1348dd1ae99128cf79a8d4eaa186712f70d6c71841a1f57aaf78041eaa01d3de.webp"
     },
     {
       "sample": "bones/09-concertina.mdg",
-      "manifest": "./bones/09-concertina.scene.json"
+      "manifest": "./bones/09-concertina.scene.json",
+      "title": "The Traveling Concertina",
+      "description": "A jewel-toned concertina breathes through eight rigid translating bellows, with rounded end caps, button keys and curved-looking handle frames.",
+      "tags": [
+        "bones",
+        "animation",
+        "the",
+        "traveling",
+        "concertina"
+      ],
+      "alt": "The Traveling Concertina rendered at the start of the scene",
+      "thumbnail": "./thumbnails/7c829197dd0b94ec4fba8ff570f91e4a907f50ccdf04c01da3e3b21acaab70f1.webp"
     },
     {
       "sample": "bones/10-pendulum-mobile.mdg",
-      "manifest": "./bones/10-pendulum-mobile.scene.json"
+      "manifest": "./bones/10-pendulum-mobile.scene.json",
+      "title": "The Balance of Colors",
+      "description": "Three tiers of hinged balance bars suspend faceted colored weights from a tall display stand, combining parent sway with independent nested pendulums.",
+      "tags": [
+        "bones",
+        "animation",
+        "the",
+        "balance",
+        "of",
+        "colors"
+      ],
+      "alt": "The Balance of Colors rendered at the start of the scene",
+      "thumbnail": "./thumbnails/68dd961f47e674f098ec9dc55c6b96b6c9607fee392ad5c7caa05bb2c09c96b7.webp"
     },
     {
       "sample": "solar-system.mdg",
-      "manifest": "./solar-system.scene.json"
+      "manifest": "./solar-system.scene.json",
+      "title": "Solar System",
+      "description": "Stylized solar system: two planets with independent spins and orbiting moons.",
+      "tags": [
+        "basics",
+        "solar",
+        "system",
+        "animation"
+      ],
+      "alt": "Solar System rendered at the start of the scene",
+      "thumbnail": "./thumbnails/c3a320f9f38a650c9d01d3f30a6a34b112d4d4e82c240facf4f163a900eaf3f3.webp"
     },
     {
       "sample": "ring.mdg",
-      "manifest": "./ring.scene.json"
+      "manifest": "./ring.scene.json",
+      "title": "Ring",
+      "description": "A circular profile swept along a circular path: a ring.",
+      "tags": [
+        "basics",
+        "ring"
+      ],
+      "alt": "Ring rendered at the start of the scene",
+      "thumbnail": "./thumbnails/149ed8f01d0e1f71476dd913f18504112ac377446f3320606ad4691cc661f65f.webp"
     },
     {
       "sample": "extruded-text.mdg",
-      "manifest": "./extruded-text.scene.json"
+      "manifest": "./extruded-text.scene.json",
+      "title": "Extruded Text",
+      "description": "Selecting this sample loads bundled Open Sans Bold as \"local-font\".",
+      "tags": [
+        "basics",
+        "extruded",
+        "text",
+        "fonts"
+      ],
+      "alt": "Extruded Text rendered at the start of the scene",
+      "thumbnail": "./thumbnails/897b6654c8b15052bd30612786c848ebf7dcc1cb8751f140b408dc8bc1948016.webp"
     },
     {
       "sample": "text-cutout-circle.mdg",
-      "manifest": "./text-cutout-circle.scene.json"
+      "manifest": "./text-cutout-circle.scene.json",
+      "title": "Text Cutout Circle",
+      "description": "MODEL cut through a circular plaque using existing compound profiles.",
+      "tags": [
+        "basics",
+        "text",
+        "cutout",
+        "circle",
+        "fonts"
+      ],
+      "alt": "Text Cutout Circle rendered at the start of the scene",
+      "thumbnail": "./thumbnails/944ae5d8f065fc0c9e3a5393f6638229a29e240861f3768fab61850b75bb0713.webp"
     },
     {
       "sample": "two-rail-text.mdg",
-      "manifest": "./two-rail-text.scene.json"
+      "manifest": "./two-rail-text.scene.json",
+      "title": "Two Rail Text",
+      "description": "Two authored rails bend complete letter outlines and their counters.",
+      "tags": [
+        "basics",
+        "two",
+        "rail",
+        "text",
+        "fonts"
+      ],
+      "alt": "Two Rail Text rendered at the start of the scene",
+      "thumbnail": "./thumbnails/d912ae58e07d2f3cc1f7db34e78aee9f9b51a16c01a06f235d8a8026b1bff26f.webp"
     },
     {
       "sample": "continuation-track.mdg",
-      "manifest": "./continuation-track.scene.json"
+      "manifest": "./continuation-track.scene.json",
+      "title": "Continuation Track",
+      "description": "Explicit continuation: each marked piece starts at the preceding piece's exit.",
+      "tags": [
+        "basics",
+        "continuation",
+        "track"
+      ],
+      "alt": "Continuation Track rendered at the start of the scene",
+      "thumbnail": "./thumbnails/e89c06d825257fbf0ff12b3e190ce9c163a5ce7973b634d56e1b5145396a6d3f.webp"
     },
     {
       "sample": "rollercoaster.mdg",
-      "manifest": "./rollercoaster.scene.json"
+      "manifest": "./rollercoaster.scene.json",
+      "title": "Rollercoaster",
+      "description": "Skyline Express: a closed procedural rollercoaster with rails, ties, supports and three sampled motion tracks.",
+      "tags": [
+        "basics",
+        "rollercoaster",
+        "animation"
+      ],
+      "alt": "Rollercoaster rendered at the start of the scene",
+      "thumbnail": "./thumbnails/9357c119964a4dca278420abe7f6fcdccfca063096a35e7b63f1ae1ddce00869.webp"
     },
     {
       "sample": "rollercoaster-pov.mdg",
-      "manifest": "./rollercoaster-pov.scene.json"
+      "manifest": "./rollercoaster-pov.scene.json",
+      "title": "Rollercoaster POV",
+      "description": "Modular rollercoaster: 48 reusable pieces, 768 rail steps, 192 crossbars.",
+      "tags": [
+        "basics",
+        "rollercoaster",
+        "pov",
+        "animation"
+      ],
+      "alt": "Rollercoaster POV rendered at the start of the scene",
+      "thumbnail": "./thumbnails/a722a1172b4faa3362812ea7a6208570d94b7660bc22e21671219a184622518f.webp"
     },
     {
       "sample": "city/bus-on-road.mdg",
-      "manifest": "./city/bus-on-road.scene.json"
+      "manifest": "./city/bus-on-road.scene.json",
+      "title": "Bus On Road",
+      "description": "A miniature city bus makes two circuits of a park road in 40 seconds.",
+      "tags": [
+        "city",
+        "bus",
+        "on",
+        "road",
+        "animation"
+      ],
+      "alt": "Bus On Road rendered at the start of the scene",
+      "thumbnail": "./thumbnails/aaa6ef7ed7a49d03a817cc21de00636ffd073283c508bf6d6f4fb91aa9ea311b.webp"
     },
     {
       "sample": "city/canal-city.mdg",
-      "manifest": "./city/canal-city.scene.json"
+      "manifest": "./city/canal-city.scene.json",
+      "title": "Canal City",
+      "description": "Follow three launches under stone arches, past stepped gables and the turning sails of a Dutch windmill.",
+      "tags": [
+        "city",
+        "canal",
+        "architecture",
+        "boats",
+        "windmill",
+        "animation"
+      ],
+      "alt": "Canal City rendered at the start of the scene",
+      "thumbnail": "./thumbnails/84cd1740b29615b42e3e935124e8e5e57527e3286e4b487239c0db279cfd5671.webp"
     },
     {
       "sample": "city/industrial-harbor.mdg",
-      "manifest": "./city/industrial-harbor.scene.json"
+      "manifest": "./city/industrial-harbor.scene.json",
+      "title": "Industrial Harbor",
+      "description": "Two gantry cranes transfer containers between a freighter and trucks while a tug and pilot boat patrol the channel.",
+      "tags": [
+        "city",
+        "industrial",
+        "harbor",
+        "port",
+        "shipping",
+        "container ship",
+        "cranes",
+        "trucks",
+        "boats",
+        "animation"
+      ],
+      "alt": "Industrial Harbor rendered at the start of the scene",
+      "thumbnail": "./thumbnails/eb903feefd1d864b0980410e800eacc1d568fce8d71c28d88ffd967ba86e4f73.webp"
     },
     {
       "sample": "city/international-airport.mdg",
-      "manifest": "./city/international-airport.scene.json"
+      "manifest": "./city/international-airport.scene.json",
+      "title": "International Airport",
+      "description": "Two airliners take turns on runway 09 while a shuttle and baggage train circle the glass departure hall.",
+      "tags": [
+        "city",
+        "airport",
+        "airplanes",
+        "aviation",
+        "animation",
+        "transport"
+      ],
+      "alt": "International Airport rendered at the start of the scene",
+      "thumbnail": "./thumbnails/4a4dcafdcc880dd4d69f52ad8ff2ca6327cd31fe846f437ec5bfdf83124a3a62.webp"
     },
     {
       "sample": "city/skyscraper-city.mdg",
-      "manifest": "./city/skyscraper-city.scene.json"
+      "manifest": "./city/skyscraper-city.scene.json",
+      "title": "Skyscraper City",
+      "description": "Five cars round the corners of a miniature city with twelve towers and a landscaped central square.",
+      "tags": [
+        "city",
+        "skyscraper",
+        "animation",
+        "traffic"
+      ],
+      "alt": "Skyscraper City rendered at the start of the scene",
+      "thumbnail": "./thumbnails/142f00a121ae82bd41384bff8c3b29f88dcee839e0b372cd870b56324ee23aab.webp"
+    },
+    {
+      "sample": "city/sunbreak.mdg",
+      "manifest": "./city/sunbreak.scene.json",
+      "title": "Sunbreak",
+      "description": "Ride the red rails above Glacier Sound from the front seat of a roller coaster.",
+      "tags": [
+        "city",
+        "sunbreak",
+        "rollercoaster",
+        "animation"
+      ],
+      "alt": "Sunbreak rendered at the start of the scene",
+      "thumbnail": "./thumbnails/9b24b126aab119b51f30677a71038b178e68ab51e31f2c252648d3ff4ec6b00e.webp"
     },
     {
       "sample": "city/train-on-track.mdg",
-      "manifest": "./city/train-on-track.scene.json"
+      "manifest": "./city/train-on-track.scene.json",
+      "title": "Train On Track",
+      "description": "The little railway. Two complete circuits in forty seconds.",
+      "tags": [
+        "city",
+        "train",
+        "on",
+        "track",
+        "animation"
+      ],
+      "alt": "Train On Track rendered at the start of the scene",
+      "thumbnail": "./thumbnails/2452941b2aa26e4e34be606dc13e0a8bce4fb958274e0a31e854329615805d99.webp"
     },
     {
       "sample": "color-tints.mdg",
-      "manifest": "./color-tints.scene.json"
+      "manifest": "./color-tints.scene.json",
+      "title": "Color Tints",
+      "description": "Native tint: H is hue rotation in turns; L moves lightness toward black/white.",
+      "tags": [
+        "basics",
+        "color",
+        "tints"
+      ],
+      "alt": "Color Tints rendered at the start of the scene",
+      "thumbnail": "./thumbnails/e96e1f780f8d7cfa8593fd4a168dbef8ea9a9dc400326e27febeb1b1afd6de00.webp"
     },
     {
       "sample": "legacy/knots.mdg",
-      "manifest": "./legacy/knots.scene.json"
+      "manifest": "./legacy/knots.scene.json",
+      "title": "Knots",
+      "description": "Knots: synchronized X/Y/Z rotation tracks drive additive tube extrusion.",
+      "tags": [
+        "legacy",
+        "knots",
+        "animation"
+      ],
+      "alt": "Knots rendered at the start of the scene",
+      "thumbnail": "./thumbnails/b45d245087399d80af7ce65577078f11099c92c0ac3012f5bd298a1a3629e732.webp"
     },
     {
       "sample": "legacy/tendrils.mdg",
-      "manifest": "./legacy/tendrils.scene.json"
+      "manifest": "./legacy/tendrils.scene.json",
+      "title": "Tendrils",
+      "description": "Legacy tendrils growth expressed in the current DSL.",
+      "tags": [
+        "legacy",
+        "tendrils",
+        "animation"
+      ],
+      "alt": "Tendrils rendered at the start of the scene",
+      "thumbnail": "./thumbnails/939f7f65b70a7e69c5eeed31eebba929d1e859594094fabcda4963deb8a86070.webp"
     },
     {
       "sample": "experimental/01-branching-coral.mdg",
-      "manifest": "./experimental/01-branching-coral.scene.json"
+      "manifest": "./experimental/01-branching-coral.scene.json",
+      "title": "Branching Coral",
+      "description": "Experiment: Three-way recursive coral; each tip grows three smaller branches.",
+      "tags": [
+        "experimental",
+        "branching",
+        "coral",
+        "animation"
+      ],
+      "alt": "Branching Coral rendered at the start of the scene",
+      "thumbnail": "./thumbnails/9d6837ecffa7ccf3f88ede9a370ebeabded16640587ddee45d7914184b8bb54d.webp"
     },
     {
       "sample": "experimental/02-recursive-fern.mdg",
-      "manifest": "./experimental/02-recursive-fern.scene.json"
+      "manifest": "./experimental/02-recursive-fern.scene.json",
+      "title": "Recursive Fern",
+      "description": "Experiment: Two recursion systems: tapering stem and paired tapering leaflets.",
+      "tags": [
+        "experimental",
+        "recursive",
+        "fern",
+        "animation"
+      ],
+      "alt": "Recursive Fern rendered at the start of the scene",
+      "thumbnail": "./thumbnails/7fcb8ded7c26c4f5ba926bf8c9c6f4e2e156af001631733d92cfa8fc9e1b98f1.webp"
     },
     {
       "sample": "experimental/03-romanesco-spires.mdg",
-      "manifest": "./experimental/03-romanesco-spires.scene.json"
+      "manifest": "./experimental/03-romanesco-spires.scene.json",
+      "title": "Romanesco Spires",
+      "description": "Experiment: Fivefold recursive crowns of cones: a geometric romanesco study.",
+      "tags": [
+        "experimental",
+        "romanesco",
+        "spires",
+        "animation"
+      ],
+      "alt": "Romanesco Spires rendered at the start of the scene",
+      "thumbnail": "./thumbnails/e01b7dfbc7ca0f223aa3bb4fc32f2e6013e294846810fc665ae50bf5c89e494c.webp"
     },
     {
       "sample": "experimental/04-sierpinski-crystal.mdg",
-      "manifest": "./experimental/04-sierpinski-crystal.scene.json"
+      "manifest": "./experimental/04-sierpinski-crystal.scene.json",
+      "title": "Sierpinski Crystal",
+      "description": "Experiment: Four tetrahedral recursive placements made visible as open edge cages.",
+      "tags": [
+        "experimental",
+        "sierpinski",
+        "crystal",
+        "animation"
+      ],
+      "alt": "Sierpinski Crystal rendered at the start of the scene",
+      "thumbnail": "./thumbnails/5eb29c96522cfbfcce23f092a7172bc2aa2d9c039b194ead5bf34e4b62ac4cdf.webp"
     },
     {
       "sample": "experimental/05-infinite-pagoda.mdg",
-      "manifest": "./experimental/05-infinite-pagoda.scene.json"
+      "manifest": "./experimental/05-infinite-pagoda.scene.json",
+      "title": "Infinite Pagoda",
+      "description": "Experiment: Recursive tower floors carry four nested sweeping roof eaves.",
+      "tags": [
+        "experimental",
+        "infinite",
+        "pagoda",
+        "animation"
+      ],
+      "alt": "Infinite Pagoda rendered at the start of the scene",
+      "thumbnail": "./thumbnails/c178bf43837656d749f106c8e3793f0f129e42975e1d6867c4964c36b5926a30.webp"
     },
     {
       "sample": "experimental/06-chambered-nautilus.mdg",
-      "manifest": "./experimental/06-chambered-nautilus.scene.json"
+      "manifest": "./experimental/06-chambered-nautilus.scene.json",
+      "title": "Chambered Nautilus",
+      "description": "Experiment: A shrinking spiral of chambers, each assembled from curved ribs.",
+      "tags": [
+        "experimental",
+        "chambered",
+        "nautilus",
+        "animation"
+      ],
+      "alt": "Chambered Nautilus rendered at the start of the scene",
+      "thumbnail": "./thumbnails/cfeb031306d8dc9f2a3ba3d931c555077bbe5db2409018b3586e684b798b3fce.webp"
     },
     {
       "sample": "experimental/07-orbital-relays.mdg",
-      "manifest": "./experimental/07-orbital-relays.scene.json"
+      "manifest": "./experimental/07-orbital-relays.scene.json",
+      "title": "Orbital Relays",
+      "description": "Experiment: Nested orbital rings surround a recursive three-way satellite hierarchy.",
+      "tags": [
+        "experimental",
+        "orbital",
+        "relays",
+        "animation"
+      ],
+      "alt": "Orbital Relays rendered at the start of the scene",
+      "thumbnail": "./thumbnails/48ae9decac8a1b8406e598f76bf8a9943251f2f4bd0280f9e977e5b5a70726d5.webp"
     },
     {
       "sample": "experimental/08-woven-vortex.mdg",
-      "manifest": "./experimental/08-woven-vortex.scene.json"
+      "manifest": "./experimental/08-woven-vortex.scene.json",
+      "title": "Woven Vortex",
+      "description": "Experiment: Nested strand/turn/step rules make a woven hyperboloid with counterwinding ribs.",
+      "tags": [
+        "experimental",
+        "woven",
+        "vortex",
+        "animation"
+      ],
+      "alt": "Woven Vortex rendered at the start of the scene",
+      "thumbnail": "./thumbnails/333cfec2dfc191d0d07be451dd1ecbb5a4c64705a177dec8a37b887f0e127f1f.webp"
     },
     {
       "sample": "experimental/09-terraced-city.mdg",
-      "manifest": "./experimental/09-terraced-city.scene.json"
+      "manifest": "./experimental/09-terraced-city.scene.json",
+      "title": "Terraced City",
+      "description": "Experiment: A recursive quadtree city; each district contains a nested tiered tower.",
+      "tags": [
+        "experimental",
+        "terraced",
+        "city",
+        "animation"
+      ],
+      "alt": "Terraced City rendered at the start of the scene",
+      "thumbnail": "./thumbnails/e1e8213e91146b905bd21d5b62b1e1fff669ac856986cfa569187aaa822e2b28.webp"
     },
     {
       "sample": "experimental/10-frost-dendrites.mdg",
-      "manifest": "./experimental/10-frost-dendrites.scene.json"
+      "manifest": "./experimental/10-frost-dendrites.scene.json",
+      "title": "Frost Dendrites",
+      "description": "Experiment: Sixfold snowflake built from recursive arms and paired recursive side forks.",
+      "tags": [
+        "experimental",
+        "frost",
+        "dendrites",
+        "animation"
+      ],
+      "alt": "Frost Dendrites rendered at the start of the scene",
+      "thumbnail": "./thumbnails/da7d5b305785afc46de7e6472f1ae2c0990ceaf7753895ee2f1716f79e5b5def.webp"
     },
     {
       "sample": "experimental/lathe-vase.mdg",
-      "manifest": "./experimental/lathe-vase.scene.json"
+      "manifest": "./experimental/lathe-vase.scene.json",
+      "title": "Lathe Vase",
+      "description": "Lathe vase on a disc. World Y is the revolution axis (up).",
+      "tags": [
+        "experimental",
+        "lathe",
+        "vase"
+      ],
+      "alt": "Lathe Vase rendered at the start of the scene",
+      "thumbnail": "./thumbnails/c2f2263d2d114c3b2733220f9414cf17f30e8ddf7e47a8cd3d07afc40b398432.webp"
     },
     {
       "sample": "experimental/maple-leaf.mdg",
-      "manifest": "./experimental/maple-leaf.scene.json"
+      "manifest": "./experimental/maple-leaf.scene.json",
+      "title": "Maple Leaf",
+      "description": "Maple leaf: a five-lobed silhouette inspired by red-maple-leaf.webp.",
+      "tags": [
+        "experimental",
+        "maple",
+        "leaf"
+      ],
+      "alt": "Maple Leaf rendered at the start of the scene",
+      "thumbnail": "./thumbnails/9860781d4236612ecba591329f4a22184734927648be537a99d094e9ec3b05ec.webp"
     },
     {
       "sample": "experimental/flower.mdg",
-      "manifest": "./experimental/flower.scene.json"
+      "manifest": "./experimental/flower.scene.json",
+      "title": "Flower",
+      "description": "A stylized flower: stem -> bloom -> staggered rings -> reusable capped petals.",
+      "tags": [
+        "experimental",
+        "flower"
+      ],
+      "alt": "Flower rendered at the start of the scene",
+      "thumbnail": "./thumbnails/d5aef0a3d0d01d356405f35ca313957e61c9d6665015bcd8a7dd7fe949f9ce16.webp"
     },
     {
       "sample": "experimental/beveled-disc.mdg",
-      "manifest": "./experimental/beveled-disc.scene.json"
+      "manifest": "./experimental/beveled-disc.scene.json",
+      "title": "Beveled Disc",
+      "description": "Left: sharp. Middle: straight chamfer. Right: rounded bevel (8 bands).",
+      "tags": [
+        "experimental",
+        "beveled",
+        "disc"
+      ],
+      "alt": "Beveled Disc rendered at the start of the scene",
+      "thumbnail": "./thumbnails/69fad33456307af6cb9a5a74b0387cbd77383748fe1d2804438fc2ca240cf494.webp"
     },
     {
       "sample": "biology/01-dna-double-helix.mdg",
-      "manifest": "./biology/01-dna-double-helix.scene.json"
+      "manifest": "./biology/01-dna-double-helix.scene.json",
+      "title": "DNA Double Helix",
+      "description": "Biology: DNA double helix — a stylized procedural study.",
+      "tags": [
+        "biology",
+        "dna",
+        "double",
+        "helix"
+      ],
+      "alt": "DNA Double Helix rendered at the start of the scene",
+      "thumbnail": "./thumbnails/71c7a8e43b2fc84db0cb8d285aab635c416de47ba732c8bbac694802b687d62d.webp"
     },
     {
       "sample": "biology/02-pyramidal-neuron.mdg",
-      "manifest": "./biology/02-pyramidal-neuron.scene.json"
+      "manifest": "./biology/02-pyramidal-neuron.scene.json",
+      "title": "Pyramidal Neuron",
+      "description": "Biology: Pyramidal neuron — a stylized procedural study.",
+      "tags": [
+        "biology",
+        "pyramidal",
+        "neuron"
+      ],
+      "alt": "Pyramidal Neuron rendered at the start of the scene",
+      "thumbnail": "./thumbnails/8c5ee08c26f952662692698e12171150f31210153f5fb900121c4b2cb381f0b4.webp"
     },
     {
       "sample": "biology/03-fern-frond.mdg",
-      "manifest": "./biology/03-fern-frond.scene.json"
+      "manifest": "./biology/03-fern-frond.scene.json",
+      "title": "Fern Frond",
+      "description": "Biology: Fern frond — a stylized procedural study.",
+      "tags": [
+        "biology",
+        "fern",
+        "frond"
+      ],
+      "alt": "Fern Frond rendered at the start of the scene",
+      "thumbnail": "./thumbnails/04341b9174d7ecac5ed6e98f204ff0b5663c06e239840bb9d0b84433115a35c8.webp"
     },
     {
       "sample": "biology/04-branching-coral.mdg",
-      "manifest": "./biology/04-branching-coral.scene.json"
+      "manifest": "./biology/04-branching-coral.scene.json",
+      "title": "Branching Coral",
+      "description": "Biology: Branching coral — a stylized procedural study.",
+      "tags": [
+        "biology",
+        "branching",
+        "coral"
+      ],
+      "alt": "Branching Coral rendered at the start of the scene",
+      "thumbnail": "./thumbnails/418ff853641a0cfab8d50dcd27af76ce3ea7ef9bf8da44e3b35e87e1e0ce1f5c.webp"
     },
     {
       "sample": "biology/05-mushroom-colony.mdg",
-      "manifest": "./biology/05-mushroom-colony.scene.json"
+      "manifest": "./biology/05-mushroom-colony.scene.json",
+      "title": "Mushroom Colony",
+      "description": "Biology: Mushroom colony — a stylized procedural study.",
+      "tags": [
+        "biology",
+        "mushroom",
+        "colony"
+      ],
+      "alt": "Mushroom Colony rendered at the start of the scene",
+      "thumbnail": "./thumbnails/a0c1c1870426ffc3b946848d410e6154f7ab48603eeae3a9ec8ea3d40d86d43f.webp"
     },
     {
       "sample": "biology/06-sunflower-phyllotaxis.mdg",
-      "manifest": "./biology/06-sunflower-phyllotaxis.scene.json"
+      "manifest": "./biology/06-sunflower-phyllotaxis.scene.json",
+      "title": "Sunflower Phyllotaxis",
+      "description": "Biology: Sunflower phyllotaxis — a stylized procedural study.",
+      "tags": [
+        "biology",
+        "sunflower",
+        "phyllotaxis"
+      ],
+      "alt": "Sunflower Phyllotaxis rendered at the start of the scene",
+      "thumbnail": "./thumbnails/a894c34f721122917d2b61c0c5b3250204cb9e2469164cbca47fb20c4d101bd2.webp"
     },
     {
       "sample": "biology/07-diatom-shell.mdg",
-      "manifest": "./biology/07-diatom-shell.scene.json"
+      "manifest": "./biology/07-diatom-shell.scene.json",
+      "title": "Diatom Shell",
+      "description": "Biology: Diatom shell — a stylized procedural study.",
+      "tags": [
+        "biology",
+        "diatom",
+        "shell"
+      ],
+      "alt": "Diatom Shell rendered at the start of the scene",
+      "thumbnail": "./thumbnails/dfcf94325789a295918875e8afe808e1c4b1b4e58423fa9e849f832da17c0ac2.webp"
     },
     {
       "sample": "biology/08-virus-capsid.mdg",
-      "manifest": "./biology/08-virus-capsid.scene.json"
+      "manifest": "./biology/08-virus-capsid.scene.json",
+      "title": "Virus Capsid",
+      "description": "Biology: Virus capsid — a stylized procedural study.",
+      "tags": [
+        "biology",
+        "virus",
+        "capsid"
+      ],
+      "alt": "Virus Capsid rendered at the start of the scene",
+      "thumbnail": "./thumbnails/ca19e5e72e71e4bc247963946e9ba5ecc3835d59e692baf61ee3472fa0318004.webp"
     },
     {
       "sample": "biology/09-mycelium-network.mdg",
-      "manifest": "./biology/09-mycelium-network.scene.json"
+      "manifest": "./biology/09-mycelium-network.scene.json",
+      "title": "Mycelium Network",
+      "description": "Biology: Mycelium network — a stylized procedural study.",
+      "tags": [
+        "biology",
+        "mycelium",
+        "network"
+      ],
+      "alt": "Mycelium Network rendered at the start of the scene",
+      "thumbnail": "./thumbnails/33bc41ac06a8316daea550f25075232d0273597f7bf4ea2b20b49a0501e87baa.webp"
     },
     {
       "sample": "biology/10-jellyfish-medusa.mdg",
-      "manifest": "./biology/10-jellyfish-medusa.scene.json"
+      "manifest": "./biology/10-jellyfish-medusa.scene.json",
+      "title": "Jellyfish Medusa",
+      "description": "Biology: Jellyfish medusa — a stylized procedural study.",
+      "tags": [
+        "biology",
+        "jellyfish",
+        "medusa"
+      ],
+      "alt": "Jellyfish Medusa rendered at the start of the scene",
+      "thumbnail": "./thumbnails/bdde7f11a749621797ffb776e88e922c498c3cc4fe3c76e913911f1927dd0e22.webp"
     },
     {
       "sample": "sci-fi/01-orbital-ring-station.mdg",
-      "manifest": "./sci-fi/01-orbital-ring-station.scene.json"
+      "manifest": "./sci-fi/01-orbital-ring-station.scene.json",
+      "title": "Orbital Ring Station",
+      "description": "Sci-fi: Orbital ring station.",
+      "tags": [
+        "sci-fi",
+        "orbital",
+        "ring",
+        "station"
+      ],
+      "alt": "Orbital Ring Station rendered at the start of the scene",
+      "thumbnail": "./thumbnails/0f345b0e3e437ec6106556f6177688486018f248d3e76ac09258c8857e24fabf.webp"
     },
     {
       "sample": "sci-fi/02-deep-space-explorer.mdg",
-      "manifest": "./sci-fi/02-deep-space-explorer.scene.json"
+      "manifest": "./sci-fi/02-deep-space-explorer.scene.json",
+      "title": "Deep Space Explorer",
+      "description": "Sci-fi: Deep space explorer.",
+      "tags": [
+        "sci-fi",
+        "deep",
+        "space",
+        "explorer"
+      ],
+      "alt": "Deep Space Explorer rendered at the start of the scene",
+      "thumbnail": "./thumbnails/e9a6def996bb77875e580b68459101efbf1b2a854a3d88c79e7068ff9a9d0937.webp"
     },
     {
       "sample": "sci-fi/03-warp-gate.mdg",
-      "manifest": "./sci-fi/03-warp-gate.scene.json"
+      "manifest": "./sci-fi/03-warp-gate.scene.json",
+      "title": "Warp Gate",
+      "description": "Sci-fi: Warp gate.",
+      "tags": [
+        "sci-fi",
+        "warp",
+        "gate"
+      ],
+      "alt": "Warp Gate rendered at the start of the scene",
+      "thumbnail": "./thumbnails/9789b449991b7c546e612e20ceeff92ef7f7cb4c4de3f714fd2663b0893167ba.webp"
     },
     {
       "sample": "sci-fi/04-neon-megacity.mdg",
-      "manifest": "./sci-fi/04-neon-megacity.scene.json"
+      "manifest": "./sci-fi/04-neon-megacity.scene.json",
+      "title": "Neon Megacity",
+      "description": "Sci-fi: Neon megacity.",
+      "tags": [
+        "sci-fi",
+        "neon",
+        "megacity"
+      ],
+      "alt": "Neon Megacity rendered at the start of the scene",
+      "thumbnail": "./thumbnails/74eab990d782482ee9b261272c225c4850f07a4cc18395113ac905996ad3e018.webp"
     },
     {
       "sample": "sci-fi/05-fusion-reactor.mdg",
-      "manifest": "./sci-fi/05-fusion-reactor.scene.json"
+      "manifest": "./sci-fi/05-fusion-reactor.scene.json",
+      "title": "Fusion Reactor",
+      "description": "Sci-fi: Fusion reactor.",
+      "tags": [
+        "sci-fi",
+        "fusion",
+        "reactor"
+      ],
+      "alt": "Fusion Reactor rendered at the start of the scene",
+      "thumbnail": "./thumbnails/3990ff2a6e463e613bdea7d8802bfa1bb4f0633796a90bf79b93f2c61e33de19.webp"
     },
     {
       "sample": "sci-fi/06-survey-mech.mdg",
-      "manifest": "./sci-fi/06-survey-mech.scene.json"
+      "manifest": "./sci-fi/06-survey-mech.scene.json",
+      "title": "Survey Mech",
+      "description": "Sci-fi: Survey mech.",
+      "tags": [
+        "sci-fi",
+        "survey",
+        "mech"
+      ],
+      "alt": "Survey Mech rendered at the start of the scene",
+      "thumbnail": "./thumbnails/369be3018cc0b750ae1d39e5f991673f116fd39bc30779d05d2bc15e403c7692.webp"
     },
     {
       "sample": "sci-fi/07-lunar-outpost.mdg",
-      "manifest": "./sci-fi/07-lunar-outpost.scene.json"
+      "manifest": "./sci-fi/07-lunar-outpost.scene.json",
+      "title": "Lunar Outpost",
+      "description": "Sci-fi: Lunar outpost.",
+      "tags": [
+        "sci-fi",
+        "lunar",
+        "outpost"
+      ],
+      "alt": "Lunar Outpost rendered at the start of the scene",
+      "thumbnail": "./thumbnails/7afb00d5fdff292c70a1762beceb0e4792b406214f3256b9a372b25d59b69fe5.webp"
     },
     {
       "sample": "sci-fi/08-dyson-swarm.mdg",
-      "manifest": "./sci-fi/08-dyson-swarm.scene.json"
+      "manifest": "./sci-fi/08-dyson-swarm.scene.json",
+      "title": "Dyson Swarm",
+      "description": "Sci-fi: Dyson swarm.",
+      "tags": [
+        "sci-fi",
+        "dyson",
+        "swarm"
+      ],
+      "alt": "Dyson Swarm rendered at the start of the scene",
+      "thumbnail": "./thumbnails/db6e36e5c66580c294152ec36bb225620de21d9b07031d22b99afa57309761f4.webp"
     },
     {
       "sample": "sci-fi/09-quantum-computer.mdg",
-      "manifest": "./sci-fi/09-quantum-computer.scene.json"
+      "manifest": "./sci-fi/09-quantum-computer.scene.json",
+      "title": "Quantum Computer",
+      "description": "Sci-fi: Quantum computer.",
+      "tags": [
+        "sci-fi",
+        "quantum",
+        "computer"
+      ],
+      "alt": "Quantum Computer rendered at the start of the scene",
+      "thumbnail": "./thumbnails/9318cea21ed3299b935ba945290effc7d19ec45eab3a8ad346379a2f9e843872.webp"
     },
     {
       "sample": "sci-fi/10-holographic-star-map.mdg",
-      "manifest": "./sci-fi/10-holographic-star-map.scene.json"
+      "manifest": "./sci-fi/10-holographic-star-map.scene.json",
+      "title": "Holographic Star Map",
+      "description": "Sci-fi: Holographic star map.",
+      "tags": [
+        "sci-fi",
+        "holographic",
+        "star",
+        "map"
+      ],
+      "alt": "Holographic Star Map rendered at the start of the scene",
+      "thumbnail": "./thumbnails/f5ea86cfb78662dbfdf0ebd0bbfdc07b9906b93f9acb044e8fd56c6b0b851b87.webp"
     },
     {
       "sample": "sacred-geometry/01-seed-of-life.mdg",
-      "manifest": "./sacred-geometry/01-seed-of-life.scene.json"
+      "manifest": "./sacred-geometry/01-seed-of-life.scene.json",
+      "title": "Seed Of Life",
+      "description": "Sacred geometry: Seed of Life.",
+      "tags": [
+        "sacred-geometry",
+        "seed",
+        "of",
+        "life"
+      ],
+      "alt": "Seed Of Life rendered at the start of the scene",
+      "thumbnail": "./thumbnails/93538b08e5fb7932eb140d7479b24adf4f3b7324ded4254f051bc8814feb7ee9.webp"
     },
     {
       "sample": "sacred-geometry/02-flower-of-life.mdg",
-      "manifest": "./sacred-geometry/02-flower-of-life.scene.json"
+      "manifest": "./sacred-geometry/02-flower-of-life.scene.json",
+      "title": "Flower Of Life",
+      "description": "Sacred geometry: Flower of Life.",
+      "tags": [
+        "sacred-geometry",
+        "flower",
+        "of",
+        "life"
+      ],
+      "alt": "Flower Of Life rendered at the start of the scene",
+      "thumbnail": "./thumbnails/8625edf3eb0dbe99a9d1e5abdf28dafb57637fa23d562bc0ea675058804c7c6b.webp"
     },
     {
       "sample": "sacred-geometry/03-vesica-piscis.mdg",
-      "manifest": "./sacred-geometry/03-vesica-piscis.scene.json"
+      "manifest": "./sacred-geometry/03-vesica-piscis.scene.json",
+      "title": "Vesica Piscis",
+      "description": "Sacred geometry: Vesica piscis.",
+      "tags": [
+        "sacred-geometry",
+        "vesica",
+        "piscis"
+      ],
+      "alt": "Vesica Piscis rendered at the start of the scene",
+      "thumbnail": "./thumbnails/59f482c4612efa30f289540430da7eb93b3723ee46a29bdc4ed5e646dfa6d845.webp"
     },
     {
       "sample": "sacred-geometry/04-metatrons-cube.mdg",
-      "manifest": "./sacred-geometry/04-metatrons-cube.scene.json"
+      "manifest": "./sacred-geometry/04-metatrons-cube.scene.json",
+      "title": "Metatrons Cube",
+      "description": "Sacred geometry: Metatron's Cube.",
+      "tags": [
+        "sacred-geometry",
+        "metatrons",
+        "cube"
+      ],
+      "alt": "Metatrons Cube rendered at the start of the scene",
+      "thumbnail": "./thumbnails/7dac2f33bea60469cc318fef8a566d362846f80e847422e69455fa2cfad3392d.webp"
     },
     {
       "sample": "sacred-geometry/05-merkaba-star-tetrahedron.mdg",
-      "manifest": "./sacred-geometry/05-merkaba-star-tetrahedron.scene.json"
+      "manifest": "./sacred-geometry/05-merkaba-star-tetrahedron.scene.json",
+      "title": "Merkaba Star Tetrahedron",
+      "description": "Sacred geometry: Merkaba star tetrahedron.",
+      "tags": [
+        "sacred-geometry",
+        "merkaba",
+        "star",
+        "tetrahedron"
+      ],
+      "alt": "Merkaba Star Tetrahedron rendered at the start of the scene",
+      "thumbnail": "./thumbnails/4cd4f2dede402fc8066cec82a6ddc5e09c23f258830f033d39fda4e42ab5b704.webp"
     },
     {
       "sample": "sacred-geometry/06-platonic-solids.mdg",
-      "manifest": "./sacred-geometry/06-platonic-solids.scene.json"
+      "manifest": "./sacred-geometry/06-platonic-solids.scene.json",
+      "title": "Platonic Solids",
+      "description": "Sacred geometry: Five Platonic solids.",
+      "tags": [
+        "sacred-geometry",
+        "platonic",
+        "solids"
+      ],
+      "alt": "Platonic Solids rendered at the start of the scene",
+      "thumbnail": "./thumbnails/45ae87558000d4d7631d9a1e85b53d7221e849e3dc88d40558121c78c2ed9288.webp"
     },
     {
       "sample": "sacred-geometry/07-golden-spiral.mdg",
-      "manifest": "./sacred-geometry/07-golden-spiral.scene.json"
+      "manifest": "./sacred-geometry/07-golden-spiral.scene.json",
+      "title": "Golden Spiral",
+      "description": "Sacred geometry: Golden spiral.",
+      "tags": [
+        "sacred-geometry",
+        "golden",
+        "spiral"
+      ],
+      "alt": "Golden Spiral rendered at the start of the scene",
+      "thumbnail": "./thumbnails/bff6e964d0f8b7c2016147cb9a0f25450c17a544a866e235cedae38a8e6557a4.webp"
     },
     {
       "sample": "sacred-geometry/08-toroidal-weave.mdg",
-      "manifest": "./sacred-geometry/08-toroidal-weave.scene.json"
+      "manifest": "./sacred-geometry/08-toroidal-weave.scene.json",
+      "title": "Toroidal Weave",
+      "description": "Sacred geometry: Toroidal weave.",
+      "tags": [
+        "sacred-geometry",
+        "toroidal",
+        "weave"
+      ],
+      "alt": "Toroidal Weave rendered at the start of the scene",
+      "thumbnail": "./thumbnails/23156875daf2ef54183f7664c98746263f13b0f533c0ca23925c05f04da2ad3c.webp"
     },
     {
       "sample": "sacred-geometry/09-sierpinski-tetrahedron.mdg",
-      "manifest": "./sacred-geometry/09-sierpinski-tetrahedron.scene.json"
+      "manifest": "./sacred-geometry/09-sierpinski-tetrahedron.scene.json",
+      "title": "Sierpinski Tetrahedron",
+      "description": "Sacred geometry: Sierpinski tetrahedron.",
+      "tags": [
+        "sacred-geometry",
+        "sierpinski",
+        "tetrahedron"
+      ],
+      "alt": "Sierpinski Tetrahedron rendered at the start of the scene",
+      "thumbnail": "./thumbnails/ca281dc46be0703b25c43aabf74fab7829600a5895dcbe9bcbd7b3c4d2010de2.webp"
     },
     {
       "sample": "sacred-geometry/10-yantra-inspired-relief.mdg",
-      "manifest": "./sacred-geometry/10-yantra-inspired-relief.scene.json"
+      "manifest": "./sacred-geometry/10-yantra-inspired-relief.scene.json",
+      "title": "Yantra Inspired Relief",
+      "description": "Sacred geometry: Yantra-inspired relief.",
+      "tags": [
+        "sacred-geometry",
+        "yantra",
+        "inspired",
+        "relief"
+      ],
+      "alt": "Yantra Inspired Relief rendered at the start of the scene",
+      "thumbnail": "./thumbnails/44fd4015fc04596a3e9aa18215864ac99d9eac10a7157e9d5e521c2ada457b9d.webp"
     },
     {
       "sample": "chemistry/01-water-hydrogen-bonds.mdg",
-      "manifest": "./chemistry/01-water-hydrogen-bonds.scene.json"
+      "manifest": "./chemistry/01-water-hydrogen-bonds.scene.json",
+      "title": "Water Hydrogen Bonds",
+      "description": "Chemistry: Water hydrogen-bond chain,3 H2O.",
+      "tags": [
+        "chemistry",
+        "water",
+        "hydrogen",
+        "bonds"
+      ],
+      "alt": "Water Hydrogen Bonds rendered at the start of the scene",
+      "thumbnail": "./thumbnails/7127225bf2ecd01209c8bcc3954c4893f62c354d399c18c49da0059a15688358.webp"
     },
     {
       "sample": "chemistry/02-methane-tetrahedron.mdg",
-      "manifest": "./chemistry/02-methane-tetrahedron.scene.json"
+      "manifest": "./chemistry/02-methane-tetrahedron.scene.json",
+      "title": "Methane Tetrahedron",
+      "description": "Chemistry: Methane,CH4.",
+      "tags": [
+        "chemistry",
+        "methane",
+        "tetrahedron"
+      ],
+      "alt": "Methane Tetrahedron rendered at the start of the scene",
+      "thumbnail": "./thumbnails/fbe50625a576c62c91e6a6c2a4ef5c944d51db2cf824af4d38b7aa96322b0801.webp"
     },
     {
       "sample": "chemistry/03-benzene-ring.mdg",
-      "manifest": "./chemistry/03-benzene-ring.scene.json"
+      "manifest": "./chemistry/03-benzene-ring.scene.json",
+      "title": "Benzene Ring",
+      "description": "Chemistry: Benzene,C6H6.",
+      "tags": [
+        "chemistry",
+        "benzene",
+        "ring"
+      ],
+      "alt": "Benzene Ring rendered at the start of the scene",
+      "thumbnail": "./thumbnails/8dc4b7fc284d80699f0608cd485c3826a2352e30dbec3487089af15518686485.webp"
     },
     {
       "sample": "chemistry/04-ethanol.mdg",
-      "manifest": "./chemistry/04-ethanol.scene.json"
+      "manifest": "./chemistry/04-ethanol.scene.json",
+      "title": "Ethanol",
+      "description": "Chemistry: Ethanol,C2H6O.",
+      "tags": [
+        "chemistry",
+        "ethanol"
+      ],
+      "alt": "Ethanol rendered at the start of the scene",
+      "thumbnail": "./thumbnails/873d55eb094d6a4c76ce1d6310861855e11897316cd94b7195c4f8f683e8353e.webp"
     },
     {
       "sample": "chemistry/05-buckminsterfullerene.mdg",
-      "manifest": "./chemistry/05-buckminsterfullerene.scene.json"
+      "manifest": "./chemistry/05-buckminsterfullerene.scene.json",
+      "title": "Buckminsterfullerene",
+      "description": "Chemistry: Buckminsterfullerene,C60.",
+      "tags": [
+        "chemistry",
+        "buckminsterfullerene"
+      ],
+      "alt": "Buckminsterfullerene rendered at the start of the scene",
+      "thumbnail": "./thumbnails/796c7f88a8263fbac9e6d471519db08de16ec150586012398c5fc786247aad87.webp"
     },
     {
       "sample": "chemistry/06-diamond-cubic.mdg",
-      "manifest": "./chemistry/06-diamond-cubic.scene.json"
+      "manifest": "./chemistry/06-diamond-cubic.scene.json",
+      "title": "Diamond Cubic",
+      "description": "Chemistry: Diamond cubic carbon.",
+      "tags": [
+        "chemistry",
+        "diamond",
+        "cubic"
+      ],
+      "alt": "Diamond Cubic rendered at the start of the scene",
+      "thumbnail": "./thumbnails/8ccaba69e045a0c3d7d57db2d5ecc32daf211319375bf7432e7e11a27c51fc8d.webp"
     },
     {
       "sample": "chemistry/07-graphene-sheet.mdg",
-      "manifest": "./chemistry/07-graphene-sheet.scene.json"
+      "manifest": "./chemistry/07-graphene-sheet.scene.json",
+      "title": "Graphene Sheet",
+      "description": "Chemistry: Graphene honeycomb sheet.",
+      "tags": [
+        "chemistry",
+        "graphene",
+        "sheet"
+      ],
+      "alt": "Graphene Sheet rendered at the start of the scene",
+      "thumbnail": "./thumbnails/e3fd7b712d82905f97864a1d639537527898224e33b8351bc2f6f40f10a5140c.webp"
     },
     {
       "sample": "chemistry/08-sodium-chloride.mdg",
-      "manifest": "./chemistry/08-sodium-chloride.scene.json"
+      "manifest": "./chemistry/08-sodium-chloride.scene.json",
+      "title": "Sodium Chloride",
+      "description": "Chemistry: Sodium chloride,NaCl.",
+      "tags": [
+        "chemistry",
+        "sodium",
+        "chloride"
+      ],
+      "alt": "Sodium Chloride rendered at the start of the scene",
+      "thumbnail": "./thumbnails/faa5320c002a96b726827146eaf638ee6ad0ece17de435a99d42f669cd9c3d36.webp"
     },
     {
       "sample": "chemistry/09-silicon-carbide.mdg",
-      "manifest": "./chemistry/09-silicon-carbide.scene.json"
+      "manifest": "./chemistry/09-silicon-carbide.scene.json",
+      "title": "Silicon Carbide",
+      "description": "Chemistry: Cubic3C silicon carbide,SiC.",
+      "tags": [
+        "chemistry",
+        "silicon",
+        "carbide"
+      ],
+      "alt": "Silicon Carbide rendered at the start of the scene",
+      "thumbnail": "./thumbnails/f4ed518e3b937f76223bdf20912ee81f16a6bfd0b6480994c3f111b3df997e4c.webp"
     },
     {
       "sample": "chemistry/10-hexaamminecobalt.mdg",
-      "manifest": "./chemistry/10-hexaamminecobalt.scene.json"
+      "manifest": "./chemistry/10-hexaamminecobalt.scene.json",
+      "title": "Hexaamminecobalt",
+      "description": "Chemistry: Hexaamminecobalt(III),[Co(NH3)6]3+.",
+      "tags": [
+        "chemistry",
+        "hexaamminecobalt"
+      ],
+      "alt": "Hexaamminecobalt rendered at the start of the scene",
+      "thumbnail": "./thumbnails/8cbbf206657f197df859cf16a64e30aac623bf5666d96958a3105c65f2e111d2.webp"
     },
     {
       "sample": "architecture/01-spiral-terrace-tower.mdg",
-      "manifest": "./architecture/01-spiral-terrace-tower.scene.json"
+      "manifest": "./architecture/01-spiral-terrace-tower.scene.json",
+      "title": "Spiral Terrace Tower",
+      "description": "Architecture: Spiral terrace tower.",
+      "tags": [
+        "architecture",
+        "spiral",
+        "terrace",
+        "tower"
+      ],
+      "alt": "Spiral Terrace Tower rendered at the start of the scene",
+      "thumbnail": "./thumbnails/13e3257467db36f92a4e7a625e290f825c4b11fe43eaea8487988a80daf2ca2d.webp"
     },
     {
       "sample": "architecture/02-desert-courtyard-riad.mdg",
-      "manifest": "./architecture/02-desert-courtyard-riad.scene.json"
+      "manifest": "./architecture/02-desert-courtyard-riad.scene.json",
+      "title": "Desert Courtyard Riad",
+      "description": "Architecture: Desert courtyard riad.",
+      "tags": [
+        "architecture",
+        "desert",
+        "courtyard",
+        "riad"
+      ],
+      "alt": "Desert Courtyard Riad rendered at the start of the scene",
+      "thumbnail": "./thumbnails/0d8407845b7045d4660fba8136874d5981f5e73d6ff3b2bd70f3ba8290decaf2.webp"
     },
     {
       "sample": "architecture/03-cliffside-dwellings.mdg",
-      "manifest": "./architecture/03-cliffside-dwellings.scene.json"
+      "manifest": "./architecture/03-cliffside-dwellings.scene.json",
+      "title": "Cliffside Dwellings",
+      "description": "Architecture: Cliffside dwellings.",
+      "tags": [
+        "architecture",
+        "cliffside",
+        "dwellings"
+      ],
+      "alt": "Cliffside Dwellings rendered at the start of the scene",
+      "thumbnail": "./thumbnails/7e6b7cf4e457f04c38eee777b8e915662e3a39f0667adeb20e729a2322f6a345.webp"
     },
     {
       "sample": "architecture/04-lotus-pavilion.mdg",
-      "manifest": "./architecture/04-lotus-pavilion.scene.json"
+      "manifest": "./architecture/04-lotus-pavilion.scene.json",
+      "title": "Lotus Pavilion",
+      "description": "Architecture: Lotus pavilion.",
+      "tags": [
+        "architecture",
+        "lotus",
+        "pavilion"
+      ],
+      "alt": "Lotus Pavilion rendered at the start of the scene",
+      "thumbnail": "./thumbnails/a2026c1a1f185ecc08b0c4ca98d1722b3f206effb2f7f56cb489ac416cdccb36.webp"
     },
     {
       "sample": "architecture/05-suspension-footbridge.mdg",
-      "manifest": "./architecture/05-suspension-footbridge.scene.json"
+      "manifest": "./architecture/05-suspension-footbridge.scene.json",
+      "title": "Suspension Footbridge",
+      "description": "Architecture: Suspension footbridge.",
+      "tags": [
+        "architecture",
+        "suspension",
+        "footbridge"
+      ],
+      "alt": "Suspension Footbridge rendered at the start of the scene",
+      "thumbnail": "./thumbnails/94000e4131a09ab667e105deda66e4d88b03b6732d9af872d3b09b464f58aadf.webp"
     },
     {
       "sample": "architecture/06-brutalist-library.mdg",
-      "manifest": "./architecture/06-brutalist-library.scene.json"
+      "manifest": "./architecture/06-brutalist-library.scene.json",
+      "title": "Brutalist Library",
+      "description": "Architecture: Brutalist library.",
+      "tags": [
+        "architecture",
+        "brutalist",
+        "library"
+      ],
+      "alt": "Brutalist Library rendered at the start of the scene",
+      "thumbnail": "./thumbnails/59d712a15ae44dccd320cc96b5cdc32065c4d7a1b375ca7d16414c6db985288d.webp"
     },
     {
       "sample": "architecture/07-bamboo-canopy-market.mdg",
-      "manifest": "./architecture/07-bamboo-canopy-market.scene.json"
+      "manifest": "./architecture/07-bamboo-canopy-market.scene.json",
+      "title": "Bamboo Canopy Market",
+      "description": "Architecture: Bamboo canopy market.",
+      "tags": [
+        "architecture",
+        "bamboo",
+        "canopy",
+        "market"
+      ],
+      "alt": "Bamboo Canopy Market rendered at the start of the scene",
+      "thumbnail": "./thumbnails/f0c5a8b968e8df6d380b9cd4f22501089b7f1410f8488959609ffacd4cd326c6.webp"
     },
     {
       "sample": "architecture/08-tidal-observatory.mdg",
-      "manifest": "./architecture/08-tidal-observatory.scene.json"
+      "manifest": "./architecture/08-tidal-observatory.scene.json",
+      "title": "Tidal Observatory",
+      "description": "Architecture: Tidal observatory.",
+      "tags": [
+        "architecture",
+        "tidal",
+        "observatory"
+      ],
+      "alt": "Tidal Observatory rendered at the start of the scene",
+      "thumbnail": "./thumbnails/181679247b759915ec561b81564cad42529a64db2e97a53e022a992ecb010189.webp"
     },
     {
       "sample": "architecture/09-cascading-hanging-gardens.mdg",
-      "manifest": "./architecture/09-cascading-hanging-gardens.scene.json"
+      "manifest": "./architecture/09-cascading-hanging-gardens.scene.json",
+      "title": "Cascading Hanging Gardens",
+      "description": "Architecture: Cascading hanging gardens.",
+      "tags": [
+        "architecture",
+        "cascading",
+        "hanging",
+        "gardens"
+      ],
+      "alt": "Cascading Hanging Gardens rendered at the start of the scene",
+      "thumbnail": "./thumbnails/9da40fd100cf7fcbbb94d3b0a7fd6761f8d4e1839bdb79f66e4602d9a93c5b29.webp"
     },
     {
       "sample": "architecture/10-hyperboloid-atrium.mdg",
-      "manifest": "./architecture/10-hyperboloid-atrium.scene.json"
+      "manifest": "./architecture/10-hyperboloid-atrium.scene.json",
+      "title": "Hyperboloid Atrium",
+      "description": "Architecture: Hyperboloid atrium.",
+      "tags": [
+        "architecture",
+        "hyperboloid",
+        "atrium"
+      ],
+      "alt": "Hyperboloid Atrium rendered at the start of the scene",
+      "thumbnail": "./thumbnails/4aca7bce0c725498425995031aa249c096be5181370f4ba6c85f958854fce00a.webp"
     },
     {
       "sample": "mandala/01-angular-seed.mdg",
-      "manifest": "./mandala/01-angular-seed.scene.json"
+      "manifest": "./mandala/01-angular-seed.scene.json",
+      "title": "Angular Seed",
+      "description": "01 — Angular seed: eight jade facets inside twelve offset plum blades.",
+      "tags": [
+        "mandala",
+        "angular",
+        "seed"
+      ],
+      "alt": "Angular Seed rendered at the start of the scene",
+      "thumbnail": "./thumbnails/f3e69cf0b66204e29d424afa0a630d7c3b5edf98136ef3ce03b738d449bb6e2e.webp"
     },
     {
       "sample": "mandala/02-counterpoint.mdg",
-      "manifest": "./mandala/02-counterpoint.scene.json"
+      "manifest": "./mandala/02-counterpoint.scene.json",
+      "title": "Counterpoint",
+      "description": "02 — Counterpoint: 12 jade petals, 24 plum rays, 48 diamond teeth.",
+      "tags": [
+        "mandala",
+        "counterpoint"
+      ],
+      "alt": "Counterpoint rendered at the start of the scene",
+      "thumbnail": "./thumbnails/6f44a8d70d11c0f0b176f8aed1181ec96f597d946bb21aece7701960efc54fd2.webp"
     },
     {
       "sample": "mandala/03-astral-filigree.mdg",
-      "manifest": "./mandala/03-astral-filigree.scene.json"
+      "manifest": "./mandala/03-astral-filigree.scene.json",
+      "title": "Astral Filigree",
+      "description": "03 — Astral filigree: a shallow sculpted radial instrument in jade, plum and gold.",
+      "tags": [
+        "mandala",
+        "astral",
+        "filigree"
+      ],
+      "alt": "Astral Filigree rendered at the start of the scene",
+      "thumbnail": "./thumbnails/f6d68b533213d6b9f6b6ebad895d170ab5af7a936a7cc9a206e6ae46fc474793.webp"
     },
     {
       "sample": "mandala/04-astral-relief.mdg",
-      "manifest": "./mandala/04-astral-relief.scene.json"
+      "manifest": "./mandala/04-astral-relief.scene.json",
+      "title": "Astral Relief",
+      "description": "04 — Astral relief: enamel-like jade and plum cells on a burnished gold armature.",
+      "tags": [
+        "mandala",
+        "astral",
+        "relief"
+      ],
+      "alt": "Astral Relief rendered at the start of the scene",
+      "thumbnail": "./thumbnails/ea0c159d688c03e2a140ba36b8a8ce2214b75f56efb214350b03577f9f2d15de.webp"
     },
     {
       "sample": "mandala/06-silken-orbits.mdg",
-      "manifest": "./mandala/06-silken-orbits.scene.json"
+      "manifest": "./mandala/06-silken-orbits.scene.json",
+      "title": "Silken Orbits",
+      "description": "06 — Silken orbits: open elliptical loops, airy negative space.",
+      "tags": [
+        "mandala",
+        "silken",
+        "orbits"
+      ],
+      "alt": "Silken Orbits rendered at the start of the scene",
+      "thumbnail": "./thumbnails/89805dac23f5ebc8a0381db402ffcdddce75d113e79246be058f063d65f3a982.webp"
     },
     {
       "sample": "mandala/07-moonwater-lotus.mdg",
-      "manifest": "./mandala/07-moonwater-lotus.scene.json"
+      "manifest": "./mandala/07-moonwater-lotus.scene.json",
+      "title": "Moonwater Lotus",
+      "description": "07 — Moonwater lotus: curved petals, scalloped embroidery, raised heart.",
+      "tags": [
+        "mandala",
+        "moonwater",
+        "lotus"
+      ],
+      "alt": "Moonwater Lotus rendered at the start of the scene",
+      "thumbnail": "./thumbnails/91769fad9a9c8e0bbb3a06649f48e9ae785d8a0fb66f47ce9ee9f3f2e9b4be6b.webp"
     },
     {
       "sample": "mandala/08-rooted-spirals.mdg",
-      "manifest": "./mandala/08-rooted-spirals.scene.json"
+      "manifest": "./mandala/08-rooted-spirals.scene.json",
+      "title": "Rooted Spirals",
+      "description": "08 — Rooted spirals. Every visible strand grows from repeated turtle steps.",
+      "tags": [
+        "mandala",
+        "rooted",
+        "spirals"
+      ],
+      "alt": "Rooted Spirals rendered at the start of the scene",
+      "thumbnail": "./thumbnails/ea36ac7f727dc03d8bf98c8086d42cb747899fc54aacc8f6293b85e8fbb217fd.webp"
     },
     {
       "sample": "mandala/09-branching-arabesque.mdg",
-      "manifest": "./mandala/09-branching-arabesque.scene.json"
+      "manifest": "./mandala/09-branching-arabesque.scene.json",
+      "title": "Branching Arabesque",
+      "description": "09 — Branching arabesque. Center -> bough -> fork -> paired scrolls.",
+      "tags": [
+        "mandala",
+        "branching",
+        "arabesque"
+      ],
+      "alt": "Branching Arabesque rendered at the start of the scene",
+      "thumbnail": "./thumbnails/623ea7614e51651f29b9decf36878a7265927125bd8ab3d8b00e7b569d7e326f.webp"
     },
     {
       "sample": "mandala/10-wild-canopy.mdg",
-      "manifest": "./mandala/10-wild-canopy.scene.json"
+      "manifest": "./mandala/10-wild-canopy.scene.json",
+      "title": "Wild Canopy",
+      "description": "10 — Wild canopy. A radial tree with weighted botanical variations.",
+      "tags": [
+        "mandala",
+        "wild",
+        "canopy"
+      ],
+      "alt": "Wild Canopy rendered at the start of the scene",
+      "thumbnail": "./thumbnails/cc601b342b02fb87c0f984b1c88d817c44cdd82df2728f981c8804c2742ff24f.webp"
     },
     {
       "sample": "mandala/11-feral-rosette.mdg",
-      "manifest": "./mandala/11-feral-rosette.scene.json"
+      "manifest": "./mandala/11-feral-rosette.scene.json",
+      "title": "Feral Rosette",
+      "description": "11 — Feral rosette. A radial tree with weighted botanical variations.",
+      "tags": [
+        "mandala",
+        "feral",
+        "rosette"
+      ],
+      "alt": "Feral Rosette rendered at the start of the scene",
+      "thumbnail": "./thumbnails/a105fe8664a4296dff0fffc78905d7273c4c616c1ec779c789ebec14c330aeb3.webp"
     },
     {
       "sample": "mandala/trace-05-astral-relief.mdg",
-      "manifest": "./mandala/trace-05-astral-relief.scene.json"
+      "manifest": "./mandala/trace-05-astral-relief.scene.json",
+      "title": "05 Astral Relief",
+      "description": "05 — Astral relief, corrected softbox composition: enamel-like jade and plum cells on a burnished gold armature.",
+      "tags": [
+        "mandala",
+        "05",
+        "astral",
+        "relief",
+        "materials"
+      ],
+      "alt": "05 Astral Relief rendered at the start of the scene",
+      "thumbnail": "./thumbnails/487e6bb7b3c0792f3fac7789a32fda5a197fb3a51840e77b4f5b4df731370d32.webp"
     },
     {
       "sample": "pathtracer/trace-shadows.mdg",
-      "manifest": "./pathtracer/trace-shadows.scene.json"
+      "manifest": "./pathtracer/trace-shadows.scene.json",
+      "title": "Shadows",
+      "description": "WebGPU ray-tracing sample. Drag to orbit; scroll to zoom.",
+      "tags": [
+        "basics",
+        "shadows",
+        "materials"
+      ],
+      "alt": "Shadows rendered at the start of the scene",
+      "thumbnail": "./thumbnails/7732626410e301409d9e584f49434bbd3d16bba519c3a61cf50779dd0c3e33be.webp"
     },
     {
       "sample": "pathtracer/trace-emission.mdg",
-      "manifest": "./pathtracer/trace-emission.scene.json"
+      "manifest": "./pathtracer/trace-emission.scene.json",
+      "title": "Emission",
+      "description": "WebGPU ray-tracing sample. Drag to orbit; scroll to zoom.",
+      "tags": [
+        "basics",
+        "emission",
+        "materials"
+      ],
+      "alt": "Emission rendered at the start of the scene",
+      "thumbnail": "./thumbnails/e60509f10a8a28f6866a3fd2e5cdac1f39f3ce46b542af0ce072f5c7dade03da.webp"
     },
     {
       "sample": "pathtracer/trace-balls.mdg",
-      "manifest": "./pathtracer/trace-balls.scene.json"
+      "manifest": "./pathtracer/trace-balls.scene.json",
+      "title": "Balls",
+      "description": "WebGPU ray-tracing sample. Drag to orbit; scroll to zoom.",
+      "tags": [
+        "basics",
+        "balls",
+        "materials"
+      ],
+      "alt": "Balls rendered at the start of the scene",
+      "thumbnail": "./thumbnails/92c94635e58f02018b43c9cc5fc162ba9974873474bb13f433292af4ab2c6720.webp"
     },
     {
       "sample": "pathtracer/trace-glass.mdg",
-      "manifest": "./pathtracer/trace-glass.scene.json"
+      "manifest": "./pathtracer/trace-glass.scene.json",
+      "title": "Glass",
+      "description": "Clear-glass studio: stripes and colored props reveal bending and magnification.",
+      "tags": [
+        "basics",
+        "glass",
+        "materials"
+      ],
+      "alt": "Glass rendered at the start of the scene",
+      "thumbnail": "./thumbnails/bfd5b047b524b9575f6b7646913b90d4c4ecb3b5a9c3236116e054cb0fce7670.webp"
     },
     {
       "sample": "pathtracer/trace-materials.mdg",
-      "manifest": "./pathtracer/trace-materials.scene.json"
+      "manifest": "./pathtracer/trace-materials.scene.json",
+      "title": "Materials",
+      "description": "Ideal reflection milestone. Glossiness and transmission shading follow later.",
+      "tags": [
+        "basics",
+        "materials"
+      ],
+      "alt": "Materials rendered at the start of the scene",
+      "thumbnail": "./thumbnails/6fd3045cca51b53adef2f994a191f712d2110d447b83789ff78053f95c21ce8d.webp"
     },
     {
       "sample": "pathtracer/trace-glossiness.mdg",
-      "manifest": "./pathtracer/trace-glossiness.scene.json"
+      "manifest": "./pathtracer/trace-glossiness.scene.json",
+      "title": "Glossiness",
+      "description": "Left to right: sharp, glossy, rough gold. Surface parameters are editable.",
+      "tags": [
+        "basics",
+        "glossiness",
+        "materials"
+      ],
+      "alt": "Glossiness rendered at the start of the scene",
+      "thumbnail": "./thumbnails/69456f15d526c5a39e3b4005fb1979fdd6dcb1552c7d9332500807c4ed822a30.webp"
     },
     {
       "sample": "pathtracer/trace-normal-maps.mdg",
-      "manifest": "./pathtracer/trace-normal-maps.scene.json"
+      "manifest": "./pathtracer/trace-normal-maps.scene.json",
+      "title": "Normal Maps",
+      "description": "WebGPU ray-tracing sample. Drag to orbit; scroll to zoom.",
+      "tags": [
+        "basics",
+        "normal",
+        "maps",
+        "materials"
+      ],
+      "alt": "Normal Maps rendered at the start of the scene",
+      "thumbnail": "./thumbnails/80735af8c391b5bb51173f0fbfb4176cff961ad4655daa367b15c29068aaae9a.webp"
     },
     {
       "sample": "pathtracer/trace-mirror-targets.mdg",
-      "manifest": "./pathtracer/trace-mirror-targets.scene.json"
+      "manifest": "./pathtracer/trace-mirror-targets.scene.json",
+      "title": "Mirror Targets",
+      "description": "Planar and analytic-sphere mirrors for targeted reflection comparisons.",
+      "tags": [
+        "basics",
+        "mirror",
+        "targets",
+        "materials"
+      ],
+      "alt": "Mirror Targets rendered at the start of the scene",
+      "thumbnail": "./thumbnails/dacef6d27f4da8a850e3cbf1c9d4716e57ca58b3efdf415369da16a5822cbb71.webp"
     },
     {
       "sample": "pathtracer/trace-mirror-spheres-64.mdg",
-      "manifest": "./pathtracer/trace-mirror-spheres-64.scene.json"
+      "manifest": "./pathtracer/trace-mirror-spheres-64.scene.json",
+      "title": "Mirror Spheres 64",
+      "description": "Spike balls-64 layout, with explicit materials for the production tracer.",
+      "tags": [
+        "basics",
+        "mirror",
+        "spheres",
+        "64",
+        "materials"
+      ],
+      "alt": "Mirror Spheres 64 rendered at the start of the scene",
+      "thumbnail": "./thumbnails/c9494cd84a49ce10025199b4c80c68aa0324c4334b64058b58a529eb2ac2812f.webp"
     },
     {
       "sample": "pathtracer/trace-metallic-tendrils.mdg",
-      "manifest": "./pathtracer/trace-metallic-tendrils.scene.json"
+      "manifest": "./pathtracer/trace-metallic-tendrils.scene.json",
+      "title": "Metallic Tendrils",
+      "description": "Metallic tendrils with a mirror floor/rear panel and diffuse studio cards.",
+      "tags": [
+        "basics",
+        "metallic",
+        "tendrils",
+        "materials"
+      ],
+      "alt": "Metallic Tendrils rendered at the start of the scene",
+      "thumbnail": "./thumbnails/538cbef7b323f59056a2901d6d848fbc039ea0b0da446e7a1d6a5600e1c2079d.webp"
     },
     {
       "sample": "pathtracer/trace-tendrils-mirrors.mdg",
-      "manifest": "./pathtracer/trace-tendrils-mirrors.scene.json"
+      "manifest": "./pathtracer/trace-tendrils-mirrors.scene.json",
+      "title": "Tendrils Mirrors",
+      "description": "Green tendrils + planar mirrors from the spike studio, at preview density.",
+      "tags": [
+        "basics",
+        "tendrils",
+        "mirrors",
+        "materials"
+      ],
+      "alt": "Tendrils Mirrors rendered at the start of the scene",
+      "thumbnail": "./thumbnails/ece157c2c58e92e426d23a0be777f2401c93a01c9dfee97729cc92131651b6a7.webp"
     },
     {
       "sample": "fantasy/01-floating-citadel.mdg",
-      "manifest": "./fantasy/01-floating-citadel.scene.json"
+      "manifest": "./fantasy/01-floating-citadel.scene.json",
+      "title": "The Skyglass Citadel",
+      "description": "An ivory and turquoise fortress on a suspended faceted island, with gilded roof spires, ringed balconies and satellite shrines.",
+      "tags": [
+        "fantasy",
+        "the",
+        "skyglass",
+        "citadel"
+      ],
+      "alt": "The Skyglass Citadel rendered at the start of the scene",
+      "thumbnail": "./thumbnails/1ba12ba408ee8aa50668506afe7a044fdb6565aeb9d07c1cf038daf4f1165098.webp"
     },
     {
       "sample": "fantasy/02-moonlit-portal.mdg",
-      "manifest": "./fantasy/02-moonlit-portal.scene.json"
+      "manifest": "./fantasy/02-moonlit-portal.scene.json",
+      "title": "The Moonweaver Gate",
+      "description": "A turquoise and gold moon gate rises above a circular dais; paired obelisks, orbiting runestones and curling stellar beads surround its open heart.",
+      "tags": [
+        "fantasy",
+        "the",
+        "moonweaver",
+        "gate"
+      ],
+      "alt": "The Moonweaver Gate rendered at the start of the scene",
+      "thumbnail": "./thumbnails/0b6c87ec29b1e5e04decda82da64546ed48fc08ba11d711ee1b6962515bd48ee.webp"
     },
     {
       "sample": "fantasy/03-crystal-sanctuary.mdg",
-      "manifest": "./fantasy/03-crystal-sanctuary.scene.json"
+      "manifest": "./fantasy/03-crystal-sanctuary.scene.json",
+      "title": "The Amethyst Reliquary",
+      "description": "A luminous-looking amethyst crown blooms above stepped ceremonial rings, encircled by jade crystals, gilded pillars and floating violet shards.",
+      "tags": [
+        "fantasy",
+        "the",
+        "amethyst",
+        "reliquary"
+      ],
+      "alt": "The Amethyst Reliquary rendered at the start of the scene",
+      "thumbnail": "./thumbnails/5e34d91c86325455e1926abc0ec8ce2452f69d9592b800428774f4279cac4603.webp"
     },
     {
       "sample": "fantasy/04-fey-mushroom-grove.mdg",
-      "manifest": "./fantasy/04-fey-mushroom-grove.scene.json"
+      "manifest": "./fantasy/04-fey-mushroom-grove.scene.json",
+      "title": "The Lanterncap Hamlet",
+      "description": "Oversized wine-red mushroom houses rise from a mossy fairy island, with golden spots, turquoise windows, doorstep gems and a ring of tiny lantern mushrooms.",
+      "tags": [
+        "fantasy",
+        "the",
+        "lanterncap",
+        "hamlet"
+      ],
+      "alt": "The Lanterncap Hamlet rendered at the start of the scene",
+      "thumbnail": "./thumbnails/c8396560a1ce15588ceaedaf6e83f13ead17ba33d18336230dc27a2f00fb49f1.webp"
     },
     {
       "sample": "fantasy/05-arcane-observatory.mdg",
-      "manifest": "./fantasy/05-arcane-observatory.scene.json"
+      "manifest": "./fantasy/05-arcane-observatory.scene.json",
+      "title": "The Astral Cartographer",
+      "description": "A gilded armillary floats over an eight-column ritual pavilion; crossed celestial rings, sapphire orbit beads and a crown of teal spires frame its miniature sun.",
+      "tags": [
+        "fantasy",
+        "the",
+        "astral",
+        "cartographer"
+      ],
+      "alt": "The Astral Cartographer rendered at the start of the scene",
+      "thumbnail": "./thumbnails/93d8fd11ab2bef09d5ac7e200185997dbc038b74a9b151c6fcbe7bcbb1712ac6.webp"
     },
     {
       "sample": "fantasy/06-jade-dragon.mdg",
-      "manifest": "./fantasy/06-jade-dragon.scene.json"
+      "manifest": "./fantasy/06-jade-dragon.scene.json",
+      "title": "The Jade Cloud Dragon",
+      "description": "A long jade Chinese dragon coils above pearl clouds, with a golden belly, repeated crimson mane, antler-like horns, curling tendril whiskers and four clawed legs.",
+      "tags": [
+        "fantasy",
+        "the",
+        "jade",
+        "cloud",
+        "dragon"
+      ],
+      "alt": "The Jade Cloud Dragon rendered at the start of the scene",
+      "thumbnail": "./thumbnails/43459c7f9feccec1309a7851caf4b369db2842cbc8916ac4aa07b68795b3d141.webp"
+    },
+    {
+      "sample": "fantasy/07-highmere.mdg",
+      "manifest": "./fantasy/07-highmere.scene.json",
+      "title": "Highmere",
+      "description": "A castle on the water. Raise the drawbridge or change the number of turrets.",
+      "tags": [
+        "fantasy",
+        "highmere",
+        "castle",
+        "parameters"
+      ],
+      "alt": "Highmere rendered at the start of the scene",
+      "thumbnail": "./thumbnails/f79d5f2cce58197b87f102f9f52272095762dc0b358f9fb419bf74cb38c072f1.webp"
     },
     {
       "sample": "meshes/imported-meshes.scene.json",
-      "manifest": "./meshes/imported-meshes.scene.json"
+      "manifest": "./meshes/imported-meshes.scene.json",
+      "title": "Imported OBJ and STL meshes",
+      "description": "Named OBJ/STL geometry with source UVs, generated normals, DSL colors and repeated placement.",
+      "tags": [
+        "meshes",
+        "obj",
+        "stl",
+        "assets"
+      ],
+      "alt": "Imported OBJ and STL meshes rendered at the start of the scene",
+      "thumbnail": "./thumbnails/591f7d5fa4d00f9e93c2f567cb6447b56be3c8bbf8bd79257ecc0e9c0de16062.webp"
     },
     {
       "sample": "textures/material-quads.scene.json",
-      "manifest": "./textures/material-quads.scene.json"
+      "manifest": "./textures/material-quads.scene.json",
+      "title": "Material texture quads",
+      "description": "Two material-bound images with clamp, repeat and different sampling filters.",
+      "tags": [
+        "textures",
+        "materials",
+        "webgpu",
+        "uv"
+      ],
+      "alt": "Material texture quads rendered at the start of the scene",
+      "thumbnail": "./thumbnails/1d0a53ffcb8fa89ae7235c10d6dafb4627eb6fc8ff8d2376a8ccf43a2c554d6b.webp"
     },
     {
       "sample": "textures/uv-ribbon.scene.json",
-      "manifest": "./textures/uv-ribbon.scene.json"
+      "manifest": "./textures/uv-ribbon.scene.json",
+      "title": "UV texture ribbon",
+      "description": "An explicit-UV swept profile with repeating colors along its surface.",
+      "tags": [
+        "textures",
+        "materials",
+        "webgpu",
+        "uv"
+      ],
+      "alt": "UV texture ribbon rendered at the start of the scene",
+      "thumbnail": "./thumbnails/7864cb5642a8ff8bcc1888a94c729d76780b4e675e6e53eeb91857f7373a1d8f.webp"
     },
     {
       "sample": "environments/01-studio-metals.scene.json",
-      "manifest": "./environments/01-studio-metals.scene.json"
+      "manifest": "./environments/01-studio-metals.scene.json",
+      "title": "Studio Metals",
+      "description": "Environment: Studio metals. Left: chrome; centre: glossy gold; right: rough silver.",
+      "tags": [
+        "environments",
+        "studio",
+        "metals",
+        "materials"
+      ],
+      "alt": "Studio Metals rendered at the start of the scene",
+      "thumbnail": "./thumbnails/f206d8a8103f87d090e7b0876e884a13b0d6fe0a0cafc0c25a06b6d9381b77ce.webp"
     },
     {
       "sample": "environments/02-daylight-diffuse.scene.json",
-      "manifest": "./environments/02-daylight-diffuse.scene.json"
+      "manifest": "./environments/02-daylight-diffuse.scene.json",
+      "title": "Daylight Diffuse",
+      "description": "Environment: Daylight diffuse. Matte terracotta, sage and blue under warm sun/cool sky.",
+      "tags": [
+        "environments",
+        "daylight",
+        "diffuse",
+        "materials"
+      ],
+      "alt": "Daylight Diffuse rendered at the start of the scene",
+      "thumbnail": "./thumbnails/137eb4a3d9e18bdaacb368f7883195958ec36d74f14b251f804efbdad0d59e19.webp"
     },
     {
       "sample": "environments/03-glass-gallery.scene.json",
-      "manifest": "./environments/03-glass-gallery.scene.json"
+      "manifest": "./environments/03-glass-gallery.scene.json",
+      "title": "Glass Gallery",
+      "description": "Environment: Glass gallery. Clear and tinted glass bend the studio panorama.",
+      "tags": [
+        "environments",
+        "glass",
+        "gallery",
+        "materials"
+      ],
+      "alt": "Glass Gallery rendered at the start of the scene",
+      "thumbnail": "./thumbnails/20bb0303bd99e5f28619baf433d567d3c08c09bdd89cf2ce62f9c2f76a2f2632.webp"
     }
   ]
 }
