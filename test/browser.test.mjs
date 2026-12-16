@@ -2699,6 +2699,59 @@ test(`[${variant.requirement}] retained ${variant.name} groups animate and captu
 
 }
 
+test('[RND-R140] [RND-R143] scene gallery chips scroll independently and reveal keyboard and touch selections', async () => {
+  const app = await openPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  const { page } = app;
+  try {
+    await page.click('#show-gallery');
+    const strip = page.getByRole('radiogroup', { name: 'Category' });
+    const chips = strip.getByRole('radio');
+    const first = chips.first(), last = chips.last();
+    const next = page.getByRole('button', { name: 'Next categories' });
+    const prev = page.getByRole('button', { name: 'Previous categories' });
+    await next.waitFor();
+    assert.ok(await first.isChecked());
+    assert.ok(await prev.isDisabled());
+    await next.tap();
+    await page.waitForFunction(() => document.querySelector('#gallery-category').scrollLeft > 0);
+    assert.ok(await first.isChecked());
+    await prev.tap();
+    await page.waitForFunction(() => document.querySelector('#gallery-category').scrollLeft === 0);
+    await strip.hover();
+    await page.mouse.wheel(0, 120);
+    await page.waitForFunction(() => document.querySelector('#gallery-category').scrollLeft > 0);
+    assert.ok(await first.isChecked());
+    await first.focus();
+    await page.keyboard.press('ArrowLeft');
+    assert.ok(await last.isChecked());
+    const revealed = () => page.waitForFunction(() => {
+      const strip = document.querySelector('#gallery-category');
+      const chip = strip.querySelector(':checked').getBoundingClientRect();
+      const bounds = strip.getBoundingClientRect();
+      return chip.left >= bounds.left - 1 && chip.right <= bounds.right + 1;
+    });
+    await revealed();
+    await page.setViewportSize({width: 350, height: 800});
+    await revealed();
+    assert.ok(await next.isDisabled());
+    await prev.tap();
+    await page.click('#show-editor');
+    await page.click('#show-gallery');
+    await revealed();
+    await first.tap();
+    assert.ok(await first.isChecked());
+    assert.equal(await page.locator('.gallery-card:visible').count(), SAMPLES.length);
+    for (const [width, height] of [[740, 390], [320, 568], [375, 667], [800, 540]]) {
+      await page.setViewportSize({width, height});
+      const grid = await page.locator('#gallery-grid').evaluate(el => ({
+        height: el.clientHeight, content: el.scrollHeight,
+      }));
+      assert.ok(grid.height > 100 && grid.height < grid.content, `scrollable grid at ${width}×${height}`);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+  } finally { await app.close(); }
+});
+
 test('[RND-R139] [RND-R143] scene gallery indexes before previews and defers distant cards until filtered', async () => {
   const entries = SAMPLES.map((sample, i) => ({
     sample, manifest: './example.scene.json', title: 'Card ' + i,
@@ -2738,9 +2791,12 @@ test('[RND-R139] [RND-R143] scene gallery indexes before previews and defers dis
     release();
     await page.locator('#gallery-retry').waitFor();
     assert.match(await page.locator('.gallery-card:visible .gallery-thumbnail').textContent(), /unavailable/);
+    const meshes = page.getByRole('radio', { name: 'Meshes', exact: true });
+    await meshes.check();
     fail = false;
     await page.click('#gallery-retry');
     await page.waitForFunction(() => document.querySelector('.gallery-card:not([hidden]) img')?.naturalWidth === 192);
+    assert.ok(await meshes.isChecked());
     assert.equal(manifests.length, 1);
     assert.deepEqual(app.errors, []);
   } finally { release(); await app.close(); }
@@ -2772,7 +2828,7 @@ test('[RND-R139] [RND-R140] [RND-R141] [RND-R143] scene gallery browses thumbnai
     await page.waitForFunction(() => { const i = document.querySelector('.gallery-card img'); return i?.complete && i.naturalWidth === 192; });
     await page.locator('#gallery-search').fill(' DNA  HELIX '); assert.equal(await page.locator('.gallery-card:visible').count(), 1);
     assert.match(await page.locator('#gallery-count').textContent(), new RegExp(`1 / ${count}`));
-    await page.selectOption('#gallery-category', 'Architecture'); assert.equal(await page.locator('.gallery-card:visible').count(), 0);
+    await page.getByRole('radio', { name: 'Architecture', exact: true }).check(); assert.equal(await page.locator('.gallery-card:visible').count(), 0);
     assert.equal(await page.locator('#gallery-empty').isVisible(), true);
     await page.locator('#gallery-clear').click(); assert.equal(await page.locator('.gallery-card:visible').count(), SAMPLES.filter(n => n.startsWith('architecture/')).length);
     const thumb = await page.locator('.gallery-card:visible .gallery-thumbnail').first().boundingBox();
@@ -2788,7 +2844,7 @@ test('[RND-R139] [RND-R140] [RND-R141] [RND-R143] scene gallery browses thumbnai
     await page.locator('#editor .cm-content').focus(); await page.keyboard.press('Control+z');
     assert.equal(await page.locator('#editor').evaluate(e => e.value), original);
     assert.equal(await page.locator('#sample').inputValue(), '');
-    await page.locator('#show-gallery').click(); assert.equal(await page.locator('#gallery-category').inputValue(), 'Architecture');
+    await page.locator('#show-gallery').click(); assert.equal(await page.locator('#gallery-category :checked').inputValue(), 'Architecture');
     for (const [width, height] of [[390, 844], [740, 390], [1440, 900]]) {
       await page.setViewportSize({ width, height }); await layout(page);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
@@ -2799,7 +2855,7 @@ test('[RND-R139] [RND-R140] [RND-R141] [RND-R143] scene gallery browses thumbnai
         await page.screenshot({ path: '/tmp/scene-gallery-mobile.png' });
       }
     }
-    await page.selectOption('#gallery-category', 'All categories'); await page.locator('#gallery-search').fill('sphere.mdg');
+    await page.getByRole('radio', { name: 'All', exact: true }).check(); await page.locator('#gallery-search').fill('sphere.mdg');
     await page.locator('.gallery-card:visible').first().focus(); await page.keyboard.press('Enter');
     await page.waitForFunction(() => document.querySelector('#document-name').textContent === 'sphere.mdg' && document.querySelector('#source-state').textContent === 'Compiled');
     assert.equal(await page.locator('.gallery-card[aria-current=true]').getAttribute('data-sample'), 'sphere.mdg');

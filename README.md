@@ -23,7 +23,9 @@ Open the printed URL (default `http://localhost:5174`).
 
 The **Gallery** opens by default with thumbnail cards for the bundled models,
 while keeping the live preview visible. Search names, descriptions and tags,
-or narrow by category; **Clear search** keeps the category selection. Open a card
+or select a category chip. Swipe, use the mouse wheel or press the chevrons
+to browse categories. With a chip focused, use the arrow keys to select a
+category. **All** keeps your search text and **Clear search** keeps the category. Open a card
 to load it, then choose **Editor** to edit the source. Browsing and switching panes
 preserve the current source, undo history, playback and rendering controls.
 Click the selected **Editor** or **Gallery** button again to hide its pane and

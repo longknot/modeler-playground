@@ -18,12 +18,82 @@ interface Entry extends GalleryMetadata {
 }
 const get = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
+function createCategoryStrip(filter: () => void) {
+  const strip = get<HTMLElement>('gallery-category');
+  const previous = get<HTMLButtonElement>('category-prev');
+  const next = get<HTMLButtonElement>('category-next');
+  const row = strip.parentElement as HTMLElement;
+  const checked = () => strip.querySelector<HTMLInputElement>('input:checked');
+  const value = () => checked()?.value ?? 'All categories';
+  const events = new AbortController();
+  const { signal } = events;
+
+  function updateArrows() {
+    previous.disabled = strip.scrollLeft <= 1;
+    next.disabled = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 1;
+  }
+  function reveal() {
+    if (!row.clientWidth) return;
+    // Compare against the whole row so the arrows never create their own overflow.
+    previous.hidden = next.hidden = strip.scrollWidth <= row.clientWidth;
+    const chip = checked()?.getBoundingClientRect();
+    const bounds = strip.getBoundingClientRect();
+    if (chip && (chip.left < bounds.left || chip.right > bounds.right)) {
+      strip.scrollLeft += (chip.left + chip.right - bounds.left - bounds.right) / 2;
+    }
+    updateArrows();
+  }
+  const resize = new ResizeObserver(reveal);
+  resize.observe(row);
+  strip.addEventListener('scroll', updateArrows, { signal });
+  strip.addEventListener('change', () => { reveal(); filter(); }, { signal });
+  strip.addEventListener('wheel', (event) => {
+    if (event.ctrlKey || event.shiftKey || event.deltaX || !event.deltaY) return;
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? strip.clientWidth : 1;
+    const before = strip.scrollLeft;
+    strip.scrollLeft += event.deltaY * unit;
+    if (before !== strip.scrollLeft) event.preventDefault();
+  }, { passive: false, signal });
+  const step = (direction: number) => strip.scrollBy({
+    left: direction * Math.floor(strip.clientWidth * 0.8),
+    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+  });
+  previous.addEventListener('click', () => step(-1), { signal });
+  next.addEventListener('click', () => step(1), { signal });
+
+  return {
+    value, reveal,
+    populate(entries: GalleryMetadata[]) {
+      const names = ['All categories', ...new Set(entries.map(entry => entry.category))];
+      const selected = value();
+      const index = Math.max(0, names.indexOf(selected));
+      strip.replaceChildren(...names.map((name, i) => {
+        const label = document.createElement('label');
+        const input = document.createElement('input');
+        input.type = 'radio';
+        input.name = 'gallery-category';
+        input.value = name;
+        input.checked = i === index;
+        const text = document.createElement('span');
+        text.textContent = i === 0 ? 'All' : name;
+        label.append(input, text);
+        return label;
+      }));
+      reveal();
+    },
+    dispose() {
+      resize.disconnect();
+      events.abort();
+    },
+  };
+}
+
 /** A metadata-only browser. The host retains all source and renderer ownership. */
 export function createGallery(open: (sample: string) => void) {
   const pane = get<HTMLElement>('gallery-pane');
   const grid = get<HTMLElement>('gallery-grid');
   const search = get<HTMLInputElement>('gallery-search');
-  const category = get<HTMLSelectElement>('gallery-category');
+  const categories = createCategoryStrip(filter);
   const status = get<HTMLElement>('gallery-status');
   const retry = get<HTMLButtonElement>('gallery-retry');
   let entries: Entry[] = [];
@@ -48,7 +118,7 @@ export function createGallery(open: (sample: string) => void) {
     imageURLs.clear();
   }
   function filter() {
-    const visible = new Set(filterGallery(entries, search.value, category.value));
+    const visible = new Set(filterGallery(entries, search.value, categories.value()));
     for (const entry of entries) entry.card.hidden = !visible.has(entry);
     get('gallery-count').textContent = `${visible.size} / ${entries.length} models`;
     get('gallery-empty').hidden = loading || visible.size !== 0;
@@ -203,17 +273,7 @@ export function createGallery(open: (sample: string) => void) {
       if (disposed || version !== generation) return;
       entries = results.filter((entry): entry is Entry => entry !== undefined);
       grid.replaceChildren(...entries.map((entry) => entry.card));
-      const selectedCategory = category.value;
-      category.replaceChildren(
-        ...['All categories', ...new Set(entries.map((entry) => entry.category))].map((name) => {
-          const option = document.createElement('option');
-          option.value = name;
-          option.textContent = name;
-          return option;
-        }),
-      );
-      if (Array.from(category.options).some((option) => option.value === selectedCategory))
-        category.value = selectedCategory;
+      categories.populate(entries);
       select(current);
       loaded = true;
       status.textContent = errors.length
@@ -233,7 +293,6 @@ export function createGallery(open: (sample: string) => void) {
     }
   }
   search.addEventListener('input', filter);
-  category.addEventListener('change', filter);
   get('gallery-clear').addEventListener('click', () => {
     search.value = '';
     filter();
@@ -245,10 +304,12 @@ export function createGallery(open: (sample: string) => void) {
   return {
     show() {
       if (!loaded && !loading) void load();
+      else categories.reveal();
     },
     select,
     dispose() {
       disposed = true;
+      categories.dispose();
       generation++;
       revokeImages();
     },

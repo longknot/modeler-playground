@@ -55,8 +55,15 @@
         <div class="gallery-filters">
           <label for="gallery-search">Search models</label>
           <div class="gallery-search-row"><input id="gallery-search" type="search" placeholder="Name, subject, or technique…" /><button id="gallery-clear" type="button" aria-label="Clear search">Clear</button></div>
-          <label for="gallery-category">Category</label>
-          <select id="gallery-category"><option>All categories</option></select>
+          <div class="category-row">
+            <button type="button" id="category-prev" aria-label="Previous categories" aria-controls="gallery-category" hidden>
+              <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m12 5-5 5 5 5"/></svg>
+            </button>
+            <div id="gallery-category" role="radiogroup" aria-label="Category"></div>
+            <button type="button" id="category-next" aria-label="Next categories" aria-controls="gallery-category" hidden>
+              <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m8 5 5 5-5 5"/></svg>
+            </button>
+          </div>
         </div>
         <div class="gallery-message"><p id="gallery-status" role="status" aria-live="polite"></p><button id="gallery-retry" type="button" hidden>Retry library</button></div>
         <div id="gallery-grid" class="gallery-grid" aria-label="Models"></div>
