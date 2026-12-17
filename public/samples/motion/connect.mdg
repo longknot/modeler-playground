@@ -1,0 +1,54 @@
+// The gold marker stays exactly Reach units from the blue driver.
+// Search GUIDE from the left and stop at its first intersection.
+param float Reach = 1.2 [1.05, 1.4]
+startshape SCENE
+duration 4
+camerarule CAMERA
+lightrule LIGHTS
+background .018 .033 .065 1
+
+rule DRIVER fps 24 spline {
+  FRAME(0) {x -.54 y -.38}
+  FRAME(1) {y -.12}
+  FRAME(2) {x .54 y -.38}
+  FRAME(3) {y -.12}
+  FRAME(4) {x -.54 y -.38}
+}
+rule GUIDE fps 32 spline {
+  FRAME(0) {x -2 y .22 rz 30}
+  FRAME(1) {x -.8 y .52 rz -10}
+  FRAME(2) {x .4 y .26 rz -10}
+  FRAME(3) {x 2 y .52 rz 20}
+}
+
+rule FOLLOWER * DRIVER : connect(GUIDE, $Reach) { FRAME {} }
+
+rule SCENE {
+  TRAIL {}
+  PATH {}
+  CENTER {}
+  MARKER {}
+}
+rule TRAIL * DRIVER { DOT {z -.04 s .018 R .06 G .49 B .63} }
+rule PATH * GUIDE { DOT {z -.04 s .028 R .46 G .58 B .98} }
+rule DOT { MOVETO {} LINETO(OCTAGON) {z .3} }
+rule OCTAGON { 8*{rz 45} VERTEX {x 1} CLOSE CAP }
+rule CENTER : DRIVER {
+  BALL {s .115 R .05 G .9 B .93}
+  RING {s $Reach R .06 G .57 B .61}
+}
+rule RING { MOVETO {z -.012} LINETO(BAND) {z .024} }
+rule BAND {
+  CONTOUR {96*{rz 3.75} VERTEX {x 1.011} CLOSE}
+  CONTOUR {96*{rz -3.75} VERTEX {x .989} CLOSE}
+  CAP
+}
+rule MARKER : FOLLOWER {
+  BALL {s .11 R 1 G .53 B .04}
+  BALL {y .145 s .035 R 1 G .93 B .66}
+}
+rule CAMERA { FRAME {y -.22 z 5.45 ry 180} }
+rule LIGHTS {
+  LIGHT {x -2 y 4 z 3 R 1 G .96 B .9}
+  LIGHT {x 3 y -2 z 1 R .48 G .67 B 1}
+}
