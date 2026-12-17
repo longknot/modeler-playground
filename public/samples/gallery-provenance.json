@@ -1785,6 +1785,18 @@
         "pngSHA256": "52881e9228dc916acdb12c2288b3f284dd58bffb5a2a73baf4cd3612b3847ba1",
         "webp": "./thumbnails/e056b59a190f13761d6c82c6fd525aa5428e698b076dad7f83bdddd57bf67cbe.webp"
       }
+    },
+    "motion/cosine-slider.mdg": {
+      "sourceSHA256": "86bfcccfc444d725412b044dec84975817a44dc8b75073f9f5e0713848aa5987",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "101a5a779e266b731560f4fa6496dd30fa02476c9f1f82bcd2c0e13bdee1688e",
+        "webp": "./thumbnails/3941357a87f9b5006660a0c9bbbec7c5f0a5c3ae46012da88d2d4f6ce2d12fa1.webp"
+      }
     }
   }
 }

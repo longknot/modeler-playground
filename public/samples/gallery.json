@@ -198,6 +198,23 @@
       "thumbnail": "./thumbnails/e056b59a190f13761d6c82c6fd525aa5428e698b076dad7f83bdddd57bf67cbe.webp"
     },
     {
+      "sample": "motion/cosine-slider.mdg",
+      "manifest": "./motion/cosine-slider.scene.json",
+      "title": "Cosine Slider",
+      "description": "Two opposite orbits drive one upright slider using five rotation keys.",
+      "tags": [
+        "motion",
+        "animation",
+        "cosine",
+        "slider",
+        "quaternion",
+        "inverse",
+        "track composition"
+      ],
+      "alt": "Cosine Slider rendered at the start of the scene",
+      "thumbnail": "./thumbnails/3941357a87f9b5006660a0c9bbbec7c5f0a5c3ae46012da88d2d4f6ce2d12fa1.webp"
+    },
+    {
       "sample": "nature/rainforest-pool.mdg",
       "manifest": "./nature/rainforest-pool.scene.json",
       "title": "Rainforest Pool",

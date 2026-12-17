@@ -1,0 +1,47 @@
+// Two opposite orbits add up to straight-line motion.
+startshape SCENE
+duration 2
+camerarule CAMERA
+lightrule LIGHTS
+background .018 .033 .065 1
+
+// Four quarter turns plus the starting pose give five keys in two seconds.
+rule TURN fps 2 { /4*[rz 360] FRAME {} }
+rule OFFSET { FRAME {x .5} }
+
+// Each group rotates an offset and then undoes the rotation.
+// The Y components cancel. Their X components add to cos(πt), with t in seconds.
+rule SLIDER : TURN : OFFSET : ~TURN
+            : ~TURN : OFFSET : TURN {
+  BALL {s .16 R 1 G .56 B .08}
+  BALL {y .18 s .045 R 1 G .92 B .68}
+}
+
+rule SCENE {
+  LEFT {x -.68 y .35 R .03 G .78 B .92}
+  RIGHT {x .68 y .35 R 1 G .24 B .13}
+  RING {x -.68 y .35 z -.04}
+  RING {x .68 y .35 z -.04}
+  RAIL {x -1.2 y -.65 ry 90 R .56 G .68 B .85}
+  SLIDER {y -.65}
+}
+
+rule LEFT : TURN { ARM {} }
+rule RIGHT : ~TURN { ARM {} }
+rule ARM {
+  BALL {s .05}
+  SPOKE {ry 90}
+  TIP {}
+}
+rule TIP : OFFSET { BALL {s .11} }
+
+rule SPOKE { MOVETO {} LINETO(ROUND) {z .5} }
+rule RAIL { MOVETO {} LINETO(ROUND) {z 2.4} }
+rule ROUND { 12*{rz 30} VERTEX {x .022 ry 90} CLOSE CAP }
+rule RING { 48*{rz 7.5} BALL {x .5 s .014 R .48 G .63 B .82} }
+
+rule CAMERA { FRAME {z 3.8 ry 180} }
+rule LIGHTS {
+  LIGHT {x -2 y 3 z 3 R 1 G .96 B .9}
+  LIGHT {x 3 y -2 z -1 R .48 G .67 B 1}
+}
