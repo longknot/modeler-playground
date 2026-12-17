@@ -19,6 +19,7 @@ export const SAMPLES = [
   'mechanical/infinite-clockwork.mdg',
   'motion/pendulum.mdg',
   'motion/cosine-slider.mdg',
+  'motion/elliptical-orbit.mdg',
   'nature/rainforest-pool.mdg',
   'nature/coral-cathedral.mdg',
   'nature/sakura.mdg',

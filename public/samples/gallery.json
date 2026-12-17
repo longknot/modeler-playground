@@ -215,6 +215,23 @@
       "thumbnail": "./thumbnails/3941357a87f9b5006660a0c9bbbec7c5f0a5c3ae46012da88d2d4f6ce2d12fa1.webp"
     },
     {
+      "sample": "motion/elliptical-orbit.mdg",
+      "manifest": "./motion/elliptical-orbit.scene.json",
+      "title": "Elliptical Orbit",
+      "description": "Two unequal arms turn in opposite directions, carrying an upright marker around an ellipse.",
+      "tags": [
+        "motion",
+        "animation",
+        "ellipse",
+        "orbit",
+        "quaternion",
+        "inverse",
+        "track composition"
+      ],
+      "alt": "Elliptical Orbit rendered at the start of the scene",
+      "thumbnail": "./thumbnails/418a6531b1888130ecd78a4a7205b8503801804fd09769b961190be1af247456.webp"
+    },
+    {
       "sample": "nature/rainforest-pool.mdg",
       "manifest": "./nature/rainforest-pool.scene.json",
       "title": "Rainforest Pool",

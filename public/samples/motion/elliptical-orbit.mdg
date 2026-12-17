@@ -1,0 +1,49 @@
+// Two unequal, counter-rotating arms trace an ellipse.
+// Set SecondArm to .6 to recover straight-line motion.
+param float SecondArm = 0.2 [0.15, 0.6]
+startshape SCENE
+duration 2
+camerarule CAMERA
+lightrule LIGHTS
+background .018 .033 .065 1
+
+rule TURN fps 2 { /4*[rz 360] FRAME {} }
+
+// The elbow rotates with the long arm. Undo that turn before adding
+// the opposite turn, then restore the orientation of the gold tip.
+rule DRIVE : TURN {
+  ARM {s .6 ry 90 R .03 G .78 B .92}
+  ELBOW {x .6}
+}
+rule ELBOW : ~TURN : ~TURN {
+  BALL {s .075 R .03 G .78 B .92}
+  ARM {z .04 s $SecondArm ry 90 R 1 G .24 B .13}
+  TIP {x $SecondArm z .04}
+}
+rule TIP : TURN {
+  BALL {s .115 R 1 G .56 B .08}
+  BALL {y .14 s .036 R 1 G .92 B .68}
+}
+
+// Sample the same construction at fixed angles for the dotted guide.
+// At the default lengths, x = .8 cos(πt) and y = .4 sin(πt).
+rule ANGLES { 64*{rz 5.625} FRAME {} }
+// Hold the same reach for all 64 indices.
+rule REACH { FRAME {x .6} 63*{} FRAME {} }
+rule GUIDE * ANGLES : REACH : ~ANGLES : ~ANGLES {
+  BALL {x $SecondArm s .017 R .48 G .63 B .82}
+}
+
+rule SCENE {
+  GUIDE {z -.08}
+  BALL {s .085 R .74 G .87 B 1}
+  DRIVE {}
+}
+rule ARM { MOVETO {} LINETO(ROUND) {z 1} }
+rule ROUND { 12*{rz 30} VERTEX {x .05 ry 90} CLOSE CAP }
+
+rule CAMERA { FRAME {z 3.45 ry 180} }
+rule LIGHTS {
+  LIGHT {x -2 y 3 z 3 R 1 G .96 B .9}
+  LIGHT {x 3 y -2 z -1 R .48 G .67 B 1}
+}

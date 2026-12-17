@@ -1797,6 +1797,18 @@
         "pngSHA256": "101a5a779e266b731560f4fa6496dd30fa02476c9f1f82bcd2c0e13bdee1688e",
         "webp": "./thumbnails/3941357a87f9b5006660a0c9bbbec7c5f0a5c3ae46012da88d2d4f6ce2d12fa1.webp"
       }
+    },
+    "motion/elliptical-orbit.mdg": {
+      "sourceSHA256": "3b0feb45ee6b015a4058df03f7f9ac15416ddf74433b087880b8cc827c68a2c5",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "7014c87246d27331ee49f4cb3f205e5bd5ad26498fe96c638b273647229de823",
+        "webp": "./thumbnails/418a6531b1888130ecd78a4a7205b8503801804fd09769b961190be1af247456.webp"
+      }
     }
   }
 }
