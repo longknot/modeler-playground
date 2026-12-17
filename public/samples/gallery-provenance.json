@@ -1749,6 +1749,30 @@
         "pngSHA256": "0bee29d54740ff8c9364688566f7c458492b26deed4a649a7c13d4840c977051",
         "webp": "./thumbnails/f79d5f2cce58197b87f102f9f52272095762dc0b358f9fb419bf74cb38c072f1.webp"
       }
+    },
+    "mechanical/infinite-clockwork.mdg": {
+      "sourceSHA256": "019810f694d6c3f7398a13c892e7e9a52c949b2e1de35455b60ebcc27e0850f4",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "1cf9345e9cc08c730a0e298f30e90574f41c03b2c3ec924c53711f7db012c171",
+        "webp": "./thumbnails/b6df8d9fe4887d0ecaf6fa2519664d3261e17dcdfc747149b96f9ba78ba9e7c0.webp"
+      }
+    },
+    "sacred-geometry/11-temple-of-seven-rays.mdg": {
+      "sourceSHA256": "e21dc01ddd7b6d6eb2aba905d0c0ae78beda463ca551134417396251f21edd2f",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "f576e040f0cb5075c18cfe201bb2b033554b275fa340eeed8d328527d5da0525",
+        "webp": "./thumbnails/d5337e4d3013e44f98b7a3a7b54e356203badaa9440c96a9fa2a720c43a4d726.webp"
+      }
     }
   }
 }

@@ -166,6 +166,22 @@
       "thumbnail": "./thumbnails/81e93bf104550ca1c532281874d0f243cde53de1d30b1ab7c70bde2cdb272b63.webp"
     },
     {
+      "sample": "mechanical/infinite-clockwork.mdg",
+      "manifest": "./mechanical/infinite-clockwork.scene.json",
+      "title": "The Infinite Clockwork",
+      "description": "Travel through a clockwork mechanism, past the iris and spinning gears, to a planetary dial.",
+      "tags": [
+        "mechanical",
+        "infinite",
+        "clockwork",
+        "gears",
+        "planetary",
+        "animation"
+      ],
+      "alt": "The Infinite Clockwork rendered at the start of the scene",
+      "thumbnail": "./thumbnails/b6df8d9fe4887d0ecaf6fa2519664d3261e17dcdfc747149b96f9ba78ba9e7c0.webp"
+    },
+    {
       "sample": "nature/rainforest-pool.mdg",
       "manifest": "./nature/rainforest-pool.scene.json",
       "title": "Rainforest Pool",
@@ -1205,6 +1221,21 @@
       ],
       "alt": "Yantra Inspired Relief rendered at the start of the scene",
       "thumbnail": "./thumbnails/44fd4015fc04596a3e9aa18215864ac99d9eac10a7157e9d5e521c2ada457b9d.webp"
+    },
+    {
+      "sample": "sacred-geometry/11-temple-of-seven-rays.mdg",
+      "manifest": "./sacred-geometry/11-temple-of-seven-rays.scene.json",
+      "title": "The Temple of the Seven Rays",
+      "description": "Travel through seven sanctuaries on concentric terraces, each in a different color from sapphire to violet.",
+      "tags": [
+        "sacred-geometry",
+        "temple",
+        "seven rays",
+        "architecture",
+        "animation"
+      ],
+      "alt": "The Temple of the Seven Rays rendered at the start of the scene",
+      "thumbnail": "./thumbnails/d5337e4d3013e44f98b7a3a7b54e356203badaa9440c96a9fa2a720c43a4d726.webp"
     },
     {
       "sample": "chemistry/01-water-hydrogen-bonds.mdg",
