@@ -266,6 +266,23 @@
       "thumbnail": "./thumbnails/d42132ca2b30a3c9c06844ce07e80d70ddff5b9e775ebbbbd8e0da7a58400f68.webp"
     },
     {
+      "sample": "motion/fourier-heart.mdg",
+      "manifest": "./motion/fourier-heart.scene.json",
+      "title": "Fourier Heart",
+      "description": "Compare one, four and eight rotating arms fitted to a heart outline. Adjust the signed lengths to reshape the curve.",
+      "tags": [
+        "motion",
+        "animation",
+        "Fourier",
+        "epicycles",
+        "heart",
+        "harmonics",
+        "track composition"
+      ],
+      "alt": "Fourier Heart rendered at the start of the scene",
+      "thumbnail": "./thumbnails/0ce7761ae296adb5001874aad43db4c4f43db3c90311f1cd4bda62f5c8c3ca7f.webp"
+    },
+    {
       "sample": "nature/rainforest-pool.mdg",
       "manifest": "./nature/rainforest-pool.scene.json",
       "title": "Rainforest Pool",

@@ -1833,6 +1833,18 @@
         "pngSHA256": "8bc3cb8eb22045a94b2c87e63934df611acc656950081f65a4f3c5a5b342416a",
         "webp": "./thumbnails/d42132ca2b30a3c9c06844ce07e80d70ddff5b9e775ebbbbd8e0da7a58400f68.webp"
       }
+    },
+    "motion/fourier-heart.mdg": {
+      "sourceSHA256": "dd03d4ce0aa3856a59a2aa32be004ebc68dcebabbe590a7176cfc6432a22dd83",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "6c4891fe39bf366eeac4b167d680bb0eb952042b9d90e0b50137e0ef10a0e64f",
+        "webp": "./thumbnails/0ce7761ae296adb5001874aad43db4c4f43db3c90311f1cd4bda62f5c8c3ca7f.webp"
+      }
     }
   }
 }

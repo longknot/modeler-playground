@@ -1,0 +1,74 @@
+// A heart fitted from 4096 samples of two cubic Beziers and their mirror.
+// Right half: M 0 .4 C .34 1.08 .98 .82 .98 .34 C .98 -.14 .44 -.5 0 -.96
+// For each half, run u from 0 to 1 with equal time per cubic after easing
+// by u*u*(3-2*u). Traverse the reflected half backwards to close the path.
+// For z = x + i*y, the signed Y offsets are Im(DFT(z)/4096). Symmetry
+// makes the real parts zero. The mean is .074737 and the largest arm .790732.
+param float Minus3 = -0.172191 [-0.20, 0]
+param float Minus2 = -0.165087 [-0.20, 0]
+param float Plus2 = -0.145804 [-0.20, 0]
+param float Plus3 = 0.032759 [0, 0.05]
+param float Plus1 = 0.024115 [0, 0.05]
+param float Plus4 = -0.021927 [-0.05, 0]
+param float Minus4 = -0.020961 [-0.05, 0]
+preset OneArm { Minus3=0, Minus2=0, Plus2=0, Plus3=0, Plus1=0, Plus4=0, Minus4=0 }
+preset FourArms { Minus3=-.172191, Minus2=-.165087, Plus2=-.145804, Plus3=0, Plus1=0, Plus4=0, Minus4=0 }
+preset EightArms { Minus3=-.172191, Minus2=-.165087, Plus2=-.145804, Plus3=.032759, Plus1=.024115, Plus4=-.021927, Minus4=-.020961 }
+
+startshape SCENE
+duration 6
+fps 60
+camerarule CAMERA
+lightrule LIGHTS
+background .018 .033 .065 1
+
+// Each track steps to the end of one arm and turns the next by the
+// difference of their frequencies. World turns: -1, -3, -2, 2, 3, 1, 4, -4.
+// Start 45 degrees into the cycle so the arms are visible separately.
+rule START { FRAME {rz -45} 360*{rz -1} FRAME {} }
+rule A { FRAME {y .790732 rz -90} 360*{rz -2} FRAME {} }
+rule B { FRAME {y $Minus3 rz 45} 360*{rz 1} FRAME {} }
+rule C { FRAME {y $Minus2 rz 180} 360*{rz 4} FRAME {} }
+rule D { FRAME {y $Plus2 rz 45} 360*{rz 1} FRAME {} }
+rule E { FRAME {y $Plus3 rz -90} 360*{rz -2} FRAME {} }
+rule F { FRAME {y $Plus1 rz 135} 360*{rz 3} FRAME {} }
+rule G { FRAME {y $Plus4 rz -360} 360*{rz -8} FRAME {} }
+
+rule SCENE {
+  // The guide face and pen center both lie at z = .112.
+  OUTLINE {y .074737 z .10 R 1 G .13 B .36}
+  DRIVE {y .074737}
+}
+rule OUTLINE * START : A : B : C : D : E : F : G {
+  DOT {y $Minus4}
+}
+rule DOT { MOVETO {} LINETO(HEX) {z .012} }
+rule HEX { 6*{rz 60} VERTEX {x .013} CLOSE CAP }
+
+// Visit the next joint before LINETO moves the current frame.
+// After rx -90, local Z runs along the arm and local -Y lifts the next
+// joint by .014. A zero coefficient leaves only this depth step.
+rule DRIVE : START {
+  BALL {s .047 R .8 G .93 B 1}
+  TWO {z .014}
+  MOVETO {rx -90} LINETO(ROD) {y -.014 z .790732}
+}
+rule TWO : A { THREE {z .014} JOINT {} MOVETO {rx -90} LINETO(ROD) {y -.014 z $Minus3} }
+rule THREE : B { FOUR {z .014} JOINT {} MOVETO {rx -90} LINETO(ROD) {y -.014 z $Minus2} }
+rule FOUR : C { FIVE {z .014} JOINT {} MOVETO {rx -90} LINETO(ROD) {y -.014 z $Plus2} }
+rule FIVE : D { SIX {z .014} PIVOT {} MOVETO {rx -90} LINETO(FINE) {y -.014 z $Plus3} }
+rule SIX : E { SEVEN {z .014} PIVOT {} MOVETO {rx -90} LINETO(FINE) {y -.014 z $Plus1} }
+rule SEVEN : F { EIGHT {z .014} PIVOT {} MOVETO {rx -90} LINETO(FINE) {y -.014 z $Plus4} }
+rule EIGHT : G {
+  BALL {y $Minus4 z .014 s .042 R 1 G .57 B .08}
+  PIVOT {} MOVETO {rx -90} LINETO(FINE) {y -.014 z $Minus4}
+}
+rule JOINT { BALL {s .027 R .06 G .81 B .97} }
+rule PIVOT { BALL {s .01 R 1 G .86 B .6} }
+rule ROD { 8*{rz 45} VERTEX {x .009 R .09 G .69 B .91} CLOSE CAP }
+rule FINE { 8*{rz 45} VERTEX {x .004 R 1 G .77 B .27} CLOSE CAP }
+rule CAMERA { FRAME {z 3.35 ry 180} }
+rule LIGHTS {
+  LIGHT {x -2 y 3 z 3 R 1 G .96 B .9}
+  LIGHT {x 3 y -2 z -1 R .48 G .67 B 1}
+}

@@ -22,6 +22,7 @@ export const SAMPLES = [
   'motion/elliptical-orbit.mdg',
   'motion/trochoids.mdg',
   'motion/epicycles.mdg',
+  'motion/fourier-heart.mdg',
   'nature/rainforest-pool.mdg',
   'nature/coral-cathedral.mdg',
   'nature/sakura.mdg',
