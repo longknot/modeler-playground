@@ -1751,15 +1751,15 @@
       }
     },
     "mechanical/infinite-clockwork.mdg": {
-      "sourceSHA256": "019810f694d6c3f7398a13c892e7e9a52c949b2e1de35455b60ebcc27e0850f4",
+      "sourceSHA256": "efb4b95f3991f858f0c49e1a3ec54f71c25899168a44ae8fc2c89afb90ea0c00",
       "dependencies": {},
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
       "height": 192,
       "thumbnail": {
-        "pngSHA256": "1cf9345e9cc08c730a0e298f30e90574f41c03b2c3ec924c53711f7db012c171",
-        "webp": "./thumbnails/b6df8d9fe4887d0ecaf6fa2519664d3261e17dcdfc747149b96f9ba78ba9e7c0.webp"
+        "pngSHA256": "2460e9621c03e96c85a558c404b7ed200237a402979be5c0b6de867baf5dc73b",
+        "webp": "./thumbnails/93f79f9f1830e83d2a214fd222e592c01c30b16774a7034d06e57fe3a0728761.webp"
       }
     },
     "sacred-geometry/11-temple-of-seven-rays.mdg": {
