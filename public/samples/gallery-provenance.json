@@ -1775,7 +1775,7 @@
       }
     },
     "motion/pendulum.mdg": {
-      "sourceSHA256": "c3ceed0b97144f2b140e57f00b0a593c92682683b4f4c76bceebcb75b8455e2d",
+      "sourceSHA256": "804702f05658dc6a4d33bf69d64bd41238ee455433b188d725432bdac0359de4",
       "dependencies": {},
       "renderer": "webgl2",
       "time": 0,

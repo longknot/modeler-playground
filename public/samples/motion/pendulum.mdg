@@ -5,16 +5,16 @@ camerarule CAMERA
 lightrule LIGHTS
 background .018 .033 .065 1
 
-// * steps through A. Each : takes the matching frame from another track.
-// Start at a quarter cycle. The Y tilts are +1/4, -1/2, +1/4 of the peak angle.
-// The brackets include the initial pose, giving 33 samples at 16 fps.
-rule SWING * A : B : C : D fps 16 { FRAME {} }
-rule A { rx 90   32*[rx 11.25] POSE {ry 3.75} }
-rule B { rx -180 32*[rx -22.5] POSE {ry -7.5} }
-rule C { rx 180  32*[rx 22.5]  POSE {ry 3.75} }
-rule D { rx -90  32*[rx -11.25] FRAME {} }
-// Scope the tilt to one frame so only the X rotation accumulates.
+// PHASE makes one turn in 32 steps, starting at the swing's extreme.
+// POSE keeps the quarter-amplitude tilt from accumulating.
+rule PHASE { rx 90 /32*[rx 360] FRAME {} }
+rule TILT { 32*[] POSE {ry 3.75} }
 rule POSE { FRAME {} }
+
+// ~ undoes a pose at the same index. The two tilts reinforce the swing.
+rule OUTWARD * PHASE : TILT : ~PHASE { FRAME {} }
+rule INWARD * ~PHASE : ~TILT : PHASE { FRAME {} }
+rule SWING * OUTWARD : INWARD : INWARD : OUTWARD fps 16 { FRAME {} }
 
 rule SCENE {
   BALL {s .13 R 1 G .64 B .23}
