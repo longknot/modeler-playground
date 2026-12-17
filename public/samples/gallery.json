@@ -249,6 +249,23 @@
       "thumbnail": "./thumbnails/789b0896d311fb77490c479b2bb5353298ab24eb951b85c16a038712004a1290.webp"
     },
     {
+      "sample": "motion/epicycles.mdg",
+      "manifest": "./motion/epicycles.scene.json",
+      "title": "Fourier Epicycles",
+      "description": "Three rotating arms trace a closed curve. Change the third arm’s speed, radius and starting angle to reshape the path.",
+      "tags": [
+        "motion",
+        "animation",
+        "Fourier",
+        "epicycles",
+        "harmonics",
+        "inverse",
+        "track composition"
+      ],
+      "alt": "Fourier Epicycles rendered at the start of the scene",
+      "thumbnail": "./thumbnails/d42132ca2b30a3c9c06844ce07e80d70ddff5b9e775ebbbbd8e0da7a58400f68.webp"
+    },
+    {
       "sample": "nature/rainforest-pool.mdg",
       "manifest": "./nature/rainforest-pool.scene.json",
       "title": "Rainforest Pool",

@@ -1821,6 +1821,18 @@
         "pngSHA256": "a0a773af8d47b573f72c2ef537e121e858860f53a286684a6fce50ebaac735f6",
         "webp": "./thumbnails/789b0896d311fb77490c479b2bb5353298ab24eb951b85c16a038712004a1290.webp"
       }
+    },
+    "motion/epicycles.mdg": {
+      "sourceSHA256": "acfcee8ab67b446e4b1973ae90a6542ce053ab623be49f557e4c2c1c48abb3b3",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "8bc3cb8eb22045a94b2c87e63934df611acc656950081f65a4f3c5a5b342416a",
+        "webp": "./thumbnails/d42132ca2b30a3c9c06844ce07e80d70ddff5b9e775ebbbbd8e0da7a58400f68.webp"
+      }
     }
   }
 }
