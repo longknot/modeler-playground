@@ -20,6 +20,7 @@ export const SAMPLES = [
   'motion/pendulum.mdg',
   'motion/cosine-slider.mdg',
   'motion/elliptical-orbit.mdg',
+  'motion/trochoids.mdg',
   'nature/rainforest-pool.mdg',
   'nature/coral-cathedral.mdg',
   'nature/sakura.mdg',

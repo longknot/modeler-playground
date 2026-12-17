@@ -232,6 +232,23 @@
       "thumbnail": "./thumbnails/418a6531b1888130ecd78a4a7205b8503801804fd09769b961190be1af247456.webp"
     },
     {
+      "sample": "motion/trochoids.mdg",
+      "manifest": "./motion/trochoids.scene.json",
+      "title": "Trochoids",
+      "description": "Change the speed and direction of a rotating pen arm to trace a hypotrochoid, an epitrochoid or an ellipse.",
+      "tags": [
+        "motion",
+        "animation",
+        "hypotrochoid",
+        "epitrochoid",
+        "ellipse",
+        "inverse",
+        "track composition"
+      ],
+      "alt": "Trochoids rendered at the start of the scene",
+      "thumbnail": "./thumbnails/789b0896d311fb77490c479b2bb5353298ab24eb951b85c16a038712004a1290.webp"
+    },
+    {
       "sample": "nature/rainforest-pool.mdg",
       "manifest": "./nature/rainforest-pool.scene.json",
       "title": "Rainforest Pool",

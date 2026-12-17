@@ -1,0 +1,55 @@
+// One revolution of the carrier, Turns revolutions of the pen arm.
+// Negative turns give a hypotrochoid. Above one, the arms turn together
+// and give an epitrochoid. At -1 we return to Elliptical Orbit.
+param int Turns = -4 [-8, 8]
+param float Pen = 0.32 [0.08, 0.55]
+preset Hypotrochoid { Turns = -4, Pen = 0.32 }
+preset Epitrochoid { Turns = 4, Pen = 0.32 }
+preset Ellipse { Turns = -1, Pen = 0.2 }
+
+startshape SCENE
+duration 6
+fps 60
+camerarule CAMERA
+lightrule LIGHTS
+background .018 .033 .065 1
+
+// One key per degree, including the closing pose.
+// The same tracks drive playback (:) and draw the entire path (*).
+rule TURN { FRAME {} 360*{rz 1} FRAME {} }
+rule SPIN { FRAME {} 360*{rz $Turns} FRAME {} }
+rule REACH { FRAME {x .6} 360*{} FRAME {} }
+
+rule SCENE {
+  GUIDE {z -.08 R .25 G .64 B 1}
+  BALL {s .07 R .74 G .87 B 1}
+  DRIVE {}
+}
+rule GUIDE * TURN : REACH : ~TURN : SPIN {
+  DOT {x $Pen}
+}
+rule DOT { MOVETO {} LINETO(HEX) {z .015} }
+rule HEX { 6*{rz 60} VERTEX {x .012} CLOSE CAP }
+
+// Cancel the carrier rotation at the elbow so Turns is measured in world space.
+rule DRIVE : TURN {
+  ARM {s .6 ry 90 R .03 G .78 B .92}
+  ELBOW {x .6}
+}
+rule ELBOW : ~TURN : SPIN {
+  BALL {s .065 R .03 G .78 B .92}
+  ARM {z .035 s $Pen ry 90 R 1 G .24 B .13}
+  TIP {x $Pen z .035}
+}
+rule TIP : ~SPIN {
+  BALL {s .09 R 1 G .56 B .08}
+  BALL {y .11 s .03 R 1 G .92 B .68}
+}
+rule ARM { MOVETO {} LINETO(ROUND) {z 1} }
+rule ROUND { 12*{rz 30} VERTEX {x .05 ry 90} CLOSE CAP }
+
+rule CAMERA { FRAME {z 3.35 ry 180} }
+rule LIGHTS {
+  LIGHT {x -2 y 3 z 3 R 1 G .96 B .9}
+  LIGHT {x 3 y -2 z -1 R .48 G .67 B 1}
+}

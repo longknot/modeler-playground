@@ -1809,6 +1809,18 @@
         "pngSHA256": "7014c87246d27331ee49f4cb3f205e5bd5ad26498fe96c638b273647229de823",
         "webp": "./thumbnails/418a6531b1888130ecd78a4a7205b8503801804fd09769b961190be1af247456.webp"
       }
+    },
+    "motion/trochoids.mdg": {
+      "sourceSHA256": "de9d6130b427225e50877e4ba2ec3f735278a5b607df26d7902d700935b3234e",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "a0a773af8d47b573f72c2ef537e121e858860f53a286684a6fce50ebaac735f6",
+        "webp": "./thumbnails/789b0896d311fb77490c479b2bb5353298ab24eb951b85c16a038712004a1290.webp"
+      }
     }
   }
 }
