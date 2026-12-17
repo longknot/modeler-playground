@@ -1845,6 +1845,18 @@
         "pngSHA256": "6c4891fe39bf366eeac4b167d680bb0eb952042b9d90e0b50137e0ef10a0e64f",
         "webp": "./thumbnails/0ce7761ae296adb5001874aad43db4c4f43db3c90311f1cd4bda62f5c8c3ca7f.webp"
       }
+    },
+    "motion/crank-slider.mdg": {
+      "sourceSHA256": "aba84278644b3a7c8e285609d8bae378474289a7fc1f625e4db3460c45a48c6c",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "ce09230867447bfce98da1ec07bb9604b771d7255f58613e97d3c91710191cb1",
+        "webp": "./thumbnails/c123b3f4257264f4ed38155ca6745b0f2005caea793cc5748a702617ef8b95ca.webp"
+      }
     }
   }
 }

@@ -283,6 +283,24 @@
       "thumbnail": "./thumbnails/0ce7761ae296adb5001874aad43db4c4f43db3c90311f1cd4bda62f5c8c3ca7f.webp"
     },
     {
+      "sample": "motion/crank-slider.mdg",
+      "manifest": "./motion/crank-slider.scene.json",
+      "title": "Crank Slider",
+      "description": "A flywheel drives a rigid rod and a guided piston. Counter-rotating offsets and pendulum tilts keep the pins aligned.",
+      "tags": [
+        "motion",
+        "animation",
+        "linkage",
+        "piston",
+        "crank",
+        "harmonics",
+        "quaternion",
+        "inverse"
+      ],
+      "alt": "Crank Slider rendered at the start of the scene",
+      "thumbnail": "./thumbnails/c123b3f4257264f4ed38155ca6745b0f2005caea793cc5748a702617ef8b95ca.webp"
+    },
+    {
       "sample": "nature/rainforest-pool.mdg",
       "manifest": "./nature/rainforest-pool.scene.json",
       "title": "Rainforest Pool",

@@ -1,0 +1,111 @@
+// Infinite Clockwork linkage. Radius .56, rod 2.18, one turn in three seconds.
+startshape SCENE
+duration 3
+fps 8
+camerarule CAMERA
+lightrule LIGHTS
+background .018 .033 .065 1
+
+rule SCENE {
+  GUIDES {z -.425}
+  ROTOR {}
+  SLIDER {y 2.1435790393}
+}
+
+// Keep the lower joint on the circle. Undo the wheel's rotation at the pin.
+rule TURN { /24*[rz 360] FRAME {} }
+rule ROTOR : TURN {
+  WHEEL {z -.22}
+  PIN {y .56}
+}
+rule PIN : ~TURN {
+  BOLT {}
+  SWING {}
+}
+
+// Each pair of opposite rotations turns a half-offset into a Y cosine.
+// Frequencies 2, 4 and 6 approximate sqrt(2.18^2 - (.56 sin phase)^2).
+rule DOUBLE { /24*[rz 720] FRAME {} }
+rule FOURTH { /24*[rz 1440] FRAME {} }
+rule SIXTH { /24*[rz 2160] FRAME {} }
+rule R { FRAME {y .28} }
+rule H2 { FRAME {y .01828783828} }
+rule H4 { FRAME {y -.00007801657} }
+rule H6 { FRAME {y .00000066566} }
+rule SLIDER : TURN : R : ~TURN : ~TURN : R : TURN
+            : DOUBLE : H2 : ~DOUBLE : ~DOUBLE : H2 : DOUBLE
+            : FOURTH : H4 : ~FOURTH : ~FOURTH : H4 : FOURTH
+            : SIXTH : H6 : ~SIXTH : ~SIXTH : H6 : SIXTH {
+  PISTON {z -.425}
+  BOLT {}
+}
+
+// Pendulum tilts fitted to -asin((.56/2.18) sin phase).
+// A = X T ~X, B = ~X ~T X. Mirror ABBA BAAB to reduce depth drift.
+// Cancel adjacent inverses and use X2 for two X rotations in the same direction.
+// The last two lines correct the third and fifth harmonics.
+rule X { /24*[rx 360] FRAME {} }
+rule X2 { /24*[rx 720] FRAME {} }
+rule X3 { /24*[rx 1080] FRAME {} }
+rule X5 { /24*[rx 1800] FRAME {} }
+rule T { FRAME {ry -.92767863768} }
+rule T3 { FRAME {ry .01046806801} }
+rule T5 { FRAME {ry -.00016115724} }
+rule SWING : X : T : ~X2 : ~T : ~T : X2 : T : ~X
+           : ~X : ~T : X2 : T : T : ~X2 : ~T : X
+           : ~X : ~T : X2 : T : T : ~X2 : ~T : X
+           : X : T : ~X2 : ~T : ~T : X2 : T : ~X
+           : X3 : T3 : ~X3 : ~X3 : ~T3 : ~T3 : X3 : X3 : T3 : ~X3
+           : X5 : T5 : ~X5 : ~X5 : ~T5 : X5 {
+  BAR {rx -90 R 1 G .48 B .10}
+  EYE {}
+  EYE {y 2.18}
+}
+
+rule BAR { MOVETO {} LINETO(SHAFT) {z 2.18} }
+rule SHAFT { 16*{rz 22.5} VERTEX {x .073 ry 90} CLOSE CAP }
+rule EYE { DISC {s .15 R 1 G .58 B .12} }
+rule BOLT {
+  AXLE {R .16 G .25 B .34}
+  DISC {z .095 s .095 R .16 G .25 B .34}
+  DISC {z .135 s .054 R .88 G .95 B 1}
+}
+rule AXLE { MOVETO {z -.205} LINETO(SHAFT) {z .315} }
+rule WHEEL {
+  MOVETO {z -.06} LINETO(RIM) {z .12}
+  12*{rz 30} DISC {y .72 z .02 s .024 R .89 G .94 B .98}
+  6*{rz 60} SPOKE {rx -90 R .04 G .55 B .64}
+  DISC {z .07 s .18 R .07 G .78 B .83}
+  DISC {z .12 s .086 R .7 G .88 B .94}
+}
+rule SPOKE { MOVETO {} LINETO(SHAFT) {z .72} }
+rule RIM {
+  CONTOUR {64*{rz 5.625} VERTEX {x .78 R .05 G .82 B .85} CLOSE}
+  CONTOUR {64*{rz -5.625} VERTEX {x .66 R .03 G .49 B .59} CLOSE}
+  CAP
+}
+rule GUIDES { 2*{ry 180} GUIDE {x .43 y 1.26} }
+rule GUIDE {
+  RAIL {rx -90 R .32 G .51 B .64}
+  CAPNUT {y 1.84}
+  CAPNUT {}
+  9*{y .14} TICK {y .22}
+}
+rule CAPNUT { DISC {rx -90 s .108 R .07 G .69 B .74} }
+rule TICK { DISC {rx -90 s .08 R .93 G .54 B .16} }
+rule RAIL { MOVETO {} LINETO(SHAFT) {z 1.84} }
+rule PISTON {
+  SLEEVE {y -.245 rx -90 R .83 G .92 B 1}
+  SLEEVE {y .18 rx -90 R .83 G .92 B 1}
+  BODY {y -.18 rx -90 R .04 G .66 B .76}
+}
+rule SLEEVE { MOVETO {} LINETO(BAND) {z .065} }
+rule BODY { MOVETO {} LINETO(BAND) {z .36} }
+rule BAND { 32*{rz 11.25} VERTEX {x .35 ry 90} CLOSE CAP }
+rule DISC { MOVETO {z -.25} LINETO(ROUND) {z .5} }
+rule ROUND { 32*{rz 11.25} VERTEX {x 1 ry 90} CLOSE CAP }
+rule CAMERA { FRAME {y 1.10 z 6.25 ry 180} }
+rule LIGHTS {
+  LIGHT {x -2 y 4 z 3 R 1 G .96 B .9}
+  LIGHT {x 3 y -2 z 1 R .48 G .67 B 1}
+}

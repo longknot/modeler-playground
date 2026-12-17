@@ -23,6 +23,7 @@ export const SAMPLES = [
   'motion/trochoids.mdg',
   'motion/epicycles.mdg',
   'motion/fourier-heart.mdg',
+  'motion/crank-slider.mdg',
   'nature/rainforest-pool.mdg',
   'nature/coral-cathedral.mdg',
   'nature/sakura.mdg',
