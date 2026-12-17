@@ -25,6 +25,7 @@ export const SAMPLES = [
   'motion/fourier-heart.mdg',
   'motion/crank-slider.mdg',
   'motion/connect.mdg',
+  'motion/clockwork-linkage.mdg',
   'nature/rainforest-pool.mdg',
   'nature/coral-cathedral.mdg',
   'nature/sakura.mdg',

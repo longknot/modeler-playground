@@ -1,0 +1,179 @@
+// The Infinite Clockwork's opposed pistons. One turn in three seconds.
+param float Throw = 0.56 [0.3, 0.64]
+startshape ENGINE
+duration 3
+fps 30
+camerarule CAMERA
+lightrule LIGHTS
+background .018 .033 .065 1
+
+// Cancel the wheel rotation at the pin. Its inverse is now the opposite pin.
+rule TURN fps 240 { /720*[rz 360] FRAME {} }
+rule PIN * TURN { FRAME {y $Throw} }
+rule CRANK * PIN : ~TURN fps 240 { FRAME {} }
+
+rule GUIDE fps 1 spline {
+  FRAME(0) {y 1.5}
+  FRAME(1) {y 2.9}
+}
+rule STROKE * CRANK : connect(GUIDE, 2.18) { FRAME {} }
+rule ALT_STROKE * ~CRANK : connect(GUIDE, 2.18) { FRAME {} }
+
+// Aim a rigid rod. In pin coordinates the piston is one rod length away.
+// Find a third vertex one rod length from both, on the +60 degree side.
+// ARC carries a radial orientation. Step back to its center and undo 60 degrees.
+rule DELTA * ~CRANK : STROKE { FRAME {} }
+rule ARC { SECTOR {rz 40} }
+rule SECTOR { /400*[rz 40] TIP {} }
+rule TIP { FRAME {y 2.18} }
+rule AIM * DELTA : connect(ARC, 2.18) fps 240 { FRAME {y -2.18 rz -60} }
+
+rule WHEEL : TURN { FLYWHEEL_PART {} }
+rule CONROD : CRANK : AIM { CONROD_PART {} }
+rule ALT_BAR : ~CRANK : ~AIM { CONROD_PART {} }
+rule SLIDER : STROKE { SLIDER_PART {} }
+rule ALT_PISTON : ALT_STROKE { SLIDER_PART {} }
+
+rule PISTON { WHEEL {} CONROD {} SLIDER {} CYLINDER {} }
+rule OPPOSED { WHEEL {rz 180} ALT_BAR {} ALT_PISTON {} CYLINDER {} }
+rule ENGINE {
+  PISTON {x -1.27}
+  OPPOSED {x 1.27}
+  PEDESTAL {x -1.27}
+  PEDESTAL {x 1.27}
+  BASE {y -1.15 s .76 R .52 G .184 B .054}
+}
+
+rule PEDESTAL {
+  DRUM_16_3p94299_1 {y -1.15 z .38 s .292 R .051 G .095 B .144}
+  DRUM_24_1p41597_1 {rx 90 s .338 R .349 G .481 B .535}
+}
+rule CAMERA { FRAME {y 1.84 z -9} }
+rule LIGHTS {
+  LIGHT {x -3 y 5 z -4 R 1 G .88 B .73}
+  LIGHT {x 4 y 1 z -2 R .45 G .72 B 1}
+  LIGHT {x 2 y 5 z 3 R .96 G .69 B .46}
+}
+
+// Flywheels, rods, sliders and cylinder geometry from Infinite Clockwork.
+rule FLYWHEEL_PART {
+  DRUM_24_0p28235_1 {z -0.12 rx 90  s 0.85 R 0.051 G 0.095 B 0.144}
+  LATHE_0p774_0p127_0p352_32 {R 0.964 G 0.547 B 0.171}
+  DRUM_24_1p41597_1 {z -0.165 rx 90  s 0.238 R 0.028 G 0.413 B 0.427}
+  BLOCK_0p223_0p66_0p103 {z -0.166 R 0.883 G 0.28 B 0.092}
+  DRUM_10_3p26087_1 {y $Throw z -0.423 rx 90  s 0.115 R 1 G 0.792 B 0.409}
+}
+
+rule CONROD_PART {
+  BLOCK_0p143_2p18_0p09 {z -0.318 R 1 G 0.52 B 0.082}
+  DRUM_12_0p86957_1 {z -0.381 rx 90  s 0.138 R 0.52 G 0.184 B 0.054}
+  DRUM_12_0p86957_1 {y 2.18 z -0.381 rx 90  s 0.138 R 0.52 G 0.184 B 0.054}
+  DRUM_10_1p26471_1 {z -0.413 rx 90  s 0.068 R 1 G 0.917 B 0.71}
+  DRUM_10_1p26471_1 {y 2.18 z -0.413 rx 90  s 0.068 R 1 G 0.917 B 0.71}
+}
+
+rule SLIDER_PART {
+  DRUM_14_1p65306_1 {y -0.23 s 0.294 R 0.883 G 0.28 B 0.092}
+  DRUM_14_9p59375_1 {y 0.256 s 0.16 R 0.349 G 0.481 B 0.535}
+  DRUM_14_0p26852_1 {y 0.135 s 0.324 R 1 G 0.792 B 0.409}
+}
+
+rule CYLINDER {
+  DRUM_16_3p94299_1 {y 3.11 s 0.421 R 0.051 G 0.095 B 0.144}
+  DRUM_16_0p42072_1 {y 3.089 s 0.473 R 0.964 G 0.547 B 0.171}
+  DRUM_16_0p46526_1 {y 4.123 s 0.475 R 0.68 G 0.288 B 0.041}
+  DRUM_7_81p73913_1 {x -0.524 y 0.46 s 0.046 R 0.349 G 0.481 B 0.535}
+  DRUM_7_81p73913_1 {x 0.524 y 0.46 s 0.046 R 0.349 G 0.481 B 0.535}
+}
+
+rule BASE { MOVETO {rx -90} LINETO(RECT_6p6_0p69) {z 0.37} }
+
+rule DRUM_24_0p28235_1 { MOVETO {rx -90} LINETO(ROUND_24) {z 0.28235} }
+
+rule LATHE_0p774_0p127_0p352_32 { MOVETO {x 0.774 rx -90} 32*{} LINETO(BAND_0p127_0p352) {ry -5.625 z 0.15173 ry -5.625} }
+
+rule DRUM_24_1p41597_1 { MOVETO {rx -90} LINETO(ROUND_24) {z 1.41597} }
+
+rule BLOCK_0p223_0p66_0p103 { MOVETO {rx -90} LINETO(RECT_0p223_0p103) {z 0.66} }
+
+rule DRUM_10_3p26087_1 { MOVETO {rx -90} LINETO(ROUND_10) {z 3.26087} }
+
+rule BLOCK_0p143_2p18_0p09 { MOVETO {rx -90} LINETO(RECT_0p143_0p09) {z 2.18} }
+
+rule DRUM_12_0p86957_1 { MOVETO {rx -90} LINETO(ROUND_12) {z 0.86957} }
+
+rule DRUM_10_1p26471_1 { MOVETO {rx -90} LINETO(ROUND_10) {z 1.26471} }
+
+rule DRUM_14_1p65306_1 { MOVETO {rx -90} LINETO(ROUND_14) {z 1.65306} }
+
+rule DRUM_14_9p59375_1 { MOVETO {rx -90} LINETO(ROUND_14) {z 9.59375} }
+
+rule DRUM_14_0p26852_1 { MOVETO {rx -90} LINETO(ROUND_14) {z 0.26852} }
+
+rule DRUM_16_3p94299_1 { MOVETO {rx -90} LINETO(ROUND_16) {z 3.94299} }
+
+rule DRUM_16_0p42072_1 { MOVETO {rx -90} LINETO(ROUND_16) {z 0.42072} }
+
+rule DRUM_16_0p46526_1 { MOVETO {rx -90} LINETO(ROUND_16) {z 0.46526} }
+
+rule DRUM_7_81p73913_1 { MOVETO {rx -90} LINETO(ROUND_7) {z 81.73913} }
+
+rule RECT_6p6_0p69 {
+  VERTEX {x -3.3 y -0.34362 rz 180 ry 90}
+  VERTEX {x -3.2868 y -0.345 rz -90 ry 90}
+  VERTEX {x 3.2868 y -0.345 rz -90 ry 90}
+  VERTEX {x 3.3 y -0.34362 rz 0 ry 90}
+  VERTEX {x 3.3 y 0.34362 rz 0 ry 90}
+  VERTEX {x 3.2868 y 0.345 rz 90 ry 90}
+  VERTEX {x -3.2868 y 0.345 rz 90 ry 90}
+  VERTEX {x -3.3 y 0.34362 rz 180 ry 90}
+  CLOSE CAP
+}
+
+rule ROUND_24 { 24*{rz 15} VERTEX {x 1 ry 90} CLOSE CAP }
+
+rule BAND_0p127_0p352 {
+  VERTEX {x -0.0635 y -0.1753 rz 180 ry 90}
+  VERTEX {x -0.06325 y -0.176 rz -90 ry 90}
+  VERTEX {x 0.06325 y -0.176 rz -90 ry 90}
+  VERTEX {x 0.0635 y -0.1753 rz 0 ry 90}
+  VERTEX {x 0.0635 y 0.1753 rz 0 ry 90}
+  VERTEX {x 0.06325 y 0.176 rz 90 ry 90}
+  VERTEX {x -0.06325 y 0.176 rz 90 ry 90}
+  VERTEX {x -0.0635 y 0.1753 rz 180 ry 90}
+  CLOSE
+}
+
+rule RECT_0p223_0p103 {
+  VERTEX {x -0.1115 y -0.05129 rz 180 ry 90}
+  VERTEX {x -0.11105 y -0.0515 rz -90 ry 90}
+  VERTEX {x 0.11105 y -0.0515 rz -90 ry 90}
+  VERTEX {x 0.1115 y -0.05129 rz 0 ry 90}
+  VERTEX {x 0.1115 y 0.05129 rz 0 ry 90}
+  VERTEX {x 0.11105 y 0.0515 rz 90 ry 90}
+  VERTEX {x -0.11105 y 0.0515 rz 90 ry 90}
+  VERTEX {x -0.1115 y 0.05129 rz 180 ry 90}
+  CLOSE CAP
+}
+
+rule ROUND_10 { 10*{rz 36} VERTEX {x 1 ry 90} CLOSE CAP }
+
+rule RECT_0p143_0p09 {
+  VERTEX {x -0.0715 y -0.04482 rz 180 ry 90}
+  VERTEX {x -0.07121 y -0.045 rz -90 ry 90}
+  VERTEX {x 0.07121 y -0.045 rz -90 ry 90}
+  VERTEX {x 0.0715 y -0.04482 rz 0 ry 90}
+  VERTEX {x 0.0715 y 0.04482 rz 0 ry 90}
+  VERTEX {x 0.07121 y 0.045 rz 90 ry 90}
+  VERTEX {x -0.07121 y 0.045 rz 90 ry 90}
+  VERTEX {x -0.0715 y 0.04482 rz 180 ry 90}
+  CLOSE CAP
+}
+
+rule ROUND_12 { 12*{rz 30} VERTEX {x 1 ry 90} CLOSE CAP }
+
+rule ROUND_14 { 14*{rz 25.71429} VERTEX {x 1 ry 90} CLOSE CAP }
+
+rule ROUND_16 { 16*{rz 22.5} VERTEX {x 1 ry 90} CLOSE CAP }
+
+rule ROUND_7 { 7*{rz 51.42857} VERTEX {x 1 ry 90} CLOSE CAP }

@@ -317,6 +317,22 @@
       "thumbnail": "./thumbnails/0c05adb02cddc6e2075868653942b3dfec6362923c327d4f3efe0cc5b1527852.webp"
     },
     {
+      "sample": "motion/clockwork-linkage.mdg",
+      "manifest": "./motion/clockwork-linkage.scene.json",
+      "title": "Clockwork Linkage",
+      "description": "Two pistons from Infinite Clockwork move half a turn apart. Adjust Throw to change the crank radius. Each rod follows its piston using a second distance constraint.",
+      "tags": [
+        "motion",
+        "animation",
+        "connect",
+        "linkage",
+        "pistons",
+        "mechanical"
+      ],
+      "alt": "Clockwork Linkage rendered at the start of the scene",
+      "thumbnail": "./thumbnails/e0d8590f829fcf7ecdac6c3398e8a5e9598d106efee3baafaa0ea1f15d52f24d.webp"
+    },
+    {
       "sample": "nature/rainforest-pool.mdg",
       "manifest": "./nature/rainforest-pool.scene.json",
       "title": "Rainforest Pool",
