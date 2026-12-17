@@ -182,6 +182,22 @@
       "thumbnail": "./thumbnails/b6df8d9fe4887d0ecaf6fa2519664d3261e17dcdfc747149b96f9ba78ba9e7c0.webp"
     },
     {
+      "sample": "motion/pendulum.mdg",
+      "manifest": "./motion/pendulum.scene.json",
+      "title": "Pendulum",
+      "description": "Four uniform rotations combine to swing a pendulum through ±15° every two seconds.",
+      "tags": [
+        "motion",
+        "pendulum",
+        "animation",
+        "quaternion",
+        "track composition",
+        "oscillation"
+      ],
+      "alt": "Pendulum rendered at the start of the scene",
+      "thumbnail": "./thumbnails/e056b59a190f13761d6c82c6fd525aa5428e698b076dad7f83bdddd57bf67cbe.webp"
+    },
+    {
       "sample": "nature/rainforest-pool.mdg",
       "manifest": "./nature/rainforest-pool.scene.json",
       "title": "Rainforest Pool",

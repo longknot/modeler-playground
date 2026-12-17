@@ -1,0 +1,36 @@
+// Four uniform rotations make a pendulum swing through ±15° in two seconds.
+startshape SCENE
+duration 2
+camerarule CAMERA
+lightrule LIGHTS
+background .018 .033 .065 1
+
+// * steps through A. Each : takes the matching frame from another track.
+// Start at a quarter cycle. The Y tilts are +1/4, -1/2, +1/4 of the peak angle.
+// The brackets include the initial pose, giving 33 samples at 16 fps.
+rule SWING * A : B : C : D fps 16 { FRAME {} }
+rule A { rx 90   32*[rx 11.25] POSE {ry 3.75} }
+rule B { rx -180 32*[rx -22.5] POSE {ry -7.5} }
+rule C { rx 180  32*[rx 22.5]  POSE {ry 3.75} }
+rule D { rx -90  32*[rx -11.25] FRAME {} }
+// Scope the tilt to one frame so only the X rotation accumulates.
+rule POSE { FRAME {} }
+
+rule SCENE {
+  BALL {s .13 R 1 G .64 B .23}
+  PENDULUM {}
+  SCALE {rz -15}
+}
+rule PENDULUM : SWING {
+  ROD {rx 90 R 1 G .64 B .23}
+  BALL {y -2 s .32 R .05 G .77 B .85}
+}
+rule ROD { MOVETO {} LINETO(ROUND) {z 2} }
+rule ROUND { 12*{rz 30} VERTEX {x .027 ry 90} CLOSE }
+rule SCALE { 10*[rz 3] BALL {y -2.46 s .029 R 1 G .64 B .23} }
+
+rule CAMERA { FRAME {y -1.16 z -4} }
+rule LIGHTS {
+  LIGHT {x -2 y 2 z -3 R 1 G .96 B .9}
+  LIGHT {x 3 y -2 z 1 R .48 G .67 B 1}
+}

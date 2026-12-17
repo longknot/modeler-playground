@@ -1773,6 +1773,18 @@
         "pngSHA256": "f576e040f0cb5075c18cfe201bb2b033554b275fa340eeed8d328527d5da0525",
         "webp": "./thumbnails/d5337e4d3013e44f98b7a3a7b54e356203badaa9440c96a9fa2a720c43a4d726.webp"
       }
+    },
+    "motion/pendulum.mdg": {
+      "sourceSHA256": "c3ceed0b97144f2b140e57f00b0a593c92682683b4f4c76bceebcb75b8455e2d",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "52881e9228dc916acdb12c2288b3f284dd58bffb5a2a73baf4cd3612b3847ba1",
+        "webp": "./thumbnails/e056b59a190f13761d6c82c6fd525aa5428e698b076dad7f83bdddd57bf67cbe.webp"
+      }
     }
   }
 }

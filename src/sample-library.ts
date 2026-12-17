@@ -17,6 +17,7 @@ export const SAMPLES = [
   'mechanical/vanguard.mdg',
   'mechanical/chronos.mdg',
   'mechanical/infinite-clockwork.mdg',
+  'motion/pendulum.mdg',
   'nature/rainforest-pool.mdg',
   'nature/coral-cathedral.mdg',
   'nature/sakura.mdg',
