@@ -370,6 +370,25 @@
       "thumbnail": "./thumbnails/e0d8590f829fcf7ecdac6c3398e8a5e9598d106efee3baafaa0ea1f15d52f24d.webp"
     },
     {
+      "sample": "motion/robotic-arm.mdg",
+      "manifest": "./motion/robotic-arm.scene.json",
+      "title": "Robotic Arm",
+      "description": "A two-link arm carries a power cell between docks. Change the link lengths and watch the elbow adjust while the gripper follows the same path.",
+      "tags": [
+        "motion",
+        "robotic arm",
+        "inverse kinematics",
+        "pick and place",
+        "animation",
+        "connect",
+        "position",
+        "rotation",
+        "parameters"
+      ],
+      "alt": "Robotic Arm rendered at the start of the scene",
+      "thumbnail": "./thumbnails/37919a57baee4ba6f2380f6b05bceed8ed1afba58360787f5ee43ed0fc6d01f2.webp"
+    },
+    {
       "sample": "nature/rainforest-pool.mdg",
       "manifest": "./nature/rainforest-pool.scene.json",
       "title": "Rainforest Pool",

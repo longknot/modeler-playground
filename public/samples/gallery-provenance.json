@@ -1905,6 +1905,18 @@
         "pngSHA256": "2a4c792b5b9d0364bae3472c3f5da7c5206f5071883098530bfed0a771f8377c",
         "webp": "./thumbnails/32d3d40f19151c76b96802e5febd97a7d7edcfe5f3d03c7b98d6a4f69d8e0b9f.webp"
       }
+    },
+    "motion/robotic-arm.mdg": {
+      "sourceSHA256": "0c7cb3743f238cc95ce01e459bc1c2d33aee8cbc90c53637f1a9b86b2c08802a",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "f63d66e4bd99200d256896a5ef6eedc1610a50143a4b487d4d948fb7402c09e1",
+        "webp": "./thumbnails/37919a57baee4ba6f2380f6b05bceed8ed1afba58360787f5ee43ed0fc6d01f2.webp"
+      }
     }
   }
 }
