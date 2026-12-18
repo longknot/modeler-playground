@@ -16,6 +16,9 @@ it('[RND-R139] ships one validated manifest and rendered PNG with source provena
   expect(new Set(SAMPLES).size).toBe(SAMPLES.length);
   expect(Object.keys(provenance.entries).sort()).toEqual([...SAMPLES].sort());
   for (const entry of catalog.entries as { sample: string; manifest: string; thumbnail: string }[]) {
+    if (entry.sample.startsWith('text/')) {
+      expect(sampleSourcePath(entry.sample.slice('text/'.length))).toBe(entry.sample);
+    }
     const url = new URL(entry.manifest, new URL('gallery.json', root));
     const parsed = parseSceneManifest(await readFile(url, 'utf8'));
     if (!parsed.ok) throw Error(`${entry.sample}: invalid manifest`);

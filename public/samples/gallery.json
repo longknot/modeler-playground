@@ -16,19 +16,6 @@
       "thumbnail": "./thumbnails/b89d5414cfb49b9e777172b26ef51d178d2a7401a9a9dd228fc0947d77bbad1a.webp"
     },
     {
-      "sample": "sphere.mdg",
-      "manifest": "./sphere.scene.json",
-      "title": "Sphere",
-      "description": "Procedural sphere model.",
-      "tags": [
-        "basics",
-        "sphere",
-        "animation"
-      ],
-      "alt": "Sphere rendered at the start of the scene",
-      "thumbnail": "./thumbnails/f547c06dcc3f860af6ffda00f53a30d15fe5a4d4c805ecadc7eae51c94fecb05.webp"
-    },
-    {
       "sample": "christmas-tree.mdg",
       "manifest": "./christmas-tree.scene.json",
       "title": "Happy Christmas Tree",
@@ -45,26 +32,6 @@
       "thumbnail": "./thumbnails/80823891541abfe78927aeddf637f3b635d3b818c97a35d70a216a60a05880ae.webp"
     },
     {
-      "sample": "skirt-dancer.mdg",
-      "manifest": "./skirt-dancer.scene.json",
-      "title": "Skirt Dancer",
-      "description": "A dancing girl in a pink skirt, orange trousers and a yellow T-shirt, with a swinging purple ponytail tassel. Built with compact reusable profiles.",
-      "tags": [
-        "girl",
-        "skirt",
-        "dance",
-        "animation",
-        "purple",
-        "pink",
-        "yellow",
-        "orange",
-        "low-poly",
-        "bones"
-      ],
-      "alt": "Skirt Dancer dancing in a pink skirt, orange trousers and yellow T-shirt with a purple hair tassel",
-      "thumbnail": "./thumbnails/cfa2d19998d00a104d1ae0c52e99c74dabaa5925aa2d62403dfeebefa96b0e74.webp"
-    },
-    {
       "sample": "breathing-ring.mdg",
       "manifest": "./breathing-ring.scene.json",
       "title": "Breathing Ring",
@@ -77,35 +44,6 @@
       ],
       "alt": "Breathing Ring rendered at the start of the scene",
       "thumbnail": "./thumbnails/69f7649bfe4686e22d98dc62cf6ac290d65f1cb61476cf551f21e2d1571add39.webp"
-    },
-    {
-      "sample": "rigid-motion.mdg",
-      "manifest": "./rigid-motion.scene.json",
-      "title": "Rigid Motion",
-      "description": "Rigid motion: triangle helpers, beveled shells and a rotating child.",
-      "tags": [
-        "basics",
-        "rigid",
-        "motion",
-        "animation"
-      ],
-      "alt": "Rigid Motion rendered at the start of the scene",
-      "thumbnail": "./thumbnails/fb9414e11f3320eb35afb9f27442f7734ba60aef6f4c43e8ab65eb85e74cfa62.webp"
-    },
-    {
-      "sample": "bone-table-256.mdg",
-      "manifest": "./bone-table-256.scene.json",
-      "title": "Bone Table 256",
-      "description": "16 by 16 kinetic tiles: 256 independent rigid bindings, plus identity slot zero.",
-      "tags": [
-        "basics",
-        "bone",
-        "table",
-        "256",
-        "animation"
-      ],
-      "alt": "Bone Table 256 rendered at the start of the scene",
-      "thumbnail": "./thumbnails/bead2bfb9b9795ce8eda063ddc9b875ce132cfd1b82d60cb06ff30fcbf8764b3.webp"
     },
     {
       "sample": "mechanical/meridian.mdg",
@@ -536,21 +474,6 @@
       "thumbnail": "./thumbnails/be97dc1f104d9f7bd12b88b3f25f29f777bebe8865dd3466b55930d82b33d3c5.webp"
     },
     {
-      "sample": "bones/08-robotic-gripper.mdg",
-      "manifest": "./bones/08-robotic-gripper.scene.json",
-      "title": "The Jewel Inspector",
-      "description": "A three-link industrial arm swivels its wrist and opens two articulated fingers above a jewel display, with visible gold pivots and teal link armor.",
-      "tags": [
-        "bones",
-        "animation",
-        "the",
-        "jewel",
-        "inspector"
-      ],
-      "alt": "The Jewel Inspector rendered at the start of the scene",
-      "thumbnail": "./thumbnails/1348dd1ae99128cf79a8d4eaa186712f70d6c71841a1f57aaf78041eaa01d3de.webp"
-    },
-    {
       "sample": "bones/09-concertina.mdg",
       "manifest": "./bones/09-concertina.scene.json",
       "title": "The Traveling Concertina",
@@ -608,26 +531,24 @@
       "thumbnail": "./thumbnails/149ed8f01d0e1f71476dd913f18504112ac377446f3320606ad4691cc661f65f.webp"
     },
     {
-      "sample": "extruded-text.mdg",
-      "manifest": "./extruded-text.scene.json",
+      "sample": "text/extruded-text.mdg",
+      "manifest": "./text/extruded-text.scene.json",
       "title": "Extruded Text",
       "description": "Selecting this sample loads bundled Open Sans Bold as \"local-font\".",
       "tags": [
-        "basics",
-        "extruded",
         "text",
+        "extruded",
         "fonts"
       ],
       "alt": "Extruded Text rendered at the start of the scene",
       "thumbnail": "./thumbnails/897b6654c8b15052bd30612786c848ebf7dcc1cb8751f140b408dc8bc1948016.webp"
     },
     {
-      "sample": "text-cutout-circle.mdg",
-      "manifest": "./text-cutout-circle.scene.json",
+      "sample": "text/text-cutout-circle.mdg",
+      "manifest": "./text/text-cutout-circle.scene.json",
       "title": "Text Cutout Circle",
       "description": "MODEL cut through a circular plaque using existing compound profiles.",
       "tags": [
-        "basics",
         "text",
         "cutout",
         "circle",
@@ -637,32 +558,18 @@
       "thumbnail": "./thumbnails/944ae5d8f065fc0c9e3a5393f6638229a29e240861f3768fab61850b75bb0713.webp"
     },
     {
-      "sample": "two-rail-text.mdg",
-      "manifest": "./two-rail-text.scene.json",
+      "sample": "text/two-rail-text.mdg",
+      "manifest": "./text/two-rail-text.scene.json",
       "title": "Two Rail Text",
       "description": "Two authored rails bend complete letter outlines and their counters.",
       "tags": [
-        "basics",
+        "text",
         "two",
         "rail",
-        "text",
         "fonts"
       ],
       "alt": "Two Rail Text rendered at the start of the scene",
       "thumbnail": "./thumbnails/d912ae58e07d2f3cc1f7db34e78aee9f9b51a16c01a06f235d8a8026b1bff26f.webp"
-    },
-    {
-      "sample": "continuation-track.mdg",
-      "manifest": "./continuation-track.scene.json",
-      "title": "Continuation Track",
-      "description": "Explicit continuation: each marked piece starts at the preceding piece's exit.",
-      "tags": [
-        "basics",
-        "continuation",
-        "track"
-      ],
-      "alt": "Continuation Track rendered at the start of the scene",
-      "thumbnail": "./thumbnails/e89c06d825257fbf0ff12b3e190ce9c163a5ce7973b634d56e1b5145396a6d3f.webp"
     },
     {
       "sample": "rollercoaster.mdg",
@@ -676,20 +583,6 @@
       ],
       "alt": "Rollercoaster rendered at the start of the scene",
       "thumbnail": "./thumbnails/9357c119964a4dca278420abe7f6fcdccfca063096a35e7b63f1ae1ddce00869.webp"
-    },
-    {
-      "sample": "rollercoaster-pov.mdg",
-      "manifest": "./rollercoaster-pov.scene.json",
-      "title": "Rollercoaster POV",
-      "description": "Modular rollercoaster: 48 reusable pieces, 768 rail steps, 192 crossbars.",
-      "tags": [
-        "basics",
-        "rollercoaster",
-        "pov",
-        "animation"
-      ],
-      "alt": "Rollercoaster POV rendered at the start of the scene",
-      "thumbnail": "./thumbnails/a722a1172b4faa3362812ea7a6208570d94b7660bc22e21671219a184622518f.webp"
     },
     {
       "sample": "city/bus-on-road.mdg",
@@ -841,48 +734,6 @@
       "thumbnail": "./thumbnails/939f7f65b70a7e69c5eeed31eebba929d1e859594094fabcda4963deb8a86070.webp"
     },
     {
-      "sample": "experimental/01-branching-coral.mdg",
-      "manifest": "./experimental/01-branching-coral.scene.json",
-      "title": "Branching Coral",
-      "description": "Experiment: Three-way recursive coral; each tip grows three smaller branches.",
-      "tags": [
-        "experimental",
-        "branching",
-        "coral",
-        "animation"
-      ],
-      "alt": "Branching Coral rendered at the start of the scene",
-      "thumbnail": "./thumbnails/9d6837ecffa7ccf3f88ede9a370ebeabded16640587ddee45d7914184b8bb54d.webp"
-    },
-    {
-      "sample": "experimental/02-recursive-fern.mdg",
-      "manifest": "./experimental/02-recursive-fern.scene.json",
-      "title": "Recursive Fern",
-      "description": "Experiment: Two recursion systems: tapering stem and paired tapering leaflets.",
-      "tags": [
-        "experimental",
-        "recursive",
-        "fern",
-        "animation"
-      ],
-      "alt": "Recursive Fern rendered at the start of the scene",
-      "thumbnail": "./thumbnails/7fcb8ded7c26c4f5ba926bf8c9c6f4e2e156af001631733d92cfa8fc9e1b98f1.webp"
-    },
-    {
-      "sample": "experimental/03-romanesco-spires.mdg",
-      "manifest": "./experimental/03-romanesco-spires.scene.json",
-      "title": "Romanesco Spires",
-      "description": "Experiment: Fivefold recursive crowns of cones: a geometric romanesco study.",
-      "tags": [
-        "experimental",
-        "romanesco",
-        "spires",
-        "animation"
-      ],
-      "alt": "Romanesco Spires rendered at the start of the scene",
-      "thumbnail": "./thumbnails/e01b7dfbc7ca0f223aa3bb4fc32f2e6013e294846810fc665ae50bf5c89e494c.webp"
-    },
-    {
       "sample": "experimental/04-sierpinski-crystal.mdg",
       "manifest": "./experimental/04-sierpinski-crystal.scene.json",
       "title": "Sierpinski Crystal",
@@ -968,20 +819,6 @@
       ],
       "alt": "Procedural Ribbon rendered at the start of the scene",
       "thumbnail": "./thumbnails/ea23e31295458487356d3ef53edfac6334b93461371b8ddf8798b06d4e5f0cc5.webp"
-    },
-    {
-      "sample": "experimental/09-terraced-city.mdg",
-      "manifest": "./experimental/09-terraced-city.scene.json",
-      "title": "Terraced City",
-      "description": "Experiment: A recursive quadtree city; each district contains a nested tiered tower.",
-      "tags": [
-        "experimental",
-        "terraced",
-        "city",
-        "animation"
-      ],
-      "alt": "Terraced City rendered at the start of the scene",
-      "thumbnail": "./thumbnails/e1e8213e91146b905bd21d5b62b1e1fff669ac856986cfa569187aaa822e2b28.webp"
     },
     {
       "sample": "experimental/10-frost-dendrites.mdg",
@@ -1284,19 +1121,6 @@
       ],
       "alt": "Dyson Swarm rendered at the start of the scene",
       "thumbnail": "./thumbnails/db6e36e5c66580c294152ec36bb225620de21d9b07031d22b99afa57309761f4.webp"
-    },
-    {
-      "sample": "sci-fi/09-quantum-computer.mdg",
-      "manifest": "./sci-fi/09-quantum-computer.scene.json",
-      "title": "Quantum Computer",
-      "description": "Sci-fi: Quantum computer.",
-      "tags": [
-        "sci-fi",
-        "quantum",
-        "computer"
-      ],
-      "alt": "Quantum Computer rendered at the start of the scene",
-      "thumbnail": "./thumbnails/9318cea21ed3299b935ba945290effc7d19ec45eab3a8ad346379a2f9e843872.webp"
     },
     {
       "sample": "sci-fi/10-holographic-star-map.mdg",
@@ -1814,19 +1638,6 @@
       "thumbnail": "./thumbnails/ea36ac7f727dc03d8bf98c8086d42cb747899fc54aacc8f6293b85e8fbb217fd.webp"
     },
     {
-      "sample": "mandala/09-branching-arabesque.mdg",
-      "manifest": "./mandala/09-branching-arabesque.scene.json",
-      "title": "Branching Arabesque",
-      "description": "09 — Branching arabesque. Center -> bough -> fork -> paired scrolls.",
-      "tags": [
-        "mandala",
-        "branching",
-        "arabesque"
-      ],
-      "alt": "Branching Arabesque rendered at the start of the scene",
-      "thumbnail": "./thumbnails/623ea7614e51651f29b9decf36878a7265927125bd8ab3d8b00e7b569d7e326f.webp"
-    },
-    {
       "sample": "mandala/10-wild-canopy.mdg",
       "manifest": "./mandala/10-wild-canopy.scene.json",
       "title": "Wild Canopy",
@@ -2014,20 +1825,6 @@
       ],
       "alt": "Tendrils Mirrors rendered at the start of the scene",
       "thumbnail": "./thumbnails/ece157c2c58e92e426d23a0be777f2401c93a01c9dfee97729cc92131651b6a7.webp"
-    },
-    {
-      "sample": "fantasy/01-floating-citadel.mdg",
-      "manifest": "./fantasy/01-floating-citadel.scene.json",
-      "title": "The Skyglass Citadel",
-      "description": "An ivory and turquoise fortress on a suspended faceted island, with gilded roof spires, ringed balconies and satellite shrines.",
-      "tags": [
-        "fantasy",
-        "the",
-        "skyglass",
-        "citadel"
-      ],
-      "alt": "The Skyglass Citadel rendered at the start of the scene",
-      "thumbnail": "./thumbnails/1ba12ba408ee8aa50668506afe7a044fdb6565aeb9d07c1cf038daf4f1165098.webp"
     },
     {
       "sample": "fantasy/02-moonlit-portal.mdg",

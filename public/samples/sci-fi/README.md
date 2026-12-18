@@ -1,6 +1,6 @@
 # Futuristic and sci-fi scenes
 
-Ten standalone scenes made from existing nested and recursive rules. Choose a
+Nine standalone scenes made from existing nested and recursive rules. Choose a
 `sci-fi/...` entry in the sample selector, or open the app with
 `?sample=sci-fi/01-orbital-ring-station.mdg` (substitute any filename below).
 Orbit, pan and zoom to inspect, edit the source and click Compile, or use Reset
@@ -16,7 +16,6 @@ camera to restore the authored view. No fonts, textures or imports are required.
 | [06-survey-mech.mdg](06-survey-mech.mdg) | Armored torso, visor, articulated limbs, grippers, coolant tanks and antenna. Edit limb offsets and arm rotations to pose it. |
 | [07-lunar-outpost.mdg](07-lunar-outpost.mdg) | Domed habitats, connecting tunnels, a landing pad, solar banks and a dish antenna. Edit DOME_PROFILE, module layout and panel repeats. |
 | [08-dyson-swarm.mdg](08-dyson-swarm.mdg) | Three inclined orbital swarms surround a golden star. Change collector counts/spacing together or tilt the orbital assemblies. |
-| [09-quantum-computer.mdg](09-quantum-computer.mdg) | Exposed cryogenic plates, support rods, twenty-four bent cables and a processor. Change stage radii/heights, bundle counts or cable bends. |
 | [10-holographic-star-map.mdg](10-holographic-star-map.mdg) | A projector table displays a wireframe planet, orbit markers and a recursive constellation. Change latitude/meridian density, orbit tilt or branching angles. |
 
 These static scenes are creative interpretations. The timeline does not imply

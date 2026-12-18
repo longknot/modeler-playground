@@ -6,12 +6,8 @@ export const ENVIRONMENT_DEMOS: Readonly<Record<string, string>> = {
 
 export const SAMPLES = [
   'primitives.mdg',
-  'sphere.mdg',
   'christmas-tree.mdg',
-  'skirt-dancer.mdg',
   'breathing-ring.mdg',
-  'rigid-motion.mdg',
-  'bone-table-256.mdg',
   'mechanical/meridian.mdg',
   'mechanical/helios.mdg',
   'mechanical/vanguard.mdg',
@@ -39,18 +35,15 @@ export const SAMPLES = [
   'bones/05-orbital-orrery.mdg',
   'bones/06-clockwork-manta.mdg',
   'bones/07-mechanical-lotus.mdg',
-  'bones/08-robotic-gripper.mdg',
   'bones/09-concertina.mdg',
   'bones/10-pendulum-mobile.mdg',
 
   'solar-system.mdg',
   'ring.mdg',
-  'extruded-text.mdg',
-  'text-cutout-circle.mdg',
-  'two-rail-text.mdg',
-  'continuation-track.mdg',
+  'text/extruded-text.mdg',
+  'text/text-cutout-circle.mdg',
+  'text/two-rail-text.mdg',
   'rollercoaster.mdg',
-  'rollercoaster-pov.mdg',
   'city/bus-on-road.mdg',
   'city/canal-city.mdg',
   'city/industrial-harbor.mdg',
@@ -61,16 +54,12 @@ export const SAMPLES = [
   'color-tints.mdg',
   'legacy/knots.mdg',
   'legacy/tendrils.mdg',
-  'experimental/01-branching-coral.mdg',
-  'experimental/02-recursive-fern.mdg',
-  'experimental/03-romanesco-spires.mdg',
   'experimental/04-sierpinski-crystal.mdg',
   'experimental/05-infinite-pagoda.mdg',
   'experimental/06-chambered-nautilus.mdg',
   'experimental/07-orbital-relays.mdg',
   'experimental/08-woven-vortex.mdg',
   'experimental/procedural-ribbon.mdg',
-  'experimental/09-terraced-city.mdg',
   'experimental/10-frost-dendrites.mdg',
   'experimental/lathe-vase.mdg',
   'experimental/maple-leaf.mdg',
@@ -94,7 +83,6 @@ export const SAMPLES = [
   'sci-fi/06-survey-mech.mdg',
   'sci-fi/07-lunar-outpost.mdg',
   'sci-fi/08-dyson-swarm.mdg',
-  'sci-fi/09-quantum-computer.mdg',
   'sci-fi/10-holographic-star-map.mdg',
   'sacred-geometry/01-seed-of-life.mdg',
   'sacred-geometry/02-flower-of-life.mdg',
@@ -134,7 +122,6 @@ export const SAMPLES = [
   'mandala/06-silken-orbits.mdg',
   'mandala/07-moonwater-lotus.mdg',
   'mandala/08-rooted-spirals.mdg',
-  'mandala/09-branching-arabesque.mdg',
   'mandala/10-wild-canopy.mdg',
   'mandala/11-feral-rosette.mdg',
   'mandala/trace-05-astral-relief.mdg',
@@ -149,7 +136,6 @@ export const SAMPLES = [
   'pathtracer/trace-mirror-spheres-64.mdg',
   'pathtracer/trace-metallic-tendrils.mdg',
   'pathtracer/trace-tendrils-mirrors.mdg',
-  'fantasy/01-floating-citadel.mdg',
   'fantasy/02-moonlit-portal.mdg',
   'fantasy/03-crystal-sanctuary.mdg',
   'fantasy/04-fey-mushroom-grove.mdg',
@@ -162,7 +148,9 @@ export const SAMPLES = [
   ...Object.keys(ENVIRONMENT_DEMOS),
 ] as const;
 
-/** Historical flat trace IDs remain stable in selector/query URLs. */
+/** Keep shared URLs with flat trace and text names working. */
 export function sampleSourcePath(sample: string): string {
-  return sample.startsWith('trace-') ? `pathtracer/${sample}` : sample;
+  if (sample.startsWith('trace-')) return `pathtracer/${sample}`;
+  if (sample.includes('/')) return sample;
+  return SAMPLES.find((name) => name === `text/${sample}`) ?? sample;
 }

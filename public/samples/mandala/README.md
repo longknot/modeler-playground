@@ -86,29 +86,16 @@ and before/after WebGL2 comparisons without relabeling those historical captures
 
 ## Third series: growth from the center, without vertex tables
 
-**09-branching-arabesque.mdg** is the recommended rule-generated study.
-**08-rooted-spirals.mdg** retains the earlier, darker, same-handed scroll study.
-Both have exactly one VERTEX statement, in a round tube cross-section. Repetition
-and rotation generate that profile; repeated LINETO commands generate every
-branch trajectory. No ellipse/lens coordinate lists or imported meshes are used.
-The small center jewel uses the built-in BALL.
+**08-rooted-spirals.mdg** grows eight boughs from a central jewel. A single
+`VERTEX` command repeated around a circle defines the tube profile. Repeated
+`LINETO` steps form the branches. Each `MOVETO` starts a new strand from the
+restored fork so the ends of adjacent branches stay separate.
 
-The hierarchy is root -> eight boughs -> left/right branches -> paired scrolls.
-Rule products distribute roots at 45 degrees. In09 the inner seedlings sit halfway
-between them (22.5 degrees); opposite signed 6-degree turns produce mirrored
-scrolls. Multiplicative taper (s .98 per tip step) tightens the spirals. Small
-opposite ry turns in the branch rules lift the branch network into shallow3D.
-MOVETO starts each strand from its restored parent fork, avoiding connecting
-unrelated branch ends. These are capped overlapping tubes, not boolean-unioned
-watertight branching joints.
-
-Useful edits: change EIGHT for radial count; BOUGH's -2-degree turn for overall
-sweep; ±34-degree branch angles for spread; scroll ±6-degree turns for curl;
-s .98 for taper; ROUND x .052 for strand thickness. The complete program is
-65 lines. PNGs use the same scene-only1024-square native raster capture.
+Edit `EIGHT` to change the radial count, the ±32-degree turns in `BOUGH` for
+branch spread, or the 6-degree turn and .975 scale in `CURL` for spiral tightness.
 
 ```sh
-node modeler-playground/public/samples/mandala/render.mjs 08-rooted-spirals 09-branching-arabesque
+node modeler-playground/public/samples/mandala/render.mjs 08-rooted-spirals
 ```
 
 ## Fourth series: stochastic botanical growth

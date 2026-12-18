@@ -1,7 +1,7 @@
 # Recursive and nested rule experiments
 
 Choose `experimental/…` in the webapp sample selector, or open a direct URL such
-as `/?sample=experimental/01-branching-coral.mdg`. All files are standalone;
+as `/?sample=experimental/04-sierpinski-crystal.mdg`. All files are standalone;
 no fonts, imports, or network assets are needed.
 
 These are static studies. Drag to orbit and scroll to zoom. Play does not grow
@@ -11,15 +11,11 @@ sometimes exponentially. Start with small changes.
 
 | Model | Application of rules | Try changing |
 | --- | --- | --- |
-| [01-branching-coral.mdg](01-branching-coral.mdg) | Three-way recursive coral; each tip grows three smaller branches. | Branch count `3`, fork angle `38`, child scale `.56` |
-| [02-recursive-fern.mdg](02-recursive-fern.mdg) | Two recursion systems: tapering stem and paired tapering leaflets. | Leaflet angle `64`, stem scale `.87`, blade shape |
-| [03-romanesco-spires.mdg](03-romanesco-spires.mdg) | Fivefold recursive crowns of cones: a geometric romanesco study. | Fivefold count `5`, child tilt `24`, crown scale `.43` |
 | [04-sierpinski-crystal.mdg](04-sierpinski-crystal.mdg) | Four tetrahedral recursive placements made visible as open edge cages. | Four child offsets, edge thickness `.045`, cutoff `.12` |
 | [05-infinite-pagoda.mdg](05-infinite-pagoda.mdg) | Recursive tower floors carry four nested sweeping roof eaves. | Floor twist `12`, floor spacing `.95`, roof lip height |
 | [06-chambered-nautilus.mdg](06-chambered-nautilus.mdg) | A shrinking spiral of chambers, each assembled from curved ribs. | Chamber turn `22`, shrink `.93`, rib count `12` |
 | [07-orbital-relays.mdg](07-orbital-relays.mdg) | Nested orbital rings surround a recursive three-way satellite hierarchy. | Satellite count `3`, orbital tilts `65`, child scale `.38` |
 | [08-woven-vortex.mdg](08-woven-vortex.mdg) | Nested strand/turn/step rules make a woven hyperboloid with counterwinding ribs. | Strand count `24`, turn angles `4`, vertical step `.1` |
-| [09-terraced-city.mdg](09-terraced-city.mdg) | A recursive quadtree city; each district contains a nested tiered tower. | District offsets `1.4`, scale `.43`, building tier heights |
 | [10-frost-dendrites.mdg](10-frost-dendrites.mdg) | Sixfold snowflake built from recursive arms and paired recursive side forks. | Arm count `6`, fork angle `55`, branch scales `.42`/`.62` |
 
 Colors shift down the hierarchies. Scale applies to local movement as well as
@@ -88,7 +84,7 @@ orientation and attributes. Changing frames, collapsed
 insets or thickness <= twice bevel depth return GEO-E005. Use separate MOVETO
 paths to reuse a profile. Omit BEVEL for existing sharp-cap behavior.
 
-The main `text-cutout-circle.mdg` sample uses
+The `text/text-cutout-circle.mdg` sample uses
 `BEVEL { width .02 depth .02 segments 4 edgecollapse true }`. Local edge
 collapses close disappearing strips and rebuild the inset caps. The unchanged
 M outline loses seven tiny edges. A profile that contracts to a point stays

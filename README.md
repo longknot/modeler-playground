@@ -184,8 +184,6 @@ The smoke command needs a Playwright Chromium installation; install it with
 can instead use the existing default browser harness. `npm run dev` and ordinary
 `npm run build` keep root hosting at `/`.
 
-Human Dancer has been retired from the bundled gallery. Skirt Dancer remains available.
-
 ### Status
 
 The app imports the library and its public renderer entry through `@modeler`
@@ -290,7 +288,6 @@ STL geometry stays unchanged. Controls work with all three rendering backends.
 
 - This app is intentionally outside the `modeler-v2` package and is not covered
   by its specification-driven flow.
-- `public/samples/sphere.mdg` is a 3D isosurface sphere (marching-cubes path).
 - `public/samples/solar-system.mdg` demonstrates retained hierarchical bones:
   two planets orbit the sun, each spins independently and carries an orbiting,
   spinning moon. The ellipsoids make axial spin visible. Play runs twelve
@@ -641,7 +638,7 @@ choose a TTF/OTF file and click **Add font**. Reference the name in a profile wi
 reopening. Existing profile syntax remains supported. Initial layout is NFC scalar
 mapping with pair kerning; complex shaping and WOFF/WOFF2 are not included.
 
-Bundled text sample: select `extruded-text.mdg` to load its **Open Sans Bold** resource
+In **Gallery → Text**, select `text/extruded-text.mdg` to load its **Open Sans Bold** resource
 and render capped extruded text. To change it, click **Replace** on the local-font
 row, choose Regular/Italic/Bold/Condensed Regular and click **Replace font**. To keep
 several fonts, use **Add font** under different names. Selection alone stages an
@@ -662,8 +659,8 @@ DPR changes use a re-armed resolution media query plus a250ms value check for
 Chrome transitions that omit the query event; that fallback adds up to250ms
 before the normal debounce. Resize failures keep the last accepted render size.
 
-Circle text cutout: select `text-cutout-circle.mdg` (or open
-`?sample=text-cutout-circle.mdg`) to load Open Sans Bold and show “MODEL” cut
+Circle text cutout: select `text/text-cutout-circle.mdg` (or open
+`?sample=text/text-cutout-circle.mdg`) to load Open Sans Bold and show “MODEL” cut
 through a circular plaque. Orbit to inspect the walls and both caps. The centers
 of O and D remain disconnected islands. This uses existing compound-profile
 nonzero fill: the circle runs clockwise, opposite to the glyph outer contours.
@@ -671,7 +668,7 @@ Negative glyph scale plus a half-turn keeps the text readable and makes the
 cut-wall normals face into the openings. Keep text strictly inside the circle
 and contours disjoint; this sample does not add general Boolean subtraction.
 
-Two-rail text: select `two-rail-text.mdg` to load Open Sans Bold and bend MODEL
+Two-rail text: select `text/two-rail-text.mdg` to load Open Sans Bold and bend MODEL
 between two sampled circular arcs. In a profile, `RAILWARP(LOWER,UPPER) { ... }`
 collects two rule-defined open VERTEX guides. Their existing additive `u` values
 must increase strictly from0 to1; matching u values establish correspondence.
@@ -694,9 +691,9 @@ Self-intersections and open ends are possible; this is not a watertight-knot
 solver. Preset names use underscores; a smaller uniform scene scale, current camera, normals and lighting replace
 legacy presentation. No font file is needed.
 
-Explicit continuation: select `continuation-track.mdg` to see reusable straight,
-left/right and up/down pieces joined into a single swept tube. A backslash prefixes
-the next command or repeat (whitespace/newlines do not matter):
+Use explicit continuation to join reusable track pieces into a single swept tube.
+Prefix the next command or repeat with a backslash. For example, these three
+calls share a continuous path.
 
 ```mdg
 STRAIGHT {} \
@@ -709,35 +706,14 @@ orientation, scale and attributes. Ordinary calls retain isolated local state.
 A body containing a marked item executes its subtree synchronously in DFS order
 even under BFS. Prefixes are supported in FRAME tracks too; camera/seek uses the
 reference CPU path. Named-track and contour/warp collectors keep isolated state.
-This sample demonstrates continuation; it is not yet the complete two-rail coaster.
 To chain repeated pieces, mark the target: `3*{} \ STRAIGHT {}`. Each iteration
 then starts at the preceding iteration's exit before applying repeat transforms.
 Marking the repeat itself adopts the preceding exit once; its unmarked targets
 retain ordinary call isolation.
 
-Modular rollercoaster: select `rollercoaster.mdg` for the overview and moving car,
-or `rollercoaster-pov.mdg` for the ride. Press **Play** or scrub **Timeline**
-through32seconds. POV uses the track's pitch, yaw and roll; reset/reload the view
-if prior mouse orbit interaction has offset the camera. Both sample URLs work
-directly and load no font or external asset.
-
-The48-piece course includes a lift, drop, hills, wide turn, banked turn, combined
-climbing/descending turns, helix and slalom. Each reusable piece is8units long,
-sampled in16half-unit steps. LEFT/RIGHT turn22.5degrees, UP/DOWN pitch22.5degrees;
-LEFT_UP, RIGHT_UP, LEFT_DOWN and RIGHT_DOWN combine those changes using symmetric
-yaw/pitch half rotations around each forward step. BANK_LEFT/RIGHT roll22.5degrees.
-Two12-sided rails sit at local x=±0.8 with radius0.085. Four capped rectangular
-crossbars span2.2units and touch the rail undersides after steps4,8,12,16.
-
-Edit feature rules and the final COURSE rule to rearrange Lego pieces; explicit
-backslashes join their exit frames. FRAME poses drive both geometry and the car/
-POV track, so no separate trajectory table needs updating. Geometry helpers undo
-and reapply each step; `z 0` restores the parent continuation frame after helper
-calls. The two view files share identical rules, guarded by a conformance test.
-The course is open: it stops at its final pose, has uncapped rail ends, and does
-not simulate gravity or guarantee collision-free/printable geometry.
-If you change the piece count, update duration to `16 × piece count / 24` seconds
-and keep maxiter at least `16 × piece count + 1` for the entrance pose plus steps.
+Select `rollercoaster.mdg` for Skyline Express. The rails, ties, supports and
+three motion tracks follow one closed path. Press **Play** or scrub **Timeline**
+to follow the cars through the 16-second loop.
 
 The toolbar uses locally bundled [Codicons](public/icons/README.md). Hover for action
 names; keyboard and screen-reader labels remain available. The Actions menu writes
@@ -818,7 +794,7 @@ Textured OBJ requires complete UVs and WebGPU raster; STL has no UVs. Save scene
 embeds each original file and its format for reopening. Try **Imported meshes**
 in the gallery, or see [the mesh fixtures](public/samples/meshes/README.md) for limits.
 
-Fantasy collection: **Gallery → Fantasy** includes Skyglass Citadel, Moonweaver
+Fantasy collection: **Gallery → Fantasy** includes Highmere, Moonweaver
 Gate, Amethyst Reliquary, Lanterncap Hamlet, Astral Cartographer and the Jade Cloud
 Dragon. The [six standalone sources](public/samples/fantasy/README.md) reuse named
 motifs and bounded repeats; the dragon adapts curved, tapering tube construction
