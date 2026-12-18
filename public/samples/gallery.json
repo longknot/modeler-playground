@@ -208,7 +208,8 @@
         "animation",
         "projection",
         "connect",
-        "inverse",
+        "rotation",
+        "position",
         "oscillation"
       ],
       "alt": "Projected Pendulum rendered at the start of the scene",

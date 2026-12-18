@@ -1883,7 +1883,7 @@
       }
     },
     "motion/projected-pendulum.mdg": {
-      "sourceSHA256": "fc2d215faf55d6bf51119cc88bacc69e2f65eff0cd720d50004daaec0d259836",
+      "sourceSHA256": "ce66ffc51e6dd87211db9e26cf0738b8cdd3d5790c71c5299d4964218dd021eb",
       "dependencies": {},
       "renderer": "webgl2",
       "time": 0,

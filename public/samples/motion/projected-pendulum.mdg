@@ -8,9 +8,7 @@ background .018 .033 .065 1
 
 rule POSE { FRAME {} }
 rule DRIVER fps 64 { 256*[rz -2.8125] POSE {y 1} }
-rule AXIS { POSE {x -1} POSE {x 1} }
 rule GUIDE { POSE {x -1 rz -15} POSE {x 1 rz 15} }
-rule SLIDE * DRIVER : connect(AXIS) { FRAME {} }
 rule SWING * DRIVER : connect(GUIDE) { FRAME {} }
 
 rule SCENE {
@@ -28,13 +26,13 @@ rule PROJECTION {
   ORBIT {}
 }
 rule ORBIT : DRIVER { BALL {z .07 s .103 R .05 G .9 B .98} }
-rule CURSOR : SLIDE {
+rule CURSOR : position(SWING) {
   TRAIL {y -1}
   DOT {z .06 s .082 R 1 G .63 B .08}
   DOT {z .102 s .038 R 1 G .93 B .67}
 }
 rule TRAIL { 25*[y .08] DOT {s .012 R .37 G .63 B .76} }
-rule PENDULUM : ~SLIDE : SWING {
+rule PENDULUM : rotation(SWING) {
   LINE {rx 90 s .88 R 1 G .56 B .14}
   BALL {y -1.76 s .214 R .06 G .77 B .85}
 }
