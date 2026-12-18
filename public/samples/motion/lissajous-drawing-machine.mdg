@@ -1,0 +1,121 @@
+// Cyan drives X and amber drives Y. Each turn count is for one six-second loop.
+param int XTurns = 2 [1, 5]
+param int YTurns = 3 [1, 5]
+param int XPhase = 30 [-180, 180]
+param int YPhase = 45 [-180, 180]
+preset TwoByThree { XTurns=2, YTurns=3, XPhase=30, YPhase=45 }
+preset FigureEight { XTurns=1, YTurns=2, XPhase=30, YPhase=60 }
+preset ThreeByFour { XTurns=3, YTurns=4, XPhase=45, YPhase=60 }
+preset Circle { XTurns=1, YTurns=1, XPhase=0, YPhase=90 }
+
+startshape MACHINE
+duration 6
+fps 240
+camerarule CAMERA
+lightrule LIGHTS
+background .018 .033 .065 1
+
+// Each pin starts on +X. The quarter turn makes X follow a sine, like Y.
+// 1440 steps of Turns/4 degrees include both ends of the loop.
+rule POSE { FRAME {} }
+rule XPIN { rz -90 rz $XPhase 1440/4*[rz $XTurns] POSE {x 1} }
+rule YPIN { rz $YPhase 1440/4*[rz $YTurns] POSE {x 1} }
+rule HORIZONTAL { POSE {x -1} POSE {x 1} }
+rule VERTICAL { POSE {y -1} POSE {y 1} }
+rule XSLIDE * XPIN : connect(HORIZONTAL) { FRAME {} }
+rule YSLIDE * YPIN : connect(VERTICAL) { FRAME {} }
+
+// Pair the same two projections by index for the ink and by time for the pen.
+rule INK * position(XSLIDE) : position(YSLIDE) { MARK {s .016} }
+rule PEN : position(XSLIDE) : position(YSLIDE) {
+  DISC {s .11 R .035 G .08 B .16}
+  DISC {z .016 s .084 R 1 G .1 B .24}
+  BALL {z .03 s .046 R 1 G .94 B .72}
+}
+
+rule MACHINE {
+  XDRIVE {x -1.285 y .625 s .485}
+  YDRIVE {x -1.285 y -.625 s .485}
+  PLOTTER {x .625}
+}
+rule PLOTTER {
+  BOARD {}
+  GRID {}
+  GRID {rz 90}
+  INK {z .005 R 1 G .88 B .57}
+  XBAR {z .022}
+  YBAR {z .048}
+  PEN {z .072}
+}
+rule XBAR : position(XSLIDE) { SLIDE {R .015 G .78 B .95} }
+rule YBAR : position(YSLIDE) { SLIDE {rz 90 R 1 G .41 B .045} }
+rule SLIDE {
+  RAIL {y -1.14 rx -90}
+  2*{rz 180} DISC {y 1.14 s .048}
+}
+rule RAIL { MOVETO {} LINETO(WIRE) {z 2.28} }
+rule WIRE { 8*{rz 45} VERTEX {x .011 ry 90} CLOSE CAP }
+
+// The smaller drives show the same slides at the scale of the crank pins.
+rule XDRIVE { DIAL {} XWHEEL {} XBAR {z .14} }
+rule YDRIVE { DIAL {} YWHEEL {} YBAR {z .14} }
+rule XWHEEL : rotation(XPIN) { WHEEL {} CRANK {R .015 G .78 B .95} }
+rule YWHEEL : rotation(YPIN) { WHEEL {} CRANK {R 1 G .41 B .045} }
+rule WHEEL {
+  6*{rz 60} SPOKE {z .02 ry 90 R .23 G .43 B .55}
+  HUB {z .078}
+  HUB {x 1 z .143 s .7}
+  BALL {x 1 z .17 s .062 R 1 G .94 B .72}
+}
+rule HUB {
+  DISC {s .17 R .54 G .72 B .77}
+  DISC {z .023 s .135 R .038 G .095 B .16}
+  DISC {z .043 s .074 R .95 G .58 B .2}
+}
+rule CRANK {
+  RIM {}
+  MOVETO {x .115 z .062 ry 90} LINETO(ARM) {z .84}
+}
+rule SPOKE { MOVETO {} LINETO(SHAFT) {z 1} }
+rule SHAFT { 8*{rz 45} VERTEX {x .019 ry 90} CLOSE CAP }
+rule ARM { 12*{rz 30} VERTEX {x .045 ry 90} CLOSE CAP }
+rule RIM { MOVETO {} LINETO(RING) {z .055} }
+rule RING {
+  CONTOUR {96*{rz 3.75} VERTEX {x 1.035} CLOSE}
+  CONTOUR {96*{rz -3.75} VERTEX {x .965} CLOSE}
+  CAP
+}
+rule DIAL {
+  DISC {z -.22 s 1.22 R .12 G .24 B .35}
+  DISC {z -.19 s 1.18 R .027 G .07 B .135}
+  60*{rz 6} MARK {y 1.115 z -.07 s .016 R .32 G .51 B .61}
+  12*{rz 30} MARK {y 1.115 z -.06 s .03 R .96 G .73 B .38}
+}
+rule DISC { MOVETO {z -.08} LINETO(ROUND) {z .16} }
+rule ROUND { 48*{rz 7.5} VERTEX {x 1 ry 90} CLOSE CAP }
+
+// A flat stamp keeps the 1441 ink samples and the dial graduations light.
+rule MARK { 8*{rz 45} WEDGE {} }
+rule WEDGE { VERTEX {} VERTEX {x 1} VERTEX {rz 45 x 1} }
+
+rule BOARD {
+  PLATE {z -.12 s 1.21 R .13 G .25 B .36}
+  PLATE {z -.075 s 1.18 R .045 G .11 B .19}
+  PLATE {z -.034 s 1.08 R .022 G .05 B .10}
+  4*{rz 90} DISC {x 1.135 y 1.135 s .035 R .86 G .55 B .23}
+}
+rule PLATE { MOVETO {} LINETO(SQUARE) {z .024} }
+rule SQUARE { 4*{rz 90} VERTEX {x 1 y 1} CLOSE CAP }
+rule GRID {
+  ROWS {x -1 y -1.04 rx -90 R .072 G .15 B .23}
+  2*{rz 180} TICKS {x -1 y 1.14 R .3 G .49 B .59}
+}
+rule ROWS { 10*[x .2] HAIRLINE {} }
+rule HAIRLINE { MOVETO {} LINETO(FINE) {z 2.08} }
+rule FINE { 6*{rz 60} VERTEX {x .003 ry 90} CLOSE CAP }
+rule TICKS { 20*[x .1] MARK {s .012} }
+rule CAMERA { FRAME {z 5.75 ry 180} }
+rule LIGHTS {
+  LIGHT {x -2 y 4 z 3 R 1 G .96 B .88}
+  LIGHT {x 3 y -2 z 1 R .48 G .67 B 1}
+}

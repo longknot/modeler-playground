@@ -1893,6 +1893,18 @@
         "pngSHA256": "c2806d5e6437ee0648e61a98bcc09ba871014b56ef1c7d0862d26d7d80554460",
         "webp": "./thumbnails/185be19fb0ff73e4b97137246e3dec83683b1c59f0c4ec6327841831787a1a73.webp"
       }
+    },
+    "motion/lissajous-drawing-machine.mdg": {
+      "sourceSHA256": "7a1359d3ad74eb064b8c64304afe707036ce965efa5988a3fe67452e30c4954c",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "2a4c792b5b9d0364bae3472c3f5da7c5206f5071883098530bfed0a771f8377c",
+        "webp": "./thumbnails/32d3d40f19151c76b96802e5febd97a7d7edcfe5f3d03c7b98d6a4f69d8e0b9f.webp"
+      }
     }
   }
 }

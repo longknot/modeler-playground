@@ -233,6 +233,25 @@
       "thumbnail": "./thumbnails/3941357a87f9b5006660a0c9bbbec7c5f0a5c3ae46012da88d2d4f6ce2d12fa1.webp"
     },
     {
+      "sample": "motion/lissajous-drawing-machine.mdg",
+      "manifest": "./motion/lissajous-drawing-machine.scene.json",
+      "title": "Lissajous Drawing Machine",
+      "description": "Two wheels drive perpendicular slides. Follow the pen at their intersection, then change the turn counts or phases to draw a different curve.",
+      "tags": [
+        "motion",
+        "lissajous",
+        "drawing machine",
+        "animation",
+        "projection",
+        "connect",
+        "position",
+        "rotation",
+        "parameters"
+      ],
+      "alt": "Lissajous Drawing Machine rendered at the start of the scene",
+      "thumbnail": "./thumbnails/32d3d40f19151c76b96802e5febd97a7d7edcfe5f3d03c7b98d6a4f69d8e0b9f.webp"
+    },
+    {
       "sample": "motion/elliptical-orbit.mdg",
       "manifest": "./motion/elliptical-orbit.scene.json",
       "title": "Elliptical Orbit",

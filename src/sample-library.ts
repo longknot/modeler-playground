@@ -20,6 +20,7 @@ export const SAMPLES = [
   'motion/pendulum.mdg',
   'motion/projected-pendulum.mdg',
   'motion/cosine-slider.mdg',
+  'motion/lissajous-drawing-machine.mdg',
   'motion/elliptical-orbit.mdg',
   'motion/trochoids.mdg',
   'motion/epicycles.mdg',
