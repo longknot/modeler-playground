@@ -76,16 +76,19 @@
       "sample": "mechanical/vanguard.mdg",
       "manifest": "./mechanical/vanguard.scene.json",
       "title": "Vanguard",
-      "description": "A cutaway seven-cylinder radial engine. Follow the master rod and six linked rods as a single crank drives all seven pistons.",
+      "description": "A cutaway seven-cylinder radial engine. Adjust Throw to change the piston travel and watch the master rod drive six articulated rods.",
       "tags": [
         "mechanical",
         "radial engine",
         "cutaway",
         "pistons",
-        "animation"
+        "animation",
+        "connect",
+        "linkage",
+        "parameters"
       ],
       "alt": "Vanguard rendered at the start of the scene",
-      "thumbnail": "./thumbnails/b09f6f5495c6fa26c93f7eb969a97e4a0c0b3f1eeea933c9c76b00cf57bb0587.webp"
+      "thumbnail": "./thumbnails/c873552da48c097227b4022db20e76b454c670beb2f0ecf3562992dae97598d5.webp"
     },
     {
       "sample": "mechanical/chronos.mdg",

@@ -1511,15 +1511,15 @@
       }
     },
     "mechanical/vanguard.mdg": {
-      "sourceSHA256": "31eedcb772df1be76b56114593005a7e5ce5c63acfeef2baaee527435eab853e",
+      "sourceSHA256": "b5bc7522b091402b8e6ceb0733091c4e5ef36e8592add2c5aa482fada0baab7c",
       "dependencies": {},
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
       "height": 192,
       "thumbnail": {
-        "pngSHA256": "66d2e7c630bf41a9e10384fef3293a32fe110405f7b14933de3af17c14dc9ac0",
-        "webp": "./thumbnails/b09f6f5495c6fa26c93f7eb969a97e4a0c0b3f1eeea933c9c76b00cf57bb0587.webp"
+        "pngSHA256": "963d0ebc186b8c30bf6f4e1dcb2f45633d1bc90090f7feada82c49705adb9b45",
+        "webp": "./thumbnails/c873552da48c097227b4022db20e76b454c670beb2f0ecf3562992dae97598d5.webp"
       }
     },
     "mechanical/chronos.mdg": {
