@@ -198,6 +198,23 @@
       "thumbnail": "./thumbnails/e056b59a190f13761d6c82c6fd525aa5428e698b076dad7f83bdddd57bf67cbe.webp"
     },
     {
+      "sample": "motion/projected-pendulum.mdg",
+      "manifest": "./motion/projected-pendulum.scene.json",
+      "title": "Projected Pendulum",
+      "description": "The gold marker follows the cyan point’s projection onto a diameter. Its position sets the pendulum’s swing between −15° and +15°.",
+      "tags": [
+        "motion",
+        "pendulum",
+        "animation",
+        "projection",
+        "connect",
+        "inverse",
+        "oscillation"
+      ],
+      "alt": "Projected Pendulum rendered at the start of the scene",
+      "thumbnail": "./thumbnails/185be19fb0ff73e4b97137246e3dec83683b1c59f0c4ec6327841831787a1a73.webp"
+    },
+    {
       "sample": "motion/cosine-slider.mdg",
       "manifest": "./motion/cosine-slider.scene.json",
       "title": "Cosine Slider",

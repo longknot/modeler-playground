@@ -18,6 +18,7 @@ export const SAMPLES = [
   'mechanical/chronos.mdg',
   'mechanical/infinite-clockwork.mdg',
   'motion/pendulum.mdg',
+  'motion/projected-pendulum.mdg',
   'motion/cosine-slider.mdg',
   'motion/elliptical-orbit.mdg',
   'motion/trochoids.mdg',

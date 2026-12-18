@@ -1881,6 +1881,18 @@
         "pngSHA256": "2d17689cea54d77a10659221be6d19597683881493665259e651daae4c7d4322",
         "webp": "./thumbnails/e0d8590f829fcf7ecdac6c3398e8a5e9598d106efee3baafaa0ea1f15d52f24d.webp"
       }
+    },
+    "motion/projected-pendulum.mdg": {
+      "sourceSHA256": "fc2d215faf55d6bf51119cc88bacc69e2f65eff0cd720d50004daaec0d259836",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "c2806d5e6437ee0648e61a98bcc09ba871014b56ef1c7d0862d26d7d80554460",
+        "webp": "./thumbnails/185be19fb0ff73e4b97137246e3dec83683b1c59f0c4ec6327841831787a1a73.webp"
+      }
     }
   }
 }

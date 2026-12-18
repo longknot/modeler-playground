@@ -1,0 +1,66 @@
+// The cyan driver projects onto the horizontal diameter.
+// The gold marker's position controls the pendulum angle below.
+startshape SCENE
+duration 4
+camerarule CAMERA
+lightrule LIGHTS
+background .018 .033 .065 1
+
+rule POSE { FRAME {} }
+rule DRIVER fps 64 { 256*[rz -2.8125] POSE {y 1} }
+rule AXIS { POSE {x -1} POSE {x 1} }
+rule GUIDE { POSE {x -1 rz -15} POSE {x 1 rz 15} }
+rule SLIDE * DRIVER : connect(AXIS) { FRAME {} }
+rule SWING * DRIVER : connect(GUIDE) { FRAME {} }
+
+rule SCENE {
+  PROJECTION {y 1.15 s .94}
+  PENDULUM {y -.16}
+  PIVOT {y -.16}
+  SCALE {y -.16 rz -15}
+}
+rule PROJECTION {
+  RING {z -.05 R .05 G .53 B .66}
+  24*{rz 15} DOT {y 1 z -.022 s .022 R .38 G .79 B .9}
+  LINE {x -1 ry 90 R 1 G .57 B .12}
+  2*{rz 180} DOT {x 1 s .046 R 1 G .71 B .22}
+  CURSOR {}
+  ORBIT {}
+}
+rule ORBIT : DRIVER { BALL {z .07 s .103 R .05 G .9 B .98} }
+rule CURSOR : SLIDE {
+  TRAIL {y -1}
+  DOT {z .06 s .082 R 1 G .63 B .08}
+  DOT {z .102 s .038 R 1 G .93 B .67}
+}
+rule TRAIL { 25*[y .08] DOT {s .012 R .37 G .63 B .76} }
+rule PENDULUM : ~SLIDE : SWING {
+  LINE {rx 90 s .88 R 1 G .56 B .14}
+  BALL {y -1.76 s .214 R .06 G .77 B .85}
+}
+rule PIVOT {
+  DOT {s .12 R .18 G .38 B .55}
+  DOT {z .055 s .077 R 1 G .69 B .2}
+}
+rule SCALE {
+  MINOR {}
+  6*[rz 5] DOT {y -2.07 z .018 s .034 R 1 G .67 B .21}
+}
+rule MINOR {
+  30*[rz 1] DOT {y -2.07 s .013 R .33 G .52 B .69}
+}
+rule LINE { MOVETO {} LINETO(THREAD) {z 2} }
+rule THREAD { 12*{rz 30} VERTEX {x .019 ry 90} CLOSE CAP }
+rule DOT { MOVETO {z -.2} LINETO(DISC) {z .4} }
+rule DISC { 24*{rz 15} VERTEX {x 1 ry 90} CLOSE CAP }
+rule RING { MOVETO {} LINETO(BAND) {z .025} }
+rule BAND {
+  CONTOUR {96*{rz 3.75} VERTEX {x 1.012} CLOSE}
+  CONTOUR {96*{rz -3.75} VERTEX {x .988} CLOSE}
+  CAP
+}
+rule CAMERA { FRAME {y -.05 z 7.1 ry 180} }
+rule LIGHTS {
+  LIGHT {x -2 y 4 z 3 R 1 G .95 B .86}
+  LIGHT {x 3 y -2 z 1 R .48 G .67 B 1}
+}
