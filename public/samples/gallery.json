@@ -953,6 +953,23 @@
       "thumbnail": "./thumbnails/333cfec2dfc191d0d07be451dd1ecbb5a4c64705a177dec8a37b887f0e127f1f.webp"
     },
     {
+      "sample": "experimental/procedural-ribbon.mdg",
+      "manifest": "./experimental/procedural-ribbon.scene.json",
+      "title": "Procedural Ribbon",
+      "description": "A ribbon winds over and under itself in a trefoil knot. Vary the twist, width and weave depth, then orbit to inspect the folded edges.",
+      "tags": [
+        "experimental",
+        "ribbon",
+        "trefoil",
+        "knot",
+        "track components",
+        "sweep",
+        "parameters"
+      ],
+      "alt": "Procedural Ribbon rendered at the start of the scene",
+      "thumbnail": "./thumbnails/ea23e31295458487356d3ef53edfac6334b93461371b8ddf8798b06d4e5f0cc5.webp"
+    },
+    {
       "sample": "experimental/09-terraced-city.mdg",
       "manifest": "./experimental/09-terraced-city.scene.json",
       "title": "Terraced City",

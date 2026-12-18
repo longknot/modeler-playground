@@ -69,6 +69,7 @@ export const SAMPLES = [
   'experimental/06-chambered-nautilus.mdg',
   'experimental/07-orbital-relays.mdg',
   'experimental/08-woven-vortex.mdg',
+  'experimental/procedural-ribbon.mdg',
   'experimental/09-terraced-city.mdg',
   'experimental/10-frost-dendrites.mdg',
   'experimental/lathe-vase.mdg',

@@ -1917,6 +1917,18 @@
         "pngSHA256": "f63d66e4bd99200d256896a5ef6eedc1610a50143a4b487d4d948fb7402c09e1",
         "webp": "./thumbnails/37919a57baee4ba6f2380f6b05bceed8ed1afba58360787f5ee43ed0fc6d01f2.webp"
       }
+    },
+    "experimental/procedural-ribbon.mdg": {
+      "sourceSHA256": "6bb29e2cf582e0ce4e03ee60c2fcd74bba93a2556496fd84b8a6636eebfdd77a",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "641a4e3a6b28cb6a26a07a345323c31c0e505df753014713278adb12b6365845",
+        "webp": "./thumbnails/ea23e31295458487356d3ef53edfac6334b93461371b8ddf8798b06d4e5f0cc5.webp"
+      }
     }
   }
 }

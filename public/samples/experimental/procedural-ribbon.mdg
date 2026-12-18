@@ -1,0 +1,92 @@
+// A static trefoil. The five tracks share 721 indices, including the seam.
+param int Twists = 0 [-4, 4]
+param float Width = .88 [.3, 1]
+param float Weave = .66 [.54, .8]
+preset Silk { Twists=0, Width=.88, Weave=.66 }
+preset TripleTwist { Twists=3, Width=.8, Weave=.64 }
+preset Reverse { Twists=-2, Width=.64, Weave=.74 }
+
+startshape SCENE
+fps 120
+camerarule CAMERA
+cameratarget FOCUS
+lightrule LIGHTS
+background .018 .033 .065 1
+
+rule SCENE { rz 30 ANCHOR {} RIBBON {} }
+rule RIBBON * position(STEP)
+            : rotation(TWIST)
+            : scale(FIT)
+            : color(PALETTE)
+            : weight(SHEEN) {
+  ALINETO(SILK) {s $Width}
+}
+
+// Two turns around the center, three around the local tube.
+rule POSE { FRAME {} }
+rule ORBIT { 720/2*[rz 2] POSE {x 1.6} }
+rule WIND { 720/2*[ry -3] POSE {x 1} }
+rule PATH * ORBIT : rotation(WIND) { FRAME {x $Weave} }
+
+// ALINETO adds displacements. Subtract the preceding point at every index.
+// POSE has one key, so FIRST samples only index zero of PATH.
+rule FIRST * POSE : position(PATH) { FRAME {} }
+rule ANCHOR * FIRST { MOVETO {} }
+rule PREVIOUS { FIRST {} PATH {} }
+rule STEP * position(PATH) : ~position(PREVIOUS) { FRAME {} }
+
+// Project the winding circle onto a diameter. The inner bend narrows the
+// ribbon and tilts its cross section more steeply than the outer bend.
+rule GUIDE {
+  POSE {x -1 s .55 rx 46}
+  POSE {x 0 s .78 rx 32}
+  POSE {x 1 s 1 rx 24}
+}
+rule FIT * WIND : connect(GUIDE) { FRAME {} }
+
+// Tilt in the winding frame, undo the winding, then add the chosen roll.
+rule TWIST * rotation(ORBIT) : rotation(WIND) : rotation(FIT)
+           : ~rotation(WIND) : ROLL { FRAME {} }
+rule ROLL { 720/2*[ry $Twists] FRAME {} }
+
+// Six seconds at 120 Hz gives 721 keys. Only the indices are used.
+rule PALETTE spline {
+  FRAME(0) {R .02 G .77 B .85}
+  FRAME(1) {R .04 G .19 B .65}
+  FRAME(2) {R .65 G .12 B .86}
+  FRAME(3) {R .98 G .08 B .31}
+  FRAME(4) {R 1 G .48 B .08}
+  FRAME(4.5) {R .96 G .81 B .1}
+  FRAME(5) {R .035 G .67 B .4}
+  FRAME(6) {R .02 G .77 B .85}
+}
+// V follows the path. H and L tint the surface without an image texture.
+rule SHEEN spline {
+  FRAME(0) {}
+  FRAME(1.5) {v .25 H .05 L .18}
+  FRAME(3) {v .5 H -.035 L -.1}
+  FRAME(4.5) {v .75 H .012 L .11}
+  FRAME(6) {v 1}
+}
+
+// U runs from the center to either hem. Flip the face for the underside.
+rule SILK { 2*{ry 180} FACE {} CLOSE }
+rule FACE {
+  VERTEX {x -.5 ry -90 u 1 L -.25}
+  VERTEX {x -.48 z .022 ry -30 u .96 L .38}
+  VERTEX {x -.44 z .022 u .88 L .44}
+  VERTEX {x -.42 z .022 u .84 L -.24}
+  VERTEX {x -.38 z .022 u .76 L -.14}
+  VERTEX {x 0 z .035 u 0 L .03}
+  VERTEX {x .38 z .022 u .76 L -.14}
+  VERTEX {x .42 z .022 u .84 L -.24}
+  VERTEX {x .44 z .022 u .88 L .44}
+  VERTEX {x .48 z .022 ry 30 u .96 L .38}
+}
+rule CAMERA { FRAME {x 1.25 y 2.3 z 8.2} }
+rule FOCUS { FRAME {y -.11} }
+rule LIGHTS {
+  LIGHT {x -3 y 5 z 4 R .92 G .93 B 1}
+  LIGHT {x 4 y -2 z 2 R .66 G .46 B .36}
+  LIGHT {x 1 y 1 z -4 R .36 G .63 B 1}
+}
