@@ -1751,7 +1751,7 @@
       }
     },
     "mechanical/infinite-clockwork.mdg": {
-      "sourceSHA256": "efb4b95f3991f858f0c49e1a3ec54f71c25899168a44ae8fc2c89afb90ea0c00",
+      "sourceSHA256": "2ec2e348930511f0a4421358bee480fe13fcbb49af4c1f543e60d9409485e530",
       "dependencies": {},
       "renderer": "webgl2",
       "time": 0,

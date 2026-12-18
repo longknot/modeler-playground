@@ -231,10 +231,10 @@ rule SIDE_TRAIN {
   DRUM_12_16p63102_1 {x 2.5 z -0.68 rx 90  s 0.187 R 0.349 G 0.481 B 0.535}
 }
 
-// Cancel the wheel rotation at the pin. Its inverse is now the opposite pin.
+// Keep only the pin position so ~CRANK gives the opposite pin.
 rule CRANK_TURN fps 160 { /5120*[rz 3840] FRAME {} }
 rule PIN * CRANK_TURN { FRAME {y .56} }
-rule CRANK * PIN : ~CRANK_TURN fps 160 { FRAME {} }
+rule CRANK * position(PIN) fps 160 { FRAME {} }
 
 rule GUIDE fps 1 spline {
   FRAME(0) {y 1.5}
@@ -323,18 +323,10 @@ rule BEAT {
   POSE {rz -7.5}
 }
 
-// Start at center. Repeat 32 poses per cycle and close the final cycle at 32 s.
-rule SWING fps 16 { 16*{} CYCLE {} FRAME {} }
-rule PHASE { 31*[rx 11.25] FRAME {} }
-rule TILT { 32*{} POSE {ry 0.05859375} }
-rule OUTWARD * PHASE : TILT : ~PHASE { FRAME {} }
-rule INWARD * ~PHASE : ~TILT : PHASE { FRAME {} }
-
-// Compose 64 small swings at each phase to limit drift. Peak = 64 x 4 x tilt.
-rule STEP * OUTWARD : INWARD : INWARD : OUTWARD { FRAME {} }
-rule FOUR * STEP : STEP : STEP : STEP { FRAME {} }
-rule SIXTEEN * FOUR : FOUR : FOUR : FOUR { FRAME {} }
-rule CYCLE * SIXTEEN : SIXTEEN : SIXTEEN : SIXTEEN { FRAME {} }
+// Project a two-second orbit onto a diameter that maps x to the swing angle.
+rule ORBIT fps 16 { 512*[rz -11.25] POSE {y 1} }
+rule TILT { POSE {x -1 rz -15} POSE {x 1 rz 15} }
+rule SWING * ORBIT : connect(TILT) { FRAME {} }
 
 rule ESCAPE : TICK {
   WHEEL {}
@@ -349,7 +341,7 @@ rule BOB {
   SAPPHIRE {z -0.231 s 1.61}
 }
 
-rule PENDULUM : SWING {
+rule PENDULUM : rotation(SWING) {
   BLOCK_0p136_4p331_0p17 {y -4.331 R 1 G 0.792 B 0.409}
   BLOCK_0p044_4p18_0p03 {y -4.192 z -0.087 R 0.68 G 0.288 B 0.041}
   BOB {y -4.14}
