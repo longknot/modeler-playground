@@ -1761,6 +1761,18 @@
         "pngSHA256": "641a4e3a6b28cb6a26a07a345323c31c0e505df753014713278adb12b6365845",
         "webp": "./thumbnails/ea23e31295458487356d3ef53edfac6334b93461371b8ddf8798b06d4e5f0cc5.webp"
       }
+    },
+    "north-pole-factory.mdg": {
+      "sourceSHA256": "cf3493b2b273e3afa7e3b6fcba879de0c08e39af6897f1cef0b078155ee81215",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "e52ad70dcafd1a2d9efc86a8e91048d42b989e18312dc6afed339145de99f21e",
+        "webp": "./thumbnails/661fe3f71714715b60f650e8e1c415ec649af9fadcd8af8b83687859adca4957.webp"
+      }
     }
   }
 }

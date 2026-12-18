@@ -1,0 +1,2734 @@
+// NORTH POLE TOY FACTORY   •   The teddy bear line
+// A sixteen-second miniature in carved and lacquered wood. +Z is up.
+startshape MODEL
+rule MODEL { FACTORY { s .125 } }
+rule VIEW fps .5 { DOLLY { s .125 } }
+rule LOOK { FOCUS { s .125 } }
+rule SUN { LANTERNS { s .125 } }
+background .028 .057 .12 1
+duration 16
+fps 24
+maxiter 150000
+camerarule VIEW
+cameratarget LOOK
+lightrule SUN
+rule LANTERNS {
+ LIGHT { x -5 y -6 z 9 s 0 R .92 G .73 B .56 }
+ LIGHT { x 6 y -4 z 5 s 0 R .39 G .36 B .43 }
+ LIGHT { x -1 y 3 z 7 s 0 R .32 G .56 B .84 }
+}
+rule KEY { FRAME {} }
+rule DOLLY fps .5 {
+ KEY { x -2.35 y -13.37 z 6.1 rx 90 }
+ KEY { x -1.65 y -13.12 z 5.93 rx 90 }
+ KEY { x -.38 y -12.79 z 5.62 rx 90 }
+ KEY { x 1.25 y -12.67 z 5.4 rx 90 }
+ KEY { x 2.45 y -12.94 z 5.78 rx 90 }
+ KEY { x 2.75 y -13.27 z 6.14 rx 90 }
+ KEY { x 1.1 y -13.62 z 6.47 rx 90 }
+ KEY { x -1.15 y -13.59 z 6.39 rx 90 }
+ KEY { x -2.35 y -13.37 z 6.1 rx 90 }
+}
+rule FOCUS { FRAME { y -.2 z 2.316 } }
+
+
+// Factory floor • positive Z is up. One index takes two seconds.
+rule FACTORY {
+  HALL { }
+  BELT { }
+  TESTER { x -5 }
+  WRAPPER { }
+  FINISHER { x 5 }
+  LINE { }
+  CREW { }
+}
+
+// Santa • fur collar, turned coat, spectacles and segmented beard
+rule COAT {
+  MOVETO { z 0.46 s 0.72 }
+  LINETO(CIRCLE24) { z 0.11111 s 1.20833 }
+  LINETO(CIRCLE24) { z 0.24138 s 1.05747 }
+  LINETO(CIRCLE24) { z 0.27174 s 1.02174 }
+  LINETO(CIRCLE24) { z 0.42553 s 0.96809 }
+  LINETO(CIRCLE24) { z 0.47253 s 0.84615 }
+  LINETO(CIRCLE24) { z 0.33766 s 0.79221 }
+  LINETO(CIRCLE24) { z 0.2623 s 0.54098 }
+}
+rule CAP_CLOTH {
+  MOVETO { s 0.86 }
+  LINETO(CIRCLE24) { z 0.26744 s 0.95349 }
+  LINETO(CIRCLE24) { x 0.10366 z 0.35366 s 0.81707 }
+  LINETO(CIRCLE24) { x 0.26119 z 0.37313 s 0.73134 }
+  LINETO(CIRCLE24) { x 0.53061 z 0.32653 s 0.69388 }
+  LINETO(CIRCLE24) { x 0.70588 z 0.11765 s 0.61765 }
+  LINETO(CIRCLE24) { x 1.2381 z -0.28571 s 0.5 }
+}
+rule SANTA {
+  DISC_0p31_0_0p48_0p06 { x -0.42 y -0.12 z 0.24 R 0.145 G 0.094 B 0.157 }
+  BALL { x -0.42 y -0.32 z 0.27 s 0.325 R 0.082 G 0.059 B 0.129 }
+  DISC_0p31_0_0p48_0p06 { x 0.42 y -0.12 z 0.24 R 0.145 G 0.094 B 0.157 }
+  BALL { x 0.42 y -0.32 z 0.27 s 0.325 R 0.082 G 0.059 B 0.129 }
+  COAT { R 0.875 G 0.098 B 0.161 }
+  DISC_0p915_0_0p2_0p065 { z 0.56 R 1 G 0.945 B 0.824 }
+  DISC_0p965_0_0p245_0p03 { z 1.07 R 0.145 G 0.094 B 0.157 }
+  BLOCK_0p47_0p09_0p31_0 { y -0.96 z 1.07 R 1 G 0.663 B 0.192 }
+  BLOCK_0p32_0p045_0p18_0 { y -1.013 z 1.07 R 0.145 G 0.094 B 0.157 }
+  HEAD { z 2.88 }
+  LEFT_SLEEVE { x -0.76 y -0.07 z 1.98 }
+  RIGHT_SLEEVE { x 0.76 y -0.07 z 1.92 }
+}
+rule NOD fps 3 {
+  8*{} NOD_CYCLE {}
+  KEY { rx -6 rz -8 }
+}
+rule NOD_CYCLE {
+  KEY { rx -6 rz -8 }
+  KEY { rx -10 rz -10 }
+  KEY { rx -4 rz -6 }
+  KEY { rx 1 rz 4 }
+  KEY { rx -1 rz 6 }
+  KEY { rx -4 rz 1 }
+}
+rule HEAD : NOD {
+  BALL { s 0.866 R 1 G 0.753 B 0.569 }
+  BALL { y 0.22 z -0.16 s 0.85 R 1 G 0.945 B 0.824 }
+  BALL { x -0.805 z -0.08 s 0.195 R 1 G 0.753 B 0.569 }
+  BALL { x -0.74 y -0.3 z -0.25 s 0.24 R 1 G 0.976 B 0.929 }
+  BALL { x -0.51 y -0.617 z -0.115 s 0.141 R 1 G 0.451 B 0.361 }
+  BALL { x -0.286 y -0.812 z 0.033 s 0.081 R 0.082 G 0.059 B 0.129 }
+  BALL { x -0.308 y -0.886 z 0.059 s 0.022 R 1 G 0.976 B 0.929 }
+  SPECTACLE { x -0.29 y -0.887 z -0.045 rx 90 s 0.224 R 1 G 0.663 B 0.192 }
+  BLOCK_0p275_0p093_0p092_0 { x -0.309 y -0.792 z 0.223 ry -10 R 1 G 0.945 B 0.824 }
+  BALL { x 0.805 z -0.08 s 0.195 R 1 G 0.753 B 0.569 }
+  BALL { x 0.74 y -0.3 z -0.25 s 0.24 R 1 G 0.976 B 0.929 }
+  BALL { x 0.51 y -0.617 z -0.115 s 0.141 R 1 G 0.451 B 0.361 }
+  BALL { x 0.286 y -0.812 z 0.033 s 0.081 R 0.082 G 0.059 B 0.129 }
+  BALL { x 0.264 y -0.886 z 0.059 s 0.022 R 1 G 0.976 B 0.929 }
+  SPECTACLE { x 0.29 y -0.887 z -0.045 rx 90 s 0.224 R 1 G 0.663 B 0.192 }
+  BLOCK_0p275_0p093_0p092_0 { x 0.309 y -0.792 z 0.223 ry 10 R 1 G 0.945 B 0.824 }
+  BLOCK_0p18_0p04_0p034_0 { y -0.896 z -0.025 R 1 G 0.663 B 0.192 }
+  BALL { y -0.618 z -0.54 s 0.575 R 1 G 0.976 B 0.929 }
+  BALL { x -0.57 y -0.615 z -0.4 s 0.292 R 1 G 0.945 B 0.824 }
+  BALL { x -0.412 y -0.693 z -0.642 s 0.312 R 1 G 0.976 B 0.929 }
+  BALL { x -0.254 y -0.771 z -0.884 s 0.312 R 1 G 0.976 B 0.929 }
+  BALL { x 0.57 y -0.615 z -0.4 s 0.292 R 1 G 0.945 B 0.824 }
+  BALL { x 0.412 y -0.693 z -0.642 s 0.312 R 1 G 0.976 B 0.929 }
+  BALL { x 0.254 y -0.771 z -0.884 s 0.312 R 1 G 0.976 B 0.929 }
+  BALL { y -0.794 z -1.016 s 0.26 R 1 G 0.976 B 0.929 }
+  BALL { y -1.155 z -0.498 s 0.121 R 0.365 G 0.078 B 0.145 }
+  BALL { x -0.201 y -1.037 z -0.333 s 0.22 R 1 G 0.976 B 0.929 }
+  BALL { x -0.394 y -0.982 z -0.39 s 0.13 R 1 G 0.976 B 0.929 }
+  BALL { x 0.201 y -1.037 z -0.333 s 0.22 R 1 G 0.976 B 0.929 }
+  BALL { x 0.394 y -0.982 z -0.39 s 0.13 R 1 G 0.976 B 0.929 }
+  BALL { y -0.937 z -0.134 s 0.194 R 1 G 0.553 B 0.4 }
+  NIGHTCAP { z 0.403 ry -5 }
+}
+rule WIRE { 10*{rz 36} VERTEX { x .06 ry 90 } CLOSE CAP }
+rule SPECTACLE {
+  MOVETO { x 1 rx -90 }
+  32*{} LINETO(WIRE) { ry -5.625 z .19603 ry -5.625 }
+}
+rule NIGHTCAP {
+  CAP_CLOTH { R 0.875 G 0.098 B 0.161 }
+  DISC_0p923_0_0p29_0p095 { z 0.024 R 1 G 0.976 B 0.929 }
+  22*{rz 16.36364} BALL { x 0.831 z 0.01 s 0.147 R 1 G 0.945 B 0.824 }
+  BALL { x 1 z 0.72 s 0.24 R 1 G 0.976 B 0.929 }
+}
+rule SLEEVE_1 {
+  BALL { s 0.323 R 0.875 G 0.098 B 0.161 }
+  DISC_0p298_0_0p85_0p01 { z 0.419 R 0.875 G 0.098 B 0.161 }
+  DISC_0p315_0_0p195_0p01 { z 0.834 R 1 G 0.945 B 0.824 }
+  BALL { z 1.08 s 0.274 R 0.031 G 0.325 B 0.282 }
+  BALL { x 0.198 y -0.14 z 1.042 s 0.125 R 0.051 G 0.522 B 0.388 }
+}
+rule SLEEVE_3 {
+  BALL { s 0.323 R 0.875 G 0.098 B 0.161 }
+  DISC_0p298_0_0p85_0p01 { z 0.419 R 0.875 G 0.098 B 0.161 }
+  DISC_0p315_0_0p195_0p01 { z 0.834 R 1 G 0.945 B 0.824 }
+  BALL { z 1.08 s 0.274 R 0.031 G 0.325 B 0.282 }
+  BALL { x -0.198 y -0.14 z 1.042 s 0.125 R 0.051 G 0.522 B 0.388 }
+}
+rule LEFT_SLEEVE : GREETING { SLEEVE_1 { rx 15 } }
+rule GREETING fps 4 {
+  8*{} GREETING_CYCLE {}
+  KEY { ry -24 }
+}
+rule GREETING_CYCLE {
+  KEY { ry -24 }
+  KEY { ry -31 }
+  KEY { ry -52 }
+  KEY { ry -58 }
+  KEY { ry -53 }
+  KEY { ry -40 }
+  KEY { ry -27 }
+  KEY { ry -21 }
+}
+rule RIGHT_SLEEVE { SLEEVE_3 { ry 161 rx 25 } }
+
+// Teddy and beribboned packages • used on shelves, the bench and train
+rule BEAR {
+  BALL { z 0.369 s 0.298 R 0.714 G 0.341 B 0.157 }
+  BALL { y -0.196 z 0.356 s 0.188 R 0.929 G 0.604 B 0.314 }
+  BALL { x -0.23 y -0.183 z 0.149 s 0.143 R 0.714 G 0.341 B 0.157 }
+  BALL { x -0.23 y -0.281 z 0.149 s 0.076 R 0.929 G 0.604 B 0.314 }
+  BALL { x -0.291 y -0.055 z 0.401 s 0.12 R 0.714 G 0.341 B 0.157 }
+  BALL { x -0.225 z 0.945 s 0.129 R 0.714 G 0.341 B 0.157 }
+  BALL { x -0.225 y -0.065 z 0.945 s 0.083 R 0.929 G 0.604 B 0.314 }
+  BALL { x 0.23 y -0.183 z 0.149 s 0.143 R 0.714 G 0.341 B 0.157 }
+  BALL { x 0.23 y -0.281 z 0.149 s 0.076 R 0.929 G 0.604 B 0.314 }
+  BALL { x 0.291 y -0.055 z 0.401 s 0.12 R 0.714 G 0.341 B 0.157 }
+  BALL { x 0.225 z 0.945 s 0.129 R 0.714 G 0.341 B 0.157 }
+  BALL { x 0.225 y -0.065 z 0.945 s 0.083 R 0.929 G 0.604 B 0.314 }
+  BALL { z 0.764 s 0.322 R 0.714 G 0.341 B 0.157 }
+  BALL { y -0.266 z 0.702 s 0.148 R 0.929 G 0.604 B 0.314 }
+  BALL { y -0.401 z 0.751 s 0.055 R 0.082 G 0.059 B 0.129 }
+  BALL { x -0.128 y -0.285 z 0.827 s 0.043 R 0.082 G 0.059 B 0.129 }
+  BALL { x -0.094 y -0.242 z 0.496 s 0.087 R 0.875 G 0.098 B 0.161 }
+  BALL { x 0.128 y -0.285 z 0.827 s 0.043 R 0.082 G 0.059 B 0.129 }
+  BALL { x 0.094 y -0.242 z 0.496 s 0.087 R 0.875 G 0.098 B 0.161 }
+  BALL { y -0.297 z 0.496 s 0.052 R 1 G 0.663 B 0.192 }
+}
+rule PEPPER {
+  PAPER { R 0.875 G 0.098 B 0.161 }
+  RIBBON { R 1 G 0.663 B 0.192 }
+}
+rule OCEAN {
+  PAPER { R 0.051 G 0.565 B 0.522 }
+  RIBBON { R 1 G 0.663 B 0.192 }
+}
+rule FOREST {
+  PAPER { R 0.051 G 0.522 B 0.388 }
+  RIBBON { R 1 G 0.663 B 0.192 }
+}
+rule BERRY {
+  PAPER { R 0.365 G 0.078 B 0.145 }
+  RIBBON { R 1 G 0.663 B 0.192 }
+}
+rule SUNNY {
+  PAPER { R 0.867 G 0.49 B 0.212 }
+  RIBBON { R 0.875 G 0.098 B 0.161 }
+}
+rule PAPER {
+  BLOCK_0p782_0p696_0p64_0 { z 0.32 }
+  BLOCK_0p83_0p744_0p142_0 { z 0.597 }
+}
+rule RIBBON {
+  BLOCK_0p11_0p756_0p686_0 { z 0.341 }
+  BLOCK_0p841_0p115_0p684_0 { z 0.34 }
+  SPECTACLE { x -0.108 z 0.787 rx 90 s 0.111 }
+  SPECTACLE { x 0.108 z 0.787 rx 90 s 0.111 }
+  BALL { z 0.704 s 0.072 }
+}
+rule FIR_TIP {
+  MOVETO { s 0.52 }
+  LINETO(CIRCLE24) { z 1.75 s 0.02115 }
+}
+rule SMOCK {
+  MOVETO { z 0.547 s 0.485 }
+  LINETO(CIRCLE24) { z 0.14639 s 1.12165 }
+  LINETO(CIRCLE24) { z 0.88603 s 0.78125 }
+  LINETO(CIRCLE24) { z 0.39765 s 0.52706 }
+}
+rule PEEK fps 1 {
+  2*{} PEEK_CYCLE {}
+  KEY { rz -19 }
+}
+rule PEEK_CYCLE {
+  KEY { rz -19 }
+  KEY { rz -24 }
+  KEY { rz -13 }
+  KEY { rz 1 rx -8 }
+  KEY { rz 15 rx -7 }
+  KEY { rz 20 }
+  KEY { rz 8 }
+  KEY { rz -6 }
+}
+rule FRECKLES {
+  BALL { y 0.077 z 0.034 s 0.587 R 0.714 G 0.341 B 0.157 }
+  BALL { y -0.082 z -0.016 s 0.541 R 1 G 0.753 B 0.569 }
+  BALL { x -0.505 y -0.108 z -0.033 s 0.152 R 1 G 0.753 B 0.569 }
+  FIR_TIP { x -0.475 y -0.102 z -0.033 ry -58 s 0.324 R 1 G 0.753 B 0.569 }
+  BALL { x -0.33 y -0.479 z -0.126 s 0.083 R 1 G 0.451 B 0.361 }
+  BALL { x -0.185 y -0.582 z 0.016 s 0.06 R 0.082 G 0.059 B 0.129 }
+  BALL { x -0.201 y -0.627 z 0.038 s 0.018 R 0.906 G 0.965 B 1 }
+  BALL { x -0.402 y -0.339 z 0.222 s 0.129 R 0.714 G 0.341 B 0.157 }
+  BALL { x 0.505 y -0.108 z -0.033 s 0.152 R 1 G 0.753 B 0.569 }
+  FIR_TIP { x 0.475 y -0.102 z -0.033 ry 58 s 0.324 R 1 G 0.753 B 0.569 }
+  BALL { x 0.33 y -0.479 z -0.126 s 0.083 R 1 G 0.451 B 0.361 }
+  BALL { x 0.185 y -0.582 z 0.016 s 0.06 R 0.082 G 0.059 B 0.129 }
+  BALL { x 0.169 y -0.627 z 0.038 s 0.018 R 0.906 G 0.965 B 1 }
+  BALL { x 0.402 y -0.339 z 0.222 s 0.129 R 0.714 G 0.341 B 0.157 }
+  BALL { y -0.613 z -0.087 s 0.097 R 1 G 0.553 B 0.4 }
+  BALL { y -0.563 z -0.226 s 0.074 R 0.365 G 0.078 B 0.145 }
+}
+
+// Alternating footfalls • planted sole, knee lift, forward swing and heel strike
+rule SOCK_TOP {
+  DISC_0p129_0_0p333_0p01 { z -0.165 R 0.612 G 0.051 B 0.137 }
+  DISC_0p134_0_0p097_0p01 { z -0.138 R 1 G 0.945 B 0.824 }
+}
+rule SOCK_LOW {
+  DISC_0p129_0_0p325_0p01 { z -0.152 R 0.612 G 0.051 B 0.137 }
+  DISC_0p135_0_0p093_0p01 { z -0.09 R 1 G 0.945 B 0.824 }
+}
+rule BOOT {
+  BALL { y -0.065 s 0.175 R 0.051 G 0.255 B 0.271 }
+  BALL { y -0.229 s 0.125 R 0.051 G 0.255 B 0.271 }
+}
+rule SLEEVE {
+  DISC_0p132_0_0p468_0p01 { z -0.232 R 0.031 G 0.325 B 0.282 }
+  DISC_0p149_0_0p106_0p01 { z -0.443 R 1 G 0.945 B 0.824 }
+  BALL { y -0.034 z -0.588 s 0.171 R 0.875 G 0.098 B 0.161 }
+}
+rule BOUNCE_0 fps 8 {
+  16*{} BOUNCE_0_CYCLE {}
+  KEY { z -0.072 }
+}
+rule BOUNCE_0_CYCLE {
+  KEY { z -0.072 }
+  KEY { z 0.053 }
+  KEY { z 0.1 }
+  KEY { z 0.053 }
+  KEY { z -0.072 }
+  KEY { z 0.053 }
+  KEY { z 0.1 }
+  KEY { z 0.053 }
+}
+rule HIP_LEFT_0 fps 8 {
+  16*{} HIP_LEFT_0_CYCLE {}
+  KEY { rx -42 }
+}
+rule HIP_LEFT_0_CYCLE {
+  KEY { rx -42 }
+  KEY { rx -22 }
+  KEY { rx 0 }
+  KEY { rx 22 }
+  KEY { rx 42 }
+  KEY { rx 15 }
+  KEY { rx -26 }
+  KEY { rx -51 }
+}
+rule KNEE_LEFT_0 fps 8 {
+  16*{} KNEE_LEFT_0_CYCLE {}
+  KEY { rx 0 }
+}
+rule KNEE_LEFT_0_CYCLE {
+  KEY { rx 0 }
+  KEY { rx 0 }
+  KEY { rx 0 }
+  KEY { rx 0 }
+  KEY { rx 0 }
+  KEY { rx 43 }
+  KEY { rx 59 }
+  KEY { rx 24 }
+}
+rule ANKLE_LEFT_0 fps 8 {
+  16*{} ANKLE_LEFT_0_CYCLE {}
+  KEY { rx 42 }
+}
+rule ANKLE_LEFT_0_CYCLE {
+  KEY { rx 42 }
+  KEY { rx 22 }
+  KEY { rx 0 }
+  KEY { rx -22 }
+  KEY { rx -42 }
+  KEY { rx -37 }
+  KEY { rx -20 }
+  KEY { rx 26 }
+}
+rule ARM_LEFT_0 fps 8 {
+  16*{} ARM_LEFT_0_CYCLE {}
+  KEY { rx 36 }
+}
+rule ARM_LEFT_0_CYCLE {
+  KEY { rx 36 }
+  KEY { rx 25 }
+  KEY { rx 0 }
+  KEY { rx -25 }
+  KEY { rx -36 }
+  KEY { rx -25 }
+  KEY { rx 0 }
+  KEY { rx 26 }
+}
+rule THIGH_LEFT_0 : HIP_LEFT_0 {
+  SOCK_TOP {}
+  SHIN_LEFT_0 { z -.32 }
+}
+rule SHIN_LEFT_0 : KNEE_LEFT_0 {
+  SOCK_LOW {}
+  FOOT_LEFT_0 { z -.336 }
+}
+rule FOOT_LEFT_0 : ANKLE_LEFT_0 { BOOT {} }
+rule ARM_SWING_LEFT_0 : ARM_LEFT_0 { SLEEVE {} }
+rule HIP_RIGHT_0 fps 8 {
+  16*{} HIP_RIGHT_0_CYCLE {}
+  KEY { rx 42 }
+}
+rule HIP_RIGHT_0_CYCLE {
+  KEY { rx 42 }
+  KEY { rx 15 }
+  KEY { rx -26 }
+  KEY { rx -51 }
+  KEY { rx -42 }
+  KEY { rx -22 }
+  KEY { rx 0 }
+  KEY { rx 22 }
+}
+rule KNEE_RIGHT_0 fps 8 {
+  16*{} KNEE_RIGHT_0_CYCLE {}
+  KEY { rx 0 }
+}
+rule KNEE_RIGHT_0_CYCLE {
+  KEY { rx 0 }
+  KEY { rx 43 }
+  KEY { rx 59 }
+  KEY { rx 24 }
+  KEY { rx 0 }
+  KEY { rx 0 }
+  KEY { rx 0 }
+  KEY { rx 0 }
+}
+rule ANKLE_RIGHT_0 fps 8 {
+  16*{} ANKLE_RIGHT_0_CYCLE {}
+  KEY { rx -42 }
+}
+rule ANKLE_RIGHT_0_CYCLE {
+  KEY { rx -42 }
+  KEY { rx -37 }
+  KEY { rx -20 }
+  KEY { rx 26 }
+  KEY { rx 42 }
+  KEY { rx 22 }
+  KEY { rx 0 }
+  KEY { rx -22 }
+}
+rule ARM_RIGHT_0 fps 8 {
+  16*{} ARM_RIGHT_0_CYCLE {}
+  KEY { rx -36 }
+}
+rule ARM_RIGHT_0_CYCLE {
+  KEY { rx -36 }
+  KEY { rx -25 }
+  KEY { rx 0 }
+  KEY { rx 26 }
+  KEY { rx 36 }
+  KEY { rx 25 }
+  KEY { rx 0 }
+  KEY { rx -25 }
+}
+rule THIGH_RIGHT_0 : HIP_RIGHT_0 {
+  SOCK_TOP {}
+  SHIN_RIGHT_0 { z -.32 }
+}
+rule SHIN_RIGHT_0 : KNEE_RIGHT_0 {
+  SOCK_LOW {}
+  FOOT_RIGHT_0 { z -.336 }
+}
+rule FOOT_RIGHT_0 : ANKLE_RIGHT_0 { BOOT {} }
+rule ARM_SWING_RIGHT_0 : ARM_RIGHT_0 { SLEEVE {} }
+rule STRIDE_0 {
+  THIGH_LEFT_0 { x -0.212 z 0.742 }
+  THIGH_RIGHT_0 { x 0.212 z 0.742 }
+}
+rule BOUNCE_1 fps 8 {
+  16*{} BOUNCE_1_CYCLE {}
+  KEY { z 0.053 }
+}
+rule BOUNCE_1_CYCLE {
+  KEY { z 0.053 }
+  KEY { z -0.072 }
+  KEY { z 0.053 }
+  KEY { z 0.1 }
+  KEY { z 0.053 }
+  KEY { z -0.072 }
+  KEY { z 0.053 }
+  KEY { z 0.1 }
+}
+rule HIP_LEFT_1 fps 8 {
+  16*{} HIP_LEFT_1_CYCLE {}
+  KEY { rx 22 }
+}
+rule HIP_LEFT_1_CYCLE {
+  KEY { rx 22 }
+  KEY { rx 42 }
+  KEY { rx 15 }
+  KEY { rx -26 }
+  KEY { rx -51 }
+  KEY { rx -42 }
+  KEY { rx -22 }
+  KEY { rx 0 }
+}
+rule KNEE_LEFT_1 fps 8 {
+  16*{} KNEE_LEFT_1_CYCLE {}
+  KEY { rx 0 }
+}
+rule KNEE_LEFT_1_CYCLE {
+  KEY { rx 0 }
+  KEY { rx 0 }
+  KEY { rx 43 }
+  KEY { rx 59 }
+  KEY { rx 24 }
+  KEY { rx 0 }
+  KEY { rx 0 }
+  KEY { rx 0 }
+}
+rule ANKLE_LEFT_1 fps 8 {
+  16*{} ANKLE_LEFT_1_CYCLE {}
+  KEY { rx -22 }
+}
+rule ANKLE_LEFT_1_CYCLE {
+  KEY { rx -22 }
+  KEY { rx -42 }
+  KEY { rx -37 }
+  KEY { rx -20 }
+  KEY { rx 26 }
+  KEY { rx 42 }
+  KEY { rx 22 }
+  KEY { rx 0 }
+}
+rule ARM_LEFT_1 fps 8 {
+  16*{} ARM_LEFT_1_CYCLE {}
+  KEY { rx -25 }
+}
+rule ARM_LEFT_1_CYCLE {
+  KEY { rx -25 }
+  KEY { rx -36 }
+  KEY { rx -25 }
+  KEY { rx 0 }
+  KEY { rx 26 }
+  KEY { rx 36 }
+  KEY { rx 25 }
+  KEY { rx 0 }
+}
+rule THIGH_LEFT_1 : HIP_LEFT_1 {
+  SOCK_TOP {}
+  SHIN_LEFT_1 { z -.32 }
+}
+rule SHIN_LEFT_1 : KNEE_LEFT_1 {
+  SOCK_LOW {}
+  FOOT_LEFT_1 { z -.336 }
+}
+rule FOOT_LEFT_1 : ANKLE_LEFT_1 { BOOT {} }
+rule ARM_SWING_LEFT_1 : ARM_LEFT_1 { SLEEVE {} }
+rule HIP_RIGHT_1 fps 8 {
+  16*{} HIP_RIGHT_1_CYCLE {}
+  KEY { rx -51 }
+}
+rule HIP_RIGHT_1_CYCLE {
+  KEY { rx -51 }
+  KEY { rx -42 }
+  KEY { rx -22 }
+  KEY { rx 0 }
+  KEY { rx 22 }
+  KEY { rx 42 }
+  KEY { rx 15 }
+  KEY { rx -26 }
+}
+rule KNEE_RIGHT_1 fps 8 {
+  16*{} KNEE_RIGHT_1_CYCLE {}
+  KEY { rx 24 }
+}
+rule KNEE_RIGHT_1_CYCLE {
+  KEY { rx 24 }
+  KEY { rx 0 }
+  KEY { rx 0 }
+  KEY { rx 0 }
+  KEY { rx 0 }
+  KEY { rx 0 }
+  KEY { rx 43 }
+  KEY { rx 59 }
+}
+rule ANKLE_RIGHT_1 fps 8 {
+  16*{} ANKLE_RIGHT_1_CYCLE {}
+  KEY { rx 26 }
+}
+rule ANKLE_RIGHT_1_CYCLE {
+  KEY { rx 26 }
+  KEY { rx 42 }
+  KEY { rx 22 }
+  KEY { rx 0 }
+  KEY { rx -22 }
+  KEY { rx -42 }
+  KEY { rx -37 }
+  KEY { rx -20 }
+}
+rule ARM_RIGHT_1 fps 8 {
+  16*{} ARM_RIGHT_1_CYCLE {}
+  KEY { rx 26 }
+}
+rule ARM_RIGHT_1_CYCLE {
+  KEY { rx 26 }
+  KEY { rx 36 }
+  KEY { rx 25 }
+  KEY { rx 0 }
+  KEY { rx -25 }
+  KEY { rx -36 }
+  KEY { rx -25 }
+  KEY { rx 0 }
+}
+rule THIGH_RIGHT_1 : HIP_RIGHT_1 {
+  SOCK_TOP {}
+  SHIN_RIGHT_1 { z -.32 }
+}
+rule SHIN_RIGHT_1 : KNEE_RIGHT_1 {
+  SOCK_LOW {}
+  FOOT_RIGHT_1 { z -.336 }
+}
+rule FOOT_RIGHT_1 : ANKLE_RIGHT_1 { BOOT {} }
+rule ARM_SWING_RIGHT_1 : ARM_RIGHT_1 { SLEEVE {} }
+rule STRIDE_1 {
+  THIGH_LEFT_1 { x -0.212 z 0.742 }
+  THIGH_RIGHT_1 { x 0.212 z 0.742 }
+}
+rule BOUNCE_2 fps 8 {
+  16*{} BOUNCE_2_CYCLE {}
+  KEY { z 0.1 }
+}
+rule BOUNCE_2_CYCLE {
+  KEY { z 0.1 }
+  KEY { z 0.053 }
+  KEY { z -0.072 }
+  KEY { z 0.053 }
+  KEY { z 0.1 }
+  KEY { z 0.053 }
+  KEY { z -0.072 }
+  KEY { z 0.053 }
+}
+rule HIP_LEFT_2 fps 8 {
+  16*{} HIP_LEFT_2_CYCLE {}
+  KEY { rx -26 }
+}
+rule HIP_LEFT_2_CYCLE {
+  KEY { rx -26 }
+  KEY { rx -51 }
+  KEY { rx -42 }
+  KEY { rx -22 }
+  KEY { rx 0 }
+  KEY { rx 22 }
+  KEY { rx 42 }
+  KEY { rx 15 }
+}
+rule KNEE_LEFT_2 fps 8 {
+  16*{} KNEE_LEFT_2_CYCLE {}
+  KEY { rx 59 }
+}
+rule KNEE_LEFT_2_CYCLE {
+  KEY { rx 59 }
+  KEY { rx 24 }
+  KEY { rx 0 }
+  KEY { rx 0 }
+  KEY { rx 0 }
+  KEY { rx 0 }
+  KEY { rx 0 }
+  KEY { rx 43 }
+}
+rule ANKLE_LEFT_2 fps 8 {
+  16*{} ANKLE_LEFT_2_CYCLE {}
+  KEY { rx -20 }
+}
+rule ANKLE_LEFT_2_CYCLE {
+  KEY { rx -20 }
+  KEY { rx 26 }
+  KEY { rx 42 }
+  KEY { rx 22 }
+  KEY { rx 0 }
+  KEY { rx -22 }
+  KEY { rx -42 }
+  KEY { rx -37 }
+}
+rule ARM_LEFT_2 fps 8 {
+  16*{} ARM_LEFT_2_CYCLE {}
+  KEY { rx 0 }
+}
+rule ARM_LEFT_2_CYCLE {
+  KEY { rx 0 }
+  KEY { rx 26 }
+  KEY { rx 36 }
+  KEY { rx 25 }
+  KEY { rx 0 }
+  KEY { rx -25 }
+  KEY { rx -36 }
+  KEY { rx -25 }
+}
+rule THIGH_LEFT_2 : HIP_LEFT_2 {
+  SOCK_TOP {}
+  SHIN_LEFT_2 { z -.32 }
+}
+rule SHIN_LEFT_2 : KNEE_LEFT_2 {
+  SOCK_LOW {}
+  FOOT_LEFT_2 { z -.336 }
+}
+rule FOOT_LEFT_2 : ANKLE_LEFT_2 { BOOT {} }
+rule ARM_SWING_LEFT_2 : ARM_LEFT_2 { SLEEVE {} }
+rule HIP_RIGHT_2 fps 8 {
+  16*{} HIP_RIGHT_2_CYCLE {}
+  KEY { rx 0 }
+}
+rule HIP_RIGHT_2_CYCLE {
+  KEY { rx 0 }
+  KEY { rx 22 }
+  KEY { rx 42 }
+  KEY { rx 15 }
+  KEY { rx -26 }
+  KEY { rx -51 }
+  KEY { rx -42 }
+  KEY { rx -22 }
+}
+rule KNEE_RIGHT_2 fps 8 {
+  16*{} KNEE_RIGHT_2_CYCLE {}
+  KEY { rx 0 }
+}
+rule KNEE_RIGHT_2_CYCLE {
+  KEY { rx 0 }
+  KEY { rx 0 }
+  KEY { rx 0 }
+  KEY { rx 43 }
+  KEY { rx 59 }
+  KEY { rx 24 }
+  KEY { rx 0 }
+  KEY { rx 0 }
+}
+rule ANKLE_RIGHT_2 fps 8 {
+  16*{} ANKLE_RIGHT_2_CYCLE {}
+  KEY { rx 0 }
+}
+rule ANKLE_RIGHT_2_CYCLE {
+  KEY { rx 0 }
+  KEY { rx -22 }
+  KEY { rx -42 }
+  KEY { rx -37 }
+  KEY { rx -20 }
+  KEY { rx 26 }
+  KEY { rx 42 }
+  KEY { rx 22 }
+}
+rule ARM_RIGHT_2 fps 8 {
+  16*{} ARM_RIGHT_2_CYCLE {}
+  KEY { rx 0 }
+}
+rule ARM_RIGHT_2_CYCLE {
+  KEY { rx 0 }
+  KEY { rx -25 }
+  KEY { rx -36 }
+  KEY { rx -25 }
+  KEY { rx 0 }
+  KEY { rx 26 }
+  KEY { rx 36 }
+  KEY { rx 25 }
+}
+rule THIGH_RIGHT_2 : HIP_RIGHT_2 {
+  SOCK_TOP {}
+  SHIN_RIGHT_2 { z -.32 }
+}
+rule SHIN_RIGHT_2 : KNEE_RIGHT_2 {
+  SOCK_LOW {}
+  FOOT_RIGHT_2 { z -.336 }
+}
+rule FOOT_RIGHT_2 : ANKLE_RIGHT_2 { BOOT {} }
+rule ARM_SWING_RIGHT_2 : ARM_RIGHT_2 { SLEEVE {} }
+rule STRIDE_2 {
+  THIGH_LEFT_2 { x -0.212 z 0.742 }
+  THIGH_RIGHT_2 { x 0.212 z 0.742 }
+}
+rule HAT_0 : PEEK {
+  FRECKLES { }
+  CAP_CLOTH { z 0.316 ry -17 s 0.698 R 0.051 G 0.522 B 0.388 }
+  DISC_0p617_0_0p171_0p047 { z 0.302 ry -17 R 0.875 G 0.098 B 0.161 }
+  BALL { x 0.506 z 1 s 0.142 R 1 G 0.663 B 0.192 }
+}
+rule TUNIC_0 {
+  SMOCK { z 0.1 R 0.051 G 0.522 B 0.388 }
+  DISC_0p551_0_0p096_0p01 { z 0.73 R 1 G 0.663 B 0.192 }
+  BALL { y -0.476 z 0.924 s 0.067 R 1 G 0.898 B 0.506 }
+  BALL { y -0.427 z 1.12 s 0.067 R 1 G 0.898 B 0.506 }
+  DISC_0p457_0_0p156_0p06 { z 1.303 R 0.875 G 0.098 B 0.161 }
+  HAT_0 { z 1.814 rz -22 }
+}
+rule HAT_1 : PEEK {
+  FRECKLES { }
+  CAP_CLOTH { z 0.316 ry -17 s 0.698 R 0.875 G 0.098 B 0.161 }
+  DISC_0p617_0_0p171_0p047 { z 0.302 ry -17 R 1 G 0.663 B 0.192 }
+  BALL { x 0.506 z 1 s 0.142 R 1 G 0.663 B 0.192 }
+}
+rule TUNIC_1 {
+  SMOCK { z 0.1 R 0.875 G 0.098 B 0.161 }
+  DISC_0p551_0_0p096_0p01 { z 0.73 R 1 G 0.663 B 0.192 }
+  BALL { y -0.476 z 0.924 s 0.067 R 1 G 0.898 B 0.506 }
+  BALL { y -0.427 z 1.12 s 0.067 R 1 G 0.898 B 0.506 }
+  DISC_0p457_0_0p156_0p06 { z 1.303 R 0.031 G 0.325 B 0.282 }
+  HAT_1 { z 1.814 rz 16 }
+}
+rule HAT_2 : PEEK {
+  FRECKLES { }
+  CAP_CLOTH { z 0.316 ry -17 s 0.698 R 0.051 G 0.565 B 0.522 }
+  DISC_0p617_0_0p171_0p047 { z 0.302 ry -17 R 0.875 G 0.098 B 0.161 }
+  BALL { x 0.506 z 1 s 0.142 R 1 G 0.663 B 0.192 }
+}
+rule TUNIC_2 {
+  SMOCK { z 0.1 R 0.051 G 0.565 B 0.522 }
+  DISC_0p551_0_0p096_0p01 { z 0.73 R 1 G 0.663 B 0.192 }
+  BALL { y -0.476 z 0.924 s 0.067 R 1 G 0.898 B 0.506 }
+  BALL { y -0.427 z 1.12 s 0.067 R 1 G 0.898 B 0.506 }
+  DISC_0p457_0_0p156_0p06 { z 1.303 R 0.875 G 0.098 B 0.161 }
+  HAT_2 { z 1.814 rz 24 }
+}
+rule HAT_3 : PEEK {
+  FRECKLES { }
+  CAP_CLOTH { z 0.316 ry -17 s 0.698 R 0.157 G 0.439 B 0.678 }
+  DISC_0p617_0_0p171_0p047 { z 0.302 ry -17 R 1 G 0.663 B 0.192 }
+  BALL { x 0.506 z 1 s 0.142 R 1 G 0.663 B 0.192 }
+}
+rule TUNIC_3 {
+  SMOCK { z 0.1 R 0.157 G 0.439 B 0.678 }
+  DISC_0p551_0_0p096_0p01 { z 0.73 R 1 G 0.663 B 0.192 }
+  BALL { y -0.476 z 0.924 s 0.067 R 1 G 0.898 B 0.506 }
+  BALL { y -0.427 z 1.12 s 0.067 R 1 G 0.898 B 0.506 }
+  DISC_0p457_0_0p156_0p06 { z 1.303 R 0.031 G 0.325 B 0.282 }
+  HAT_3 { z 1.814 rz -19 }
+}
+rule ELF_0 : BOUNCE_0 {
+  STRIDE_0 { }
+  TUNIC_0 { }
+  ARM_SWING_LEFT_0 { x -0.493 z 1.231 ry 7 }
+  ARM_SWING_RIGHT_0 { x 0.493 z 1.231 ry -7 }
+}
+rule ELF_1 : BOUNCE_1 {
+  STRIDE_1 { }
+  TUNIC_1 { }
+  DISC_0p13_0_0p605_0p01 { x -0.478 y -0.278 z 1.19 rx 90 R 0.031 G 0.325 B 0.282 }
+  BALL { x -0.462 y -0.631 z 1.166 s 0.152 R 1 G 0.945 B 0.824 }
+  DISC_0p13_0_0p605_0p01 { x 0.478 y -0.278 z 1.19 rx 90 R 0.031 G 0.325 B 0.282 }
+  BALL { x 0.462 y -0.631 z 1.166 s 0.152 R 1 G 0.945 B 0.824 }
+  PEPPER { y -0.794 z 0.88 s 0.845 }
+}
+rule ELF_2 : BOUNCE_2 {
+  STRIDE_2 { }
+  TUNIC_2 { }
+  ARM_SWING_LEFT_2 { x -0.493 z 1.231 ry 7 }
+  ARM_SWING_RIGHT_2 { x 0.493 z 1.231 ry -7 }
+}
+rule ELF_3 : BOUNCE_0 {
+  STRIDE_0 { }
+  TUNIC_3 { }
+  DISC_0p13_0_0p605_0p01 { x -0.478 y -0.278 z 1.19 rx 90 R 0.031 G 0.325 B 0.282 }
+  BALL { x -0.462 y -0.631 z 1.166 s 0.152 R 1 G 0.945 B 0.824 }
+  DISC_0p13_0_0p605_0p01 { x 0.478 y -0.278 z 1.19 rx 90 R 0.031 G 0.325 B 0.282 }
+  BALL { x 0.462 y -0.631 z 1.166 s 0.152 R 1 G 0.945 B 0.824 }
+  SUNNY { y -0.794 z 0.88 s 0.845 }
+}
+rule ELF_4 : BOUNCE_1 {
+  STRIDE_1 { }
+  TUNIC_0 { }
+  ARM_SWING_LEFT_1 { x -0.493 z 1.231 ry 7 }
+  ARM_SWING_RIGHT_1 { x 0.493 z 1.231 ry -7 }
+}
+rule ELF_5 : BOUNCE_2 {
+  STRIDE_2 { }
+  TUNIC_1 { }
+  ARM_SWING_LEFT_2 { x -0.493 z 1.231 ry 7 }
+  ARM_SWING_RIGHT_2 { x 0.493 z 1.231 ry -7 }
+}
+rule ELF_6 : BOUNCE_0 {
+  STRIDE_0 { }
+  TUNIC_2 { }
+  DISC_0p13_0_0p605_0p01 { x -0.478 y -0.278 z 1.19 rx 90 R 0.031 G 0.325 B 0.282 }
+  BALL { x -0.462 y -0.631 z 1.166 s 0.152 R 1 G 0.945 B 0.824 }
+  DISC_0p13_0_0p605_0p01 { x 0.478 y -0.278 z 1.19 rx 90 R 0.031 G 0.325 B 0.282 }
+  BALL { x 0.462 y -0.631 z 1.166 s 0.152 R 1 G 0.945 B 0.824 }
+  OCEAN { y -0.794 z 0.88 s 0.845 }
+}
+
+// Two walking circuits • each elf follows a lane and turns at the aisle ends
+rule ROUTE_0 fps 4 {
+  KEY { x -3.64 y -0.569 rz 90 }
+  KEY { x -3.36 y -0.569 rz 90 }
+  KEY { x -3.08 y -0.569 rz 90 }
+  KEY { x -2.8 y -0.569 rz 90 }
+  KEY { x -2.52 y -0.569 rz 90 }
+  KEY { x -2.24 y -0.569 rz 90 }
+  KEY { x -1.96 y -0.569 rz 90 }
+  KEY { x -1.68 y -0.569 rz 90 }
+  KEY { x -1.4 y -0.569 rz 90 }
+  KEY { x -1.12 y -0.569 rz 90 }
+  KEY { x -0.84 y -0.569 rz 90 }
+  KEY { x -0.56 y -0.569 rz 90 }
+  KEY { x -0.28 y -0.569 rz 90 }
+  KEY { y -0.569 rz 90 }
+  KEY { x 0.28 y -0.569 rz 90 }
+  KEY { x 0.56 y -0.569 rz 90 }
+  KEY { x 0.84 y -0.569 rz 90 }
+  KEY { x 1.12 y -0.569 rz 90 }
+  KEY { x 1.4 y -0.569 rz 90 }
+  KEY { x 1.68 y -0.569 rz 90 }
+  KEY { x 1.96 y -0.569 rz 90 }
+  KEY { x 2.24 y -0.569 rz 90 }
+  KEY { x 2.52 y -0.569 rz 90 }
+  KEY { x 2.8 y -0.569 rz 90 }
+  KEY { x 3.08 y -0.569 rz 90 }
+  KEY { x 3.36 y -0.569 rz 90 }
+  KEY { x 3.64 y -0.569 rz 90 }
+  KEY { x 3.9245 y -0.49277 rz 120 }
+  KEY { x 4.13277 y -0.2845 rz 150 }
+  KEY { x 4.209 y 0 rz 180 }
+  KEY { x 4.13277 y 0.2845 rz 210 }
+  KEY { x 3.9245 y 0.49277 rz 240 }
+  KEY { x 3.64 y 0.569 rz 270 }
+  KEY { x 3.36 y 0.569 rz 270 }
+  KEY { x 3.08 y 0.569 rz 270 }
+  KEY { x 2.8 y 0.569 rz 270 }
+  KEY { x 2.52 y 0.569 rz 270 }
+  KEY { x 2.24 y 0.569 rz 270 }
+  KEY { x 1.96 y 0.569 rz 270 }
+  KEY { x 1.68 y 0.569 rz 270 }
+  KEY { x 1.4 y 0.569 rz 270 }
+  KEY { x 1.12 y 0.569 rz 270 }
+  KEY { x 0.84 y 0.569 rz 270 }
+  KEY { x 0.56 y 0.569 rz 270 }
+  KEY { x 0.28 y 0.569 rz 270 }
+  KEY { y 0.569 rz 270 }
+  KEY { x -0.28 y 0.569 rz 270 }
+  KEY { x -0.56 y 0.569 rz 270 }
+  KEY { x -0.84 y 0.569 rz 270 }
+  KEY { x -1.12 y 0.569 rz 270 }
+  KEY { x -1.4 y 0.569 rz 270 }
+  KEY { x -1.68 y 0.569 rz 270 }
+  KEY { x -1.96 y 0.569 rz 270 }
+  KEY { x -2.24 y 0.569 rz 270 }
+  KEY { x -2.52 y 0.569 rz 270 }
+  KEY { x -2.8 y 0.569 rz 270 }
+  KEY { x -3.08 y 0.569 rz 270 }
+  KEY { x -3.36 y 0.569 rz 270 }
+  KEY { x -3.64 y 0.569 rz 270 }
+  KEY { x -3.9245 y 0.49277 rz 300 }
+  KEY { x -4.13277 y 0.2845 rz 330 }
+  KEY { x -4.209 y 0 rz 0 }
+  KEY { x -4.13277 y -0.2845 rz 30 }
+  KEY { x -3.9245 y -0.49277 rz 60 }
+  KEY { x -3.64 y -0.569 rz 90 }
+}
+rule WALKER_0 : ROUTE_0 { ELF_0 { s 0.53 } }
+rule ROUTE_1 fps 4 {
+  KEY { y -0.569 rz 90 }
+  KEY { x 0.28 y -0.569 rz 90 }
+  KEY { x 0.56 y -0.569 rz 90 }
+  KEY { x 0.84 y -0.569 rz 90 }
+  KEY { x 1.12 y -0.569 rz 90 }
+  KEY { x 1.4 y -0.569 rz 90 }
+  KEY { x 1.68 y -0.569 rz 90 }
+  KEY { x 1.96 y -0.569 rz 90 }
+  KEY { x 2.24 y -0.569 rz 90 }
+  KEY { x 2.52 y -0.569 rz 90 }
+  KEY { x 2.8 y -0.569 rz 90 }
+  KEY { x 3.08 y -0.569 rz 90 }
+  KEY { x 3.36 y -0.569 rz 90 }
+  KEY { x 3.64 y -0.569 rz 90 }
+  KEY { x 3.9245 y -0.49277 rz 120 }
+  KEY { x 4.13277 y -0.2845 rz 150 }
+  KEY { x 4.209 y 0 rz 180 }
+  KEY { x 4.13277 y 0.2845 rz 210 }
+  KEY { x 3.9245 y 0.49277 rz 240 }
+  KEY { x 3.64 y 0.569 rz 270 }
+  KEY { x 3.36 y 0.569 rz 270 }
+  KEY { x 3.08 y 0.569 rz 270 }
+  KEY { x 2.8 y 0.569 rz 270 }
+  KEY { x 2.52 y 0.569 rz 270 }
+  KEY { x 2.24 y 0.569 rz 270 }
+  KEY { x 1.96 y 0.569 rz 270 }
+  KEY { x 1.68 y 0.569 rz 270 }
+  KEY { x 1.4 y 0.569 rz 270 }
+  KEY { x 1.12 y 0.569 rz 270 }
+  KEY { x 0.84 y 0.569 rz 270 }
+  KEY { x 0.56 y 0.569 rz 270 }
+  KEY { x 0.28 y 0.569 rz 270 }
+  KEY { y 0.569 rz 270 }
+  KEY { x -0.28 y 0.569 rz 270 }
+  KEY { x -0.56 y 0.569 rz 270 }
+  KEY { x -0.84 y 0.569 rz 270 }
+  KEY { x -1.12 y 0.569 rz 270 }
+  KEY { x -1.4 y 0.569 rz 270 }
+  KEY { x -1.68 y 0.569 rz 270 }
+  KEY { x -1.96 y 0.569 rz 270 }
+  KEY { x -2.24 y 0.569 rz 270 }
+  KEY { x -2.52 y 0.569 rz 270 }
+  KEY { x -2.8 y 0.569 rz 270 }
+  KEY { x -3.08 y 0.569 rz 270 }
+  KEY { x -3.36 y 0.569 rz 270 }
+  KEY { x -3.64 y 0.569 rz 270 }
+  KEY { x -3.9245 y 0.49277 rz 300 }
+  KEY { x -4.13277 y 0.2845 rz 330 }
+  KEY { x -4.209 y 0 rz 0 }
+  KEY { x -4.13277 y -0.2845 rz 30 }
+  KEY { x -3.9245 y -0.49277 rz 60 }
+  KEY { x -3.64 y -0.569 rz 90 }
+  KEY { x -3.36 y -0.569 rz 90 }
+  KEY { x -3.08 y -0.569 rz 90 }
+  KEY { x -2.8 y -0.569 rz 90 }
+  KEY { x -2.52 y -0.569 rz 90 }
+  KEY { x -2.24 y -0.569 rz 90 }
+  KEY { x -1.96 y -0.569 rz 90 }
+  KEY { x -1.68 y -0.569 rz 90 }
+  KEY { x -1.4 y -0.569 rz 90 }
+  KEY { x -1.12 y -0.569 rz 90 }
+  KEY { x -0.84 y -0.569 rz 90 }
+  KEY { x -0.56 y -0.569 rz 90 }
+  KEY { x -0.28 y -0.569 rz 90 }
+  KEY { y -0.569 rz 90 }
+}
+rule WALKER_1 : ROUTE_1 { ELF_1 { s 0.52 } }
+rule ROUTE_2 fps 4 {
+  KEY { x 3.64 y -0.569 rz 90 }
+  KEY { x 3.9245 y -0.49277 rz 120 }
+  KEY { x 4.13277 y -0.2845 rz 150 }
+  KEY { x 4.209 y 0 rz 180 }
+  KEY { x 4.13277 y 0.2845 rz 210 }
+  KEY { x 3.9245 y 0.49277 rz 240 }
+  KEY { x 3.64 y 0.569 rz 270 }
+  KEY { x 3.36 y 0.569 rz 270 }
+  KEY { x 3.08 y 0.569 rz 270 }
+  KEY { x 2.8 y 0.569 rz 270 }
+  KEY { x 2.52 y 0.569 rz 270 }
+  KEY { x 2.24 y 0.569 rz 270 }
+  KEY { x 1.96 y 0.569 rz 270 }
+  KEY { x 1.68 y 0.569 rz 270 }
+  KEY { x 1.4 y 0.569 rz 270 }
+  KEY { x 1.12 y 0.569 rz 270 }
+  KEY { x 0.84 y 0.569 rz 270 }
+  KEY { x 0.56 y 0.569 rz 270 }
+  KEY { x 0.28 y 0.569 rz 270 }
+  KEY { y 0.569 rz 270 }
+  KEY { x -0.28 y 0.569 rz 270 }
+  KEY { x -0.56 y 0.569 rz 270 }
+  KEY { x -0.84 y 0.569 rz 270 }
+  KEY { x -1.12 y 0.569 rz 270 }
+  KEY { x -1.4 y 0.569 rz 270 }
+  KEY { x -1.68 y 0.569 rz 270 }
+  KEY { x -1.96 y 0.569 rz 270 }
+  KEY { x -2.24 y 0.569 rz 270 }
+  KEY { x -2.52 y 0.569 rz 270 }
+  KEY { x -2.8 y 0.569 rz 270 }
+  KEY { x -3.08 y 0.569 rz 270 }
+  KEY { x -3.36 y 0.569 rz 270 }
+  KEY { x -3.64 y 0.569 rz 270 }
+  KEY { x -3.9245 y 0.49277 rz 300 }
+  KEY { x -4.13277 y 0.2845 rz 330 }
+  KEY { x -4.209 y 0 rz 0 }
+  KEY { x -4.13277 y -0.2845 rz 30 }
+  KEY { x -3.9245 y -0.49277 rz 60 }
+  KEY { x -3.64 y -0.569 rz 90 }
+  KEY { x -3.36 y -0.569 rz 90 }
+  KEY { x -3.08 y -0.569 rz 90 }
+  KEY { x -2.8 y -0.569 rz 90 }
+  KEY { x -2.52 y -0.569 rz 90 }
+  KEY { x -2.24 y -0.569 rz 90 }
+  KEY { x -1.96 y -0.569 rz 90 }
+  KEY { x -1.68 y -0.569 rz 90 }
+  KEY { x -1.4 y -0.569 rz 90 }
+  KEY { x -1.12 y -0.569 rz 90 }
+  KEY { x -0.84 y -0.569 rz 90 }
+  KEY { x -0.56 y -0.569 rz 90 }
+  KEY { x -0.28 y -0.569 rz 90 }
+  KEY { y -0.569 rz 90 }
+  KEY { x 0.28 y -0.569 rz 90 }
+  KEY { x 0.56 y -0.569 rz 90 }
+  KEY { x 0.84 y -0.569 rz 90 }
+  KEY { x 1.12 y -0.569 rz 90 }
+  KEY { x 1.4 y -0.569 rz 90 }
+  KEY { x 1.68 y -0.569 rz 90 }
+  KEY { x 1.96 y -0.569 rz 90 }
+  KEY { x 2.24 y -0.569 rz 90 }
+  KEY { x 2.52 y -0.569 rz 90 }
+  KEY { x 2.8 y -0.569 rz 90 }
+  KEY { x 3.08 y -0.569 rz 90 }
+  KEY { x 3.36 y -0.569 rz 90 }
+  KEY { x 3.64 y -0.569 rz 90 }
+}
+rule WALKER_2 : ROUTE_2 { ELF_2 { s 0.56 } }
+rule ROUTE_3 fps 4 {
+  KEY { x 1.68 y 0.569 rz 270 }
+  KEY { x 1.4 y 0.569 rz 270 }
+  KEY { x 1.12 y 0.569 rz 270 }
+  KEY { x 0.84 y 0.569 rz 270 }
+  KEY { x 0.56 y 0.569 rz 270 }
+  KEY { x 0.28 y 0.569 rz 270 }
+  KEY { y 0.569 rz 270 }
+  KEY { x -0.28 y 0.569 rz 270 }
+  KEY { x -0.56 y 0.569 rz 270 }
+  KEY { x -0.84 y 0.569 rz 270 }
+  KEY { x -1.12 y 0.569 rz 270 }
+  KEY { x -1.4 y 0.569 rz 270 }
+  KEY { x -1.68 y 0.569 rz 270 }
+  KEY { x -1.96 y 0.569 rz 270 }
+  KEY { x -2.24 y 0.569 rz 270 }
+  KEY { x -2.52 y 0.569 rz 270 }
+  KEY { x -2.8 y 0.569 rz 270 }
+  KEY { x -3.08 y 0.569 rz 270 }
+  KEY { x -3.36 y 0.569 rz 270 }
+  KEY { x -3.64 y 0.569 rz 270 }
+  KEY { x -3.9245 y 0.49277 rz 300 }
+  KEY { x -4.13277 y 0.2845 rz 330 }
+  KEY { x -4.209 y 0 rz 0 }
+  KEY { x -4.13277 y -0.2845 rz 30 }
+  KEY { x -3.9245 y -0.49277 rz 60 }
+  KEY { x -3.64 y -0.569 rz 90 }
+  KEY { x -3.36 y -0.569 rz 90 }
+  KEY { x -3.08 y -0.569 rz 90 }
+  KEY { x -2.8 y -0.569 rz 90 }
+  KEY { x -2.52 y -0.569 rz 90 }
+  KEY { x -2.24 y -0.569 rz 90 }
+  KEY { x -1.96 y -0.569 rz 90 }
+  KEY { x -1.68 y -0.569 rz 90 }
+  KEY { x -1.4 y -0.569 rz 90 }
+  KEY { x -1.12 y -0.569 rz 90 }
+  KEY { x -0.84 y -0.569 rz 90 }
+  KEY { x -0.56 y -0.569 rz 90 }
+  KEY { x -0.28 y -0.569 rz 90 }
+  KEY { y -0.569 rz 90 }
+  KEY { x 0.28 y -0.569 rz 90 }
+  KEY { x 0.56 y -0.569 rz 90 }
+  KEY { x 0.84 y -0.569 rz 90 }
+  KEY { x 1.12 y -0.569 rz 90 }
+  KEY { x 1.4 y -0.569 rz 90 }
+  KEY { x 1.68 y -0.569 rz 90 }
+  KEY { x 1.96 y -0.569 rz 90 }
+  KEY { x 2.24 y -0.569 rz 90 }
+  KEY { x 2.52 y -0.569 rz 90 }
+  KEY { x 2.8 y -0.569 rz 90 }
+  KEY { x 3.08 y -0.569 rz 90 }
+  KEY { x 3.36 y -0.569 rz 90 }
+  KEY { x 3.64 y -0.569 rz 90 }
+  KEY { x 3.9245 y -0.49277 rz 120 }
+  KEY { x 4.13277 y -0.2845 rz 150 }
+  KEY { x 4.209 y 0 rz 180 }
+  KEY { x 4.13277 y 0.2845 rz 210 }
+  KEY { x 3.9245 y 0.49277 rz 240 }
+  KEY { x 3.64 y 0.569 rz 270 }
+  KEY { x 3.36 y 0.569 rz 270 }
+  KEY { x 3.08 y 0.569 rz 270 }
+  KEY { x 2.8 y 0.569 rz 270 }
+  KEY { x 2.52 y 0.569 rz 270 }
+  KEY { x 2.24 y 0.569 rz 270 }
+  KEY { x 1.96 y 0.569 rz 270 }
+  KEY { x 1.68 y 0.569 rz 270 }
+}
+rule WALKER_3 : ROUTE_3 { ELF_3 { s 0.52 } }
+rule ROUTE_4 fps 4 {
+  KEY { x -1.96 y 0.569 rz 270 }
+  KEY { x -2.24 y 0.569 rz 270 }
+  KEY { x -2.52 y 0.569 rz 270 }
+  KEY { x -2.8 y 0.569 rz 270 }
+  KEY { x -3.08 y 0.569 rz 270 }
+  KEY { x -3.36 y 0.569 rz 270 }
+  KEY { x -3.64 y 0.569 rz 270 }
+  KEY { x -3.9245 y 0.49277 rz 300 }
+  KEY { x -4.13277 y 0.2845 rz 330 }
+  KEY { x -4.209 y 0 rz 0 }
+  KEY { x -4.13277 y -0.2845 rz 30 }
+  KEY { x -3.9245 y -0.49277 rz 60 }
+  KEY { x -3.64 y -0.569 rz 90 }
+  KEY { x -3.36 y -0.569 rz 90 }
+  KEY { x -3.08 y -0.569 rz 90 }
+  KEY { x -2.8 y -0.569 rz 90 }
+  KEY { x -2.52 y -0.569 rz 90 }
+  KEY { x -2.24 y -0.569 rz 90 }
+  KEY { x -1.96 y -0.569 rz 90 }
+  KEY { x -1.68 y -0.569 rz 90 }
+  KEY { x -1.4 y -0.569 rz 90 }
+  KEY { x -1.12 y -0.569 rz 90 }
+  KEY { x -0.84 y -0.569 rz 90 }
+  KEY { x -0.56 y -0.569 rz 90 }
+  KEY { x -0.28 y -0.569 rz 90 }
+  KEY { y -0.569 rz 90 }
+  KEY { x 0.28 y -0.569 rz 90 }
+  KEY { x 0.56 y -0.569 rz 90 }
+  KEY { x 0.84 y -0.569 rz 90 }
+  KEY { x 1.12 y -0.569 rz 90 }
+  KEY { x 1.4 y -0.569 rz 90 }
+  KEY { x 1.68 y -0.569 rz 90 }
+  KEY { x 1.96 y -0.569 rz 90 }
+  KEY { x 2.24 y -0.569 rz 90 }
+  KEY { x 2.52 y -0.569 rz 90 }
+  KEY { x 2.8 y -0.569 rz 90 }
+  KEY { x 3.08 y -0.569 rz 90 }
+  KEY { x 3.36 y -0.569 rz 90 }
+  KEY { x 3.64 y -0.569 rz 90 }
+  KEY { x 3.9245 y -0.49277 rz 120 }
+  KEY { x 4.13277 y -0.2845 rz 150 }
+  KEY { x 4.209 y 0 rz 180 }
+  KEY { x 4.13277 y 0.2845 rz 210 }
+  KEY { x 3.9245 y 0.49277 rz 240 }
+  KEY { x 3.64 y 0.569 rz 270 }
+  KEY { x 3.36 y 0.569 rz 270 }
+  KEY { x 3.08 y 0.569 rz 270 }
+  KEY { x 2.8 y 0.569 rz 270 }
+  KEY { x 2.52 y 0.569 rz 270 }
+  KEY { x 2.24 y 0.569 rz 270 }
+  KEY { x 1.96 y 0.569 rz 270 }
+  KEY { x 1.68 y 0.569 rz 270 }
+  KEY { x 1.4 y 0.569 rz 270 }
+  KEY { x 1.12 y 0.569 rz 270 }
+  KEY { x 0.84 y 0.569 rz 270 }
+  KEY { x 0.56 y 0.569 rz 270 }
+  KEY { x 0.28 y 0.569 rz 270 }
+  KEY { y 0.569 rz 270 }
+  KEY { x -0.28 y 0.569 rz 270 }
+  KEY { x -0.56 y 0.569 rz 270 }
+  KEY { x -0.84 y 0.569 rz 270 }
+  KEY { x -1.12 y 0.569 rz 270 }
+  KEY { x -1.4 y 0.569 rz 270 }
+  KEY { x -1.68 y 0.569 rz 270 }
+  KEY { x -1.96 y 0.569 rz 270 }
+}
+rule WALKER_4 : ROUTE_4 { ELF_4 { s 0.51 } }
+rule ROUTE_5 fps 4 {
+  KEY { x -2.10462 y -0.5 rz 90 }
+  KEY { x -1.87077 y -0.5 rz 90 }
+  KEY { x -1.63692 y -0.5 rz 90 }
+  KEY { x -1.40308 y -0.5 rz 90 }
+  KEY { x -1.16923 y -0.5 rz 90 }
+  KEY { x -0.93538 y -0.5 rz 90 }
+  KEY { x -0.70154 y -0.5 rz 90 }
+  KEY { x -0.46769 y -0.5 rz 90 }
+  KEY { x -0.23385 y -0.5 rz 90 }
+  KEY { y -0.5 rz 90 }
+  KEY { x 0.23385 y -0.5 rz 90 }
+  KEY { x 0.46769 y -0.5 rz 90 }
+  KEY { x 0.70154 y -0.5 rz 90 }
+  KEY { x 0.93538 y -0.5 rz 90 }
+  KEY { x 1.16923 y -0.5 rz 90 }
+  KEY { x 1.40308 y -0.5 rz 90 }
+  KEY { x 1.63692 y -0.5 rz 90 }
+  KEY { x 1.87077 y -0.5 rz 90 }
+  KEY { x 2.10462 y -0.5 rz 90 }
+  KEY { x 2.33846 y -0.5 rz 90 }
+  KEY { x 2.57231 y -0.5 rz 90 }
+  KEY { x 2.80615 y -0.5 rz 90 }
+  KEY { x 3.04 y -0.5 rz 90 }
+  KEY { x 3.29 y -0.43301 rz 120 }
+  KEY { x 3.47301 y -0.25 rz 150 }
+  KEY { x 3.54 y 0 rz 180 }
+  KEY { x 3.47301 y 0.25 rz 210 }
+  KEY { x 3.29 y 0.43301 rz 240 }
+  KEY { x 3.04 y 0.5 rz 270 }
+  KEY { x 2.80615 y 0.5 rz 270 }
+  KEY { x 2.57231 y 0.5 rz 270 }
+  KEY { x 2.33846 y 0.5 rz 270 }
+  KEY { x 2.10462 y 0.5 rz 270 }
+  KEY { x 1.87077 y 0.5 rz 270 }
+  KEY { x 1.63692 y 0.5 rz 270 }
+  KEY { x 1.40308 y 0.5 rz 270 }
+  KEY { x 1.16923 y 0.5 rz 270 }
+  KEY { x 0.93538 y 0.5 rz 270 }
+  KEY { x 0.70154 y 0.5 rz 270 }
+  KEY { x 0.46769 y 0.5 rz 270 }
+  KEY { x 0.23385 y 0.5 rz 270 }
+  KEY { y 0.5 rz 270 }
+  KEY { x -0.23385 y 0.5 rz 270 }
+  KEY { x -0.46769 y 0.5 rz 270 }
+  KEY { x -0.70154 y 0.5 rz 270 }
+  KEY { x -0.93538 y 0.5 rz 270 }
+  KEY { x -1.16923 y 0.5 rz 270 }
+  KEY { x -1.40308 y 0.5 rz 270 }
+  KEY { x -1.63692 y 0.5 rz 270 }
+  KEY { x -1.87077 y 0.5 rz 270 }
+  KEY { x -2.10462 y 0.5 rz 270 }
+  KEY { x -2.33846 y 0.5 rz 270 }
+  KEY { x -2.57231 y 0.5 rz 270 }
+  KEY { x -2.80615 y 0.5 rz 270 }
+  KEY { x -3.04 y 0.5 rz 270 }
+  KEY { x -3.29 y 0.43301 rz 300 }
+  KEY { x -3.47301 y 0.25 rz 330 }
+  KEY { x -3.54 y 0 rz 0 }
+  KEY { x -3.47301 y -0.25 rz 30 }
+  KEY { x -3.29 y -0.43301 rz 60 }
+  KEY { x -3.04 y -0.5 rz 90 }
+  KEY { x -2.80615 y -0.5 rz 90 }
+  KEY { x -2.57231 y -0.5 rz 90 }
+  KEY { x -2.33846 y -0.5 rz 90 }
+  KEY { x -2.10462 y -0.5 rz 90 }
+}
+rule WALKER_5 : ROUTE_5 { ELF_5 { s 0.47 } }
+rule ROUTE_6 fps 4 {
+  KEY { x 2.10462 y 0.5 rz 270 }
+  KEY { x 1.87077 y 0.5 rz 270 }
+  KEY { x 1.63692 y 0.5 rz 270 }
+  KEY { x 1.40308 y 0.5 rz 270 }
+  KEY { x 1.16923 y 0.5 rz 270 }
+  KEY { x 0.93538 y 0.5 rz 270 }
+  KEY { x 0.70154 y 0.5 rz 270 }
+  KEY { x 0.46769 y 0.5 rz 270 }
+  KEY { x 0.23385 y 0.5 rz 270 }
+  KEY { y 0.5 rz 270 }
+  KEY { x -0.23385 y 0.5 rz 270 }
+  KEY { x -0.46769 y 0.5 rz 270 }
+  KEY { x -0.70154 y 0.5 rz 270 }
+  KEY { x -0.93538 y 0.5 rz 270 }
+  KEY { x -1.16923 y 0.5 rz 270 }
+  KEY { x -1.40308 y 0.5 rz 270 }
+  KEY { x -1.63692 y 0.5 rz 270 }
+  KEY { x -1.87077 y 0.5 rz 270 }
+  KEY { x -2.10462 y 0.5 rz 270 }
+  KEY { x -2.33846 y 0.5 rz 270 }
+  KEY { x -2.57231 y 0.5 rz 270 }
+  KEY { x -2.80615 y 0.5 rz 270 }
+  KEY { x -3.04 y 0.5 rz 270 }
+  KEY { x -3.29 y 0.43301 rz 300 }
+  KEY { x -3.47301 y 0.25 rz 330 }
+  KEY { x -3.54 y 0 rz 0 }
+  KEY { x -3.47301 y -0.25 rz 30 }
+  KEY { x -3.29 y -0.43301 rz 60 }
+  KEY { x -3.04 y -0.5 rz 90 }
+  KEY { x -2.80615 y -0.5 rz 90 }
+  KEY { x -2.57231 y -0.5 rz 90 }
+  KEY { x -2.33846 y -0.5 rz 90 }
+  KEY { x -2.10462 y -0.5 rz 90 }
+  KEY { x -1.87077 y -0.5 rz 90 }
+  KEY { x -1.63692 y -0.5 rz 90 }
+  KEY { x -1.40308 y -0.5 rz 90 }
+  KEY { x -1.16923 y -0.5 rz 90 }
+  KEY { x -0.93538 y -0.5 rz 90 }
+  KEY { x -0.70154 y -0.5 rz 90 }
+  KEY { x -0.46769 y -0.5 rz 90 }
+  KEY { x -0.23385 y -0.5 rz 90 }
+  KEY { y -0.5 rz 90 }
+  KEY { x 0.23385 y -0.5 rz 90 }
+  KEY { x 0.46769 y -0.5 rz 90 }
+  KEY { x 0.70154 y -0.5 rz 90 }
+  KEY { x 0.93538 y -0.5 rz 90 }
+  KEY { x 1.16923 y -0.5 rz 90 }
+  KEY { x 1.40308 y -0.5 rz 90 }
+  KEY { x 1.63692 y -0.5 rz 90 }
+  KEY { x 1.87077 y -0.5 rz 90 }
+  KEY { x 2.10462 y -0.5 rz 90 }
+  KEY { x 2.33846 y -0.5 rz 90 }
+  KEY { x 2.57231 y -0.5 rz 90 }
+  KEY { x 2.80615 y -0.5 rz 90 }
+  KEY { x 3.04 y -0.5 rz 90 }
+  KEY { x 3.29 y -0.43301 rz 120 }
+  KEY { x 3.47301 y -0.25 rz 150 }
+  KEY { x 3.54 y 0 rz 180 }
+  KEY { x 3.47301 y 0.25 rz 210 }
+  KEY { x 3.29 y 0.43301 rz 240 }
+  KEY { x 3.04 y 0.5 rz 270 }
+  KEY { x 2.80615 y 0.5 rz 270 }
+  KEY { x 2.57231 y 0.5 rz 270 }
+  KEY { x 2.33846 y 0.5 rz 270 }
+  KEY { x 2.10462 y 0.5 rz 270 }
+}
+rule WALKER_6 : ROUTE_6 { ELF_6 { s 0.475 } }
+rule CREW {
+  WALKER_0 { y -2.661 }
+  WALKER_1 { y -2.661 }
+  WALKER_2 { y -2.661 }
+  WALKER_3 { y -2.661 }
+  WALKER_4 { y -2.661 }
+  WALKER_5 { x 2.93 y 3.23 z 3.46 }
+  WALKER_6 { x 2.93 y 3.23 z 3.46 }
+  SANTA { x -2.67 y 3.05 z 3.46 rz 10 s 0.658 }
+}
+
+// Conveyor • the test and bow presses share a dwell at each stop
+rule BELT {
+  BLOCK_24_0p168_0p409_0 { y -0.66 z 1.31 R 0.051 G 0.255 B 0.271 }
+  BLOCK_24_0p187_0p055_0 { y -0.66 z 1.496 R 1 G 0.663 B 0.192 }
+  BLOCK_24_0p191_0p067_0 { y -0.66 z 1.123 R 0.867 G 0.49 B 0.212 }
+  BLOCK_24_0p168_0p409_0 { y 0.66 z 1.31 R 0.051 G 0.255 B 0.271 }
+  BLOCK_24_0p187_0p055_0 { y 0.66 z 1.496 R 1 G 0.663 B 0.192 }
+  BLOCK_24_0p191_0p067_0 { y 0.66 z 1.123 R 0.867 G 0.49 B 0.212 }
+  BLOCK_24_1p23_0p329_0 { z 1.375 R 0.063 G 0.165 B 0.275 }
+  LEG { x -10 }
+  LEG { x -7.5 }
+  LEG { x -5 }
+  LEG { x -2.5 }
+  LEG { }
+  LEG { x 2.5 }
+  LEG { x 5 }
+  LEG { x 7.5 }
+  LEG { x 10 }
+  38*{x .625} IDLER { x -11.875 y -0.755 z 1.31 }
+}
+rule LEG {
+  BLOCK_0p483_1p06_1p199_0 { z 0.61 R 0.051 G 0.255 B 0.271 }
+  BLOCK_0p73_1p361_0p215_0 { z 0.11 R 0.063 G 0.165 B 0.275 }
+  BLOCK_0p17_0p082_0p742_0 { y -0.565 z 0.629 R 0.051 G 0.565 B 0.522 }
+}
+rule IDLER : SPINDLE {
+  DISC_0p14_0_0p08_0p01 { rx 90 R 1 G 0.663 B 0.192 }
+  DISC_0p089_0_0p055_0p01 { y -0.044 rx 90 R 0.145 G 0.094 B 0.157 }
+  BLOCK_0p136_0p028_0p027_0 { y -0.079 R 1 G 0.945 B 0.824 }
+}
+rule SPINDLE fps 8 {
+  KEY {}
+  8*{} ADVANCE {}
+}
+rule ADVANCE {
+  8*{} KEY {}
+  8*{ry 45} FRAME {}
+}
+rule TRAY {
+  BLOCK_0p799_0p121_0p156_0 { y -0.398 z 0.094 R 0.867 G 0.49 B 0.212 }
+  BLOCK_0p799_0p121_0p156_0 { y 0.398 z 0.094 R 0.867 G 0.49 B 0.212 }
+  BLOCK_1p101_0p954_0p132_0 { z 0.067 R 1 G 0.663 B 0.192 }
+}
+rule LOAD {
+  TRAY { }
+  BEAR { z 0.133 s 1.065 }
+}
+rule BAND {
+  BLOCK_0p11_0p756_0p686_0 { z 0.341 R 1 G 0.898 B 0.506 }
+  BLOCK_0p841_0p115_0p684_0 { z 0.34 R 1 G 0.898 B 0.506 }
+}
+rule BOXED_0 {
+  TRAY { }
+  PAPER { z 0.133 s 1.18 R 0.875 G 0.098 B 0.161 }
+  BAND { z 0.133 s 1.18 }
+}
+rule BOXED_1 {
+  TRAY { }
+  PAPER { z 0.133 s 1.18 R 0.051 G 0.565 B 0.522 }
+  BAND { z 0.133 s 1.18 }
+}
+rule BOXED_2 {
+  TRAY { }
+  PAPER { z 0.133 s 1.18 R 0.867 G 0.49 B 0.212 }
+  BAND { z 0.133 s 1.18 }
+}
+rule BOXED_3 {
+  TRAY { }
+  PAPER { z 0.133 s 1.18 R 0.612 G 0.051 B 0.137 }
+  BAND { z 0.133 s 1.18 }
+}
+rule BOXED_4 {
+  TRAY { }
+  PAPER { z 0.133 s 1.18 R 0.051 G 0.522 B 0.388 }
+  BAND { z 0.133 s 1.18 }
+}
+rule BOXED_5 {
+  TRAY { }
+  PAPER { z 0.133 s 1.18 R 0.157 G 0.439 B 0.678 }
+  BAND { z 0.133 s 1.18 }
+}
+rule BOW_KNOT {
+  SPECTACLE { x -0.157 z 0.148 rx 90 s 0.151 }
+  SPECTACLE { x 0.157 z 0.148 rx 90 s 0.151 }
+  BALL { z 0.053 s 0.092 }
+}
+rule INDEX_BEAR_0 {
+  KEY { x -10 }
+  KEY { x -10 }
+  KEY { x -10 }
+  KEY { x -10 }
+  KEY { x -10 }
+  KEY { x -10 }
+  KEY { x -10 }
+  KEY { x -10 }
+  KEY { x -10 }
+  KEY { x -9.89258 }
+  KEY { x -9.60938 }
+  KEY { x -9.20898 }
+  KEY { x -8.75 }
+  KEY { x -8.29102 }
+  KEY { x -7.89062 }
+  KEY { x -7.60742 }
+}
+rule INDEX_BEAR_1 {
+  KEY { x -7.5 }
+  KEY { x -7.5 }
+  KEY { x -7.5 }
+  KEY { x -7.5 }
+  KEY { x -7.5 }
+  KEY { x -7.5 }
+  KEY { x -7.5 }
+  KEY { x -7.5 }
+  KEY { x -7.5 }
+  KEY { x -7.39258 }
+  KEY { x -7.10938 }
+  KEY { x -6.70898 }
+  KEY { x -6.25 }
+  KEY { x -5.79102 }
+  KEY { x -5.39062 }
+  KEY { x -5.10742 }
+}
+rule INDEX_BEAR_2 {
+  KEY { x -5 }
+  KEY { x -5 }
+  KEY { x -5 }
+  KEY { x -5 }
+  KEY { x -5 }
+  KEY { x -5 }
+  KEY { x -5 }
+  KEY { x -5 }
+  KEY { x -5 }
+  KEY { x -4.89258 }
+  KEY { x -4.60938 }
+  KEY { x -4.20898 }
+  KEY { x -3.75 }
+  KEY { x -3.29102 }
+  KEY { x -2.89062 }
+  KEY { x -2.60742 }
+}
+rule INDEX_BEAR_3 {
+  KEY { x -2.5 }
+  KEY { x -2.5 }
+  KEY { x -2.5 }
+  KEY { x -2.5 }
+  KEY { x -2.5 }
+  KEY { x -2.5 }
+  KEY { x -2.5 }
+  KEY { x -2.5 }
+  KEY { x -2.5 }
+  KEY { x -2.39258 }
+  KEY { x -2.10938 }
+  KEY { x -1.70898 }
+  KEY { x -1.25 }
+  KEY { x -0.79102 }
+  KEY { x -0.39062 }
+  KEY { x -0.10742 }
+}
+rule INDEX_BEAR_4 {
+  KEY { }
+  KEY { }
+  KEY { }
+  KEY { z -1 }
+  KEY { z -2 }
+  KEY { z -3 }
+  KEY { z -4 }
+  KEY { z -4 }
+  KEY { z -4 }
+  KEY { x -1.25 z -4 }
+  KEY { x -2.5 z -4 }
+  KEY { x -3.75 z -4 }
+  KEY { x -5 z -4 }
+  KEY { x -6.25 z -4 }
+  KEY { x -7.5 z -4 }
+  KEY { x -8.75 z -4 }
+}
+rule INDEX_BEAR_5 {
+  KEY { x -10 z -4 }
+  KEY { x -10 z -4 }
+  KEY { x -10 z -4 }
+  KEY { x -10 z -4 }
+  KEY { x -10 z -4 }
+  KEY { x -10 z -4 }
+  KEY { x -10 z -4 }
+  KEY { x -10 z -4 }
+  KEY { x -10 z -4 }
+  KEY { x -10 z -4 }
+  KEY { x -10 z -4 }
+  KEY { x -10 z -3 }
+  KEY { x -10 z -2 }
+  KEY { x -10 z -1 }
+  KEY { x -10 }
+  KEY { x -10 }
+}
+rule INDEX_BOX_0 {
+  KEY { }
+  KEY { }
+  KEY { }
+  KEY { }
+  KEY { }
+  KEY { }
+  KEY { }
+  KEY { }
+  KEY { }
+  KEY { x 0.10742 }
+  KEY { x 0.39062 }
+  KEY { x 0.79102 }
+  KEY { x 1.25 }
+  KEY { x 1.70898 }
+  KEY { x 2.10938 }
+  KEY { x 2.39258 }
+}
+rule INDEX_BOX_1 {
+  KEY { x 2.5 }
+  KEY { x 2.5 }
+  KEY { x 2.5 }
+  KEY { x 2.5 }
+  KEY { x 2.5 }
+  KEY { x 2.5 }
+  KEY { x 2.5 }
+  KEY { x 2.5 }
+  KEY { x 2.5 }
+  KEY { x 2.60742 }
+  KEY { x 2.89062 }
+  KEY { x 3.29102 }
+  KEY { x 3.75 }
+  KEY { x 4.20898 }
+  KEY { x 4.60938 }
+  KEY { x 4.89258 }
+}
+rule INDEX_BOX_2 {
+  KEY { x 5 }
+  KEY { x 5 }
+  KEY { x 5 }
+  KEY { x 5 }
+  KEY { x 5 }
+  KEY { x 5 }
+  KEY { x 5 }
+  KEY { x 5 }
+  KEY { x 5 }
+  KEY { x 5.10742 }
+  KEY { x 5.39062 }
+  KEY { x 5.79102 }
+  KEY { x 6.25 }
+  KEY { x 6.70898 }
+  KEY { x 7.10938 }
+  KEY { x 7.39258 }
+}
+rule INDEX_BOX_3 {
+  KEY { x 7.5 }
+  KEY { x 7.5 }
+  KEY { x 7.5 }
+  KEY { x 7.5 }
+  KEY { x 7.5 }
+  KEY { x 7.5 }
+  KEY { x 7.5 }
+  KEY { x 7.5 }
+  KEY { x 7.5 }
+  KEY { x 7.60742 }
+  KEY { x 7.89062 }
+  KEY { x 8.29102 }
+  KEY { x 8.75 }
+  KEY { x 9.20898 }
+  KEY { x 9.60938 }
+  KEY { x 9.89258 }
+}
+rule INDEX_BOX_4 {
+  KEY { x 10 }
+  KEY { x 10 }
+  KEY { x 10 }
+  KEY { x 10 z -1 }
+  KEY { x 10 z -2 }
+  KEY { x 10 z -3 }
+  KEY { x 10 z -4 }
+  KEY { x 10 z -4 }
+  KEY { x 10 z -4 }
+  KEY { x 8.75 z -4 }
+  KEY { x 7.5 z -4 }
+  KEY { x 6.25 z -4 }
+  KEY { x 5 z -4 }
+  KEY { x 3.75 z -4 }
+  KEY { x 2.5 z -4 }
+  KEY { x 1.25 z -4 }
+}
+rule INDEX_BOX_5 {
+  KEY { z -4 }
+  KEY { z -4 }
+  KEY { z -4 }
+  KEY { z -4 }
+  KEY { z -4 }
+  KEY { z -4 }
+  KEY { z -4 }
+  KEY { z -4 }
+  KEY { z -4 }
+  KEY { z -4 }
+  KEY { z -4 }
+  KEY { z -3 }
+  KEY { z -2 }
+  KEY { z -1 }
+  KEY { }
+  KEY { }
+}
+rule INDEX_KNOT_0 {
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+}
+rule INDEX_KNOT_1 {
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.155 }
+}
+rule INDEX_KNOT_2 {
+  KEY { x 5 z 0.75 }
+  KEY { x 5 z 0.5625 }
+  KEY { x 5 z 0.375 }
+  KEY { x 5 z 0.1875 }
+  KEY { x 5 }
+  KEY { x 5 }
+  KEY { x 5 }
+  KEY { x 5 }
+  KEY { x 5 }
+  KEY { x 5.10742 }
+  KEY { x 5.39062 }
+  KEY { x 5.79102 }
+  KEY { x 6.25 }
+  KEY { x 6.70898 }
+  KEY { x 7.10938 }
+  KEY { x 7.39258 }
+}
+rule INDEX_KNOT_3 {
+  KEY { x 7.5 }
+  KEY { x 7.5 }
+  KEY { x 7.5 }
+  KEY { x 7.5 }
+  KEY { x 7.5 }
+  KEY { x 7.5 }
+  KEY { x 7.5 }
+  KEY { x 7.5 }
+  KEY { x 7.5 }
+  KEY { x 7.60742 }
+  KEY { x 7.89062 }
+  KEY { x 8.29102 }
+  KEY { x 8.75 }
+  KEY { x 9.20898 }
+  KEY { x 9.60938 }
+  KEY { x 9.89258 }
+}
+rule INDEX_KNOT_4 {
+  KEY { x 10 }
+  KEY { x 10 }
+  KEY { x 10 z 1.56 }
+  KEY { x 10 z 1.56 }
+  KEY { x 10 z 1.56 }
+  KEY { x 10 z 1.56 }
+  KEY { x 10 z 1.56 }
+  KEY { x 10 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+}
+rule INDEX_KNOT_5 {
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+  KEY { x 5 z 1.56 }
+}
+rule BEAR_TRAVEL_0 fps 8 {
+  INDEX_BEAR_0 { }
+  INDEX_BEAR_1 { }
+  INDEX_BEAR_2 { }
+  INDEX_BEAR_3 { }
+  INDEX_BEAR_4 { }
+  INDEX_BEAR_5 { }
+  INDEX_BEAR_0 { }
+  INDEX_BEAR_1 { }
+  KEY { x -5 }
+}
+rule CARRIER_BEAR_TRAVEL_0 : BEAR_TRAVEL_0 { LOAD { } }
+rule BOX_TRAVEL_0 fps 8 {
+  INDEX_BOX_0 { }
+  INDEX_BOX_1 { }
+  INDEX_BOX_2 { }
+  INDEX_BOX_3 { }
+  INDEX_BOX_4 { }
+  INDEX_BOX_5 { }
+  INDEX_BOX_0 { }
+  INDEX_BOX_1 { }
+  KEY { x 5 }
+}
+rule CARRIER_BOX_TRAVEL_0 : BOX_TRAVEL_0 { BOXED_0 { } }
+rule KNOT_TRAVEL_0 fps 8 {
+  INDEX_KNOT_0 { }
+  INDEX_KNOT_1 { }
+  INDEX_KNOT_2 { }
+  INDEX_KNOT_3 { }
+  INDEX_KNOT_4 { }
+  INDEX_KNOT_5 { }
+  INDEX_KNOT_0 { }
+  INDEX_KNOT_1 { }
+  KEY { x 5 z 0.75 }
+}
+rule CARRIER_KNOT_TRAVEL_0 : KNOT_TRAVEL_0 { BOW_KNOT { R 1 G 0.898 B 0.506 } }
+rule BEAR_TRAVEL_1 fps 8 {
+  INDEX_BEAR_1 { }
+  INDEX_BEAR_2 { }
+  INDEX_BEAR_3 { }
+  INDEX_BEAR_4 { }
+  INDEX_BEAR_5 { }
+  INDEX_BEAR_0 { }
+  INDEX_BEAR_1 { }
+  INDEX_BEAR_2 { }
+  KEY { x -2.5 }
+}
+rule CARRIER_BEAR_TRAVEL_1 : BEAR_TRAVEL_1 { LOAD { } }
+rule BOX_TRAVEL_1 fps 8 {
+  INDEX_BOX_1 { }
+  INDEX_BOX_2 { }
+  INDEX_BOX_3 { }
+  INDEX_BOX_4 { }
+  INDEX_BOX_5 { }
+  INDEX_BOX_0 { }
+  INDEX_BOX_1 { }
+  INDEX_BOX_2 { }
+  KEY { x 7.5 }
+}
+rule CARRIER_BOX_TRAVEL_1 : BOX_TRAVEL_1 { BOXED_1 { } }
+rule KNOT_TRAVEL_1 fps 8 {
+  INDEX_KNOT_1 { }
+  INDEX_KNOT_2 { }
+  INDEX_KNOT_3 { }
+  INDEX_KNOT_4 { }
+  INDEX_KNOT_5 { }
+  INDEX_KNOT_0 { }
+  INDEX_KNOT_1 { }
+  INDEX_KNOT_2 { }
+  KEY { x 7.5 }
+}
+rule CARRIER_KNOT_TRAVEL_1 : KNOT_TRAVEL_1 { BOW_KNOT { R 1 G 0.898 B 0.506 } }
+rule BEAR_TRAVEL_2 fps 8 {
+  INDEX_BEAR_2 { }
+  INDEX_BEAR_3 { }
+  INDEX_BEAR_4 { }
+  INDEX_BEAR_5 { }
+  INDEX_BEAR_0 { }
+  INDEX_BEAR_1 { }
+  INDEX_BEAR_2 { }
+  INDEX_BEAR_3 { }
+  KEY { }
+}
+rule CARRIER_BEAR_TRAVEL_2 : BEAR_TRAVEL_2 { LOAD { } }
+rule BOX_TRAVEL_2 fps 8 {
+  INDEX_BOX_2 { }
+  INDEX_BOX_3 { }
+  INDEX_BOX_4 { }
+  INDEX_BOX_5 { }
+  INDEX_BOX_0 { }
+  INDEX_BOX_1 { }
+  INDEX_BOX_2 { }
+  INDEX_BOX_3 { }
+  KEY { x 10 }
+}
+rule CARRIER_BOX_TRAVEL_2 : BOX_TRAVEL_2 { BOXED_2 { } }
+rule KNOT_TRAVEL_2 fps 8 {
+  INDEX_KNOT_2 { }
+  INDEX_KNOT_3 { }
+  INDEX_KNOT_4 { }
+  INDEX_KNOT_5 { }
+  INDEX_KNOT_0 { }
+  INDEX_KNOT_1 { }
+  INDEX_KNOT_2 { }
+  INDEX_KNOT_3 { }
+  KEY { x 10 }
+}
+rule CARRIER_KNOT_TRAVEL_2 : KNOT_TRAVEL_2 { BOW_KNOT { R 1 G 0.898 B 0.506 } }
+rule BEAR_TRAVEL_3 fps 8 {
+  INDEX_BEAR_3 { }
+  INDEX_BEAR_4 { }
+  INDEX_BEAR_5 { }
+  INDEX_BEAR_0 { }
+  INDEX_BEAR_1 { }
+  INDEX_BEAR_2 { }
+  INDEX_BEAR_3 { }
+  INDEX_BEAR_4 { }
+  KEY { x -10 z -4 }
+}
+rule CARRIER_BEAR_TRAVEL_3 : BEAR_TRAVEL_3 { LOAD { } }
+rule BOX_TRAVEL_3 fps 8 {
+  INDEX_BOX_3 { }
+  INDEX_BOX_4 { }
+  INDEX_BOX_5 { }
+  INDEX_BOX_0 { }
+  INDEX_BOX_1 { }
+  INDEX_BOX_2 { }
+  INDEX_BOX_3 { }
+  INDEX_BOX_4 { }
+  KEY { z -4 }
+}
+rule CARRIER_BOX_TRAVEL_3 : BOX_TRAVEL_3 { BOXED_3 { } }
+rule KNOT_TRAVEL_3 fps 8 {
+  INDEX_KNOT_3 { }
+  INDEX_KNOT_4 { }
+  INDEX_KNOT_5 { }
+  INDEX_KNOT_0 { }
+  INDEX_KNOT_1 { }
+  INDEX_KNOT_2 { }
+  INDEX_KNOT_3 { }
+  INDEX_KNOT_4 { }
+  KEY { x 5 z 1.56 }
+}
+rule CARRIER_KNOT_TRAVEL_3 : KNOT_TRAVEL_3 { BOW_KNOT { R 1 G 0.898 B 0.506 } }
+rule BEAR_TRAVEL_4 fps 8 {
+  INDEX_BEAR_4 { }
+  INDEX_BEAR_5 { }
+  INDEX_BEAR_0 { }
+  INDEX_BEAR_1 { }
+  INDEX_BEAR_2 { }
+  INDEX_BEAR_3 { }
+  INDEX_BEAR_4 { }
+  INDEX_BEAR_5 { }
+  KEY { x -10 }
+}
+rule CARRIER_BEAR_TRAVEL_4 : BEAR_TRAVEL_4 { LOAD { } }
+rule BOX_TRAVEL_4 fps 8 {
+  INDEX_BOX_4 { }
+  INDEX_BOX_5 { }
+  INDEX_BOX_0 { }
+  INDEX_BOX_1 { }
+  INDEX_BOX_2 { }
+  INDEX_BOX_3 { }
+  INDEX_BOX_4 { }
+  INDEX_BOX_5 { }
+  KEY { }
+}
+rule CARRIER_BOX_TRAVEL_4 : BOX_TRAVEL_4 { BOXED_4 { } }
+rule KNOT_TRAVEL_4 fps 8 {
+  INDEX_KNOT_4 { }
+  INDEX_KNOT_5 { }
+  INDEX_KNOT_0 { }
+  INDEX_KNOT_1 { }
+  INDEX_KNOT_2 { }
+  INDEX_KNOT_3 { }
+  INDEX_KNOT_4 { }
+  INDEX_KNOT_5 { }
+  KEY { x 5 z 1.56 }
+}
+rule CARRIER_KNOT_TRAVEL_4 : KNOT_TRAVEL_4 { BOW_KNOT { R 1 G 0.898 B 0.506 } }
+rule BEAR_TRAVEL_5 fps 8 {
+  INDEX_BEAR_5 { }
+  INDEX_BEAR_0 { }
+  INDEX_BEAR_1 { }
+  INDEX_BEAR_2 { }
+  INDEX_BEAR_3 { }
+  INDEX_BEAR_4 { }
+  INDEX_BEAR_5 { }
+  INDEX_BEAR_0 { }
+  KEY { x -7.5 }
+}
+rule CARRIER_BEAR_TRAVEL_5 : BEAR_TRAVEL_5 { LOAD { } }
+rule BOX_TRAVEL_5 fps 8 {
+  INDEX_BOX_5 { }
+  INDEX_BOX_0 { }
+  INDEX_BOX_1 { }
+  INDEX_BOX_2 { }
+  INDEX_BOX_3 { }
+  INDEX_BOX_4 { }
+  INDEX_BOX_5 { }
+  INDEX_BOX_0 { }
+  KEY { x 2.5 }
+}
+rule CARRIER_BOX_TRAVEL_5 : BOX_TRAVEL_5 { BOXED_5 { } }
+rule KNOT_TRAVEL_5 fps 8 {
+  INDEX_KNOT_5 { }
+  INDEX_KNOT_0 { }
+  INDEX_KNOT_1 { }
+  INDEX_KNOT_2 { }
+  INDEX_KNOT_3 { }
+  INDEX_KNOT_4 { }
+  INDEX_KNOT_5 { }
+  INDEX_KNOT_0 { }
+  KEY { x 5 z 1.56 }
+}
+rule CARRIER_KNOT_TRAVEL_5 : KNOT_TRAVEL_5 { BOW_KNOT { R 1 G 0.898 B 0.506 } }
+rule LINE {
+  CARRIER_BEAR_TRAVEL_0 { z 1.545 }
+  CARRIER_BOX_TRAVEL_0 { z 1.545 }
+  CARRIER_KNOT_TRAVEL_0 { z 2.485 }
+  CARRIER_BEAR_TRAVEL_1 { z 1.545 }
+  CARRIER_BOX_TRAVEL_1 { z 1.545 }
+  CARRIER_KNOT_TRAVEL_1 { z 2.485 }
+  CARRIER_BEAR_TRAVEL_2 { z 1.545 }
+  CARRIER_BOX_TRAVEL_2 { z 1.545 }
+  CARRIER_KNOT_TRAVEL_2 { z 2.485 }
+  CARRIER_BEAR_TRAVEL_3 { z 1.545 }
+  CARRIER_BOX_TRAVEL_3 { z 1.545 }
+  CARRIER_KNOT_TRAVEL_3 { z 2.485 }
+  CARRIER_BEAR_TRAVEL_4 { z 1.545 }
+  CARRIER_BOX_TRAVEL_4 { z 1.545 }
+  CARRIER_KNOT_TRAVEL_4 { z 2.485 }
+  CARRIER_BEAR_TRAVEL_5 { z 1.545 }
+  CARRIER_BOX_TRAVEL_5 { z 1.545 }
+  CARRIER_KNOT_TRAVEL_5 { z 2.485 }
+}
+
+// Gear train and indicator gauges
+rule COG {
+  DISC_0p723_0_0p158_0p01 { rx 90 R 1 G 0.663 B 0.192 }
+  DISC_0p593_0_0p042_0p01 { y -0.084 rx 90 R 0.431 G 0.196 B 0.122 }
+  DISC_0p546_0_0p034_0p01 { y -0.115 rx 90 R 0.051 G 0.255 B 0.271 }
+  TEETH { rx 90 }
+  DISC_0p221_0_0p143_0p01 { y -0.153 rx 90 R 1 G 0.663 B 0.192 }
+  DISC_0p117_0_0p06_0p01 { y -0.24 rx 90 R 0.612 G 0.051 B 0.137 }
+}
+rule TEETH {
+  16*{rz 22.5} BLOCK_0p159_0p178_0p139_0 { y 0.755 R 1 G 0.663 B 0.192 }
+  8*{rz 45} BLOCK_0p09_0p421_0p079_0 { y 0.352 z 0.141 R 0.867 G 0.49 B 0.212 }
+}
+rule MOTOR fps 6 {
+  FRAME {}
+  96*{ry 15} FRAME {}
+}
+rule BACKDRIVE fps 6 {
+  FRAME {}
+  96*{ry -15} FRAME {}
+}
+rule DRIVE : MOTOR { COG {} }
+rule RETURN_GEAR : BACKDRIVE { COG { ry 11.25 } }
+rule DIAL {
+  DISC_0p398_0_0p132_0p01 { rx 90 R 1 G 0.663 B 0.192 }
+  DISC_0p32_0_0p052_0p01 { y -0.084 rx 90 R 1 G 0.945 B 0.824 }
+  12*{ry 30} BLOCK_0p025_0p02_0p062_0 { y -0.119 z 0.257 R 0.145 G 0.094 B 0.157 }
+  NEEDLE { y -0.144 }
+}
+rule SCAN fps 4 {
+  8*{} SCAN_CYCLE {}
+  KEY { ry -40 }
+}
+rule SCAN_CYCLE {
+  KEY { ry -40 }
+  KEY { ry -18 }
+  KEY { ry 47 }
+  KEY { ry 51 }
+  KEY { ry 28 }
+  KEY { ry 0 }
+  KEY { ry -15 }
+  KEY { ry -24 }
+}
+rule NEEDLE : SCAN {
+  BLOCK_0p032_0p031_0p285_0 { z 0.123 R 0.875 G 0.098 B 0.161 }
+  BALL { y -0.024 s 0.049 R 0.145 G 0.094 B 0.157 }
+}
+
+// Station one • spring tester. Station three • bow fitting
+rule TESTER {
+  BLOCK_2p067_0p653_3p54_0 { y 0.99 z 1.82 R 0.875 G 0.098 B 0.161 }
+  BLOCK_2p412_1p034_0p292_0 { y 0.987 z 0.146 R 0.063 G 0.165 B 0.275 }
+  DISC_0p124_0_3p76_0p01 { x -0.933 y 0.68 z 2.13 R 1 G 0.663 B 0.192 }
+  DISC_0p182_0_0p217_0p01 { x -0.933 y 0.68 z 2.82 R 0.867 G 0.49 B 0.212 }
+  DISC_0p182_0_0p217_0p01 { x -0.933 y 0.68 z 0.432 R 0.867 G 0.49 B 0.212 }
+  DISC_0p124_0_3p76_0p01 { x 0.933 y 0.68 z 2.13 R 1 G 0.663 B 0.192 }
+  DISC_0p182_0_0p217_0p01 { x 0.933 y 0.68 z 2.82 R 0.867 G 0.49 B 0.212 }
+  DISC_0p182_0_0p217_0p01 { x 0.933 y 0.68 z 0.432 R 0.867 G 0.49 B 0.212 }
+  BLOCK_2p22_1p594_0p927_0 { y 0.099 z 3.971 R 0.875 G 0.098 B 0.161 }
+  BLOCK_2p32_1p61_0p111_0 { y 0.1 z 3.527 R 1 G 0.663 B 0.192 }
+  BLOCK_2p32_1p61_0p111_0 { y 0.1 z 4.411 R 1 G 0.663 B 0.192 }
+  DIAL { y -0.727 z 3.99 }
+  BLOCK_0p417_0p055_0p047_0 { x -0.771 y -0.723 z 3.821 R 0.063 G 0.165 B 0.275 }
+  BLOCK_0p417_0p055_0p047_0 { x -0.771 y -0.723 z 3.98 R 0.063 G 0.165 B 0.275 }
+  BLOCK_0p417_0p055_0p047_0 { x -0.771 y -0.723 z 4.139 R 0.063 G 0.165 B 0.275 }
+  BLOCK_0p417_0p055_0p047_0 { x 0.771 y -0.723 z 3.821 R 0.063 G 0.165 B 0.275 }
+  BLOCK_0p417_0p055_0p047_0 { x 0.771 y -0.723 z 3.98 R 0.063 G 0.165 B 0.275 }
+  BLOCK_0p417_0p055_0p047_0 { x 0.771 y -0.723 z 4.139 R 0.063 G 0.165 B 0.275 }
+  DISC_0p456_0_0p34_0p01 { y 0.008 z 4.64 R 0.063 G 0.165 B 0.275 }
+  DISC_0p522_0_0p105_0p01 { y 0.008 z 4.84 R 1 G 0.663 B 0.192 }
+  BALL { z 4.949 s 0.206 R 0.278 G 0.859 B 0.741 }
+  DRIVE { x -0.756 y -0.865 z 1.132 s 0.69 }
+  RETURN_GEAR { x 0.307 y -0.865 z 1.132 s 0.69 }
+  BLOCK_2p266_0p193_1p304_0 { x -0.22 y -0.731 z 0.807 R 0.875 G 0.098 B 0.161 }
+  BLOCK_2p416_0p346_0p181_0 { x -0.22 y -0.729 z 0.166 R 0.063 G 0.165 B 0.275 }
+  STAMP { z 3.343 }
+}
+rule FINISHER {
+  BLOCK_2p067_0p653_3p54_0 { y 0.99 z 1.82 R 0.051 G 0.565 B 0.522 }
+  BLOCK_2p412_1p034_0p292_0 { y 0.987 z 0.146 R 0.063 G 0.165 B 0.275 }
+  DISC_0p124_0_3p76_0p01 { x -0.933 y 0.68 z 2.13 R 1 G 0.663 B 0.192 }
+  DISC_0p182_0_0p217_0p01 { x -0.933 y 0.68 z 2.82 R 0.867 G 0.49 B 0.212 }
+  DISC_0p182_0_0p217_0p01 { x -0.933 y 0.68 z 0.432 R 0.867 G 0.49 B 0.212 }
+  DISC_0p124_0_3p76_0p01 { x 0.933 y 0.68 z 2.13 R 1 G 0.663 B 0.192 }
+  DISC_0p182_0_0p217_0p01 { x 0.933 y 0.68 z 2.82 R 0.867 G 0.49 B 0.212 }
+  DISC_0p182_0_0p217_0p01 { x 0.933 y 0.68 z 0.432 R 0.867 G 0.49 B 0.212 }
+  BLOCK_2p22_1p594_0p927_0 { y 0.099 z 3.971 R 0.051 G 0.565 B 0.522 }
+  BLOCK_2p32_1p61_0p111_0 { y 0.1 z 3.527 R 1 G 0.663 B 0.192 }
+  BLOCK_2p32_1p61_0p111_0 { y 0.1 z 4.411 R 1 G 0.663 B 0.192 }
+  DIAL { y -0.727 z 3.99 }
+  BLOCK_0p417_0p055_0p047_0 { x -0.771 y -0.723 z 3.821 R 0.063 G 0.165 B 0.275 }
+  BLOCK_0p417_0p055_0p047_0 { x -0.771 y -0.723 z 3.98 R 0.063 G 0.165 B 0.275 }
+  BLOCK_0p417_0p055_0p047_0 { x -0.771 y -0.723 z 4.139 R 0.063 G 0.165 B 0.275 }
+  BLOCK_0p417_0p055_0p047_0 { x 0.771 y -0.723 z 3.821 R 0.063 G 0.165 B 0.275 }
+  BLOCK_0p417_0p055_0p047_0 { x 0.771 y -0.723 z 3.98 R 0.063 G 0.165 B 0.275 }
+  BLOCK_0p417_0p055_0p047_0 { x 0.771 y -0.723 z 4.139 R 0.063 G 0.165 B 0.275 }
+  DISC_0p456_0_0p34_0p01 { y 0.008 z 4.64 R 0.063 G 0.165 B 0.275 }
+  DISC_0p522_0_0p105_0p01 { y 0.008 z 4.84 R 1 G 0.663 B 0.192 }
+  BALL { z 4.949 s 0.206 R 1 G 0.333 B 0.263 }
+  DRIVE { x -0.756 y -0.865 z 1.132 s 0.69 }
+  RETURN_GEAR { x 0.307 y -0.865 z 1.132 s 0.69 }
+  BLOCK_2p266_0p193_1p304_0 { x -0.22 y -0.731 z 0.807 R 0.051 G 0.565 B 0.522 }
+  BLOCK_2p416_0p346_0p181_0 { x -0.22 y -0.729 z 0.166 R 0.063 G 0.165 B 0.275 }
+  RIBBON_PRESS { z 3.439 }
+}
+rule TEST_CYCLE fps 8 {
+  8*{} TEST_CYCLE_CYCLE {}
+  KEY { z 0 }
+}
+rule TEST_CYCLE_CYCLE {
+  KEY { z 0 }
+  KEY { z -0.069 }
+  KEY { z -0.195 }
+  KEY { z -0.342 }
+  KEY { z -0.41 }
+  KEY { z -0.36 }
+  KEY { z -0.19 }
+  KEY { z -0.056 }
+  KEY { z 0 }
+  KEY { z 0 }
+  KEY { z 0 }
+  KEY { z 0 }
+  KEY { z 0 }
+  KEY { z 0 }
+  KEY { z 0 }
+  KEY { z 0 }
+}
+rule BOW_CYCLE fps 8 {
+  8*{} BOW_CYCLE_CYCLE {}
+  KEY { z 0 }
+}
+rule BOW_CYCLE_CYCLE {
+  KEY { z 0 }
+  KEY { z -0.1875 }
+  KEY { z -0.375 }
+  KEY { z -0.5625 }
+  KEY { z -0.75 }
+  KEY { z -0.656 }
+  KEY { z -0.36 }
+  KEY { z -0.09 }
+  KEY { z 0 }
+  KEY { z 0 }
+  KEY { z 0 }
+  KEY { z 0 }
+  KEY { z 0 }
+  KEY { z 0 }
+  KEY { z 0 }
+  KEY { z 0 }
+}
+rule STAMP : TEST_CYCLE {
+  DISC_0p159_0_0p947_0p01 { z 0.347 R 0.906 G 0.965 B 1 }
+  DISC_0p496_0_0p164_0p01 { z 0.015 R 1 G 0.663 B 0.192 }
+  DISC_0p427_0_0p068_0p01 { z -0.063 R 0.612 G 0.051 B 0.137 }
+}
+rule RIBBON_PRESS : BOW_CYCLE {
+  DISC_0p176_0_1p11_0p01 { z 0.457 R 0.906 G 0.965 B 1 }
+  DISC_0p499_0_0p213_0p01 { z 0.122 R 1 G 0.663 B 0.192 }
+  DISC_0p41_0_0p07_0p01 { z 0.007 R 0.031 G 0.325 B 0.282 }
+}
+
+// Station two • wrapping tunnel and ribbon spools
+rule WRAPPER {
+  BLOCK_2p62_0p39_3p75_0 { y 0.891 z 1.875 R 0.031 G 0.325 B 0.282 }
+  BLOCK_2p67_0p268_3p777_0 { y -0.874 z 1.904 R 0.051 G 0.255 B 0.271 }
+  BLOCK_2p383_0p064_3p43_0 { y -1.024 z 1.908 R 0.051 G 0.565 B 0.522 }
+  BLOCK_2p791_2p148_0p624_0 { z 3.481 R 0.051 G 0.522 B 0.388 }
+  BLOCK_2p915_2p244_0p211_0 { z 0.186 R 1 G 0.663 B 0.192 }
+  BLOCK_2p915_2p244_0p211_0 { z 3.797 R 1 G 0.663 B 0.192 }
+  DISC_0p088_0_3p49_0p01 { x -1.251 y -1.022 z 1.997 R 1 G 0.663 B 0.192 }
+  DISC_0p088_0_3p49_0p01 { x 1.251 y -1.022 z 1.997 R 1 G 0.663 B 0.192 }
+  DISC_0p389_0_0p681_0p01 { x -0.703 z 4.257 R 0.875 G 0.098 B 0.161 }
+  DISC_0p477_0_0p121_0p01 { x -0.703 z 3.948 R 0.867 G 0.49 B 0.212 }
+  DISC_0p477_0_0p121_0p01 { x -0.703 z 4.596 R 0.867 G 0.49 B 0.212 }
+  DISC_0p11_0_0p205_0p01 { x -0.703 z 4.669 R 1 G 0.663 B 0.192 }
+  DISC_0p389_0_0p681_0p01 { x 0.703 z 4.257 R 1 G 0.945 B 0.824 }
+  DISC_0p477_0_0p121_0p01 { x 0.703 z 3.948 R 0.867 G 0.49 B 0.212 }
+  DISC_0p477_0_0p121_0p01 { x 0.703 z 4.596 R 0.867 G 0.49 B 0.212 }
+  DISC_0p11_0_0p205_0p01 { x 0.703 z 4.669 R 1 G 0.663 B 0.192 }
+  DRIVE { y -1.147 z 2.427 s 1.204 }
+  DISC_0p461_0_0p065_0p01 { y -1.494 z 2.427 rx 90 R 0.612 G 0.051 B 0.137 }
+  STAR_0p402_0_0p07_0 { y -1.56 z 2.427 rx 90 rz 18 R 1 G 0.898 B 0.506 }
+  BALL { x -0.322 y -1.147 z 0.996 s 0.087 R 0.875 G 0.098 B 0.161 }
+  BALL { y -1.147 z 0.996 s 0.087 R 1 G 0.898 B 0.506 }
+  BALL { x 0.322 y -1.147 z 0.996 s 0.087 R 0.278 G 0.859 B 0.741 }
+  BLOCK_1p7_0p063_0p043_0 { y -1.12 z 0.476 R 0.051 G 0.255 B 0.271 }
+  BLOCK_1p7_0p063_0p043_0 { y -1.12 z 0.581 R 0.051 G 0.255 B 0.271 }
+  BLOCK_1p7_0p063_0p043_0 { y -1.12 z 0.686 R 0.051 G 0.255 B 0.271 }
+}
+
+// The north hall • paneled timber, brass services and a raised inspection walk
+rule HALL_ROW_1 { 8*{y 2.056} BLOCK_33_0p505_0p228_0 { y -8 z -0.117 R 0.506 G 0.247 B 0.165 } }
+rule HALL_ROW_2 { 8*{y 2.056} BLOCK_33_0p505_0p228_0 { y -7.486 z -0.117 R 0.455 G 0.196 B 0.153 } }
+rule HALL_ROW_3 { 8*{y 2.056} BLOCK_33_0p505_0p228_0 { y -6.972 z -0.117 R 0.475 G 0.224 B 0.165 } }
+rule HALL_ROW_4 { 8*{y 2.056} BLOCK_33_0p505_0p228_0 { y -6.458 z -0.117 R 0.486 G 0.22 B 0.145 } }
+rule HALL_ROW_7 { 32*{x .905} BLOCK_0p47_0p039_0p013_0 { x -13.84 y -4.265 z 0.008 R 1 G 0.898 B 0.506 } }
+rule HALL_ROW_9 { 32*{x .905} BLOCK_0p47_0p039_0p013_0 { x -13.84 y -1.418 z 0.008 R 1 G 0.898 B 0.506 } }
+rule HALL_ROW_13 { 28*{x 1.108} BLOCK_0p54_0p161_11_0 { x -15 y 5.36 z 5 R 0.345 G 0.137 B 0.141 } }
+rule HALL_ROW_14 { 28*{x 1.108} BLOCK_0p54_0p161_11_0 { x -14.446 y 5.36 z 5 R 0.408 G 0.173 B 0.129 } }
+rule HALL_ROW_138 { 21*{x 1.25} RAIL_POST { x -12.5 y 2.095 z 3.449 } }
+rule HALL {
+  HALL_ROW_1 { }
+  HALL_ROW_2 { }
+  HALL_ROW_3 { }
+  HALL_ROW_4 { }
+  BLOCK_36_21_0p305_0 { z -0.294 R 0.145 G 0.094 B 0.157 }
+  BLOCK_29_0p073_0p014_0 { y -4.18 z 0.003 R 0.867 G 0.49 B 0.212 }
+  HALL_ROW_7 { }
+  BLOCK_29_0p073_0p014_0 { y -1.333 z 0.003 R 0.867 G 0.49 B 0.212 }
+  HALL_ROW_9 { }
+  CRATES { x -5.7 y -2.678 rz 16 }
+  CRATES { x 5.7 y -2.678 rz -12 }
+  BLOCK_36_0p376_13_0 { y 5.6 z 4 R 0.204 G 0.086 B 0.098 }
+  HALL_ROW_13 { }
+  HALL_ROW_14 { }
+  BLOCK_32_0p394_4_0 { y 5.03 z 1.96 R 0.051 G 0.255 B 0.271 }
+  PANES { x -10.2 y 5.18 z 5.55 }
+  PANES { x -6.8 y 5.18 z 5.55 }
+  PANES { x -3.4 y 5.18 z 5.55 }
+  PANES { y 5.18 z 5.55 }
+  PANES { x 3.4 y 5.18 z 5.55 }
+  PANES { x 6.8 y 5.18 z 5.55 }
+  PANES { x 10.2 y 5.18 z 5.55 }
+  DISC_0p158_0_11p9_0p01 { x -6 y 4.412 z 1.01 ry 90 R 0.867 G 0.49 B 0.212 }
+  DISC_0p078_0_9p98_0p01 { x -5 y 4.412 z 1.351 ry 90 R 1 G 0.663 B 0.192 }
+  DISC_0p158_0_11p9_0p01 { x -6 y 4.412 z 2.77 ry 90 R 0.867 G 0.49 B 0.212 }
+  DISC_0p078_0_9p98_0p01 { x -5 y 4.412 z 3.111 ry 90 R 1 G 0.663 B 0.192 }
+  BLOCK_0p29_0p444_8p37_0 { x -1.7 y 4.844 z 4.142 R 0.063 G 0.165 B 0.275 }
+  BLOCK_0p159_0p074_8p4_0 { x -1.7 y 4.611 z 4.098 R 0.051 G 0.565 B 0.522 }
+  BLOCK_0p419_0p618_0p163_0 { x -1.7 y 4.792 z 1.07 R 1 G 0.663 B 0.192 }
+  BLOCK_0p419_0p618_0p163_0 { x -1.7 y 4.792 z 2.74 R 1 G 0.663 B 0.192 }
+  BLOCK_0p419_0p618_0p163_0 { x -1.7 y 4.792 z 4.21 R 1 G 0.663 B 0.192 }
+  BLOCK_0p419_0p618_0p163_0 { x -1.7 y 4.792 z 6.532 R 1 G 0.663 B 0.192 }
+  BLOCK_0p29_0p444_8p37_0 { x -5.1 y 4.844 z 4.142 R 0.063 G 0.165 B 0.275 }
+  BLOCK_0p159_0p074_8p4_0 { x -5.1 y 4.611 z 4.098 R 0.051 G 0.565 B 0.522 }
+  BLOCK_0p419_0p618_0p163_0 { x -5.1 y 4.792 z 1.07 R 1 G 0.663 B 0.192 }
+  BLOCK_0p419_0p618_0p163_0 { x -5.1 y 4.792 z 2.74 R 1 G 0.663 B 0.192 }
+  BLOCK_0p419_0p618_0p163_0 { x -5.1 y 4.792 z 4.21 R 1 G 0.663 B 0.192 }
+  BLOCK_0p419_0p618_0p163_0 { x -5.1 y 4.792 z 6.532 R 1 G 0.663 B 0.192 }
+  BLOCK_0p29_0p444_8p37_0 { x -8.5 y 4.844 z 4.142 R 0.063 G 0.165 B 0.275 }
+  BLOCK_0p159_0p074_8p4_0 { x -8.5 y 4.611 z 4.098 R 0.051 G 0.565 B 0.522 }
+  BLOCK_0p419_0p618_0p163_0 { x -8.5 y 4.792 z 1.07 R 1 G 0.663 B 0.192 }
+  BLOCK_0p419_0p618_0p163_0 { x -8.5 y 4.792 z 2.74 R 1 G 0.663 B 0.192 }
+  BLOCK_0p419_0p618_0p163_0 { x -8.5 y 4.792 z 4.21 R 1 G 0.663 B 0.192 }
+  BLOCK_0p419_0p618_0p163_0 { x -8.5 y 4.792 z 6.532 R 1 G 0.663 B 0.192 }
+  BLOCK_0p29_0p444_8p37_0 { x -11.9 y 4.844 z 4.142 R 0.063 G 0.165 B 0.275 }
+  BLOCK_0p159_0p074_8p4_0 { x -11.9 y 4.611 z 4.098 R 0.051 G 0.565 B 0.522 }
+  BLOCK_0p419_0p618_0p163_0 { x -11.9 y 4.792 z 1.07 R 1 G 0.663 B 0.192 }
+  BLOCK_0p419_0p618_0p163_0 { x -11.9 y 4.792 z 2.74 R 1 G 0.663 B 0.192 }
+  BLOCK_0p419_0p618_0p163_0 { x -11.9 y 4.792 z 4.21 R 1 G 0.663 B 0.192 }
+  BLOCK_0p419_0p618_0p163_0 { x -11.9 y 4.792 z 6.532 R 1 G 0.663 B 0.192 }
+  DISC_0p236_0_8p3_0p01 { x -8.613 y 1.851 z 3.91 R 0.867 G 0.49 B 0.212 }
+  DISC_0p128_0_8p3_0p01 { x -8.06 y 1.851 z 3.91 R 1 G 0.663 B 0.192 }
+  DISC_0p305_0_0p212_0p01 { x -8.613 y 1.851 z 1.19 R 1 G 0.663 B 0.192 }
+  DISC_0p181_0_0p166_0p01 { x -8.06 y 1.851 z 1.19 R 0.867 G 0.49 B 0.212 }
+  DISC_0p305_0_0p212_0p01 { x -8.613 y 1.851 z 3.29 R 1 G 0.663 B 0.192 }
+  DISC_0p181_0_0p166_0p01 { x -8.06 y 1.851 z 3.29 R 0.867 G 0.49 B 0.212 }
+  DISC_0p305_0_0p212_0p01 { x -8.613 y 1.851 z 5.41 R 1 G 0.663 B 0.192 }
+  DISC_0p181_0_0p166_0p01 { x -8.06 y 1.851 z 5.41 R 0.867 G 0.49 B 0.212 }
+  DISC_0p305_0_0p212_0p01 { x -8.613 y 1.851 z 7.53 R 1 G 0.663 B 0.192 }
+  DISC_0p181_0_0p166_0p01 { x -8.06 y 1.851 z 7.53 R 0.867 G 0.49 B 0.212 }
+  BLOCK_1p95_2p114_1p14_0 { x -10.21 z 0.57 R 0.051 G 0.255 B 0.271 }
+  BLOCK_1p95_2p114_0p378_0 { x -10.21 z 3.055 R 0.051 G 0.255 B 0.271 }
+  BLOCK_1p95_0p238_1p992_0 { x -10.21 y -0.937 z 1.896 R 0.051 G 0.255 B 0.271 }
+  BLOCK_1p95_0p238_1p992_0 { x -10.21 y 0.937 z 1.896 R 0.051 G 0.255 B 0.271 }
+  BLOCK_0p079_1p883_1p339_0 { x -9.388 z 2.184 R 0.145 G 0.094 B 0.157 }
+  DISC_0p44_0_1p095_0p01 { x -10.061 z 3.713 R 0.867 G 0.49 B 0.212 }
+  DISC_0p512_0_0p138_0p01 { x -10.061 z 3.417 R 1 G 0.663 B 0.192 }
+  DISC_0p512_0_0p176_0p01 { x -10.061 z 4.264 R 1 G 0.663 B 0.192 }
+  BLOCK_1p719_0p091_2p745_0 { x -10.21 y -1.063 z 1.6 R 0.051 G 0.522 B 0.388 }
+  BLOCK_2p055_2p24_0p155_0 { x -10.21 z 3.244 R 1 G 0.663 B 0.192 }
+  STAR_0p577_0_0p07_0 { x -10.21 y -1.156 z 1.711 rx 90 rz 18 R 1 G 0.663 B 0.192 }
+  DISC_0p329_0_5p35_0p01 { x -8 z 4.112 ry 90 R 0.867 G 0.49 B 0.212 }
+  DISC_0p383_0_0p146_0p01 { x -6.32 z 4.112 ry 90 R 1 G 0.663 B 0.192 }
+  DISC_0p383_0_0p146_0p01 { x -7.11 z 4.112 ry 90 R 1 G 0.663 B 0.192 }
+  DISC_0p383_0_0p146_0p01 { x -7.9 z 4.112 ry 90 R 1 G 0.663 B 0.192 }
+  DISC_0p383_0_0p146_0p01 { x -8.69 z 4.112 ry 90 R 1 G 0.663 B 0.192 }
+  DISC_0p383_0_0p146_0p01 { x -9.48 z 4.112 ry 90 R 1 G 0.663 B 0.192 }
+  DISC_0p158_0_11p9_0p01 { x 6 y 4.412 z 1.01 ry 90 R 0.867 G 0.49 B 0.212 }
+  DISC_0p078_0_9p98_0p01 { x 5 y 4.412 z 1.351 ry 90 R 1 G 0.663 B 0.192 }
+  DISC_0p158_0_11p9_0p01 { x 6 y 4.412 z 2.77 ry 90 R 0.867 G 0.49 B 0.212 }
+  DISC_0p078_0_9p98_0p01 { x 5 y 4.412 z 3.111 ry 90 R 1 G 0.663 B 0.192 }
+  BLOCK_0p29_0p444_8p37_0 { x 1.7 y 4.844 z 4.142 R 0.063 G 0.165 B 0.275 }
+  BLOCK_0p159_0p074_8p4_0 { x 1.7 y 4.611 z 4.098 R 0.051 G 0.565 B 0.522 }
+  BLOCK_0p419_0p618_0p163_0 { x 1.7 y 4.792 z 1.07 R 1 G 0.663 B 0.192 }
+  BLOCK_0p419_0p618_0p163_0 { x 1.7 y 4.792 z 2.74 R 1 G 0.663 B 0.192 }
+  BLOCK_0p419_0p618_0p163_0 { x 1.7 y 4.792 z 4.21 R 1 G 0.663 B 0.192 }
+  BLOCK_0p419_0p618_0p163_0 { x 1.7 y 4.792 z 6.532 R 1 G 0.663 B 0.192 }
+  BLOCK_0p29_0p444_8p37_0 { x 5.1 y 4.844 z 4.142 R 0.063 G 0.165 B 0.275 }
+  BLOCK_0p159_0p074_8p4_0 { x 5.1 y 4.611 z 4.098 R 0.051 G 0.565 B 0.522 }
+  BLOCK_0p419_0p618_0p163_0 { x 5.1 y 4.792 z 1.07 R 1 G 0.663 B 0.192 }
+  BLOCK_0p419_0p618_0p163_0 { x 5.1 y 4.792 z 2.74 R 1 G 0.663 B 0.192 }
+  BLOCK_0p419_0p618_0p163_0 { x 5.1 y 4.792 z 4.21 R 1 G 0.663 B 0.192 }
+  BLOCK_0p419_0p618_0p163_0 { x 5.1 y 4.792 z 6.532 R 1 G 0.663 B 0.192 }
+  BLOCK_0p29_0p444_8p37_0 { x 8.5 y 4.844 z 4.142 R 0.063 G 0.165 B 0.275 }
+  BLOCK_0p159_0p074_8p4_0 { x 8.5 y 4.611 z 4.098 R 0.051 G 0.565 B 0.522 }
+  BLOCK_0p419_0p618_0p163_0 { x 8.5 y 4.792 z 1.07 R 1 G 0.663 B 0.192 }
+  BLOCK_0p419_0p618_0p163_0 { x 8.5 y 4.792 z 2.74 R 1 G 0.663 B 0.192 }
+  BLOCK_0p419_0p618_0p163_0 { x 8.5 y 4.792 z 4.21 R 1 G 0.663 B 0.192 }
+  BLOCK_0p419_0p618_0p163_0 { x 8.5 y 4.792 z 6.532 R 1 G 0.663 B 0.192 }
+  BLOCK_0p29_0p444_8p37_0 { x 11.9 y 4.844 z 4.142 R 0.063 G 0.165 B 0.275 }
+  BLOCK_0p159_0p074_8p4_0 { x 11.9 y 4.611 z 4.098 R 0.051 G 0.565 B 0.522 }
+  BLOCK_0p419_0p618_0p163_0 { x 11.9 y 4.792 z 1.07 R 1 G 0.663 B 0.192 }
+  BLOCK_0p419_0p618_0p163_0 { x 11.9 y 4.792 z 2.74 R 1 G 0.663 B 0.192 }
+  BLOCK_0p419_0p618_0p163_0 { x 11.9 y 4.792 z 4.21 R 1 G 0.663 B 0.192 }
+  BLOCK_0p419_0p618_0p163_0 { x 11.9 y 4.792 z 6.532 R 1 G 0.663 B 0.192 }
+  DISC_0p236_0_8p3_0p01 { x 8.613 y 1.851 z 3.91 R 0.867 G 0.49 B 0.212 }
+  DISC_0p128_0_8p3_0p01 { x 8.06 y 1.851 z 3.91 R 1 G 0.663 B 0.192 }
+  DISC_0p305_0_0p212_0p01 { x 8.613 y 1.851 z 1.19 R 1 G 0.663 B 0.192 }
+  DISC_0p181_0_0p166_0p01 { x 8.06 y 1.851 z 1.19 R 0.867 G 0.49 B 0.212 }
+  DISC_0p305_0_0p212_0p01 { x 8.613 y 1.851 z 3.29 R 1 G 0.663 B 0.192 }
+  DISC_0p181_0_0p166_0p01 { x 8.06 y 1.851 z 3.29 R 0.867 G 0.49 B 0.212 }
+  DISC_0p305_0_0p212_0p01 { x 8.613 y 1.851 z 5.41 R 1 G 0.663 B 0.192 }
+  DISC_0p181_0_0p166_0p01 { x 8.06 y 1.851 z 5.41 R 0.867 G 0.49 B 0.212 }
+  DISC_0p305_0_0p212_0p01 { x 8.613 y 1.851 z 7.53 R 1 G 0.663 B 0.192 }
+  DISC_0p181_0_0p166_0p01 { x 8.06 y 1.851 z 7.53 R 0.867 G 0.49 B 0.212 }
+  BLOCK_1p95_2p114_1p14_0 { x 10.21 z 0.57 R 0.051 G 0.255 B 0.271 }
+  BLOCK_1p95_2p114_0p378_0 { x 10.21 z 3.055 R 0.051 G 0.255 B 0.271 }
+  BLOCK_1p95_0p238_1p992_0 { x 10.21 y -0.937 z 1.896 R 0.051 G 0.255 B 0.271 }
+  BLOCK_1p95_0p238_1p992_0 { x 10.21 y 0.937 z 1.896 R 0.051 G 0.255 B 0.271 }
+  BLOCK_0p079_1p883_1p339_0 { x 9.388 z 2.184 R 0.145 G 0.094 B 0.157 }
+  DISC_0p44_0_1p095_0p01 { x 10.061 z 3.713 R 0.867 G 0.49 B 0.212 }
+  DISC_0p512_0_0p138_0p01 { x 10.061 z 3.417 R 1 G 0.663 B 0.192 }
+  DISC_0p512_0_0p176_0p01 { x 10.061 z 4.264 R 1 G 0.663 B 0.192 }
+  BLOCK_1p719_0p091_2p745_0 { x 10.21 y -1.063 z 1.6 R 0.051 G 0.522 B 0.388 }
+  BLOCK_2p055_2p24_0p155_0 { x 10.21 z 3.244 R 1 G 0.663 B 0.192 }
+  STAR_0p577_0_0p07_0 { x 10.21 y -1.156 z 1.711 rx 90 rz 18 R 1 G 0.663 B 0.192 }
+  DISC_0p329_0_5p35_0p01 { x 8 z 4.112 ry 90 R 0.867 G 0.49 B 0.212 }
+  DISC_0p383_0_0p146_0p01 { x 6.32 z 4.112 ry 90 R 1 G 0.663 B 0.192 }
+  DISC_0p383_0_0p146_0p01 { x 7.11 z 4.112 ry 90 R 1 G 0.663 B 0.192 }
+  DISC_0p383_0_0p146_0p01 { x 7.9 z 4.112 ry 90 R 1 G 0.663 B 0.192 }
+  DISC_0p383_0_0p146_0p01 { x 8.69 z 4.112 ry 90 R 1 G 0.663 B 0.192 }
+  DISC_0p383_0_0p146_0p01 { x 9.48 z 4.112 ry 90 R 1 G 0.663 B 0.192 }
+  BLOCK_29_2p16_0p205_0 { y 3.11 z 3.358 R 0.714 G 0.341 B 0.157 }
+  BLOCK_29_0p26_0p226_0 { y 2.089 z 3.274 R 0.063 G 0.165 B 0.275 }
+  BLOCK_29_0p27_0p078_0 { y 2.038 z 3.418 R 1 G 0.663 B 0.192 }
+  DISC_0p047_0_26_0p0094 { y 2.105 z 4.005 ry 90 R 1 G 0.663 B 0.192 }
+  DISC_0p023_0_26_0p0046 { y 2.105 z 3.699 ry 90 R 0.867 G 0.49 B 0.212 }
+  HALL_ROW_138 { }
+  BLOCK_0p223_0p318_3p26_0 { x -7.5 y 2.15 z 1.599 R 0.063 G 0.165 B 0.275 }
+  BLOCK_0p149_0p206_1p728_0 { x -8.086 y 2.17 z 2.672 ry -45 R 0.051 G 0.255 B 0.271 }
+  BLOCK_0p149_0p206_1p728_0 { x -6.914 y 2.17 z 2.672 ry 45 R 0.051 G 0.255 B 0.271 }
+  BLOCK_0p223_0p318_3p26_0 { x -3.75 y 2.15 z 1.599 R 0.063 G 0.165 B 0.275 }
+  BLOCK_0p149_0p206_1p728_0 { x -4.336 y 2.17 z 2.672 ry -45 R 0.051 G 0.255 B 0.271 }
+  BLOCK_0p149_0p206_1p728_0 { x -3.164 y 2.17 z 2.672 ry 45 R 0.051 G 0.255 B 0.271 }
+  BLOCK_0p223_0p318_3p26_0 { y 2.15 z 1.599 R 0.063 G 0.165 B 0.275 }
+  BLOCK_0p149_0p206_1p728_0 { x -0.586 y 2.17 z 2.672 ry -45 R 0.051 G 0.255 B 0.271 }
+  BLOCK_0p149_0p206_1p728_0 { x 0.586 y 2.17 z 2.672 ry 45 R 0.051 G 0.255 B 0.271 }
+  BLOCK_0p223_0p318_3p26_0 { x 3.75 y 2.15 z 1.599 R 0.063 G 0.165 B 0.275 }
+  BLOCK_0p149_0p206_1p728_0 { x 3.164 y 2.17 z 2.672 ry -45 R 0.051 G 0.255 B 0.271 }
+  BLOCK_0p149_0p206_1p728_0 { x 4.336 y 2.17 z 2.672 ry 45 R 0.051 G 0.255 B 0.271 }
+  BLOCK_0p223_0p318_3p26_0 { x 7.5 y 2.15 z 1.599 R 0.063 G 0.165 B 0.275 }
+  BLOCK_0p149_0p206_1p728_0 { x 6.914 y 2.17 z 2.672 ry -45 R 0.051 G 0.255 B 0.271 }
+  BLOCK_0p149_0p206_1p728_0 { x 8.086 y 2.17 z 2.672 ry 45 R 0.051 G 0.255 B 0.271 }
+  BLOCK_30_0p41_0p327_0 { y 4.38 z 7.54 R 0.431 G 0.196 B 0.122 }
+  FESTOON { x -7 y 3.928 z 7.844 }
+  FESTOON { x -2.333 y 3.928 z 7.844 }
+  FESTOON { x 2.333 y 3.928 z 7.844 }
+  FESTOON { x 7 y 3.928 z 7.844 }
+  PENDANT { x -7.02 y 1.44 z 5.631 }
+  PENDANT { x 6.866 y 1.44 z 5.631 }
+  SHIFT_CLOCK { y 4.109 z 5.86 s 0.975 }
+}
+rule CRATES {
+  BLOCK_1p32_1p22_0p829_0 { z 0.415 R 0.431 G 0.196 B 0.122 }
+  BLOCK_1p388_1p266_0p133_0 { z 0.135 R 0.867 G 0.49 B 0.212 }
+  BLOCK_1p388_1p266_0p133_0 { z 0.758 R 0.867 G 0.49 B 0.212 }
+  BLOCK_0p117_0p088_0p801_0 { x -0.585 y -0.616 z 0.401 R 0.714 G 0.341 B 0.157 }
+  BLOCK_0p117_0p088_0p801_0 { x 0.585 y -0.616 z 0.401 R 0.714 G 0.341 B 0.157 }
+  BLOCK_0p1_0p049_1p197_0 { y -0.635 z 0.444 ry -62 R 0.867 G 0.49 B 0.212 }
+  BLOCK_0p1_0p049_1p197_0 { y -0.635 z 0.444 ry 62 R 0.867 G 0.49 B 0.212 }
+  PEPPER { x 0.302 z 0.826 rz -16 s 0.777 }
+  OCEAN { x -0.321 y 0.13 z 0.826 rz 6 s 0.691 }
+}
+rule RAIL_POST {
+  DISC_0p034_0_0p641_0p0068 { z 0.292 R 0.867 G 0.49 B 0.212 }
+  BALL { z 0.559 s 0.078 R 1 G 0.898 B 0.506 }
+}
+rule PANES {
+  BLOCK_2p92_0p109_3p183_0 { R 0.086 G 0.216 B 0.459 }
+  BLOCK_0p13_0p176_3p32_0 { x -1.491 y -0.093 R 0.867 G 0.49 B 0.212 }
+  BLOCK_3p057_0p211_0p149_0 { y -0.093 z -1.609 R 0.867 G 0.49 B 0.212 }
+  BLOCK_0p059_0p12_3p198_0 { x -0.553 y -0.102 R 0.431 G 0.196 B 0.122 }
+  BLOCK_0p13_0p176_3p32_0 { x 1.491 y -0.093 R 0.867 G 0.49 B 0.212 }
+  BLOCK_3p057_0p211_0p149_0 { y -0.093 z 1.609 R 0.867 G 0.49 B 0.212 }
+  BLOCK_0p059_0p12_3p198_0 { x 0.553 y -0.102 R 0.431 G 0.196 B 0.122 }
+  BLOCK_3_0p112_0p066_0 { y -0.099 z 0.054 R 0.431 G 0.196 B 0.122 }
+  BALL { x -1.09146 y -0.097 z -1.12221 s 0.02633 R 0.776 G 0.937 B 1 }
+  BALL { x -0.90791 y -0.097 z -1.11721 s 0.02314 R 0.776 G 0.937 B 1 }
+  BALL { x -0.23246 y -0.097 z -0.87148 s 0.0214 R 0.776 G 0.937 B 1 }
+  BALL { x 0.96518 y -0.097 z -1.12145 s 0.0165 R 0.776 G 0.937 B 1 }
+  BALL { x -1.33161 y -0.097 z -0.79074 s 0.01428 R 0.776 G 0.937 B 1 }
+  BALL { x 1.36697 y -0.097 z -0.56375 s 0.03574 R 0.776 G 0.937 B 1 }
+  BALL { x -1.04498 y -0.097 z 1.22816 s 0.02415 R 0.776 G 0.937 B 1 }
+  BALL { x 0.53742 y -0.097 z 0.49314 s 0.0185 R 0.776 G 0.937 B 1 }
+  BALL { x -0.7542 y -0.097 z 0.54556 s 0.01515 R 0.776 G 0.937 B 1 }
+  WINTER_TREE { x -1.06 y -0.15 z -1.54 s 0.693 }
+  WINTER_TREE { x -0.39 y -0.15 z -1.54 s 0.468 }
+  WINTER_TREE { x 0.659 y -0.15 z -1.54 s 0.571 }
+  WINTER_TREE { x 1.112 y -0.15 z -1.54 s 0.654 }
+}
+rule WINTER_TREE {
+  FIR_TIP { R 0.196 G 0.471 B 0.608 }
+  FIR_TIP { z 0.526 s 0.88 R 0.196 G 0.471 B 0.608 }
+  FIR_TIP { z 1.052 s 0.76 R 0.196 G 0.471 B 0.608 }
+}
+rule FESTOON {
+  BALL { x -2.33 s 0.175 R 0.051 G 0.522 B 0.388 }
+  BALL { x -2.33 y -0.139 z -0.019 s 0.078 R 1 G 0.663 B 0.192 }
+  DISC_0p024_0_0p186_0p0048 { x -2.33 y -0.037 z -0.194 R 0.204 G 0.086 B 0.098 }
+  BALL { x -2.33 y -0.038 z -0.32 s 0.097 R 1 G 0.898 B 0.506 }
+  BALL { x -2.097 z -0.1634 s 0.175 R 0.031 G 0.325 B 0.282 }
+  BALL { x -1.864 z -0.3096 s 0.175 R 0.051 G 0.522 B 0.388 }
+  BALL { x -1.864 y -0.139 z -0.3286 s 0.078 R 0.612 G 0.051 B 0.137 }
+  DISC_0p024_0_0p186_0p0048 { x -1.864 y -0.037 z -0.5036 R 0.204 G 0.086 B 0.098 }
+  BALL { x -1.864 y -0.038 z -0.6296 s 0.097 R 1 G 0.333 B 0.263 }
+  BALL { x -1.631 z -0.4386 s 0.175 R 0.031 G 0.325 B 0.282 }
+  BALL { x -1.398 z -0.5504 s 0.175 R 0.051 G 0.522 B 0.388 }
+  BALL { x -1.398 y -0.139 z -0.5694 s 0.078 R 1 G 0.663 B 0.192 }
+  DISC_0p024_0_0p186_0p0048 { x -1.398 y -0.037 z -0.7444 R 0.204 G 0.086 B 0.098 }
+  BALL { x -1.398 y -0.038 z -0.8704 s 0.097 R 0.278 G 0.859 B 0.741 }
+  BALL { x -1.165 z -0.645 s 0.175 R 0.031 G 0.325 B 0.282 }
+  BALL { x -0.932 z -0.7224 s 0.175 R 0.051 G 0.522 B 0.388 }
+  BALL { x -0.932 y -0.139 z -0.7414 s 0.078 R 0.612 G 0.051 B 0.137 }
+  DISC_0p024_0_0p186_0p0048 { x -0.932 y -0.037 z -0.9164 R 0.204 G 0.086 B 0.098 }
+  BALL { x -0.932 y -0.038 z -1.0424 s 0.097 R 1 G 0.898 B 0.506 }
+  BALL { x -0.699 z -0.7826 s 0.175 R 0.031 G 0.325 B 0.282 }
+  BALL { x -0.466 z -0.8256 s 0.175 R 0.051 G 0.522 B 0.388 }
+  BALL { x -0.466 y -0.139 z -0.8446 s 0.078 R 1 G 0.663 B 0.192 }
+  DISC_0p024_0_0p186_0p0048 { x -0.466 y -0.037 z -1.0196 R 0.204 G 0.086 B 0.098 }
+  BALL { x -0.466 y -0.038 z -1.1456 s 0.097 R 1 G 0.333 B 0.263 }
+  BALL { x -0.233 z -0.8514 s 0.175 R 0.031 G 0.325 B 0.282 }
+  BALL { z -0.86 s 0.175 R 0.051 G 0.522 B 0.388 }
+  BALL { y -0.139 z -0.879 s 0.078 R 0.612 G 0.051 B 0.137 }
+  DISC_0p024_0_0p186_0p0048 { y -0.037 z -1.054 R 0.204 G 0.086 B 0.098 }
+  BALL { y -0.038 z -1.18 s 0.097 R 0.278 G 0.859 B 0.741 }
+  BALL { x 0.233 z -0.8514 s 0.175 R 0.031 G 0.325 B 0.282 }
+  BALL { x 0.466 z -0.8256 s 0.175 R 0.051 G 0.522 B 0.388 }
+  BALL { x 0.466 y -0.139 z -0.8446 s 0.078 R 1 G 0.663 B 0.192 }
+  DISC_0p024_0_0p186_0p0048 { x 0.466 y -0.037 z -1.0196 R 0.204 G 0.086 B 0.098 }
+  BALL { x 0.466 y -0.038 z -1.1456 s 0.097 R 1 G 0.898 B 0.506 }
+  BALL { x 0.699 z -0.7826 s 0.175 R 0.031 G 0.325 B 0.282 }
+  BALL { x 0.932 z -0.7224 s 0.175 R 0.051 G 0.522 B 0.388 }
+  BALL { x 0.932 y -0.139 z -0.7414 s 0.078 R 0.612 G 0.051 B 0.137 }
+  DISC_0p024_0_0p186_0p0048 { x 0.932 y -0.037 z -0.9164 R 0.204 G 0.086 B 0.098 }
+  BALL { x 0.932 y -0.038 z -1.0424 s 0.097 R 1 G 0.333 B 0.263 }
+  BALL { x 1.165 z -0.645 s 0.175 R 0.031 G 0.325 B 0.282 }
+  BALL { x 1.398 z -0.5504 s 0.175 R 0.051 G 0.522 B 0.388 }
+  BALL { x 1.398 y -0.139 z -0.5694 s 0.078 R 1 G 0.663 B 0.192 }
+  DISC_0p024_0_0p186_0p0048 { x 1.398 y -0.037 z -0.7444 R 0.204 G 0.086 B 0.098 }
+  BALL { x 1.398 y -0.038 z -0.8704 s 0.097 R 0.278 G 0.859 B 0.741 }
+  BALL { x 1.631 z -0.4386 s 0.175 R 0.031 G 0.325 B 0.282 }
+  BALL { x 1.864 z -0.3096 s 0.175 R 0.051 G 0.522 B 0.388 }
+  BALL { x 1.864 y -0.139 z -0.3286 s 0.078 R 0.612 G 0.051 B 0.137 }
+  DISC_0p024_0_0p186_0p0048 { x 1.864 y -0.037 z -0.5036 R 0.204 G 0.086 B 0.098 }
+  BALL { x 1.864 y -0.038 z -0.6296 s 0.097 R 1 G 0.898 B 0.506 }
+  BALL { x 2.097 z -0.1634 s 0.175 R 0.031 G 0.325 B 0.282 }
+  BALL { x 2.33 s 0.175 R 0.051 G 0.522 B 0.388 }
+  BALL { x 2.33 y -0.139 z -0.019 s 0.078 R 1 G 0.663 B 0.192 }
+  DISC_0p024_0_0p186_0p0048 { x 2.33 y -0.037 z -0.194 R 0.204 G 0.086 B 0.098 }
+  BALL { x 2.33 y -0.038 z -0.32 s 0.097 R 1 G 0.333 B 0.263 }
+}
+rule PENDANT {
+  DISC_0p034_0_2p079_0p0068 { z 1.491 R 0.145 G 0.094 B 0.157 }
+  DISC_0p142_0_0p239_0p01 { z 0.526 R 1 G 0.663 B 0.192 }
+  SHADE { R 0.031 G 0.325 B 0.282 }
+  DISC_0p503_0_0p072_0p01 { z 0.042 R 1 G 0.663 B 0.192 }
+  BALL { z 0.029 s 0.215 R 1 G 0.898 B 0.506 }
+}
+rule SHADE {
+  MOVETO { s 0.49 }
+  LINETO(CIRCLE24) { z 0.27143 s 0.97347 }
+  LINETO(CIRCLE24) { z 0.47589 s 0.4717 }
+  LINETO(CIRCLE24) { z 0.30222 s 0.65333 }
+}
+rule SHIFT_CLOCK {
+  DISC_1p025_0_0p318_0p01 { y -0.054 rx 90 R 0.204 G 0.086 B 0.098 }
+  DISC_0p951_0_0p185_0p01 { y -0.215 rx 90 R 1 G 0.663 B 0.192 }
+  DISC_0p867_0_0p091_0p01 { y -0.317 rx 90 R 0.306 G 0.133 B 0.125 }
+  DISC_0p811_0_0p046_0p01 { y -0.377 rx 90 R 1 G 0.945 B 0.824 }
+  HOUR_MARK { y -0.411 rx 90 }
+  MINUTE { y -0.45 }
+  BLOCK_0p097_0p063_0p563_0 { x -0.213 y -0.441 z 0.127 ry -59 R 0.051 G 0.255 B 0.271 }
+  BALL { y -0.477 s 0.091 R 0.875 G 0.098 B 0.161 }
+}
+rule HOUR_MARK { 12*{rz 30} BLOCK_0p055_0p162_0p042_0 { y 0.68 R 0.431 G 0.196 B 0.122 } }
+rule MINUTE : TICK { BLOCK_0p05_0p04_0p68_0 { z 0.31 R 0.306 G 0.133 B 0.125 } }
+rule TICK fps 1 {
+  KEY {}
+  16*{ry 22.5} FRAME {}
+}
+
+// Reusable dimensioned stock and lathe profiles
+rule CIRCLE24 { 24*{rz 15} VERTEX { x 1 ry 90 } CLOSE CAP }
+rule DISC_0p31_0_0p48_0p06_P { 24*{rz 15} VERTEX { x 0.31 ry 90 } CLOSE CAP BEVEL { width 0.06 depth 0.06 segments 2 } }
+rule DISC_0p31_0_0p48_0p06 { MOVETO { z -0.24 } LINETO(DISC_0p31_0_0p48_0p06_P) { z 0.48 } }
+rule DISC_0p915_0_0p2_0p065_P { 24*{rz 15} VERTEX { x 0.915 ry 90 } CLOSE CAP BEVEL { width 0.065 depth 0.065 segments 2 } }
+rule DISC_0p915_0_0p2_0p065 { MOVETO { z -0.1 } LINETO(DISC_0p915_0_0p2_0p065_P) { z 0.2 } }
+rule DISC_0p965_0_0p245_0p03_P { 24*{rz 15} VERTEX { x 0.965 ry 90 } CLOSE CAP BEVEL { width 0.03 depth 0.03 segments 2 } }
+rule DISC_0p965_0_0p245_0p03 { MOVETO { z -0.1225 } LINETO(DISC_0p965_0_0p245_0p03_P) { z 0.245 } }
+rule BLOCK_0p47_0p09_0p31_0_P { VERTEX { x -0.23005 y -0.045 rz 270 ry 90 } VERTEX { x 0.23005 y -0.045 rz 270 ry 90 } VERTEX { x 0.235 y -0.04005 rz 0 ry 90 } VERTEX { x 0.235 y 0.04005 rz 0 ry 90 } VERTEX { x 0.23005 y 0.045 rz 90 ry 90 } VERTEX { x -0.23005 y 0.045 rz 90 ry 90 } VERTEX { x -0.235 y 0.04005 rz 180 ry 90 } VERTEX { x -0.235 y -0.04005 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_0p47_0p09_0p31_0 { MOVETO { z -0.155 } LINETO(BLOCK_0p47_0p09_0p31_0_P) { z 0.31 } }
+rule BLOCK_0p32_0p045_0p18_0_P { VERTEX { x -0.15752 y -0.0225 rz 270 ry 90 } VERTEX { x 0.15752 y -0.0225 rz 270 ry 90 } VERTEX { x 0.16 y -0.02003 rz 0 ry 90 } VERTEX { x 0.16 y 0.02003 rz 0 ry 90 } VERTEX { x 0.15752 y 0.0225 rz 90 ry 90 } VERTEX { x -0.15752 y 0.0225 rz 90 ry 90 } VERTEX { x -0.16 y 0.02003 rz 180 ry 90 } VERTEX { x -0.16 y -0.02003 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_0p32_0p045_0p18_0 { MOVETO { z -0.09 } LINETO(BLOCK_0p32_0p045_0p18_0_P) { z 0.18 } }
+rule BLOCK_0p275_0p093_0p092_0_P { VERTEX { x -0.13239 y -0.0465 rz 270 ry 90 } VERTEX { x 0.13239 y -0.0465 rz 270 ry 90 } VERTEX { x 0.1375 y -0.04138 rz 0 ry 90 } VERTEX { x 0.1375 y 0.04138 rz 0 ry 90 } VERTEX { x 0.13239 y 0.0465 rz 90 ry 90 } VERTEX { x -0.13239 y 0.0465 rz 90 ry 90 } VERTEX { x -0.1375 y 0.04138 rz 180 ry 90 } VERTEX { x -0.1375 y -0.04138 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_0p275_0p093_0p092_0 { MOVETO { z -0.046 } LINETO(BLOCK_0p275_0p093_0p092_0_P) { z 0.092 } }
+rule BLOCK_0p18_0p04_0p034_0_P { VERTEX { x -0.0878 y -0.02 rz 270 ry 90 } VERTEX { x 0.0878 y -0.02 rz 270 ry 90 } VERTEX { x 0.09 y -0.0178 rz 0 ry 90 } VERTEX { x 0.09 y 0.0178 rz 0 ry 90 } VERTEX { x 0.0878 y 0.02 rz 90 ry 90 } VERTEX { x -0.0878 y 0.02 rz 90 ry 90 } VERTEX { x -0.09 y 0.0178 rz 180 ry 90 } VERTEX { x -0.09 y -0.0178 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_0p18_0p04_0p034_0 { MOVETO { z -0.017 } LINETO(BLOCK_0p18_0p04_0p034_0_P) { z 0.034 } }
+rule DISC_0p923_0_0p29_0p095_P { 24*{rz 15} VERTEX { x 0.923 ry 90 } CLOSE CAP BEVEL { width 0.095 depth 0.095 segments 2 } }
+rule DISC_0p923_0_0p29_0p095 { MOVETO { z -0.145 } LINETO(DISC_0p923_0_0p29_0p095_P) { z 0.29 } }
+rule DISC_0p298_0_0p85_0p01_P { 24*{rz 15} VERTEX { x 0.298 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p298_0_0p85_0p01 { MOVETO { z -0.425 } LINETO(DISC_0p298_0_0p85_0p01_P) { z 0.85 } }
+rule DISC_0p315_0_0p195_0p01_P { 24*{rz 15} VERTEX { x 0.315 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p315_0_0p195_0p01 { MOVETO { z -0.0975 } LINETO(DISC_0p315_0_0p195_0p01_P) { z 0.195 } }
+rule BLOCK_0p782_0p696_0p64_0_P { VERTEX { x -0.366 y -0.348 rz 270 ry 90 } VERTEX { x 0.366 y -0.348 rz 270 ry 90 } VERTEX { x 0.391 y -0.323 rz 0 ry 90 } VERTEX { x 0.391 y 0.323 rz 0 ry 90 } VERTEX { x 0.366 y 0.348 rz 90 ry 90 } VERTEX { x -0.366 y 0.348 rz 90 ry 90 } VERTEX { x -0.391 y 0.323 rz 180 ry 90 } VERTEX { x -0.391 y -0.323 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_0p782_0p696_0p64_0 { MOVETO { z -0.32 } LINETO(BLOCK_0p782_0p696_0p64_0_P) { z 0.64 } }
+rule BLOCK_0p83_0p744_0p142_0_P { VERTEX { x -0.39 y -0.372 rz 270 ry 90 } VERTEX { x 0.39 y -0.372 rz 270 ry 90 } VERTEX { x 0.415 y -0.347 rz 0 ry 90 } VERTEX { x 0.415 y 0.347 rz 0 ry 90 } VERTEX { x 0.39 y 0.372 rz 90 ry 90 } VERTEX { x -0.39 y 0.372 rz 90 ry 90 } VERTEX { x -0.415 y 0.347 rz 180 ry 90 } VERTEX { x -0.415 y -0.347 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_0p83_0p744_0p142_0 { MOVETO { z -0.071 } LINETO(BLOCK_0p83_0p744_0p142_0_P) { z 0.142 } }
+rule BLOCK_0p11_0p756_0p686_0_P { VERTEX { x -0.04895 y -0.378 rz 270 ry 90 } VERTEX { x 0.04895 y -0.378 rz 270 ry 90 } VERTEX { x 0.055 y -0.37195 rz 0 ry 90 } VERTEX { x 0.055 y 0.37195 rz 0 ry 90 } VERTEX { x 0.04895 y 0.378 rz 90 ry 90 } VERTEX { x -0.04895 y 0.378 rz 90 ry 90 } VERTEX { x -0.055 y 0.37195 rz 180 ry 90 } VERTEX { x -0.055 y -0.37195 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_0p11_0p756_0p686_0 { MOVETO { z -0.343 } LINETO(BLOCK_0p11_0p756_0p686_0_P) { z 0.686 } }
+rule BLOCK_0p841_0p115_0p684_0_P { VERTEX { x -0.41417 y -0.0575 rz 270 ry 90 } VERTEX { x 0.41417 y -0.0575 rz 270 ry 90 } VERTEX { x 0.4205 y -0.05118 rz 0 ry 90 } VERTEX { x 0.4205 y 0.05118 rz 0 ry 90 } VERTEX { x 0.41417 y 0.0575 rz 90 ry 90 } VERTEX { x -0.41417 y 0.0575 rz 90 ry 90 } VERTEX { x -0.4205 y 0.05118 rz 180 ry 90 } VERTEX { x -0.4205 y -0.05118 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_0p841_0p115_0p684_0 { MOVETO { z -0.342 } LINETO(BLOCK_0p841_0p115_0p684_0_P) { z 0.684 } }
+rule DISC_0p129_0_0p333_0p01_P { 24*{rz 15} VERTEX { x 0.129 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p129_0_0p333_0p01 { MOVETO { z -0.1665 } LINETO(DISC_0p129_0_0p333_0p01_P) { z 0.333 } }
+rule DISC_0p134_0_0p097_0p01_P { 24*{rz 15} VERTEX { x 0.134 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p134_0_0p097_0p01 { MOVETO { z -0.0485 } LINETO(DISC_0p134_0_0p097_0p01_P) { z 0.097 } }
+rule DISC_0p129_0_0p325_0p01_P { 24*{rz 15} VERTEX { x 0.129 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p129_0_0p325_0p01 { MOVETO { z -0.1625 } LINETO(DISC_0p129_0_0p325_0p01_P) { z 0.325 } }
+rule DISC_0p135_0_0p093_0p01_P { 24*{rz 15} VERTEX { x 0.135 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p135_0_0p093_0p01 { MOVETO { z -0.0465 } LINETO(DISC_0p135_0_0p093_0p01_P) { z 0.093 } }
+rule DISC_0p132_0_0p468_0p01_P { 24*{rz 15} VERTEX { x 0.132 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p132_0_0p468_0p01 { MOVETO { z -0.234 } LINETO(DISC_0p132_0_0p468_0p01_P) { z 0.468 } }
+rule DISC_0p149_0_0p106_0p01_P { 24*{rz 15} VERTEX { x 0.149 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p149_0_0p106_0p01 { MOVETO { z -0.053 } LINETO(DISC_0p149_0_0p106_0p01_P) { z 0.106 } }
+rule DISC_0p617_0_0p171_0p047_P { 24*{rz 15} VERTEX { x 0.617 ry 90 } CLOSE CAP BEVEL { width 0.047 depth 0.047 segments 2 } }
+rule DISC_0p617_0_0p171_0p047 { MOVETO { z -0.0855 } LINETO(DISC_0p617_0_0p171_0p047_P) { z 0.171 } }
+rule DISC_0p551_0_0p096_0p01_P { 24*{rz 15} VERTEX { x 0.551 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p551_0_0p096_0p01 { MOVETO { z -0.048 } LINETO(DISC_0p551_0_0p096_0p01_P) { z 0.096 } }
+rule DISC_0p457_0_0p156_0p06_P { 24*{rz 15} VERTEX { x 0.457 ry 90 } CLOSE CAP BEVEL { width 0.06 depth 0.06 segments 2 } }
+rule DISC_0p457_0_0p156_0p06 { MOVETO { z -0.078 } LINETO(DISC_0p457_0_0p156_0p06_P) { z 0.156 } }
+rule DISC_0p13_0_0p605_0p01_P { 24*{rz 15} VERTEX { x 0.13 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p13_0_0p605_0p01 { MOVETO { z -0.3025 } LINETO(DISC_0p13_0_0p605_0p01_P) { z 0.605 } }
+rule BLOCK_24_0p168_0p409_0_P { VERTEX { x -11.99076 y -0.084 rz 270 ry 90 } VERTEX { x 11.99076 y -0.084 rz 270 ry 90 } VERTEX { x 12 y -0.07476 rz 0 ry 90 } VERTEX { x 12 y 0.07476 rz 0 ry 90 } VERTEX { x 11.99076 y 0.084 rz 90 ry 90 } VERTEX { x -11.99076 y 0.084 rz 90 ry 90 } VERTEX { x -12 y 0.07476 rz 180 ry 90 } VERTEX { x -12 y -0.07476 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_24_0p168_0p409_0 { MOVETO { z -0.2045 } LINETO(BLOCK_24_0p168_0p409_0_P) { z 0.409 } }
+rule BLOCK_24_0p187_0p055_0_P { VERTEX { x -11.98972 y -0.0935 rz 270 ry 90 } VERTEX { x 11.98972 y -0.0935 rz 270 ry 90 } VERTEX { x 12 y -0.08321 rz 0 ry 90 } VERTEX { x 12 y 0.08321 rz 0 ry 90 } VERTEX { x 11.98972 y 0.0935 rz 90 ry 90 } VERTEX { x -11.98972 y 0.0935 rz 90 ry 90 } VERTEX { x -12 y 0.08321 rz 180 ry 90 } VERTEX { x -12 y -0.08321 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_24_0p187_0p055_0 { MOVETO { z -0.0275 } LINETO(BLOCK_24_0p187_0p055_0_P) { z 0.055 } }
+rule BLOCK_24_0p191_0p067_0_P { VERTEX { x -11.98949 y -0.0955 rz 270 ry 90 } VERTEX { x 11.98949 y -0.0955 rz 270 ry 90 } VERTEX { x 12 y -0.085 rz 0 ry 90 } VERTEX { x 12 y 0.085 rz 0 ry 90 } VERTEX { x 11.98949 y 0.0955 rz 90 ry 90 } VERTEX { x -11.98949 y 0.0955 rz 90 ry 90 } VERTEX { x -12 y 0.085 rz 180 ry 90 } VERTEX { x -12 y -0.085 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_24_0p191_0p067_0 { MOVETO { z -0.0335 } LINETO(BLOCK_24_0p191_0p067_0_P) { z 0.067 } }
+rule BLOCK_24_1p23_0p329_0_P { VERTEX { x -11.975 y -0.615 rz 270 ry 90 } VERTEX { x 11.975 y -0.615 rz 270 ry 90 } VERTEX { x 12 y -0.59 rz 0 ry 90 } VERTEX { x 12 y 0.59 rz 0 ry 90 } VERTEX { x 11.975 y 0.615 rz 90 ry 90 } VERTEX { x -11.975 y 0.615 rz 90 ry 90 } VERTEX { x -12 y 0.59 rz 180 ry 90 } VERTEX { x -12 y -0.59 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_24_1p23_0p329_0 { MOVETO { z -0.1645 } LINETO(BLOCK_24_1p23_0p329_0_P) { z 0.329 } }
+rule BLOCK_0p483_1p06_1p199_0_P { VERTEX { x -0.2165 y -0.53 rz 270 ry 90 } VERTEX { x 0.2165 y -0.53 rz 270 ry 90 } VERTEX { x 0.2415 y -0.505 rz 0 ry 90 } VERTEX { x 0.2415 y 0.505 rz 0 ry 90 } VERTEX { x 0.2165 y 0.53 rz 90 ry 90 } VERTEX { x -0.2165 y 0.53 rz 90 ry 90 } VERTEX { x -0.2415 y 0.505 rz 180 ry 90 } VERTEX { x -0.2415 y -0.505 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_0p483_1p06_1p199_0 { MOVETO { z -0.5995 } LINETO(BLOCK_0p483_1p06_1p199_0_P) { z 1.199 } }
+rule BLOCK_0p73_1p361_0p215_0_P { VERTEX { x -0.34 y -0.6805 rz 270 ry 90 } VERTEX { x 0.34 y -0.6805 rz 270 ry 90 } VERTEX { x 0.365 y -0.6555 rz 0 ry 90 } VERTEX { x 0.365 y 0.6555 rz 0 ry 90 } VERTEX { x 0.34 y 0.6805 rz 90 ry 90 } VERTEX { x -0.34 y 0.6805 rz 90 ry 90 } VERTEX { x -0.365 y 0.6555 rz 180 ry 90 } VERTEX { x -0.365 y -0.6555 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_0p73_1p361_0p215_0 { MOVETO { z -0.1075 } LINETO(BLOCK_0p73_1p361_0p215_0_P) { z 0.215 } }
+rule BLOCK_0p17_0p082_0p742_0_P { VERTEX { x -0.08049 y -0.041 rz 270 ry 90 } VERTEX { x 0.08049 y -0.041 rz 270 ry 90 } VERTEX { x 0.085 y -0.03649 rz 0 ry 90 } VERTEX { x 0.085 y 0.03649 rz 0 ry 90 } VERTEX { x 0.08049 y 0.041 rz 90 ry 90 } VERTEX { x -0.08049 y 0.041 rz 90 ry 90 } VERTEX { x -0.085 y 0.03649 rz 180 ry 90 } VERTEX { x -0.085 y -0.03649 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_0p17_0p082_0p742_0 { MOVETO { z -0.371 } LINETO(BLOCK_0p17_0p082_0p742_0_P) { z 0.742 } }
+rule DISC_0p14_0_0p08_0p01_P { 24*{rz 15} VERTEX { x 0.14 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p14_0_0p08_0p01 { MOVETO { z -0.04 } LINETO(DISC_0p14_0_0p08_0p01_P) { z 0.08 } }
+rule DISC_0p089_0_0p055_0p01_P { 24*{rz 15} VERTEX { x 0.089 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p089_0_0p055_0p01 { MOVETO { z -0.0275 } LINETO(DISC_0p089_0_0p055_0p01_P) { z 0.055 } }
+rule BLOCK_0p136_0p028_0p027_0_P { VERTEX { x -0.06646 y -0.014 rz 270 ry 90 } VERTEX { x 0.06646 y -0.014 rz 270 ry 90 } VERTEX { x 0.068 y -0.01246 rz 0 ry 90 } VERTEX { x 0.068 y 0.01246 rz 0 ry 90 } VERTEX { x 0.06646 y 0.014 rz 90 ry 90 } VERTEX { x -0.06646 y 0.014 rz 90 ry 90 } VERTEX { x -0.068 y 0.01246 rz 180 ry 90 } VERTEX { x -0.068 y -0.01246 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_0p136_0p028_0p027_0 { MOVETO { z -0.0135 } LINETO(BLOCK_0p136_0p028_0p027_0_P) { z 0.027 } }
+rule BLOCK_0p799_0p121_0p156_0_P { VERTEX { x -0.39284 y -0.0605 rz 270 ry 90 } VERTEX { x 0.39284 y -0.0605 rz 270 ry 90 } VERTEX { x 0.3995 y -0.05384 rz 0 ry 90 } VERTEX { x 0.3995 y 0.05384 rz 0 ry 90 } VERTEX { x 0.39284 y 0.0605 rz 90 ry 90 } VERTEX { x -0.39284 y 0.0605 rz 90 ry 90 } VERTEX { x -0.3995 y 0.05384 rz 180 ry 90 } VERTEX { x -0.3995 y -0.05384 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_0p799_0p121_0p156_0 { MOVETO { z -0.078 } LINETO(BLOCK_0p799_0p121_0p156_0_P) { z 0.156 } }
+rule BLOCK_1p101_0p954_0p132_0_P { VERTEX { x -0.5255 y -0.477 rz 270 ry 90 } VERTEX { x 0.5255 y -0.477 rz 270 ry 90 } VERTEX { x 0.5505 y -0.452 rz 0 ry 90 } VERTEX { x 0.5505 y 0.452 rz 0 ry 90 } VERTEX { x 0.5255 y 0.477 rz 90 ry 90 } VERTEX { x -0.5255 y 0.477 rz 90 ry 90 } VERTEX { x -0.5505 y 0.452 rz 180 ry 90 } VERTEX { x -0.5505 y -0.452 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_1p101_0p954_0p132_0 { MOVETO { z -0.066 } LINETO(BLOCK_1p101_0p954_0p132_0_P) { z 0.132 } }
+rule DISC_0p723_0_0p158_0p01_P { 24*{rz 15} VERTEX { x 0.723 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p723_0_0p158_0p01 { MOVETO { z -0.079 } LINETO(DISC_0p723_0_0p158_0p01_P) { z 0.158 } }
+rule DISC_0p593_0_0p042_0p01_P { 24*{rz 15} VERTEX { x 0.593 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p593_0_0p042_0p01 { MOVETO { z -0.021 } LINETO(DISC_0p593_0_0p042_0p01_P) { z 0.042 } }
+rule DISC_0p546_0_0p034_0p01_P { 24*{rz 15} VERTEX { x 0.546 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p546_0_0p034_0p01 { MOVETO { z -0.017 } LINETO(DISC_0p546_0_0p034_0p01_P) { z 0.034 } }
+rule DISC_0p221_0_0p143_0p01_P { 24*{rz 15} VERTEX { x 0.221 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p221_0_0p143_0p01 { MOVETO { z -0.0715 } LINETO(DISC_0p221_0_0p143_0p01_P) { z 0.143 } }
+rule DISC_0p117_0_0p06_0p01_P { 24*{rz 15} VERTEX { x 0.117 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p117_0_0p06_0p01 { MOVETO { z -0.03 } LINETO(DISC_0p117_0_0p06_0p01_P) { z 0.06 } }
+rule BLOCK_0p159_0p178_0p139_0_P { VERTEX { x -0.07075 y -0.089 rz 270 ry 90 } VERTEX { x 0.07075 y -0.089 rz 270 ry 90 } VERTEX { x 0.0795 y -0.08025 rz 0 ry 90 } VERTEX { x 0.0795 y 0.08025 rz 0 ry 90 } VERTEX { x 0.07075 y 0.089 rz 90 ry 90 } VERTEX { x -0.07075 y 0.089 rz 90 ry 90 } VERTEX { x -0.0795 y 0.08025 rz 180 ry 90 } VERTEX { x -0.0795 y -0.08025 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_0p159_0p178_0p139_0 { MOVETO { z -0.0695 } LINETO(BLOCK_0p159_0p178_0p139_0_P) { z 0.139 } }
+rule BLOCK_0p09_0p421_0p079_0_P { VERTEX { x -0.04005 y -0.2105 rz 270 ry 90 } VERTEX { x 0.04005 y -0.2105 rz 270 ry 90 } VERTEX { x 0.045 y -0.20555 rz 0 ry 90 } VERTEX { x 0.045 y 0.20555 rz 0 ry 90 } VERTEX { x 0.04005 y 0.2105 rz 90 ry 90 } VERTEX { x -0.04005 y 0.2105 rz 90 ry 90 } VERTEX { x -0.045 y 0.20555 rz 180 ry 90 } VERTEX { x -0.045 y -0.20555 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_0p09_0p421_0p079_0 { MOVETO { z -0.0395 } LINETO(BLOCK_0p09_0p421_0p079_0_P) { z 0.079 } }
+rule DISC_0p398_0_0p132_0p01_P { 24*{rz 15} VERTEX { x 0.398 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p398_0_0p132_0p01 { MOVETO { z -0.066 } LINETO(DISC_0p398_0_0p132_0p01_P) { z 0.132 } }
+rule DISC_0p32_0_0p052_0p01_P { 24*{rz 15} VERTEX { x 0.32 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p32_0_0p052_0p01 { MOVETO { z -0.026 } LINETO(DISC_0p32_0_0p052_0p01_P) { z 0.052 } }
+rule BLOCK_0p025_0p02_0p062_0_P { VERTEX { x -0.0114 y -0.01 rz 270 ry 90 } VERTEX { x 0.0114 y -0.01 rz 270 ry 90 } VERTEX { x 0.0125 y -0.0089 rz 0 ry 90 } VERTEX { x 0.0125 y 0.0089 rz 0 ry 90 } VERTEX { x 0.0114 y 0.01 rz 90 ry 90 } VERTEX { x -0.0114 y 0.01 rz 90 ry 90 } VERTEX { x -0.0125 y 0.0089 rz 180 ry 90 } VERTEX { x -0.0125 y -0.0089 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_0p025_0p02_0p062_0 { MOVETO { z -0.031 } LINETO(BLOCK_0p025_0p02_0p062_0_P) { z 0.062 } }
+rule BLOCK_0p032_0p031_0p285_0_P { VERTEX { x -0.0143 y -0.0155 rz 270 ry 90 } VERTEX { x 0.0143 y -0.0155 rz 270 ry 90 } VERTEX { x 0.016 y -0.01379 rz 0 ry 90 } VERTEX { x 0.016 y 0.01379 rz 0 ry 90 } VERTEX { x 0.0143 y 0.0155 rz 90 ry 90 } VERTEX { x -0.0143 y 0.0155 rz 90 ry 90 } VERTEX { x -0.016 y 0.01379 rz 180 ry 90 } VERTEX { x -0.016 y -0.01379 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_0p032_0p031_0p285_0 { MOVETO { z -0.1425 } LINETO(BLOCK_0p032_0p031_0p285_0_P) { z 0.285 } }
+rule BLOCK_2p067_0p653_3p54_0_P { VERTEX { x -1.0085 y -0.3265 rz 270 ry 90 } VERTEX { x 1.0085 y -0.3265 rz 270 ry 90 } VERTEX { x 1.0335 y -0.3015 rz 0 ry 90 } VERTEX { x 1.0335 y 0.3015 rz 0 ry 90 } VERTEX { x 1.0085 y 0.3265 rz 90 ry 90 } VERTEX { x -1.0085 y 0.3265 rz 90 ry 90 } VERTEX { x -1.0335 y 0.3015 rz 180 ry 90 } VERTEX { x -1.0335 y -0.3015 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_2p067_0p653_3p54_0 { MOVETO { z -1.77 } LINETO(BLOCK_2p067_0p653_3p54_0_P) { z 3.54 } }
+rule BLOCK_2p412_1p034_0p292_0_P { VERTEX { x -1.181 y -0.517 rz 270 ry 90 } VERTEX { x 1.181 y -0.517 rz 270 ry 90 } VERTEX { x 1.206 y -0.492 rz 0 ry 90 } VERTEX { x 1.206 y 0.492 rz 0 ry 90 } VERTEX { x 1.181 y 0.517 rz 90 ry 90 } VERTEX { x -1.181 y 0.517 rz 90 ry 90 } VERTEX { x -1.206 y 0.492 rz 180 ry 90 } VERTEX { x -1.206 y -0.492 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_2p412_1p034_0p292_0 { MOVETO { z -0.146 } LINETO(BLOCK_2p412_1p034_0p292_0_P) { z 0.292 } }
+rule DISC_0p124_0_3p76_0p01_P { 24*{rz 15} VERTEX { x 0.124 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p124_0_3p76_0p01 { MOVETO { z -1.88 } LINETO(DISC_0p124_0_3p76_0p01_P) { z 3.76 } }
+rule DISC_0p182_0_0p217_0p01_P { 24*{rz 15} VERTEX { x 0.182 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p182_0_0p217_0p01 { MOVETO { z -0.1085 } LINETO(DISC_0p182_0_0p217_0p01_P) { z 0.217 } }
+rule BLOCK_2p22_1p594_0p927_0_P { VERTEX { x -1.085 y -0.797 rz 270 ry 90 } VERTEX { x 1.085 y -0.797 rz 270 ry 90 } VERTEX { x 1.11 y -0.772 rz 0 ry 90 } VERTEX { x 1.11 y 0.772 rz 0 ry 90 } VERTEX { x 1.085 y 0.797 rz 90 ry 90 } VERTEX { x -1.085 y 0.797 rz 90 ry 90 } VERTEX { x -1.11 y 0.772 rz 180 ry 90 } VERTEX { x -1.11 y -0.772 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_2p22_1p594_0p927_0 { MOVETO { z -0.4635 } LINETO(BLOCK_2p22_1p594_0p927_0_P) { z 0.927 } }
+rule BLOCK_2p32_1p61_0p111_0_P { VERTEX { x -1.135 y -0.805 rz 270 ry 90 } VERTEX { x 1.135 y -0.805 rz 270 ry 90 } VERTEX { x 1.16 y -0.78 rz 0 ry 90 } VERTEX { x 1.16 y 0.78 rz 0 ry 90 } VERTEX { x 1.135 y 0.805 rz 90 ry 90 } VERTEX { x -1.135 y 0.805 rz 90 ry 90 } VERTEX { x -1.16 y 0.78 rz 180 ry 90 } VERTEX { x -1.16 y -0.78 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_2p32_1p61_0p111_0 { MOVETO { z -0.0555 } LINETO(BLOCK_2p32_1p61_0p111_0_P) { z 0.111 } }
+rule BLOCK_0p417_0p055_0p047_0_P { VERTEX { x -0.20547 y -0.0275 rz 270 ry 90 } VERTEX { x 0.20547 y -0.0275 rz 270 ry 90 } VERTEX { x 0.2085 y -0.02448 rz 0 ry 90 } VERTEX { x 0.2085 y 0.02448 rz 0 ry 90 } VERTEX { x 0.20547 y 0.0275 rz 90 ry 90 } VERTEX { x -0.20547 y 0.0275 rz 90 ry 90 } VERTEX { x -0.2085 y 0.02448 rz 180 ry 90 } VERTEX { x -0.2085 y -0.02448 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_0p417_0p055_0p047_0 { MOVETO { z -0.0235 } LINETO(BLOCK_0p417_0p055_0p047_0_P) { z 0.047 } }
+rule DISC_0p456_0_0p34_0p01_P { 24*{rz 15} VERTEX { x 0.456 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p456_0_0p34_0p01 { MOVETO { z -0.17 } LINETO(DISC_0p456_0_0p34_0p01_P) { z 0.34 } }
+rule DISC_0p522_0_0p105_0p01_P { 24*{rz 15} VERTEX { x 0.522 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p522_0_0p105_0p01 { MOVETO { z -0.0525 } LINETO(DISC_0p522_0_0p105_0p01_P) { z 0.105 } }
+rule BLOCK_2p266_0p193_1p304_0_P { VERTEX { x -1.12238 y -0.0965 rz 270 ry 90 } VERTEX { x 1.12238 y -0.0965 rz 270 ry 90 } VERTEX { x 1.133 y -0.08589 rz 0 ry 90 } VERTEX { x 1.133 y 0.08589 rz 0 ry 90 } VERTEX { x 1.12238 y 0.0965 rz 90 ry 90 } VERTEX { x -1.12238 y 0.0965 rz 90 ry 90 } VERTEX { x -1.133 y 0.08589 rz 180 ry 90 } VERTEX { x -1.133 y -0.08589 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_2p266_0p193_1p304_0 { MOVETO { z -0.652 } LINETO(BLOCK_2p266_0p193_1p304_0_P) { z 1.304 } }
+rule BLOCK_2p416_0p346_0p181_0_P { VERTEX { x -1.18897 y -0.173 rz 270 ry 90 } VERTEX { x 1.18897 y -0.173 rz 270 ry 90 } VERTEX { x 1.208 y -0.15397 rz 0 ry 90 } VERTEX { x 1.208 y 0.15397 rz 0 ry 90 } VERTEX { x 1.18897 y 0.173 rz 90 ry 90 } VERTEX { x -1.18897 y 0.173 rz 90 ry 90 } VERTEX { x -1.208 y 0.15397 rz 180 ry 90 } VERTEX { x -1.208 y -0.15397 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_2p416_0p346_0p181_0 { MOVETO { z -0.0905 } LINETO(BLOCK_2p416_0p346_0p181_0_P) { z 0.181 } }
+rule DISC_0p159_0_0p947_0p01_P { 24*{rz 15} VERTEX { x 0.159 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p159_0_0p947_0p01 { MOVETO { z -0.4735 } LINETO(DISC_0p159_0_0p947_0p01_P) { z 0.947 } }
+rule DISC_0p496_0_0p164_0p01_P { 24*{rz 15} VERTEX { x 0.496 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p496_0_0p164_0p01 { MOVETO { z -0.082 } LINETO(DISC_0p496_0_0p164_0p01_P) { z 0.164 } }
+rule DISC_0p427_0_0p068_0p01_P { 24*{rz 15} VERTEX { x 0.427 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p427_0_0p068_0p01 { MOVETO { z -0.034 } LINETO(DISC_0p427_0_0p068_0p01_P) { z 0.068 } }
+rule DISC_0p176_0_1p11_0p01_P { 24*{rz 15} VERTEX { x 0.176 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p176_0_1p11_0p01 { MOVETO { z -0.555 } LINETO(DISC_0p176_0_1p11_0p01_P) { z 1.11 } }
+rule DISC_0p499_0_0p213_0p01_P { 24*{rz 15} VERTEX { x 0.499 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p499_0_0p213_0p01 { MOVETO { z -0.1065 } LINETO(DISC_0p499_0_0p213_0p01_P) { z 0.213 } }
+rule DISC_0p41_0_0p07_0p01_P { 24*{rz 15} VERTEX { x 0.41 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p41_0_0p07_0p01 { MOVETO { z -0.035 } LINETO(DISC_0p41_0_0p07_0p01_P) { z 0.07 } }
+rule BLOCK_2p62_0p39_3p75_0_P { VERTEX { x -1.28855 y -0.195 rz 270 ry 90 } VERTEX { x 1.28855 y -0.195 rz 270 ry 90 } VERTEX { x 1.31 y -0.17355 rz 0 ry 90 } VERTEX { x 1.31 y 0.17355 rz 0 ry 90 } VERTEX { x 1.28855 y 0.195 rz 90 ry 90 } VERTEX { x -1.28855 y 0.195 rz 90 ry 90 } VERTEX { x -1.31 y 0.17355 rz 180 ry 90 } VERTEX { x -1.31 y -0.17355 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_2p62_0p39_3p75_0 { MOVETO { z -1.875 } LINETO(BLOCK_2p62_0p39_3p75_0_P) { z 3.75 } }
+rule BLOCK_2p67_0p268_3p777_0_P { VERTEX { x -1.32026 y -0.134 rz 270 ry 90 } VERTEX { x 1.32026 y -0.134 rz 270 ry 90 } VERTEX { x 1.335 y -0.11926 rz 0 ry 90 } VERTEX { x 1.335 y 0.11926 rz 0 ry 90 } VERTEX { x 1.32026 y 0.134 rz 90 ry 90 } VERTEX { x -1.32026 y 0.134 rz 90 ry 90 } VERTEX { x -1.335 y 0.11926 rz 180 ry 90 } VERTEX { x -1.335 y -0.11926 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_2p67_0p268_3p777_0 { MOVETO { z -1.8885 } LINETO(BLOCK_2p67_0p268_3p777_0_P) { z 3.777 } }
+rule BLOCK_2p383_0p064_3p43_0_P { VERTEX { x -1.18798 y -0.032 rz 270 ry 90 } VERTEX { x 1.18798 y -0.032 rz 270 ry 90 } VERTEX { x 1.1915 y -0.02848 rz 0 ry 90 } VERTEX { x 1.1915 y 0.02848 rz 0 ry 90 } VERTEX { x 1.18798 y 0.032 rz 90 ry 90 } VERTEX { x -1.18798 y 0.032 rz 90 ry 90 } VERTEX { x -1.1915 y 0.02848 rz 180 ry 90 } VERTEX { x -1.1915 y -0.02848 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_2p383_0p064_3p43_0 { MOVETO { z -1.715 } LINETO(BLOCK_2p383_0p064_3p43_0_P) { z 3.43 } }
+rule BLOCK_2p791_2p148_0p624_0_P { VERTEX { x -1.3705 y -1.074 rz 270 ry 90 } VERTEX { x 1.3705 y -1.074 rz 270 ry 90 } VERTEX { x 1.3955 y -1.049 rz 0 ry 90 } VERTEX { x 1.3955 y 1.049 rz 0 ry 90 } VERTEX { x 1.3705 y 1.074 rz 90 ry 90 } VERTEX { x -1.3705 y 1.074 rz 90 ry 90 } VERTEX { x -1.3955 y 1.049 rz 180 ry 90 } VERTEX { x -1.3955 y -1.049 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_2p791_2p148_0p624_0 { MOVETO { z -0.312 } LINETO(BLOCK_2p791_2p148_0p624_0_P) { z 0.624 } }
+rule BLOCK_2p915_2p244_0p211_0_P { VERTEX { x -1.4325 y -1.122 rz 270 ry 90 } VERTEX { x 1.4325 y -1.122 rz 270 ry 90 } VERTEX { x 1.4575 y -1.097 rz 0 ry 90 } VERTEX { x 1.4575 y 1.097 rz 0 ry 90 } VERTEX { x 1.4325 y 1.122 rz 90 ry 90 } VERTEX { x -1.4325 y 1.122 rz 90 ry 90 } VERTEX { x -1.4575 y 1.097 rz 180 ry 90 } VERTEX { x -1.4575 y -1.097 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_2p915_2p244_0p211_0 { MOVETO { z -0.1055 } LINETO(BLOCK_2p915_2p244_0p211_0_P) { z 0.211 } }
+rule DISC_0p088_0_3p49_0p01_P { 24*{rz 15} VERTEX { x 0.088 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p088_0_3p49_0p01 { MOVETO { z -1.745 } LINETO(DISC_0p088_0_3p49_0p01_P) { z 3.49 } }
+rule DISC_0p389_0_0p681_0p01_P { 24*{rz 15} VERTEX { x 0.389 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p389_0_0p681_0p01 { MOVETO { z -0.3405 } LINETO(DISC_0p389_0_0p681_0p01_P) { z 0.681 } }
+rule DISC_0p477_0_0p121_0p01_P { 24*{rz 15} VERTEX { x 0.477 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p477_0_0p121_0p01 { MOVETO { z -0.0605 } LINETO(DISC_0p477_0_0p121_0p01_P) { z 0.121 } }
+rule DISC_0p11_0_0p205_0p01_P { 24*{rz 15} VERTEX { x 0.11 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p11_0_0p205_0p01 { MOVETO { z -0.1025 } LINETO(DISC_0p11_0_0p205_0p01_P) { z 0.205 } }
+rule DISC_0p461_0_0p065_0p01_P { 24*{rz 15} VERTEX { x 0.461 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p461_0_0p065_0p01 { MOVETO { z -0.0325 } LINETO(DISC_0p461_0_0p065_0p01_P) { z 0.065 } }
+rule STAR_0p402_0_0p07_0_P { VERTEX { x 0.402 rz 0 ry 90 } VERTEX { x 0.1496 y 0.10869 rz 36 ry 90 } VERTEX { x 0.12422 y 0.38232 rz 72 ry 90 } VERTEX { x -0.05714 y 0.17587 rz 108 ry 90 } VERTEX { x -0.32522 y 0.23629 rz 144 ry 90 } VERTEX { x -0.18492 y 0 rz 180 ry 90 } VERTEX { x -0.32522 y -0.23629 rz 216 ry 90 } VERTEX { x -0.05714 y -0.17587 rz 252 ry 90 } VERTEX { x 0.12422 y -0.38232 rz 288 ry 90 } VERTEX { x 0.1496 y -0.10869 rz 324 ry 90 } CLOSE CAP }
+rule STAR_0p402_0_0p07_0 { MOVETO { z -0.035 } LINETO(STAR_0p402_0_0p07_0_P) { z 0.07 } }
+rule BLOCK_1p7_0p063_0p043_0_P { VERTEX { x -0.84653 y -0.0315 rz 270 ry 90 } VERTEX { x 0.84653 y -0.0315 rz 270 ry 90 } VERTEX { x 0.85 y -0.02804 rz 0 ry 90 } VERTEX { x 0.85 y 0.02804 rz 0 ry 90 } VERTEX { x 0.84653 y 0.0315 rz 90 ry 90 } VERTEX { x -0.84653 y 0.0315 rz 90 ry 90 } VERTEX { x -0.85 y 0.02804 rz 180 ry 90 } VERTEX { x -0.85 y -0.02804 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_1p7_0p063_0p043_0 { MOVETO { z -0.0215 } LINETO(BLOCK_1p7_0p063_0p043_0_P) { z 0.043 } }
+rule BLOCK_33_0p505_0p228_0_P { VERTEX { x -16.475 y -0.2525 rz 270 ry 90 } VERTEX { x 16.475 y -0.2525 rz 270 ry 90 } VERTEX { x 16.5 y -0.2275 rz 0 ry 90 } VERTEX { x 16.5 y 0.2275 rz 0 ry 90 } VERTEX { x 16.475 y 0.2525 rz 90 ry 90 } VERTEX { x -16.475 y 0.2525 rz 90 ry 90 } VERTEX { x -16.5 y 0.2275 rz 180 ry 90 } VERTEX { x -16.5 y -0.2275 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_33_0p505_0p228_0 { MOVETO { z -0.114 } LINETO(BLOCK_33_0p505_0p228_0_P) { z 0.228 } }
+rule BLOCK_36_21_0p305_0_P { VERTEX { x -17.975 y -10.5 rz 270 ry 90 } VERTEX { x 17.975 y -10.5 rz 270 ry 90 } VERTEX { x 18 y -10.475 rz 0 ry 90 } VERTEX { x 18 y 10.475 rz 0 ry 90 } VERTEX { x 17.975 y 10.5 rz 90 ry 90 } VERTEX { x -17.975 y 10.5 rz 90 ry 90 } VERTEX { x -18 y 10.475 rz 180 ry 90 } VERTEX { x -18 y -10.475 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_36_21_0p305_0 { MOVETO { z -0.1525 } LINETO(BLOCK_36_21_0p305_0_P) { z 0.305 } }
+rule BLOCK_29_0p073_0p014_0_P { VERTEX { x -14.49598 y -0.0365 rz 270 ry 90 } VERTEX { x 14.49598 y -0.0365 rz 270 ry 90 } VERTEX { x 14.5 y -0.03248 rz 0 ry 90 } VERTEX { x 14.5 y 0.03248 rz 0 ry 90 } VERTEX { x 14.49598 y 0.0365 rz 90 ry 90 } VERTEX { x -14.49598 y 0.0365 rz 90 ry 90 } VERTEX { x -14.5 y 0.03248 rz 180 ry 90 } VERTEX { x -14.5 y -0.03248 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_29_0p073_0p014_0 { MOVETO { z -0.007 } LINETO(BLOCK_29_0p073_0p014_0_P) { z 0.014 } }
+rule BLOCK_0p47_0p039_0p013_0_P { VERTEX { x -0.23285 y -0.0195 rz 270 ry 90 } VERTEX { x 0.23285 y -0.0195 rz 270 ry 90 } VERTEX { x 0.235 y -0.01735 rz 0 ry 90 } VERTEX { x 0.235 y 0.01735 rz 0 ry 90 } VERTEX { x 0.23285 y 0.0195 rz 90 ry 90 } VERTEX { x -0.23285 y 0.0195 rz 90 ry 90 } VERTEX { x -0.235 y 0.01735 rz 180 ry 90 } VERTEX { x -0.235 y -0.01735 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_0p47_0p039_0p013_0 { MOVETO { z -0.0065 } LINETO(BLOCK_0p47_0p039_0p013_0_P) { z 0.013 } }
+rule BLOCK_36_0p376_13_0_P { VERTEX { x -17.97932 y -0.188 rz 270 ry 90 } VERTEX { x 17.97932 y -0.188 rz 270 ry 90 } VERTEX { x 18 y -0.16732 rz 0 ry 90 } VERTEX { x 18 y 0.16732 rz 0 ry 90 } VERTEX { x 17.97932 y 0.188 rz 90 ry 90 } VERTEX { x -17.97932 y 0.188 rz 90 ry 90 } VERTEX { x -18 y 0.16732 rz 180 ry 90 } VERTEX { x -18 y -0.16732 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_36_0p376_13_0 { MOVETO { z -6.5 } LINETO(BLOCK_36_0p376_13_0_P) { z 13 } }
+rule BLOCK_0p54_0p161_11_0_P { VERTEX { x -0.26115 y -0.0805 rz 270 ry 90 } VERTEX { x 0.26115 y -0.0805 rz 270 ry 90 } VERTEX { x 0.27 y -0.07165 rz 0 ry 90 } VERTEX { x 0.27 y 0.07165 rz 0 ry 90 } VERTEX { x 0.26115 y 0.0805 rz 90 ry 90 } VERTEX { x -0.26115 y 0.0805 rz 90 ry 90 } VERTEX { x -0.27 y 0.07165 rz 180 ry 90 } VERTEX { x -0.27 y -0.07165 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_0p54_0p161_11_0 { MOVETO { z -5.5 } LINETO(BLOCK_0p54_0p161_11_0_P) { z 11 } }
+rule BLOCK_32_0p394_4_0_P { VERTEX { x -15.97833 y -0.197 rz 270 ry 90 } VERTEX { x 15.97833 y -0.197 rz 270 ry 90 } VERTEX { x 16 y -0.17533 rz 0 ry 90 } VERTEX { x 16 y 0.17533 rz 0 ry 90 } VERTEX { x 15.97833 y 0.197 rz 90 ry 90 } VERTEX { x -15.97833 y 0.197 rz 90 ry 90 } VERTEX { x -16 y 0.17533 rz 180 ry 90 } VERTEX { x -16 y -0.17533 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_32_0p394_4_0 { MOVETO { z -2 } LINETO(BLOCK_32_0p394_4_0_P) { z 4 } }
+rule DISC_0p158_0_11p9_0p01_P { 24*{rz 15} VERTEX { x 0.158 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p158_0_11p9_0p01 { MOVETO { z -5.95 } LINETO(DISC_0p158_0_11p9_0p01_P) { z 11.9 } }
+rule DISC_0p078_0_9p98_0p01_P { 24*{rz 15} VERTEX { x 0.078 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p078_0_9p98_0p01 { MOVETO { z -4.99 } LINETO(DISC_0p078_0_9p98_0p01_P) { z 9.98 } }
+rule BLOCK_0p29_0p444_8p37_0_P { VERTEX { x -0.12905 y -0.222 rz 270 ry 90 } VERTEX { x 0.12905 y -0.222 rz 270 ry 90 } VERTEX { x 0.145 y -0.20605 rz 0 ry 90 } VERTEX { x 0.145 y 0.20605 rz 0 ry 90 } VERTEX { x 0.12905 y 0.222 rz 90 ry 90 } VERTEX { x -0.12905 y 0.222 rz 90 ry 90 } VERTEX { x -0.145 y 0.20605 rz 180 ry 90 } VERTEX { x -0.145 y -0.20605 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_0p29_0p444_8p37_0 { MOVETO { z -4.185 } LINETO(BLOCK_0p29_0p444_8p37_0_P) { z 8.37 } }
+rule BLOCK_0p159_0p074_8p4_0_P { VERTEX { x -0.07543 y -0.037 rz 270 ry 90 } VERTEX { x 0.07543 y -0.037 rz 270 ry 90 } VERTEX { x 0.0795 y -0.03293 rz 0 ry 90 } VERTEX { x 0.0795 y 0.03293 rz 0 ry 90 } VERTEX { x 0.07543 y 0.037 rz 90 ry 90 } VERTEX { x -0.07543 y 0.037 rz 90 ry 90 } VERTEX { x -0.0795 y 0.03293 rz 180 ry 90 } VERTEX { x -0.0795 y -0.03293 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_0p159_0p074_8p4_0 { MOVETO { z -4.2 } LINETO(BLOCK_0p159_0p074_8p4_0_P) { z 8.4 } }
+rule BLOCK_0p419_0p618_0p163_0_P { VERTEX { x -0.18645 y -0.309 rz 270 ry 90 } VERTEX { x 0.18645 y -0.309 rz 270 ry 90 } VERTEX { x 0.2095 y -0.28596 rz 0 ry 90 } VERTEX { x 0.2095 y 0.28596 rz 0 ry 90 } VERTEX { x 0.18645 y 0.309 rz 90 ry 90 } VERTEX { x -0.18645 y 0.309 rz 90 ry 90 } VERTEX { x -0.2095 y 0.28596 rz 180 ry 90 } VERTEX { x -0.2095 y -0.28596 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_0p419_0p618_0p163_0 { MOVETO { z -0.0815 } LINETO(BLOCK_0p419_0p618_0p163_0_P) { z 0.163 } }
+rule DISC_0p236_0_8p3_0p01_P { 24*{rz 15} VERTEX { x 0.236 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p236_0_8p3_0p01 { MOVETO { z -4.15 } LINETO(DISC_0p236_0_8p3_0p01_P) { z 8.3 } }
+rule DISC_0p128_0_8p3_0p01_P { 24*{rz 15} VERTEX { x 0.128 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p128_0_8p3_0p01 { MOVETO { z -4.15 } LINETO(DISC_0p128_0_8p3_0p01_P) { z 8.3 } }
+rule DISC_0p305_0_0p212_0p01_P { 24*{rz 15} VERTEX { x 0.305 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p305_0_0p212_0p01 { MOVETO { z -0.106 } LINETO(DISC_0p305_0_0p212_0p01_P) { z 0.212 } }
+rule DISC_0p181_0_0p166_0p01_P { 24*{rz 15} VERTEX { x 0.181 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p181_0_0p166_0p01 { MOVETO { z -0.083 } LINETO(DISC_0p181_0_0p166_0p01_P) { z 0.166 } }
+rule BLOCK_1p95_2p114_1p14_0_P { VERTEX { x -0.95 y -1.057 rz 270 ry 90 } VERTEX { x 0.95 y -1.057 rz 270 ry 90 } VERTEX { x 0.975 y -1.032 rz 0 ry 90 } VERTEX { x 0.975 y 1.032 rz 0 ry 90 } VERTEX { x 0.95 y 1.057 rz 90 ry 90 } VERTEX { x -0.95 y 1.057 rz 90 ry 90 } VERTEX { x -0.975 y 1.032 rz 180 ry 90 } VERTEX { x -0.975 y -1.032 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_1p95_2p114_1p14_0 { MOVETO { z -0.57 } LINETO(BLOCK_1p95_2p114_1p14_0_P) { z 1.14 } }
+rule BLOCK_1p95_2p114_0p378_0_P { VERTEX { x -0.95 y -1.057 rz 270 ry 90 } VERTEX { x 0.95 y -1.057 rz 270 ry 90 } VERTEX { x 0.975 y -1.032 rz 0 ry 90 } VERTEX { x 0.975 y 1.032 rz 0 ry 90 } VERTEX { x 0.95 y 1.057 rz 90 ry 90 } VERTEX { x -0.95 y 1.057 rz 90 ry 90 } VERTEX { x -0.975 y 1.032 rz 180 ry 90 } VERTEX { x -0.975 y -1.032 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_1p95_2p114_0p378_0 { MOVETO { z -0.189 } LINETO(BLOCK_1p95_2p114_0p378_0_P) { z 0.378 } }
+rule BLOCK_1p95_0p238_1p992_0_P { VERTEX { x -0.96191 y -0.119 rz 270 ry 90 } VERTEX { x 0.96191 y -0.119 rz 270 ry 90 } VERTEX { x 0.975 y -0.10591 rz 0 ry 90 } VERTEX { x 0.975 y 0.10591 rz 0 ry 90 } VERTEX { x 0.96191 y 0.119 rz 90 ry 90 } VERTEX { x -0.96191 y 0.119 rz 90 ry 90 } VERTEX { x -0.975 y 0.10591 rz 180 ry 90 } VERTEX { x -0.975 y -0.10591 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_1p95_0p238_1p992_0 { MOVETO { z -0.996 } LINETO(BLOCK_1p95_0p238_1p992_0_P) { z 1.992 } }
+rule BLOCK_0p079_1p883_1p339_0_P { VERTEX { x -0.03515 y -0.9415 rz 270 ry 90 } VERTEX { x 0.03515 y -0.9415 rz 270 ry 90 } VERTEX { x 0.0395 y -0.93715 rz 0 ry 90 } VERTEX { x 0.0395 y 0.93715 rz 0 ry 90 } VERTEX { x 0.03515 y 0.9415 rz 90 ry 90 } VERTEX { x -0.03515 y 0.9415 rz 90 ry 90 } VERTEX { x -0.0395 y 0.93715 rz 180 ry 90 } VERTEX { x -0.0395 y -0.93715 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_0p079_1p883_1p339_0 { MOVETO { z -0.6695 } LINETO(BLOCK_0p079_1p883_1p339_0_P) { z 1.339 } }
+rule DISC_0p44_0_1p095_0p01_P { 24*{rz 15} VERTEX { x 0.44 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p44_0_1p095_0p01 { MOVETO { z -0.5475 } LINETO(DISC_0p44_0_1p095_0p01_P) { z 1.095 } }
+rule DISC_0p512_0_0p138_0p01_P { 24*{rz 15} VERTEX { x 0.512 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p512_0_0p138_0p01 { MOVETO { z -0.069 } LINETO(DISC_0p512_0_0p138_0p01_P) { z 0.138 } }
+rule DISC_0p512_0_0p176_0p01_P { 24*{rz 15} VERTEX { x 0.512 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p512_0_0p176_0p01 { MOVETO { z -0.088 } LINETO(DISC_0p512_0_0p176_0p01_P) { z 0.176 } }
+rule BLOCK_1p719_0p091_2p745_0_P { VERTEX { x -0.8545 y -0.0455 rz 270 ry 90 } VERTEX { x 0.8545 y -0.0455 rz 270 ry 90 } VERTEX { x 0.8595 y -0.04049 rz 0 ry 90 } VERTEX { x 0.8595 y 0.04049 rz 0 ry 90 } VERTEX { x 0.8545 y 0.0455 rz 90 ry 90 } VERTEX { x -0.8545 y 0.0455 rz 90 ry 90 } VERTEX { x -0.8595 y 0.04049 rz 180 ry 90 } VERTEX { x -0.8595 y -0.04049 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_1p719_0p091_2p745_0 { MOVETO { z -1.3725 } LINETO(BLOCK_1p719_0p091_2p745_0_P) { z 2.745 } }
+rule BLOCK_2p055_2p24_0p155_0_P { VERTEX { x -1.0025 y -1.12 rz 270 ry 90 } VERTEX { x 1.0025 y -1.12 rz 270 ry 90 } VERTEX { x 1.0275 y -1.095 rz 0 ry 90 } VERTEX { x 1.0275 y 1.095 rz 0 ry 90 } VERTEX { x 1.0025 y 1.12 rz 90 ry 90 } VERTEX { x -1.0025 y 1.12 rz 90 ry 90 } VERTEX { x -1.0275 y 1.095 rz 180 ry 90 } VERTEX { x -1.0275 y -1.095 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_2p055_2p24_0p155_0 { MOVETO { z -0.0775 } LINETO(BLOCK_2p055_2p24_0p155_0_P) { z 0.155 } }
+rule STAR_0p577_0_0p07_0_P { VERTEX { x 0.577 rz 0 ry 90 } VERTEX { x 0.21473 y 0.15601 rz 36 ry 90 } VERTEX { x 0.1783 y 0.54876 rz 72 ry 90 } VERTEX { x -0.08202 y 0.25243 rz 108 ry 90 } VERTEX { x -0.4668 y 0.33915 rz 144 ry 90 } VERTEX { x -0.26542 y 0 rz 180 ry 90 } VERTEX { x -0.4668 y -0.33915 rz 216 ry 90 } VERTEX { x -0.08202 y -0.25243 rz 252 ry 90 } VERTEX { x 0.1783 y -0.54876 rz 288 ry 90 } VERTEX { x 0.21473 y -0.15601 rz 324 ry 90 } CLOSE CAP }
+rule STAR_0p577_0_0p07_0 { MOVETO { z -0.035 } LINETO(STAR_0p577_0_0p07_0_P) { z 0.07 } }
+rule DISC_0p329_0_5p35_0p01_P { 24*{rz 15} VERTEX { x 0.329 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p329_0_5p35_0p01 { MOVETO { z -2.675 } LINETO(DISC_0p329_0_5p35_0p01_P) { z 5.35 } }
+rule DISC_0p383_0_0p146_0p01_P { 24*{rz 15} VERTEX { x 0.383 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p383_0_0p146_0p01 { MOVETO { z -0.073 } LINETO(DISC_0p383_0_0p146_0p01_P) { z 0.146 } }
+rule BLOCK_29_2p16_0p205_0_P { VERTEX { x -14.475 y -1.08 rz 270 ry 90 } VERTEX { x 14.475 y -1.08 rz 270 ry 90 } VERTEX { x 14.5 y -1.055 rz 0 ry 90 } VERTEX { x 14.5 y 1.055 rz 0 ry 90 } VERTEX { x 14.475 y 1.08 rz 90 ry 90 } VERTEX { x -14.475 y 1.08 rz 90 ry 90 } VERTEX { x -14.5 y 1.055 rz 180 ry 90 } VERTEX { x -14.5 y -1.055 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_29_2p16_0p205_0 { MOVETO { z -0.1025 } LINETO(BLOCK_29_2p16_0p205_0_P) { z 0.205 } }
+rule BLOCK_29_0p26_0p226_0_P { VERTEX { x -14.4857 y -0.13 rz 270 ry 90 } VERTEX { x 14.4857 y -0.13 rz 270 ry 90 } VERTEX { x 14.5 y -0.1157 rz 0 ry 90 } VERTEX { x 14.5 y 0.1157 rz 0 ry 90 } VERTEX { x 14.4857 y 0.13 rz 90 ry 90 } VERTEX { x -14.4857 y 0.13 rz 90 ry 90 } VERTEX { x -14.5 y 0.1157 rz 180 ry 90 } VERTEX { x -14.5 y -0.1157 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_29_0p26_0p226_0 { MOVETO { z -0.113 } LINETO(BLOCK_29_0p26_0p226_0_P) { z 0.226 } }
+rule BLOCK_29_0p27_0p078_0_P { VERTEX { x -14.48515 y -0.135 rz 270 ry 90 } VERTEX { x 14.48515 y -0.135 rz 270 ry 90 } VERTEX { x 14.5 y -0.12015 rz 0 ry 90 } VERTEX { x 14.5 y 0.12015 rz 0 ry 90 } VERTEX { x 14.48515 y 0.135 rz 90 ry 90 } VERTEX { x -14.48515 y 0.135 rz 90 ry 90 } VERTEX { x -14.5 y 0.12015 rz 180 ry 90 } VERTEX { x -14.5 y -0.12015 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_29_0p27_0p078_0 { MOVETO { z -0.039 } LINETO(BLOCK_29_0p27_0p078_0_P) { z 0.078 } }
+rule DISC_0p047_0_26_0p0094_P { 24*{rz 15} VERTEX { x 0.047 ry 90 } CLOSE CAP BEVEL { width 0.0094 depth 0.0094 segments 2 } }
+rule DISC_0p047_0_26_0p0094 { MOVETO { z -13 } LINETO(DISC_0p047_0_26_0p0094_P) { z 26 } }
+rule DISC_0p023_0_26_0p0046_P { 24*{rz 15} VERTEX { x 0.023 ry 90 } CLOSE CAP BEVEL { width 0.0046 depth 0.0046 segments 2 } }
+rule DISC_0p023_0_26_0p0046 { MOVETO { z -13 } LINETO(DISC_0p023_0_26_0p0046_P) { z 26 } }
+rule BLOCK_0p223_0p318_3p26_0_P { VERTEX { x -0.09924 y -0.159 rz 270 ry 90 } VERTEX { x 0.09924 y -0.159 rz 270 ry 90 } VERTEX { x 0.1115 y -0.14674 rz 0 ry 90 } VERTEX { x 0.1115 y 0.14674 rz 0 ry 90 } VERTEX { x 0.09924 y 0.159 rz 90 ry 90 } VERTEX { x -0.09924 y 0.159 rz 90 ry 90 } VERTEX { x -0.1115 y 0.14674 rz 180 ry 90 } VERTEX { x -0.1115 y -0.14674 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_0p223_0p318_3p26_0 { MOVETO { z -1.63 } LINETO(BLOCK_0p223_0p318_3p26_0_P) { z 3.26 } }
+rule BLOCK_0p149_0p206_1p728_0_P { VERTEX { x -0.06631 y -0.103 rz 270 ry 90 } VERTEX { x 0.06631 y -0.103 rz 270 ry 90 } VERTEX { x 0.0745 y -0.09481 rz 0 ry 90 } VERTEX { x 0.0745 y 0.09481 rz 0 ry 90 } VERTEX { x 0.06631 y 0.103 rz 90 ry 90 } VERTEX { x -0.06631 y 0.103 rz 90 ry 90 } VERTEX { x -0.0745 y 0.09481 rz 180 ry 90 } VERTEX { x -0.0745 y -0.09481 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_0p149_0p206_1p728_0 { MOVETO { z -0.864 } LINETO(BLOCK_0p149_0p206_1p728_0_P) { z 1.728 } }
+rule BLOCK_30_0p41_0p327_0_P { VERTEX { x -14.97745 y -0.205 rz 270 ry 90 } VERTEX { x 14.97745 y -0.205 rz 270 ry 90 } VERTEX { x 15 y -0.18245 rz 0 ry 90 } VERTEX { x 15 y 0.18245 rz 0 ry 90 } VERTEX { x 14.97745 y 0.205 rz 90 ry 90 } VERTEX { x -14.97745 y 0.205 rz 90 ry 90 } VERTEX { x -15 y 0.18245 rz 180 ry 90 } VERTEX { x -15 y -0.18245 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_30_0p41_0p327_0 { MOVETO { z -0.1635 } LINETO(BLOCK_30_0p41_0p327_0_P) { z 0.327 } }
+rule BLOCK_1p32_1p22_0p829_0_P { VERTEX { x -0.635 y -0.61 rz 270 ry 90 } VERTEX { x 0.635 y -0.61 rz 270 ry 90 } VERTEX { x 0.66 y -0.585 rz 0 ry 90 } VERTEX { x 0.66 y 0.585 rz 0 ry 90 } VERTEX { x 0.635 y 0.61 rz 90 ry 90 } VERTEX { x -0.635 y 0.61 rz 90 ry 90 } VERTEX { x -0.66 y 0.585 rz 180 ry 90 } VERTEX { x -0.66 y -0.585 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_1p32_1p22_0p829_0 { MOVETO { z -0.4145 } LINETO(BLOCK_1p32_1p22_0p829_0_P) { z 0.829 } }
+rule BLOCK_1p388_1p266_0p133_0_P { VERTEX { x -0.669 y -0.633 rz 270 ry 90 } VERTEX { x 0.669 y -0.633 rz 270 ry 90 } VERTEX { x 0.694 y -0.608 rz 0 ry 90 } VERTEX { x 0.694 y 0.608 rz 0 ry 90 } VERTEX { x 0.669 y 0.633 rz 90 ry 90 } VERTEX { x -0.669 y 0.633 rz 90 ry 90 } VERTEX { x -0.694 y 0.608 rz 180 ry 90 } VERTEX { x -0.694 y -0.608 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_1p388_1p266_0p133_0 { MOVETO { z -0.0665 } LINETO(BLOCK_1p388_1p266_0p133_0_P) { z 0.133 } }
+rule BLOCK_0p117_0p088_0p801_0_P { VERTEX { x -0.05366 y -0.044 rz 270 ry 90 } VERTEX { x 0.05366 y -0.044 rz 270 ry 90 } VERTEX { x 0.0585 y -0.03916 rz 0 ry 90 } VERTEX { x 0.0585 y 0.03916 rz 0 ry 90 } VERTEX { x 0.05366 y 0.044 rz 90 ry 90 } VERTEX { x -0.05366 y 0.044 rz 90 ry 90 } VERTEX { x -0.0585 y 0.03916 rz 180 ry 90 } VERTEX { x -0.0585 y -0.03916 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_0p117_0p088_0p801_0 { MOVETO { z -0.4005 } LINETO(BLOCK_0p117_0p088_0p801_0_P) { z 0.801 } }
+rule BLOCK_0p1_0p049_1p197_0_P { VERTEX { x -0.0473 y -0.0245 rz 270 ry 90 } VERTEX { x 0.0473 y -0.0245 rz 270 ry 90 } VERTEX { x 0.05 y -0.02181 rz 0 ry 90 } VERTEX { x 0.05 y 0.02181 rz 0 ry 90 } VERTEX { x 0.0473 y 0.0245 rz 90 ry 90 } VERTEX { x -0.0473 y 0.0245 rz 90 ry 90 } VERTEX { x -0.05 y 0.02181 rz 180 ry 90 } VERTEX { x -0.05 y -0.02181 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_0p1_0p049_1p197_0 { MOVETO { z -0.5985 } LINETO(BLOCK_0p1_0p049_1p197_0_P) { z 1.197 } }
+rule DISC_0p034_0_0p641_0p0068_P { 24*{rz 15} VERTEX { x 0.034 ry 90 } CLOSE CAP BEVEL { width 0.0068 depth 0.0068 segments 2 } }
+rule DISC_0p034_0_0p641_0p0068 { MOVETO { z -0.3205 } LINETO(DISC_0p034_0_0p641_0p0068_P) { z 0.641 } }
+rule BLOCK_2p92_0p109_3p183_0_P { VERTEX { x -1.454 y -0.0545 rz 270 ry 90 } VERTEX { x 1.454 y -0.0545 rz 270 ry 90 } VERTEX { x 1.46 y -0.0485 rz 0 ry 90 } VERTEX { x 1.46 y 0.0485 rz 0 ry 90 } VERTEX { x 1.454 y 0.0545 rz 90 ry 90 } VERTEX { x -1.454 y 0.0545 rz 90 ry 90 } VERTEX { x -1.46 y 0.0485 rz 180 ry 90 } VERTEX { x -1.46 y -0.0485 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_2p92_0p109_3p183_0 { MOVETO { z -1.5915 } LINETO(BLOCK_2p92_0p109_3p183_0_P) { z 3.183 } }
+rule BLOCK_0p13_0p176_3p32_0_P { VERTEX { x -0.05785 y -0.088 rz 270 ry 90 } VERTEX { x 0.05785 y -0.088 rz 270 ry 90 } VERTEX { x 0.065 y -0.08085 rz 0 ry 90 } VERTEX { x 0.065 y 0.08085 rz 0 ry 90 } VERTEX { x 0.05785 y 0.088 rz 90 ry 90 } VERTEX { x -0.05785 y 0.088 rz 90 ry 90 } VERTEX { x -0.065 y 0.08085 rz 180 ry 90 } VERTEX { x -0.065 y -0.08085 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_0p13_0p176_3p32_0 { MOVETO { z -1.66 } LINETO(BLOCK_0p13_0p176_3p32_0_P) { z 3.32 } }
+rule BLOCK_3p057_0p211_0p149_0_P { VERTEX { x -1.51689 y -0.1055 rz 270 ry 90 } VERTEX { x 1.51689 y -0.1055 rz 270 ry 90 } VERTEX { x 1.5285 y -0.09389 rz 0 ry 90 } VERTEX { x 1.5285 y 0.09389 rz 0 ry 90 } VERTEX { x 1.51689 y 0.1055 rz 90 ry 90 } VERTEX { x -1.51689 y 0.1055 rz 90 ry 90 } VERTEX { x -1.5285 y 0.09389 rz 180 ry 90 } VERTEX { x -1.5285 y -0.09389 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_3p057_0p211_0p149_0 { MOVETO { z -0.0745 } LINETO(BLOCK_3p057_0p211_0p149_0_P) { z 0.149 } }
+rule BLOCK_0p059_0p12_3p198_0_P { VERTEX { x -0.02625 y -0.06 rz 270 ry 90 } VERTEX { x 0.02625 y -0.06 rz 270 ry 90 } VERTEX { x 0.0295 y -0.05675 rz 0 ry 90 } VERTEX { x 0.0295 y 0.05675 rz 0 ry 90 } VERTEX { x 0.02625 y 0.06 rz 90 ry 90 } VERTEX { x -0.02625 y 0.06 rz 90 ry 90 } VERTEX { x -0.0295 y 0.05675 rz 180 ry 90 } VERTEX { x -0.0295 y -0.05675 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_0p059_0p12_3p198_0 { MOVETO { z -1.599 } LINETO(BLOCK_0p059_0p12_3p198_0_P) { z 3.198 } }
+rule BLOCK_3_0p112_0p066_0_P { VERTEX { x -1.49384 y -0.056 rz 270 ry 90 } VERTEX { x 1.49384 y -0.056 rz 270 ry 90 } VERTEX { x 1.5 y -0.04984 rz 0 ry 90 } VERTEX { x 1.5 y 0.04984 rz 0 ry 90 } VERTEX { x 1.49384 y 0.056 rz 90 ry 90 } VERTEX { x -1.49384 y 0.056 rz 90 ry 90 } VERTEX { x -1.5 y 0.04984 rz 180 ry 90 } VERTEX { x -1.5 y -0.04984 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_3_0p112_0p066_0 { MOVETO { z -0.033 } LINETO(BLOCK_3_0p112_0p066_0_P) { z 0.066 } }
+rule DISC_0p024_0_0p186_0p0048_P { 24*{rz 15} VERTEX { x 0.024 ry 90 } CLOSE CAP BEVEL { width 0.0048 depth 0.0048 segments 2 } }
+rule DISC_0p024_0_0p186_0p0048 { MOVETO { z -0.093 } LINETO(DISC_0p024_0_0p186_0p0048_P) { z 0.186 } }
+rule DISC_0p034_0_2p079_0p0068_P { 24*{rz 15} VERTEX { x 0.034 ry 90 } CLOSE CAP BEVEL { width 0.0068 depth 0.0068 segments 2 } }
+rule DISC_0p034_0_2p079_0p0068 { MOVETO { z -1.0395 } LINETO(DISC_0p034_0_2p079_0p0068_P) { z 2.079 } }
+rule DISC_0p142_0_0p239_0p01_P { 24*{rz 15} VERTEX { x 0.142 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p142_0_0p239_0p01 { MOVETO { z -0.1195 } LINETO(DISC_0p142_0_0p239_0p01_P) { z 0.239 } }
+rule DISC_0p503_0_0p072_0p01_P { 24*{rz 15} VERTEX { x 0.503 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p503_0_0p072_0p01 { MOVETO { z -0.036 } LINETO(DISC_0p503_0_0p072_0p01_P) { z 0.072 } }
+rule DISC_1p025_0_0p318_0p01_P { 24*{rz 15} VERTEX { x 1.025 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_1p025_0_0p318_0p01 { MOVETO { z -0.159 } LINETO(DISC_1p025_0_0p318_0p01_P) { z 0.318 } }
+rule DISC_0p951_0_0p185_0p01_P { 24*{rz 15} VERTEX { x 0.951 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p951_0_0p185_0p01 { MOVETO { z -0.0925 } LINETO(DISC_0p951_0_0p185_0p01_P) { z 0.185 } }
+rule DISC_0p867_0_0p091_0p01_P { 24*{rz 15} VERTEX { x 0.867 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p867_0_0p091_0p01 { MOVETO { z -0.0455 } LINETO(DISC_0p867_0_0p091_0p01_P) { z 0.091 } }
+rule DISC_0p811_0_0p046_0p01_P { 24*{rz 15} VERTEX { x 0.811 ry 90 } CLOSE CAP BEVEL { width 0.01 depth 0.01 segments 2 } }
+rule DISC_0p811_0_0p046_0p01 { MOVETO { z -0.023 } LINETO(DISC_0p811_0_0p046_0p01_P) { z 0.046 } }
+rule BLOCK_0p097_0p063_0p563_0_P { VERTEX { x -0.04503 y -0.0315 rz 270 ry 90 } VERTEX { x 0.04503 y -0.0315 rz 270 ry 90 } VERTEX { x 0.0485 y -0.02804 rz 0 ry 90 } VERTEX { x 0.0485 y 0.02804 rz 0 ry 90 } VERTEX { x 0.04503 y 0.0315 rz 90 ry 90 } VERTEX { x -0.04503 y 0.0315 rz 90 ry 90 } VERTEX { x -0.0485 y 0.02804 rz 180 ry 90 } VERTEX { x -0.0485 y -0.02804 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_0p097_0p063_0p563_0 { MOVETO { z -0.2815 } LINETO(BLOCK_0p097_0p063_0p563_0_P) { z 0.563 } }
+rule BLOCK_0p055_0p162_0p042_0_P { VERTEX { x -0.02448 y -0.081 rz 270 ry 90 } VERTEX { x 0.02448 y -0.081 rz 270 ry 90 } VERTEX { x 0.0275 y -0.07798 rz 0 ry 90 } VERTEX { x 0.0275 y 0.07798 rz 0 ry 90 } VERTEX { x 0.02448 y 0.081 rz 90 ry 90 } VERTEX { x -0.02448 y 0.081 rz 90 ry 90 } VERTEX { x -0.0275 y 0.07798 rz 180 ry 90 } VERTEX { x -0.0275 y -0.07798 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_0p055_0p162_0p042_0 { MOVETO { z -0.021 } LINETO(BLOCK_0p055_0p162_0p042_0_P) { z 0.042 } }
+rule BLOCK_0p05_0p04_0p68_0_P { VERTEX { x -0.0228 y -0.02 rz 270 ry 90 } VERTEX { x 0.0228 y -0.02 rz 270 ry 90 } VERTEX { x 0.025 y -0.0178 rz 0 ry 90 } VERTEX { x 0.025 y 0.0178 rz 0 ry 90 } VERTEX { x 0.0228 y 0.02 rz 90 ry 90 } VERTEX { x -0.0228 y 0.02 rz 90 ry 90 } VERTEX { x -0.025 y 0.0178 rz 180 ry 90 } VERTEX { x -0.025 y -0.0178 rz 180 ry 90 } CLOSE CAP }
+rule BLOCK_0p05_0p04_0p68_0 { MOVETO { z -0.34 } LINETO(BLOCK_0p05_0p04_0p68_0_P) { z 0.68 } }

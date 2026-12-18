@@ -32,6 +32,24 @@
       "thumbnail": "./thumbnails/80823891541abfe78927aeddf637f3b635d3b818c97a35d70a216a60a05880ae.webp"
     },
     {
+      "sample": "north-pole-factory.mdg",
+      "manifest": "./north-pole-factory.scene.json",
+      "title": "North Pole Toy Factory",
+      "description": "Follow the teddy bears through Santa’s workshop as the machines test each bear, wrap it and add a bow.",
+      "tags": [
+        "christmas",
+        "north pole",
+        "santa",
+        "teddy bear",
+        "toys",
+        "factory",
+        "conveyor",
+        "animation"
+      ],
+      "alt": "North Pole Toy Factory rendered at the start of the scene",
+      "thumbnail": "./thumbnails/661fe3f71714715b60f650e8e1c415ec649af9fadcd8af8b83687859adca4957.webp"
+    },
+    {
       "sample": "breathing-ring.mdg",
       "manifest": "./breathing-ring.scene.json",
       "title": "Breathing Ring",

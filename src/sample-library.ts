@@ -7,6 +7,7 @@ export const ENVIRONMENT_DEMOS: Readonly<Record<string, string>> = {
 export const SAMPLES = [
   'primitives.mdg',
   'christmas-tree.mdg',
+  'north-pole-factory.mdg',
   'breathing-ring.mdg',
   'mechanical/meridian.mdg',
   'mechanical/helios.mdg',
