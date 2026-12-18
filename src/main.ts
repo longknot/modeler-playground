@@ -5,7 +5,7 @@ import { createAssetPanel } from './asset-panel';
 import { assetOperationError } from './asset-panel-model';
 import {loadMaterialImages, materialTextureNames} from './texture-assets';
 import type {TextureImages} from '../../modeler-v2/src/render/texture-images.js';
-import { previewPixels } from './preview-resolution';
+import { previewSize } from './preview-resolution';
 import {
   type CompileResult,
   type FontResource,
@@ -191,7 +191,6 @@ async function putResource(name: string, resource: SceneResource, replace?:strin
 }
 let view: ModelerView | null = null;
 let renderer: RenderBackend | null = null;
-let lastFrame: RenderFrame | null = null;
 let authoredLights = false;
 let currentParams: Params = {};
 let compiledSource: string | null = null;
@@ -315,18 +314,16 @@ function togglePlayback(): void {
 
 function sizeCanvas(): void {
   if (renderer === null) return;
-  const dpr = window.devicePixelRatio || 1;
   const rect = viewportEl.getBoundingClientRect();
-  // Keep a square surface; the library camera owns projection and framing.
-  const side = Math.max(1, Math.floor(Math.min(rect.width, rect.height) - 16));
-  canvas.style.width = `${side}px`;
-  canvas.style.height = `${side}px`;
-  const pixels =
-    backendEl.value === 'pathtracer' ? previewPixels(traceResolution.value, side, dpr) : Math.round(side * dpr);
+  const mode = backendEl.value === 'pathtracer' ? traceResolution.value : 'native';
+  const size = previewSize(mode, rect.width, rect.height, window.devicePixelRatio || 1);
+  const changed = canvas.width !== size.width || canvas.height !== size.height;
   try {
-    if (canvas.width === pixels && canvas.height === pixels) return;
-    renderer.resize(pixels, pixels, 1);
-    if (lastFrame !== null) renderer.render(lastFrame);
+    // Let the backend validate the buffer before committing the new camera aspect.
+    if (changed) renderer.resize(size.width, size.height, 1);
+    canvas.style.width = `${size.cssWidth}px`;
+    canvas.style.height = `${size.cssHeight}px`;
+    if (changed) view?.resize(canvas.width, canvas.height);
   } finally {
     el<HTMLSpanElement>('trace-dimensions').textContent = `${canvas.width} × ${canvas.height} px`;
   }
@@ -502,14 +499,14 @@ async function initializeRenderer(): Promise<void> {
     renderer = ready;
     sizeCanvas();
     const capabilities = ready.getCapabilities?.bind(ready);
-    // The modeler owns this backend; retain its last frame for host resizing.
     view = createModeler({
       meshes,
       fonts,
       params: currentParams,
       backend: {
         ...(capabilities === undefined ? {} : { getCapabilities: capabilities }),
-        resize: (width, height, dpr) => ready.resize(width, height, dpr),
+        // sizeCanvas already resized the surface before notifying the view.
+        resize() {},
         upload: (buffers) => {
           ready.upload(buffers);
           previewLighting.upload(buffers);
@@ -521,7 +518,6 @@ async function initializeRenderer(): Promise<void> {
             ready.render(previewFrame);
             lastSourceFrame = frame;
             if (technology === 'pathtracer') traceProgress.dataset.complete = 'false';
-            lastFrame = previewFrame;
           } finally {
             updateResetCamera();
           }
@@ -531,6 +527,7 @@ async function initializeRenderer(): Promise<void> {
         dispose: () => ready.dispose(),
       },
     });
+    view.resize(surface.width, surface.height);
     detachOrbit = attachOrbitControls(view, surface, { invertY: true });
     progressUnsub = view.onProgress((current, total) => updatePlayback(current, total));
     backendStatusEl.textContent = label;
@@ -569,7 +566,6 @@ function switchBackend(): void {
   else renderer?.dispose();
   view = null;
   renderer = null;
-  lastFrame = null;
   lastSourceFrame = null;
   initializing = false;
   hasPreview = false;
@@ -636,7 +632,7 @@ function compile(preserveParameterControls = compiledSource === editor.value): v
   diagnosticsEl.hidden = true;
   const active = ensureView();
   if (active === null) return;
-  const acceptedLighting = { authoredLights, sceneLighting, lastSourceFrame, lastFrame, rig: previewLighting.checkpoint() };
+  const acceptedLighting = { authoredLights, sceneLighting, lastSourceFrame, rig: previewLighting.checkpoint() };
   let lightingCommitted = false;
   try {
     const parsed = parse(editor.value);
@@ -666,7 +662,7 @@ function compile(preserveParameterControls = compiledSource === editor.value): v
     setStatus(`compile failed: ${formatError(error)}`, 'error');
   } finally {
     if (!lightingCommitted) {
-      ({ authoredLights, sceneLighting, lastSourceFrame, lastFrame } = acceptedLighting);
+      ({ authoredLights, sceneLighting, lastSourceFrame } = acceptedLighting);
       previewLighting.restore(acceptedLighting.rig);
     }
   }
@@ -858,10 +854,11 @@ async function exportPNG(): Promise<void> {
   updateExports();
   setStatus('Preparing PNG…');
   try {
-    // Match the square preview so identity projection does not stretch exports.
-    const pixels = backendEl.value === 'pathtracer' ? canvas.width : 1024;
-    download('model.png', await view.exportPNG(pixels, pixels));
-    if (version === documentVersion) setStatus(`Exported model.png (${pixels} × ${pixels}).`, 'ok');
+    const tracing = backendEl.value === 'pathtracer';
+    const width = tracing ? canvas.width : 1024;
+    const height = tracing ? canvas.height : 1024;
+    download('model.png', await view.exportPNG(width, height));
+    if (version === documentVersion) setStatus(`Exported model.png (${width} × ${height}).`, 'ok');
   } catch (error) {
     if (version === documentVersion) setStatus(`PNG export failed: ${formatError(error)}`, 'error');
   } finally {
@@ -1031,8 +1028,7 @@ traceNormalGrid.addEventListener('change', switchBackend);
 traceIsolate.addEventListener('change', switchBackend);
 traceLighting.addEventListener('change', () => {
   if (renderer && lastSourceFrame) {
-    lastFrame = adaptPreviewLighting(lastSourceFrame, backendEl.value, sceneEnvironment !== undefined);
-    renderer.render(lastFrame);
+    renderer.render(adaptPreviewLighting(lastSourceFrame, backendEl.value, sceneEnvironment !== undefined));
     traceProgress.dataset.complete = 'false';
   }
 });

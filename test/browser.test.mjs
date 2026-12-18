@@ -114,21 +114,24 @@ async function importFontFile(page,payload) {
  await selectAssetTarget(page,'font','local-font');await page.locator('#font-file').setInputFiles(payload);await page.click('#asset-font-commit');
 }
 
-async function layout(page) {
-  // Wait for ResizeObserver and the queued redraw, without a timing assertion.
-  await page.waitForFunction(() => {
+// Wait for ResizeObserver and the queued redraw, without a timing assertion.
+async function waitForFullPreview(page, native = true) {
+  await page.waitForFunction((native) => {
     const canvas = document.querySelector('#canvas');
     const rect = canvas.getBoundingClientRect();
     const viewport = document.querySelector('#view').getBoundingClientRect();
+    const scale = native ? devicePixelRatio : 1;
     return (
-      rect.width > 0 &&
-      Math.abs(rect.width - rect.height) < 1 &&
-      rect.width <= viewport.width &&
-      rect.height <= viewport.height &&
-      canvas.width === Math.round(rect.width * devicePixelRatio) &&
-      canvas.height === Math.round(rect.height * devicePixelRatio)
+      rect.width > 0 && rect.height > 0 &&
+      ['left','right','top','bottom'].every(edge => Math.abs(rect[edge] - viewport[edge]) < 0.1) &&
+      canvas.width === Math.round(viewport.width * scale) &&
+      canvas.height === Math.round(viewport.height * scale)
     );
-  });
+  }, native);
+}
+
+async function layout(page) {
+  await waitForFullPreview(page);
   return page.evaluate(() => {
     const rect = document.querySelector('#canvas').getBoundingClientRect();
     const status = document.querySelector('#status').getBoundingClientRect();
@@ -204,7 +207,7 @@ async function coloredBounds(page, image) {
   );
 }
 
-test('workspace keeps status visible and preview square across viewport sizes and DPR', async () => {
+test('[RND-R088] workspace keeps status visible and fills the preview across viewport sizes and DPR', async () => {
   for (const deviceScaleFactor of [1, 2]) {
     const session = await openPage({ deviceScaleFactor });
     try {
@@ -212,6 +215,7 @@ test('workspace keeps status visible and preview square across viewport sizes an
       for (const [width, height] of [
         [1440, 900],
         [1280, 720],
+        [900, 950],
         [900, 720],
         [821, 720],
         [820, 1180],
@@ -223,19 +227,20 @@ test('workspace keeps status visible and preview square across viewport sizes an
         const result = await layout(session.page);
         assert.equal(result.pageWidth, width, `horizontal overflow at ${width}px`);
         assert.equal(result.pageHeight, height, `vertical overflow at ${width}px`);
-        assert.equal(result.canvasWidth, result.canvasHeight);
+        assert.ok(result.canvasWidth > 0 && result.canvasHeight > 0);
         assert.ok(result.statusBottom <= height + 1);
         assert.equal(await session.page.locator('#source-state').textContent(), 'Compiled');
+        if (height === 950 || width === 360) {
+          if (height === 950) assert.ok(result.canvasHeight > result.canvasWidth);
+          else assert.ok(result.canvasWidth > result.canvasHeight);
+          const bounds = await coloredBounds(
+            session.page,
+            await session.page.locator('#canvas').screenshot(),
+          );
+          assert.ok(bounds.width > 15, 'resizing preserves a visible model');
+          assert.ok(Math.abs(bounds.width - bounds.height) <= 3, 'resized sphere remains circular');
+        }
       }
-      const screenBounds = await coloredBounds(
-        session.page,
-        await session.page.locator('#canvas').screenshot(),
-      );
-      assert.ok(screenBounds.width > 15, 'resizing preserves a visible model');
-      assert.ok(
-        Math.abs(screenBounds.width - screenBounds.height) <= 3,
-        'resized sphere remains circular',
-      );
       await session.page.setViewportSize({ width: 667, height: 375 });
       const landscape = await layout(session.page);
       assert.equal(landscape.pageWidth, 667);
@@ -2330,14 +2335,8 @@ test('[RND-R088] canvas-sized ray tracing resolves backing size and export', {ti
   const app=await openPage({viewport:{width:1000,height:720},deviceScaleFactor:2});
   const {page,errors}=app;
   page.setDefaultTimeout(30000);
-  const dimensions=()=>page.locator('#canvas').evaluate(c=>({width:c.width,height:c.height,side:parseFloat(c.style.width),dpr:devicePixelRatio}));
-  const matches=()=>page.waitForFunction(()=>{
-    const c=document.querySelector('#canvas');const mode=document.querySelector('#trace-resolution').value;
-    const rect=document.querySelector('#view').getBoundingClientRect();
-    const side=Math.max(1,Math.floor(Math.min(rect.width,rect.height)-16));
-    const expected=mode==='canvas'?side:Math.round(side*devicePixelRatio);
-    return parseFloat(c.style.width)===side && c.width===expected && c.height===expected;
-  });
+  const dimensions=()=>page.locator('#canvas').evaluate(c=>({width:c.width,height:c.height,cssWidth:c.getBoundingClientRect().width}));
+  const matches=async()=>waitForFullPreview(page,await page.locator('#trace-resolution').inputValue()==='native');
   try {
     if(!(await requireWebGPU(page,t)))return;
     assert.equal(await page.locator('#trace-resolution').inputValue(),'canvas');
@@ -2347,10 +2346,16 @@ test('[RND-R088] canvas-sized ray tracing resolves backing size and export', {ti
     await selectTraceOption(page, '#trace-samples','8');await waitForState(page,'Compiled');
     await selectTraceOption(page, '#trace-resolution','384');await waitForState(page,'Compiled');
     assert.equal((await dimensions()).width,384);
+    assert.equal((await dimensions()).height,384);
+    const fixed=await page.locator('#canvas').boundingBox();
+    const pane=await page.locator('#view').boundingBox();
+    assert.equal(fixed.width,Math.min(pane.width,pane.height));
+    assert.equal(fixed.width,fixed.height);
     await selectTraceOption(page, '#trace-resolution','canvas');await matches();
-    let size=await dimensions();assert.equal(size.width,size.side);
+    let size=await dimensions();assert.equal(size.width,Math.round(size.cssWidth));
     await selectTraceOption(page, '#trace-resolution','native');await matches();
-    size=await dimensions();assert.equal(size.width,Math.round(size.side*2));
+    size=await dimensions();assert.equal(size.width,Math.round(size.cssWidth*2));
+    assert.notEqual(size.width,size.height);
     assert.equal(await page.locator('#trace-dimensions').textContent(),`${size.width} × ${size.height} px`);
     console.log('canvas-size: native dimensions verified; capturing');
     const download=page.waitForEvent('download');await clickAction(page, '#png');
@@ -2365,7 +2370,7 @@ test('[RND-R088] canvas-sized ray tracing resolves backing size and export', {ti
     await page.waitForFunction(()=>devicePixelRatio===1);
     console.log('DPR diagnostic',await page.evaluate(()=>({dpr:devicePixelRatio,q1:matchMedia('(resolution: 1dppx)').matches,q2:matchMedia('(resolution: 2dppx)').matches,width:document.querySelector('#canvas').width,css:document.querySelector('#canvas').style.width,status:document.querySelector('#status').textContent})));
     await matches();
-    size=await dimensions();assert.equal(size.width,size.side);
+    size=await dimensions();assert.equal(size.width,Math.round(size.cssWidth));
     console.log('canvas-size: DPR-only resize verified');
     // Wait for the progress poll to reflect the new backing-size revision.
     await page.waitForFunction(previous=>{const p=document.querySelector('#trace-progress');return p.dataset.revision!==previous && p.dataset.complete==='true';},beforeDprRevision);
@@ -2381,7 +2386,12 @@ test('[RND-R088] canvas-sized ray tracing resolves backing size and export', {ti
     }),true,'automatic resize is debounced');
     await matches();
     await page.evaluate(()=>document.querySelector('#view').style.width='');await matches();
-    await page.setViewportSize({width:900,height:650});await matches();
+    for (const [width, height] of [[390,844],[900,650]]) {
+      await page.setViewportSize({width,height});
+      await matches();
+      assert.ok((await page.locator('#view').boundingBox()).height > 0);
+      assert.doesNotMatch(await page.locator('#status').textContent(), /Preview resize failed/);
+    }
     console.log('canvas-size: automatic resize verified');
     // Rejected dimensions keep the accepted canvas and valid export resolution.
     const accepted=await dimensions();
@@ -3068,11 +3078,7 @@ test('[RND-R133] [RND-R088] ray tracing startup defaults are 128 samples Canvas 
       assert.equal(await page.locator('#trace-controls > summary').isVisible(), true);
       assert.equal(await page.locator('#trace-control-fields').isVisible(), false);
       assert.equal(await page.locator('#assets-pane').isVisible(), false);
-      await page.waitForFunction(() => {
-        const canvas = document.querySelector('#canvas'); const rect = document.querySelector('#view').getBoundingClientRect();
-        const side = Math.max(1, Math.floor(Math.min(rect.width, rect.height) - 16));
-        return canvas.width === side && canvas.height === side && parseFloat(canvas.style.width) === side;
-      });
+      await waitForFullPreview(page, false);
     };
     try {
       await page.goto(`${baseURL}/?backend=pathtracer&sample=environments/02-daylight-diffuse.scene.json`);

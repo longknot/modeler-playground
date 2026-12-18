@@ -35,6 +35,12 @@ try {
   if (server) {
     const base = `http://127.0.0.1:${server.httpServer.address().port}`;
     await page.goto(base); await page.waitForFunction(() => document.querySelector('#source-state').textContent === 'Compiled');
+    // Render a square camera view for gallery art, independent of the interactive layout.
+    await page.addStyleTag({ content: '#view { flex: none; width: 512px; height: 512px; }' });
+    await page.waitForFunction(() => {
+      const canvas = document.querySelector('#canvas');
+      return canvas.width === 512 && canvas.height === 512;
+    });
     // Small deterministic tracing settings for thumbnails; raster remains native.
     await page.selectOption('#trace-resolution', '128', { force: true }); await page.selectOption('#trace-samples', '8', { force: true });
     for (const [index, item] of selected.entries()) {
@@ -52,6 +58,7 @@ try {
       const screenshot = await page.locator('#canvas').screenshot();
       const uri = await page.evaluate(async data => {
         const image = await createImageBitmap(new Blob([new Uint8Array(data)], { type: 'image/png' }));
+        if (image.width !== image.height) throw Error('Expected a square gallery render');
         const canvas = document.createElement('canvas'); canvas.width = canvas.height = 192;
         const ctx = canvas.getContext('2d'); ctx.drawImage(image, 0, 0, 192, 192); image.close();
         const pixels = ctx.getImageData(0, 0, 192, 192).data;

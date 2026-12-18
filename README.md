@@ -188,10 +188,10 @@ can instead use the existing default browser harness. `npm run dev` and ordinary
 
 The app imports the library and its public renderer entry through `@modeler`
 and `@modeler/render` Vite aliases. TypeScript checks against the actual library
-types. The wrapper injects the selected backend, sizes a square canvas for the
-available space and device pixel ratio, and redraws its last frame after
-resizing without recompiling. Raster PNG export matches that aspect ratio at 1024 ×
-1024; ray-tracing PNG export uses the selected resolution.
+types. The raster preview fills the available pane at the device pixel ratio.
+Resizing updates the camera projection without recompiling the scene.
+Raster PNG exports and gallery thumbnails retain their square framing at
+1024 × 1024 and 192 × 192 respectively.
 
 Choose **WebGPU** in the Preview pane's renderer selector, or open
 `http://localhost:5174/?backend=webgpu`. WebGL2 remains the default. Switching
@@ -320,8 +320,8 @@ STL geometry stays unchanged. Controls work with all three rendering backends.
 
 ### Known limitations (current library state)
 
-- The wrapper uses a square preview and the library's default camera. It does
-  not add automatic model framing; unusually large models can clip.
+- The camera keeps its vertical field of view as the pane changes shape.
+  Narrow panes show less of the scene horizontally. Zoom out to fit more.
 - The sample supplies its own lit shaders, using the library's additive alpha
   convention: geometry is opaque by default and `A` offsets that opacity.
 - `modeler-v2` includes `npm run test:browser` (after `npm run build`) for a
@@ -341,8 +341,10 @@ The new bundled scenes select this backend automatically:
 | `trace-materials.mdg` | Four balls comparing low reflectivity, partial reflection, mirror and colored metal |
 | `trace-metallic-tendrils.mdg` | Silver metallic tendrils above a mirror floor, with a rear mirror and diffuse studio cards |
 
-**Resolution** controls the preview buffer and PNG size independently of screen
-DPR. **Samples** trades rendering time for lower noise; changing it restarts the
+**Resolution** controls both the preview buffer and PNG size. **Canvas · 1×**
+fills the pane at one pixel per CSS pixel. **Canvas · native** fills it at
+the display's pixel ratio. Numeric presets keep a centered square preview.
+**Samples** trades rendering time for lower noise. Changing it restarts the
 view. The progress readout shows completed samples, updating at most four times
 per second and only changing DOM text when values change. Orbit, zoom and resize
 restart refinement. Scene materials use base color and emission in this initial

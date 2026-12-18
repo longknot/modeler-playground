@@ -474,6 +474,15 @@ button.primary:hover {
   flex: 0 0 auto;
   border-bottom: 1px solid var(--border);
 }
+#trace-controls {
+  max-height: 45%;
+  overflow: auto;
+}
+#trace-controls > summary {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
 #trace-only-controls {
   display: contents;
 }
