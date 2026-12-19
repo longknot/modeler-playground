@@ -1,0 +1,712 @@
+// The Brass Comet | a marble run in twelve beats.
+// One revolution of the lift takes twelve seconds. Each marble completes a lap in two revolutions.
+param float Azimuth = -10 [-180, 180]
+param float Elevation = 24 [0, 85]
+param int Orbit = 0 [0, 1]
+preset Grandstand { Azimuth=-10, Elevation=24, Orbit=0 }
+preset Trackside { Azimuth=16, Elevation=12, Orbit=0 }
+preset Plan { Azimuth=0, Elevation=74, Orbit=0 }
+preset Turntable { Azimuth=-10, Elevation=28, Orbit=1 }
+
+startshape COMET
+duration 24
+fps 24
+background .022 .038 .068 1
+camerarule CAMERA
+cameratarget FOCUS
+lightrule STUDIO
+// One degree per key at 15 Hz makes one optional orbit per lap.
+rule CAMERA fps 15 { y 1.99 z .2 ry $Azimuth 360*[ry $Orbit] EYE {} }
+rule EYE { FRAME {ry 180 rx $Elevation z -18.15} }
+rule FOCUS { FRAME {y 1.99 z .2} }
+rule STUDIO {
+  LIGHT {x -6 y 10 z 6 R .78 G .704 B .64}
+  LIGHT {x 7 y 5 z 5 R .45 G .62 B .79}
+  LIGHT {x -4 y 10 z -2 R .46 G .37 B .24}
+  LIGHT {x -4 y 2 z 8 R .24 G .235 B .214}
+}
+rule COMET {
+  MARBLES {}
+  LIGHTHOUSE {x 2.62 z .12}
+  TRESTLES {}
+  TUNNEL {x .18 y 1.335 z 3 rz -4.338 ry 90}
+  WHEEL {x -2.72 y 3 z -1.62}
+  SPAN {x -2.72 y 5.36 z -1.62}
+  CORKSCREW {x 2.62 y 4.56 z -1.62}
+  TRANSFER {y 4.37865335 z 1.86}
+  RETURN {}
+  CABINET {}
+}
+
+// Each entry point adds exactly 48 keys before passing to the next.
+// The tail supplies the wraparound, so a seek always follows the same course.
+// Use position alone on the balls. Each section can have its own local axes.
+rule LAP01 { ASCENT {} LAP02 {} }
+rule LAP02 { CROWN {} LAP03 {} }
+rule LAP03 { RELEASE {} LAP04 {} }
+rule LAP04 { DIVE {} LAP05 {} }
+rule LAP05 { SPIRAL {} LAP06 {} }
+rule LAP06 { CATCH {} LAP07 {} }
+rule LAP07 { THROW {} LAP08 {} }
+rule LAP08 { BEND {} LAP09 {} }
+rule LAP09 { CHICANE {} LAP10 {} }
+rule LAP10 { SWEEP {} LAP11 {} }
+rule LAP11 { RUNOUT {} LAP12 {} }
+rule LAP12 { DOCK {} WRAP {} }
+rule WRAP {
+  ASCENT {} CROWN {} RELEASE {} DIVE {} SPIRAL {} CATCH {}
+  THROW {} BEND {} CHICANE {} SWEEP {} RUNOUT {} DOCK {}
+}
+rule POSE { FRAME {} }
+
+// The six magnets are a sixth of a turn apart. Match their speed at both docks.
+rule DRIVE { 576*[rz -1.25] POSE {} }
+rule PICKUP { POSE {y -2.36} }
+rule ASCENT { x -2.72 y 3 z -1.62 rz -45 47*[rz -1.25] PICKUP {} }
+rule CROWN { x -2.72 y 3 z -1.62 rz -105 47*[rz -1.25] PICKUP {} }
+rule RELEASE {
+  TOP {}
+  CROSSING {x -2.72 y 5.36 z -1.62 rz -8.520272}
+}
+rule TOP { x -2.72 y 3 z -1.62 rz -165 11*[rz -1.25] PICKUP {} }
+// Six samples per quarter second, accelerating down the span.
+rule CROSSING {
+  POSE {}
+  6*{x .05965847} FRAME {}
+  6*{x .07482551} FRAME {}
+  6*{x .08999255} FRAME {}
+  6*{x .1051596} FRAME {}
+  6*{x .11982067} FRAME {}
+  5*{x .134988} FRAME {}
+}
+rule DIVE {
+  FAST {}
+  COIL {x 2.62 y 4.56 z .12 ry 180}
+}
+rule FAST {
+  x .748 y 4.84044944 z -1.62 rz -8.520272
+  POSE {}
+  6*{x .150155} FRAME {}
+  5*{x .165321} FRAME {}
+}
+rule COIL { 35*[ry -5.625 y -.01875] POSE {z 1.74} }
+rule SPIRAL { x 2.62 y 3.885 z .12 ry -22.5 47*[ry -5.625 y -.01875] POSE {z 1.74} }
+rule CATCH {
+  LAST_TURN {}
+  BRAKE {x 2.62 y 2.76 z 1.86 rz 7.259724}
+  BOARD {y 4.37865335 z 1.86}
+}
+rule LAST_TURN { x 2.62 y 2.985 z .12 ry -292.5 11*[ry -5.625 y -.01875] POSE {z 1.74} }
+rule BRAKE {
+  POSE {}
+  6*{x -.139451} FRAME {}
+  6*{x -.078126} FRAME {}
+  6*{x -.037803} FRAME {}
+  5*{x -.008401} FRAME {}
+}
+
+// Project an orbit onto a diameter to turn the magnet through +/-30 degrees.
+// The passenger uses the same guide for the loaded half of each swing.
+rule MOTOR { 576*[rz 7.5] POSE {y 1} }
+rule GUIDE { POSE {x -1 rz -30} POSE {x 1 rz 30} }
+rule SWING * MOTOR : connect(GUIDE) { FRAME {} }
+rule ARRIVE { 11*[rz 7.5] POSE {x 1} }
+rule ENTRY * ARRIVE : connect(GUIDE) { FRAME {} }
+rule HALF_BEAT { 12*{} POSE {} }
+rule BOARD * rotation(ENTRY) { FRAME {y -2.1} }
+rule LEAVE * HALF_BEAT : rotation(SWING) { FRAME {y -2.1} }
+rule THROW {
+  LEAVE {y 4.37865335 z 1.86}
+  LAUNCH {x -1.05 y 2.56 z 1.86 rz 10.203974}
+}
+rule LAUNCH {
+  POSE {}
+  6*{x -.012193} FRAME {}
+  6*{x -.0355625} FRAME {}
+  6*{x -.058932} FRAME {}
+  6*{x -.0823018} FRAME {}
+  6*{x -.106687} FRAME {}
+  5*{x -.127686} FRAME {}
+}
+
+// Left hairpin, two tangent sixty-degree bends, then the wide turn home.
+rule BEND {
+  HAIRPIN {x -3.55 y 2.11 z .81}
+  INLET {x -3.55 y 1.75 z 1.2 ry 180}
+}
+rule HAIRPIN { 35*[ry -5 y -.01] POSE {z 1.05} }
+rule INLET { 11*[ry -5 y -.01] POSE {z 1.44} }
+rule CHICANE {
+  DIAGONAL {x -2.30292342 y 1.63 z .48 ry 30}
+  OUTLET {x -.01661635 y 1.47 z 1.56 ry -60}
+  STRAIGHT {x -.01661635 y 1.35 z 3}
+}
+rule DIAGONAL { 15*[z .12990381 y -.01] POSE {} }
+rule OUTLET { 11*[ry 5 y -.01] POSE {z 1.44} }
+rule STRAIGHT { 19*[x .131830818 y -.01] POSE {} }
+rule SWEEP { x 2.62 y 1.15 z .69 47*[ry 3 y -.005833333] POSE {z 2.31} }
+rule RUNOUT { LAST_BEND {} HOME {x 2.62 y .8 z -1.62 rz 1.7162} }
+rule LAST_BEND { x 2.62 y .87 z .69 ry 144 11*[ry 3 y -.005833333] POSE {z 2.31} }
+rule HOME {
+  POSE {}
+  12*{x -.1267236} FRAME {}
+  12*{x -.1217213} FRAME {}
+  11*{x -.1137177} FRAME {}
+}
+rule DOCK {
+  SLOW {x -1.724 y .6698427 z -1.62 rz 1.7162}
+  LOWER {}
+}
+rule SLOW {
+  POSE {}
+  6*{x -.1010453} FRAME {}
+  5*{x -.0650292} FRAME {}
+}
+rule LOWER { x -2.72 y 3 z -1.62 35*[rz -1.25] PICKUP {} }
+
+rule MARBLES {
+  GEM1 {R 1 G .034 B .036}
+  GEM2 {R 1 G .52 B .012}
+  GEM3 {R .08 G .86 B 1}
+  GEM4 {R 1 G .07 B .25}
+  GEM5 {R .73 G 1 B .04}
+  GEM6 {R 1 G .42 B .015}
+  GEM7 {R .03 G .9 B 1}
+  GEM8 {R 1 G .075 B .045}
+  GEM9 {R .99 G .18 B .66}
+  GEM10 {R 1 G .78 B .035}
+  GEM11 {R .03 G .92 B .56}
+  GEM12 {R .61 G .23 B 1}
+}
+rule GEM1 : position(LAP01) { BALL {s .24} }
+rule GEM2 : position(LAP02) { BALL {s .24} }
+rule GEM3 : position(LAP03) { BALL {s .24} }
+rule GEM4 : position(LAP04) { BALL {s .24} }
+rule GEM5 : position(LAP05) { BALL {s .24} }
+rule GEM6 : position(LAP06) { BALL {s .24} }
+rule GEM7 : position(LAP07) { BALL {s .24} }
+rule GEM8 : position(LAP08) { BALL {s .24} }
+rule GEM9 : position(LAP09) { BALL {s .24} }
+rule GEM10 : position(LAP10) { BALL {s .24} }
+rule GEM11 : position(LAP11) { BALL {s .24} }
+rule GEM12 : position(LAP12) { BALL {s .24} }
+
+// Twin gold running rails. The profile origin follows the marble center.
+// The third tube below them is the load-bearing spine.
+rule ROAD {
+  CONTOUR { WIRE {x -.15 y -.242} CLOSE }
+  CONTOUR { WIRE {x .15 y -.242} CLOSE }
+  CONTOUR { SPINE {y -.344} CLOSE }
+  CAP
+}
+rule SPINE { 10*{rz 36} VERTEX {x .064 ry 90} }
+rule WIRE { 10*{rz 36} VERTEX {x .043 ry 90} }
+rule CROSS_TIE {
+  MOVETO {x -.234 y -.295 ry 90}
+  LINETO(BRACE) {z .468}
+}
+rule BRACE { 8*{rz 45} VERTEX {x .049 ry 90} CLOSE CAP }
+rule TIE { CROSS_TIE {R .067 G .31 B .39} }
+rule SPAN {
+  SUSPENSION {rz -8.520272}
+  VIADUCT {R .955 G .553 B .167}
+  BRIDGE_SLEEPERS {}
+  18*[x .29666667 y -.04444444] TIE {ry 90}
+}
+rule BRIDGE_SLEEPERS { 9*[x .59333333 y -.08888889] SLEEPER {} }
+rule SLEEPER {
+  MOVETO {y -.359 z -.206 R .03 G .32 B .328}
+  LINETO(BRACE) {z .626}
+}
+rule VIADUCT { MOVETO {ry 90} LINETO(ROAD) {z 5.34 y -.8} }
+rule CORKSCREW {
+  HELIX {R .955 G .553 B .167}
+  COIL_TIES {z 1.74 ry 180}
+  STOP {x -1.475 y -1.98789809 z 3.48 R .955 G .553 B .167}
+  4*[x .35 y .04458599] TIE {x -1.4 y -1.97834395 z 3.48 ry 90}
+}
+rule HELIX {
+  MOVETO {ry 90}
+  96*{} LINETO(ROAD) {x -1.74 ry -5.625 x 1.74 y -.01875}
+}
+rule COIL_TIES { 47*[ry -11.25 y -.0375] TIE {z 1.74 ry -90} }
+rule STOP { MOVETO {ry 90} LINETO(ROAD) {z 1.475 y .18789809} }
+rule RETURN {
+  DOWNHILL {R .955 G .553 B .167}
+  LAUNCH_TIES {}
+  HAIR_TIES {x -3.55 y 2.11 z .81}
+  IN_TIES {x -3.55 y 1.75 z 1.2 ry 180}
+  DIAGONAL_TIES {}
+  OUT_TIES {x -.01661635 y 1.47 z 1.56 ry -60}
+  FRONT_TIES {}
+  WIDE_TIES {x 2.62 y 1.15 z .69}
+  REAR_TIES {}
+}
+rule LAUNCH_TIES { 6*[x -.38666667 y -.0696] TIE {x -1.23 y 2.5276 z 1.86 ry -90} }
+rule DIAGONAL_TIES { 5*[x .173205 y -.026667 z .3] TIE {x -2.30292342 y 1.63 z .48 ry 30} }
+rule FRONT_TIES { 7*[x .37665948 y -.028571] TIE {x -.01661635 y 1.35 z 3 ry 90} }
+rule REAR_TIES { 15*[x -.356 y -.01066667] TIE {x 2.62 y .8 z -1.62 ry -90} }
+rule DOWNHILL {
+  MOVETO {x -1.13 y 2.5456 z 1.86 ry -90}
+  LINETO(ROAD) {z 2.42 y -.4356}
+  36*{} LINETO(ROAD) {x -1.05 ry -5 x 1.05 y -.01}
+  12*{} LINETO(ROAD) {x -1.44 ry -5 x 1.44 y -.01}
+  LINETO(ROAD) {z 2.07846097 y -.16}
+  12*{} LINETO(ROAD) {x 1.44 ry 5 x -1.44 y -.01}
+  LINETO(ROAD) {z 2.63661635 y -.2}
+  60*{} LINETO(ROAD) {x 2.31 ry 3 x -2.31 y -.005833333}
+  LINETO(ROAD) {z 5.34 y -.16}
+}
+rule HAIR_TIES { 8*[ry -20 y -.04] TIE {z 1.05 ry -90} }
+rule IN_TIES { 3*[ry -15 y -.03] TIE {z 1.44 ry -90} }
+rule OUT_TIES { 3*[ry 15 y -.03] TIE {z 1.44 ry 90} }
+rule WIDE_TIES { 19*[ry 9 y -.0175] TIE {z 2.31 ry 90} }
+
+// Turned parts. Local +Z is the spindle axis.
+rule DISC { MOVETO {} LINETO(ROUND) {z .18} }
+rule ROUND { 32*{rz 11.25} VERTEX {x 1 ry 90} CLOSE CAP }
+rule PEG { MOVETO {} LINETO(NUT) {z .52} }
+rule NUT { 12*{rz 30} VERTEX {x 1 ry 90} CLOSE CAP }
+rule BRASS { DISC {R .99 G .56 B .14} }
+rule BLUE { DISC {R .024 G .134 B .202} }
+rule SEA { DISC {R .012 G .57 B .61} }
+rule STUD { PEG {s .048 R 1 G .68 B .25} }
+rule BOSS {
+  BLUE {}
+  BRASS {z .135 s .84}
+  BLUE {z .256 s .68}
+  SEA {z .365 s .46}
+  BRASS {z .438 s .32}
+  6*{rz 60} STUD {x .555 z .38 s 1.45}
+}
+rule BAND {
+  CONTOUR {96*{rz 3.75} VERTEX {x 1 ry 90} CLOSE}
+  CONTOUR {96*{rz -3.75} VERTEX {x .948 ry -90} CLOSE}
+  CAP
+}
+rule HOOP { MOVETO {} LINETO(BAND) {z .052} }
+// Only take the pin centers from the six radial poses. Cancel the wheel
+// angle at each pin to keep the horseshoe open at the top.
+rule PINS { rz -45 5*[rz 60] PICKUP {} }
+rule HOLDERS * position(PINS) { LEVEL {} }
+rule LEVEL : ~DRIVE { MAGNET {} }
+rule MAGNET {
+  BLUE {z -.135 s .326}
+  BRASS {z -.08 s .306}
+  YOKE {z -.033 R .976 G .079 B .021}
+  POLES {z -.034 R .74 G .89 B .93}
+  BLUE {z -.032 s .199}
+  SEA {z .003 s .156}
+  PEG {z .03 s .14 R .029 G .131 B .17}
+}
+rule YOKE { MOVETO {} LINETO(SHOE_PROFILE) {z .104} }
+rule SHOE_PROFILE {
+  VERTEX {x -.306 y .14}
+  /16*[rz 180] VERTEX {x -.306}
+  VERTEX {x -.306 y -.14}
+  VERTEX {x -.195 y -.14}
+  /16*[rz -180] VERTEX {x -.195}
+  VERTEX {x -.195 y .14}
+  CLOSE CAP
+}
+rule POLES {
+  POLE {x -.25 y .185 s 1.03}
+  POLE {x .25 y .185 s 1.03}
+}
+rule POLE { MOVETO {} LINETO(BOX_BEAM) {z .106} }
+rule WHEEL {
+  STANDARD {y -3 z -1.02}
+  ROTOR {z -.345}
+  BOSS {z .13 s .562}
+  BLUE {z .401 s .166}
+  STAR {z .433 s .124 R .962 G .854 B .41}
+}
+rule ROTOR : DRIVE {
+  HOOP {z -.31 s 2.408 R .024 G .264 B .32}
+  HOOP {z -.24 s 2.255 R .97 G .53 B .105}
+  HOOP {z -.178 s 1.89 R .96 G .51 B .13}
+  HOOP {z -.19 s .88 R .06 G .46 B .48}
+  SPOKES {rz -45}
+  HOLDERS {}
+}
+rule SPOKES { 6*{rz 60} SPOKE {} }
+rule SPOKE {
+  BLADE {z -.21 R .036 G .38 B .41}
+  INLAY {z -.067 R 1 G .68 B .24}
+  3*[y -.34] STUD {y -1 z -.07 x .043 s .72}
+}
+rule BLADE { MOVETO {} LINETO(PADDLE) {z .14} }
+rule PADDLE {
+  VERTEX {x -.27 y -.24} VERTEX {x -.081 y -1.65}
+  VERTEX {x -.19 y -2.33} VERTEX {x .19 y -2.33}
+  VERTEX {x .081 y -1.65} VERTEX {x .27 y -.24}
+  CLOSE CAP
+}
+rule INLAY { MOVETO {y -2.18 rx -90} LINETO(SLIM) {z 1.84} }
+rule SLIM { 8*{rz 45} VERTEX {x .025 ry 90} CLOSE CAP }
+rule BALANCE {
+  PEG {s .28 R .07 G .33 B .363}
+  BRASS {z .137 s .255}
+  BLUE {z .17 s .216}
+  BRASS {z .2 s .132}
+}
+rule WINDING {
+  DISC {rx -90 s .17 R .033 G .17 B .196}
+  DISC {y .566 rx -90 s .185 R .033 G .17 B .196}
+  7*[y .071] PEG {y .02 rx -90 s .132 R 1 G .386 B .056}
+}
+rule SCALE {
+  TICKS {}
+  MOVETO {y -1.06 ry 90}
+  24*{} LINETO(LINE) {y 1.06 rx -2.5 y -1.06}
+}
+rule TICKS { 12*[rz 5] STUD {y -1.06 s .764} }
+rule TRANSFER {
+  ARM_SUPPORT {y -4.37865335 z -.82}
+  CRANE {z -.345}
+  SCALE {z -.705 rz -30 R .25 G .507 B .577}
+  BOSS {z -.46 s .36}
+}
+rule CRANE : rotation(SWING) {
+  BLADE {z -.21 s .89 R .98 G .137 B .046}
+  INLAY {z -.083 s .89 R 1 G .7 B .31}
+  MAGNET {y -2.1}
+  WINDING {y -1.52 z -.14}
+  BLADE {z -.21 rz 180 s .295 R 1 G .197 B .04}
+  BALANCE {y .633 z -.227}
+}
+
+// A sloping suspension bridge. Both cable planes reference the deck.
+rule SUSPENSION {
+  DECK {z -.885}
+  DECK {z .377}
+  BORDER {z -.885}
+  BORDER {z .377}
+  GATE {x .8}
+  GATE {x 4.6}
+  LINTEL {x 4.6 y -.355 R .036 G .24 B .275}
+}
+rule BORDER { 13*[x .38] NAIL {x .2 y -.335} }
+rule NAIL { BRASS {z .051 s .04} }
+rule DECK {
+  GIRDER {R .024 G .27 B .304}
+  CABLE {R .92 G .57 B .225}
+  HANGERS {x .8 y -.27 R .98 G .48 B .13}
+}
+rule GIRDER {
+  MOVETO {y -.338 ry 90}
+  LINETO(BOX_BEAM) {z 5.4}
+}
+rule BOX_BEAM { 4*{rz 90} VERTEX {x .052 y .052} CLOSE CAP }
+rule CABLE {
+  MOVETO {y -.31 ry 90 rx -63}
+  LINETO(LINE) {rx 63 z .8 y 1.57 rx -1}
+  LINETO(LINE) {rx 1 z .475 y -.315 rx 30}
+  LINETO(LINE) {rx -30 z .475 y -.225 rx 21}
+  LINETO(LINE) {rx -21 z .475 y -.135 rx 11}
+  LINETO(LINE) {rx -11 z .475 y -.045}
+  LINETO(LINE) {z .475 y .045 rx -11}
+  LINETO(LINE) {rx 11 z .475 y .135 rx -21}
+  LINETO(LINE) {rx 21 z .475 y .225 rx -30}
+  LINETO(LINE) {rx 30 z .475 y .315 rx 1}
+  LINETO(LINE) {rx -1 z .8 y -1.57 rx 63}
+}
+rule LINE { 10*{rz 36} VERTEX {x .036 ry 90} CLOSE CAP }
+rule HANGERS {
+  DROP {x .475 s 1.215}
+  DROP {x .95 s .99}
+  DROP {x 1.425 s .855}
+  DROP {x 1.9 s .81}
+  DROP {x 2.375 s .855}
+  DROP {x 2.85 s .99}
+  DROP {x 3.325 s 1.215}
+}
+rule DROP { MOVETO {rx -90} LINETO(STRING) {z 1} }
+rule STRING { 8*{rz 45} VERTEX {x .018 ry 90} CLOSE CAP }
+rule GATE {
+  PIER {z -.885}
+  PIER {z .377}
+  LINTEL {y 1.08 R .93 G .158 B .049}
+  RIVETS {z .455}
+  RIVETS {z -.963 ry 180}
+}
+rule LINTEL { MOVETO {z -.937} LINETO(BOX_BEAM) {z 1.362} }
+rule RIVETS { 4*[y .255] STUD {y -.05 s .65} }
+rule PIER {
+  TURRET {R .86 G .122 B .04}
+  BLUE {y -.425 rx -90 s .17}
+  BRASS {y -.4 rx -90 s .149}
+  BRASS {y 1.19 rx -90 s .143}
+  BLUE {y 1.23 rx -90 s .132}
+  BRASS {y 1.252 rx -90 s .111}
+  PEG {y 1.27 rx -90 s .084 R .07 G .88 B .94}
+  STUD {y 1.311 rx -90}
+}
+rule TURRET { MOVETO {y -.39 rx -90} LINETO(POST) {z 1.6} }
+rule POST {
+  4*{rz 90} { VERTEX {x .069 y .085} VERTEX {x -.069 y .085} }
+  CLOSE CAP
+}
+
+// A finned lantern and twelve cantilever brackets inside the spiral.
+rule LIGHTHOUSE {
+  PLINTH {s 1.53}
+  SHAFT {y .26 rx -90 s 1.15 R .034 G .213 B .27}
+  FLUTES {y .34}
+  RACK {y 4.168 ry 180}
+  BEACON {y 4.16}
+}
+rule PLINTH {
+  BLUE {rx -90 s .66}
+  BRASS {y .107 rx -90 s .585}
+  BLUE {y .174 rx -90 s .51}
+  SEA {y .24 rx -90 s .44}
+  BRASS {y .289 rx -90 s .395}
+}
+rule SHAFT {
+  MOVETO {}
+  LINETO(COLUMN) {z .26 s .86}
+  LINETO(COLUMN) {z 3.45 s .84}
+  LINETO(COLUMN) {z .58 s 1.28}
+}
+rule COLUMN { 20*{rz 18} VERTEX {x .32 ry 90} CLOSE CAP }
+rule FLUTES { 12*{ry 30} FLUTE {z .31 R .1 G .53 B .57} }
+rule FLUTE { MOVETO {rx -90} LINETO(SLIM) {z 3.88} }
+rule RACK { 12*[ry -45 y -.15] BRACKET {} }
+rule BRACKET {
+  BLUE {rx -90 s .396}
+  BRASS {y .057 rx -90 s .383}
+  BOOM {R .028 G .295 B .34}
+  STRUT {R .82 G .425 B .123}
+  BRASS {z 1.74 y -.06 rx -90 s .121}
+}
+rule BOOM { MOVETO {z .31} LINETO(BOX_BEAM) {z 1.43} }
+rule STRUT { MOVETO {z .3 y -.28 rx -15} LINETO(SLIM) {z 1.13} }
+rule BEACON {
+  BLUE {rx -90 s .78}
+  BRASS {y .119 rx -90 s .784}
+  BLUE {y .18 rx -90 s .67}
+  LENS {y .28 rx -90 s .438 R .025 G .665 B .75}
+  SEARCHLIGHT {y .547}
+  SHUTTERS {y .232}
+  BLUE {y .786 rx -90 s .68}
+  BRASS {y .855 rx -90 s .794}
+  CAPSTONE {y .91 rx -90 s .799 R .865 G .105 B .036}
+  BOSS {y 1.302 rx -90 s .213}
+  SPIRE {y 1.38 rx -90 R 1 G .66 B .21}
+}
+// Four turns of the reflector per lap.
+rule SCAN { 576*[ry -2.5] POSE {} }
+rule SEARCHLIGHT : SCAN {
+  BRASS {z .413 s .233}
+  DISC {z .45 s .196 R 1 G .924 B .485}
+}
+rule LENS { MOVETO {} LINETO(ROUND) {z 1.24} }
+rule SHUTTERS { 10*{ry 36} SHUTTER {z .544 R .039 G .19 B .259} }
+rule SHUTTER { MOVETO {rx -90} LINETO(LINE) {z .644} }
+rule CAPSTONE { MOVETO {} LINETO(ROUND) {z .513 s .231} }
+rule SPIRE { MOVETO {s .098} LINETO(ROUND) {z 3.35 s .18} }
+
+// The same plinth supports the axle and the swinging electromagnet.
+rule STANDARD {
+  PLINTH {s .845}
+  PYLON {y .26 rx -90 R .035 G .275 B .324}
+  BEARING {y 3 z -.29 R .021 G .138 B .21}
+  BOSS {y 3 z -.298 ry 180 s .48}
+}
+rule PYLON { MOVETO {} LINETO(COLUMN) {z 2.74 s .85} }
+rule BEARING { MOVETO {} LINETO(COLUMN) {z 1.15} }
+rule ARM_SUPPORT {
+  PLINTH {}
+  SHAFT {y .23 rx -90 s 1.13 R .032 G .234 B .28}
+  CROWN_BEARING {y 4.37865335 z -.275 R .032 G .234 B .28}
+  BOSS {y 4.37865335 z -.28 ry 180 s .345}
+  TRIM {y 3.27}
+  TRIM {y 3.99}
+  TRIM {y .56}
+}
+rule CROWN_BEARING { MOVETO {} LINETO(COLUMN) {z .685} }
+rule TRIM { BRASS {rx -90 s .337} SEA {y .05 rx -90 s .314} }
+
+// Ribbed tunnel on the front straight. Slits between shells reveal the ball.
+rule TUNNEL {
+  PORTAL {}
+  PORTAL {z 1.68}
+  SLEEVES {}
+  GRILLE {}
+}
+rule PORTAL {
+  HOOP {z -.028 s .503 R .967 G .466 B .119}
+  HOOP {s .474 R .034 G .286 B .33}
+  HOOP {z .019 s .446 R .958 G .65 B .27}
+}
+rule SLEEVES { 5*[z .28] SLEEVE {z .035 R .021 G .224 B .314} }
+rule SLEEVE { MOVETO {} LINETO(SHELL) {z .164} }
+rule SHELL {
+  CONTOUR {24*{rz 15} VERTEX {x .461 ry 90} CLOSE}
+  CONTOUR {24*{rz -15} VERTEX {x .412 ry -90} CLOSE}
+  CAP
+}
+rule GRILLE { 6*{rz 60} LOUVER {y .46 R .958 G .312 B .065} }
+rule LOUVER { MOVETO {} LINETO(SLIM) {z 1.68} }
+
+// Trestles below the free spans. A common height-scaled ram sits in a socket.
+rule TRESTLES {
+  FOOTING {x -2.32 z 1.86}
+  FOOTING {x -3.55 z 1.86}
+  FOOTING {x -4.6 z .81}
+  FOOTING {x -3.55 z -.24}
+  FOOTING {x -2.302923 z .48}
+  FOOTING {x -1.263693 z 2.28}
+  FOOTING {x .18 z 3}
+  FOOTING {x 1.856 z 3}
+  POSTS {R .098 G .411 B .425}
+  LOW_BANK {x 2.62 z .69}
+  BACK_ROW {x 2.62 z -1.62}
+  DIAGONAL_BRACE {x -3.55 y .3 z 1.86 R .685 G .343 B .121}
+  SKY_PIER {x .105 z -.86}
+  FOOTING {x 1.425 z 1.86}
+  FOOTING {x 2.62 z 1.86}
+}
+rule DIAGONAL_BRACE {
+  MOVETO {rz -38 rx -90}
+  LINETO(LINE) {z 1.991}
+}
+rule POSTS {
+  RAM {x 1.425 z 1.86 s 2.248}
+  RAM {x 2.62 z 1.86 s 2.398}
+  RAM {x -2.32 z 1.86 s 1.994}
+  RAM {x -3.55 z 1.86 s 1.775}
+  RAM {x -4.6 z .81 s 1.6}
+  RAM {x -3.55 z -.24 s 1.42}
+  RAM {x -2.302923 z .48 s 1.29}
+  RAM {x -1.263693 z 2.28 s 1.127}
+  RAM {x .18 z 3 s .88}
+  RAM {x 1.856 z 3 s .77}
+}
+rule RAM {
+  SADDLE {y 1 rx -90}
+  MOVETO {rx -90}
+  LINETO(PIPE) {z 1}
+}
+rule PIPE { 12*{rz 30} VERTEX {x .055 ry 90} CLOSE CAP }
+rule SADDLE { BRASS {z -.022 s .09} BLUE {z -.047 s .076} }
+rule FOOTING {
+  BLUE {rx -90 s .296}
+  BRASS {y .051 rx -90 s .256}
+  BLUE {y .094 rx -90 s .213}
+  PEG {y .116 rx -90 s .155 R .086 G .349 B .389}
+  BRASS {y .191 rx -90 s .151}
+}
+rule LOW_BANK {
+  FOOTINGS {}
+  PROP {z 2.31 s .81}
+  PROP {ry 36 z 2.31 s .74}
+  PROP {ry 72 z 2.31 s .67}
+  PROP {ry 108 z 2.31 s .6}
+  PROP {ry 144 z 2.31 s .53}
+}
+rule FOOTINGS { 4*[ry 36] FOOTING {z 2.31 s .84} }
+rule PROP {
+  SADDLE {y 1 rx -90 s 1.48}
+  MOVETO {rx -90 R .029 G .243 B .304}
+  LINETO(POST) {z 1}
+}
+rule BACK_ROW { 4*[x -1.068] SHOE {} }
+rule SKY_PIER {
+  PLINTH {s .79}
+  RAM {s 4.59 R .038 G .26 B .32}
+  LINK {y 4.59}
+  TRIM {y 4.38}
+  TRIM {y .43}
+}
+rule LINK {
+  MOVETO {ry 180 R .035 G .299 B .31}
+  LINETO(POST) {z 1.61}
+}
+rule SHOE {
+  FOOTING {s .79}
+  MOVETO {rx -90 R .062 G .37 B .43}
+  LINETO(POST) {z .402}
+}
+
+// Lacquered cabinet with a stepped brass edge and twin pinstripes.
+rule CABINET {
+  BED {y -.39 z .32 rx -90 R .038 G .106 B .169}
+  FEET {z .32}
+  SCREWS {z .32}
+  LIP {y -.286 z .32 rx -90 s 1.024 R .91 G .436 B .127}
+  LIP {y -.118 z .32 rx -90 s 1.014 R .842 G .412 B .116}
+  PINSTRIPE {z .32 rx -90 s .966 R .626 G .343 B .122}
+  PINSTRIPE {z .32 rx -90 s .953 R .094 G .42 B .456}
+  MEDALLION {x -2.9 z 2.746 rx -90}
+}
+rule BED {
+  MOVETO {}
+  LINETO(TABLE) {z .085 s 1.02}
+  LINETO(TABLE) {z .12}
+  LINETO(TABLE) {z .11 s .99}
+  LINETO(TABLE) {z .07 s .985}
+}
+rule TABLE {
+  EDGE {} CLOSE CAP
+}
+rule EDGE {
+  2*{rz 180} {
+    VERTEX {x 5.42 y -2.39 rz -21 ry 90}
+    VERTEX {x 5.42 y 2.39 rz 21 ry 90}
+    VERTEX {x 4.54 y 3.465 rz 69 ry 90}
+    VERTEX {x -4.54 y 3.465 rz 111 ry 90}
+  }
+}
+rule LIP { MOVETO {} LINETO(TABLE) {z .054} }
+rule PINSTRIPE { MOVETO {z -.014} LINETO(FILLET) {z .018} }
+rule FILLET {
+  CONTOUR {EDGE {} CLOSE}
+  CONTOUR {
+    2*{rz -180} {
+      VERTEX {x 5.396 y 2.383}
+      VERTEX {x 5.396 y -2.383}
+      VERTEX {x 4.527 y -3.441}
+      VERTEX {x -4.527 y -3.441}
+    }
+    CLOSE
+  }
+  CAP
+}
+rule FEET { 2*{ry 180} END_FEET {} }
+rule END_FEET {
+  PLINTH {x 4.26 y -.38 z 2.47 rx 180 s .82}
+  PLINTH {x -4.26 y -.38 z 2.47 rx 180 s .82}
+}
+rule SCREWS { 2*{ry 180} CORNERS {} }
+rule CORNERS {
+  BOSS {x 4.365 y -.01 z 3.05 rx -90 s .18}
+  BOSS {x -4.365 y -.01 z 3.05 rx -90 s .18}
+}
+
+// The comet seal repeats the star on the wheel hub.
+rule MEDALLION {
+  HOOP {z .002 s .486 R .9 G .532 B .171}
+  BLUE {s .444}
+  SEA {z .067 s .395}
+  BLUE {z .111 s .357}
+  STAR {z .181 s .313 R .977 G .648 B .201}
+  2*{rz 180} WING {}
+}
+rule WING {
+  STRIPE {x .49 ry 90 s 1.06}
+  STRIPE {x .47 y .128 ry 90 s .82}
+  STRIPE {x .47 y -.128 ry 90 s .82}
+}
+rule STRIPE { MOVETO {R .785 G .432 B .138} LINETO(SLIM) {z 1} }
+rule STAR { MOVETO {} LINETO(POINTS) {z .077} }
+rule POINTS {
+  4*{rz 90} {
+    VERTEX {x 1}
+    VERTEX {rz 25 x .39}
+    VERTEX {rz 45 x .67}
+    VERTEX {rz 65 x .39}
+  }
+  CLOSE CAP
+}

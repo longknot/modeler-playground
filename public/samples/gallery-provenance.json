@@ -1523,15 +1523,15 @@
       }
     },
     "mechanical/chronos.mdg": {
-      "sourceSHA256": "5d4a38ebfa1cef3dcfa9271533888cb2c6ee2c49cd41b02af80aedead7f2baed",
+      "sourceSHA256": "edd7d3f58206ab37bbd9bbe81290f96237fa87129279878810cd9a451dc66dd4",
       "dependencies": {},
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
       "height": 192,
       "thumbnail": {
-        "pngSHA256": "4933037212b21012976520502d455fda86ec1e9d715750f63914b8427d535a98",
-        "webp": "./thumbnails/81e93bf104550ca1c532281874d0f243cde53de1d30b1ab7c70bde2cdb272b63.webp"
+        "pngSHA256": "7b35270d224eea5899d4dbce61fb620249bf37183012ff05209d51939086afb4",
+        "webp": "./thumbnails/c5da259eab76805e38a2562e38f79984e033f335b56dedabc72336a42d180d68.webp"
       }
     },
     "nature/coral-cathedral.mdg": {
@@ -1772,6 +1772,18 @@
       "thumbnail": {
         "pngSHA256": "565fbeb464901e58f7323778d79c38e09d00694ca1f652fc2627ae133c1c20f7",
         "webp": "./thumbnails/1b4743245599212193905e1aed5c181acb16bee36525af3b294e9798a748f035.webp"
+      }
+    },
+    "mechanical/marble-run.mdg": {
+      "sourceSHA256": "f37e60ba041e5e3b7d5a1707c9c74f3c509e098b98c80e7626e51603b8be59e7",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "5ab414262154dd29b866572770000580ae808be8caff3d96e4680918583a9b65",
+        "webp": "./thumbnails/8078ccde78b20c9f933a0f75c7ab6b05410d0abea49e35258b1b02d6b00d7ef5.webp"
       }
     }
   }

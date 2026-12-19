@@ -28,21 +28,21 @@ rule WORKS {
 }
 
 // Each second has ten held intervals, four intervals of travel,
-// then ten more held intervals. The two gear tracks share this timing.
-rule TICK { 60*{rz 12} ADVANCE { rz -12 } FRAME {} }
-rule ADVANCE {
-  11*{} FRAME {}
-  FRAME { rz 1.5 } FRAME { rz 4.5 } FRAME { rz 4.5 } FRAME { rz 1.5 }
-  9*{} FRAME {}
-}
+// then ten more held intervals. The escape wheel turns twice as far in reverse.
+rule TICK * ~SECONDS : ~SECONDS { FRAME {} }
 rule SECONDS { 60*{rz -6} RETURN { rz 6 } FRAME {} }
 rule RETURN {
   11*{} FRAME {}
   FRAME { rz -.75 } FRAME { rz -2.25 } FRAME { rz -2.25 } FRAME { rz -.75 }
   9*{} FRAME {}
 }
-rule SWING { 30*{} CYCLE {} K { rz -8 } }
-rule REGULATOR : SWING {
+
+// Project a two-second orbit onto the guide for a swing of ±8 degrees.
+rule K { FRAME {} }
+rule PHASE { 1440/48*[rz 360] K { x 1 } }
+rule GUIDE { K { x -1 rz 8 } K { x 1 rz -8 } }
+rule SWING * PHASE : connect(GUIDE) { FRAME {} }
+rule REGULATOR : rotation(SWING) {
   PENDULUM { z -.744 }
   ANCHOR {}
   STONES { R .936 G .054 B .105 }
@@ -125,66 +125,18 @@ rule WHEEL_TOOTH {
   VERTEX { rz 3.7340287 x 1.045 ry 90 }
   VERTEX { rz 4.1590287 x 1.0325 ry 90 }
 }
-rule CYCLE {
-  K { rz -8 } K { rz -7.9315589 } K { rz -7.7274066 } K { rz -7.3910363 }
-  K { rz -6.9282032 } K { rz -6.3468267 } K { rz -5.6568542 } K { rz -4.8700914 }
-  K { rz -4 } K { rz -3.0614675 } K { rz -2.0705524 } K { rz -1.0442095 }
-  K { rz 0 } K { rz 1.0442095 } K { rz 2.0705524 } K { rz 3.0614675 }
-  K { rz 4 } K { rz 4.8700914 } K { rz 5.6568542 } K { rz 6.3468267 }
-  K { rz 6.9282032 } K { rz 7.3910363 } K { rz 7.7274066 } K { rz 7.9315589 }
-  K { rz 8 } K { rz 7.9315589 } K { rz 7.7274066 } K { rz 7.3910363 }
-  K { rz 6.9282032 } K { rz 6.3468267 } K { rz 5.6568542 } K { rz 4.8700914 }
-  K { rz 4 } K { rz 3.0614675 } K { rz 2.0705524 } K { rz 1.0442095 }
-  K { rz 0 } K { rz -1.0442095 } K { rz -2.0705524 } K { rz -3.0614675 }
-  K { rz -4 } K { rz -4.8700914 } K { rz -5.6568542 } K { rz -6.3468267 }
-  K { rz -6.9282032 } K { rz -7.3910363 } K { rz -7.7274066 } K { rz -7.9315589 }
-}
-rule K { FRAME {} }
-
 // The pallet locking surfaces are circular about the suspension pin.
 // The two tooth contacts are at 48 and 132 degrees on the escape wheel.
 rule STONES { MOVETO { z .293 } LINETO(PALLETS) { z .231 } }
 rule PALLETS {
   CONTOUR {
-    VERTEX { x 0.780256 y -0.7765186 }
-    VERTEX { x 0.7998537 y -0.7563165 }
-    VERTEX { x 0.8189284 y -0.73562 }
-    VERTEX { x 0.8374678 y -0.7144426 }
-    VERTEX { x 0.8554597 y -0.6927981 }
-    VERTEX { x 0.8728924 y -0.6707007 }
-    VERTEX { x 0.8897544 y -0.6481649 }
-    VERTEX { x 0.9060347 y -0.6252053 }
-    VERTEX { x 0.9217227 y -0.601837 }
-    VERTEX { x 0.8488764 y -0.5542721 }
-    VERTEX { x 0.8344283 y -0.5757936 }
-    VERTEX { x 0.8194346 y -0.5969386 }
-    VERTEX { x 0.8039053 y -0.6176934 }
-    VERTEX { x 0.7878504 y -0.6380443 }
-    VERTEX { x 0.7712804 y -0.6579782 }
-    VERTEX { x 0.7542063 y -0.6774819 }
-    VERTEX { x 0.736639 y -0.6965427 }
-    VERTEX { x 0.7185902 y -0.7151481 }
+    /8*[rz 11.72] VERTEX { rz -44.862447 x 1.10080905 }
+    /8*[rz -11.72] VERTEX { rz -44.862447 x 1.01380905 }
     CLOSE
   }
   CONTOUR {
-    VERTEX { x -0.7816736 y -0.7779294 }
-    VERTEX { x -0.8013069 y -0.7576906 }
-    VERTEX { x -0.8204163 y -0.7369565 }
-    VERTEX { x -0.8389894 y -0.7157406 }
-    VERTEX { x -0.857014 y -0.6940568 }
-    VERTEX { x -0.8744783 y -0.6719193 }
-    VERTEX { x -0.8913709 y -0.6493425 }
-    VERTEX { x -0.9076808 y -0.6263412 }
-    VERTEX { x -0.9233974 y -0.6029304 }
-    VERTEX { x -0.9962437 y -0.6504953 }
-    VERTEX { x -0.9792873 y -0.6757529 }
-    VERTEX { x -0.9616907 y -0.7005687 }
-    VERTEX { x -0.9434654 y -0.7249266 }
-    VERTEX { x -0.9246233 y -0.7488106 }
-    VERTEX { x -0.9051768 y -0.772205 }
-    VERTEX { x -0.8851385 y -0.7950946 }
-    VERTEX { x -0.8645216 y -0.8174644 }
-    VERTEX { x -0.8433394 y -0.8392998 }
+    /8*[rz -11.72] VERTEX { rz -135.137553 x 1.10280905 }
+    /8*[rz 11.72] VERTEX { rz -135.137553 x 1.18980905 }
     CLOSE
   }
   CAP
@@ -205,56 +157,25 @@ rule POINT {
   VERTEX { rz -2.2 x 0.951 ry 90 }
   VERTEX { rz 1.2 x 0.918 ry 90 }
 }
+// Each inner arc starts relative to the rotation left by the outer arc.
 rule LIGHTEN {
   CONTOUR {
-    VERTEX { x 0.7261703 y 0.3700023 }
-    VERTEX { x 0.7646259 y 0.2820854 }
-    VERTEX { x 0.7924815 y 0.190258 }
-    VERTEX { x 0.8093508 y 0.095793 }
-    VERTEX { x 0.815 y 0 }
-    VERTEX { x 0.8093508 y -0.095793 }
-    VERTEX { x 0.7924815 y -0.190258 }
-    VERTEX { x 0.7646259 y -0.2820854 }
-    VERTEX { x 0.7261703 y -0.3700023 }
-    VERTEX { x 0.2467803 y -0.0849733 }
-    VERTEX { x 0.2574205 y -0.0430774 }
-    VERTEX { x 0.261 y 0 }
-    VERTEX { x 0.2574205 y 0.0430774 }
-    VERTEX { x 0.2467803 y 0.0849733 }
+    /8*[rz -54] VERTEX { rz 27 x 0.815 }
+    /4*[rz 38] VERTEX { rz 35 x 0.261 }
     CLOSE
   }
 }
 rule SPOKES {
   CONTOUR {
-    VERTEX { x 0.8431824 y 0.3579097 }
-    VERTEX { x 0.8786025 y 0.2590629 }
-    VERTEX { x 0.9024777 y 0.156812 }
-    VERTEX { x 0.9144942 y 0.0525006 }
-    VERTEX { x 0.9144942 y -0.0525006 }
-    VERTEX { x 0.9024777 y -0.156812 }
-    VERTEX { x 0.8786025 y -0.2590629 }
-    VERTEX { x 0.8431824 y -0.3579097 }
-    VERTEX { x 0.2416036 y -0.0602386 }
-    VERTEX { x 0.2481745 y -0.0202583 }
-    VERTEX { x 0.2481745 y 0.0202583 }
-    VERTEX { x 0.2416036 y 0.0602386 }
+    /7*[rz -46] VERTEX { rz 23 x 0.916 }
+    /3*[rz 28] VERTEX { rz 32 x 0.249 }
     CLOSE
   }
 }
 rule PIERCE {
   CONTOUR {
-    VERTEX { x 0.3608505 y 0.160661 }
-    VERTEX { x 0.3774513 y 0.1164283 }
-    VERTEX { x 0.3886522 y 0.07053 }
-    VERTEX { x 0.394293 y 0.0236226 }
-    VERTEX { x 0.394293 y -0.0236226 }
-    VERTEX { x 0.3886522 y -0.07053 }
-    VERTEX { x 0.3774513 y -0.1164283 }
-    VERTEX { x 0.3608505 y -0.160661 }
-    VERTEX { x 0.1672595 y -0.0479609 }
-    VERTEX { x 0.1732467 y -0.0161733 }
-    VERTEX { x 0.1732467 y 0.0161733 }
-    VERTEX { x 0.1672595 y 0.0479609 }
+    /7*[rz -48] VERTEX { rz 24 x 0.395 }
+    /3*[rz 32] VERTEX { rz 32 x 0.174 }
     CLOSE
   }
 }

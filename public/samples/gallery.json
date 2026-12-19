@@ -122,7 +122,26 @@
         "animation"
       ],
       "alt": "Chronos rendered at the start of the scene",
-      "thumbnail": "./thumbnails/81e93bf104550ca1c532281874d0f243cde53de1d30b1ab7c70bde2cdb272b63.webp"
+      "thumbnail": "./thumbnails/c5da259eab76805e38a2562e38f79984e033f335b56dedabc72336a42d180d68.webp"
+    },
+    {
+      "sample": "mechanical/marble-run.mdg",
+      "manifest": "./mechanical/marble-run.scene.json",
+      "title": "The Brass Comet · Marble Run",
+      "description": "Twelve marbles ride a magnetic wheel, cross a suspension bridge and spiral around a lighthouse. A swinging magnet ferries them across the gap to the return track. Try Turntable for a full orbit.",
+      "tags": [
+        "mechanical",
+        "marble run",
+        "animation",
+        "motion",
+        "pendulum",
+        "magnetic lift",
+        "bridge",
+        "helix",
+        "tunnel"
+      ],
+      "alt": "The Brass Comet · Marble Run rendered at the start of the scene",
+      "thumbnail": "./thumbnails/8078ccde78b20c9f933a0f75c7ab6b05410d0abea49e35258b1b02d6b00d7ef5.webp"
     },
     {
       "sample": "mechanical/infinite-clockwork.mdg",

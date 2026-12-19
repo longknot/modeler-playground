@@ -13,6 +13,7 @@ export const SAMPLES = [
   'mechanical/helios.mdg',
   'mechanical/vanguard.mdg',
   'mechanical/chronos.mdg',
+  'mechanical/marble-run.mdg',
   'mechanical/infinite-clockwork.mdg',
   'motion/pendulum.mdg',
   'motion/projected-pendulum.mdg',
