@@ -413,6 +413,21 @@
       "thumbnail": "./thumbnails/f4288dc984a45bca3f0df1b233dc936a5ee7aa7992c86bccb39f27a19994e6a1.webp"
     },
     {
+      "sample": "nature/field-oak.mdg",
+      "manifest": "./nature/field-oak.scene.json",
+      "title": "Field Oak",
+      "description": "An open-grown oak spreads its canopy above a ridged trunk and exposed roots. Set LeafSize to zero to see how the branches fork.",
+      "tags": [
+        "nature",
+        "oak",
+        "tree",
+        "branches",
+        "foliage"
+      ],
+      "alt": "Field Oak rendered at the start of the scene",
+      "thumbnail": "./thumbnails/e493d0c9337c8f775be7e6392d2a3a002ed6fa5e11b2e6b523e31bb5ac9ce304.webp"
+    },
+    {
       "sample": "bones/01-mechanical-centipede.mdg",
       "manifest": "./bones/01-mechanical-centipede.scene.json",
       "title": "Mechanical Centipede",

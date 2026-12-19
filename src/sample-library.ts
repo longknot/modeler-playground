@@ -30,6 +30,7 @@ export const SAMPLES = [
   'nature/rainforest-pool.mdg',
   'nature/coral-cathedral.mdg',
   'nature/sakura.mdg',
+  'nature/field-oak.mdg',
   'bones/01-mechanical-centipede.mdg',
   'bones/02-kinetic-canopy.mdg',
   'bones/03-clockwork-aviary.mdg',

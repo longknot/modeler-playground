@@ -1785,6 +1785,18 @@
         "pngSHA256": "5ab414262154dd29b866572770000580ae808be8caff3d96e4680918583a9b65",
         "webp": "./thumbnails/8078ccde78b20c9f933a0f75c7ab6b05410d0abea49e35258b1b02d6b00d7ef5.webp"
       }
+    },
+    "nature/field-oak.mdg": {
+      "sourceSHA256": "2c1159235740d51aad931d14b1e8bb97c12d88d04404a7db8a3ad8c424ab2830",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "97a6345b29811aafb9887557b3184e7fcc80b684148316a8c59fedda019ce55e",
+        "webp": "./thumbnails/e493d0c9337c8f775be7e6392d2a3a002ed6fa5e11b2e6b523e31bb5ac9ce304.webp"
+      }
     }
   }
 }

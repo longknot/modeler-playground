@@ -1,0 +1,265 @@
+// FIELD OAK    /    An open-grown deciduous tree
+// Local Z follows each shoot. A side branch inherits the frame at its fork.
+// LeafSize 0 exposes the wood. Each unit above zero adds 10% of blade size.
+startshape TREE
+maxiter 600000
+minsize .00005
+param int LeafSize = 9 [0, 13]
+camerarule EYE
+cameratarget AIM
+lightrule DAY
+
+rule EYE { FRAME { x 3.8 y 6.9 z 21.8 } }
+rule AIM { FRAME { x -.42 y 5.23 } }
+rule DAY {
+  LIGHT { x -18 y 25 z 7 R .76 G .69 B .55 }
+  LIGHT { x 15 y 15 z 16 R .31 G .36 B .43 }
+  LIGHT { x 4 y 12 z -18 R .48 G .46 B .34 }
+}
+
+rule TREE {
+  rx -90
+  ROOTS {}
+  TRUNK {}
+}
+
+// A fluted cross section. The offset normals pick out bark ridges in side light.
+// Wood colour lives in the sections so it never carries over into the leaves.
+rule RIDGES {
+  R .396 G .312 B .24
+  9*{rz 40} GROOVES {}
+  CLOSE CAP
+}
+rule GROOVES {
+  VERTEX { x .47 ry 90 }
+  VERTEX { rz 4 x .494 rz 23 ry 90 R .06 G .04 B .03 }
+  VERTEX { rz 8 x .449 rz -17 ry 90 R -.09 G -.08 B -.06 }
+  VERTEX { rz 12 x .454 rz -5 ry 90 }
+  VERTEX { rz 16 x .463 rz 22 ry 90 }
+  VERTEX { rz 21 x .435 rz -16 ry 90 R -.04 G -.03 B -.025 }
+  VERTEX { rz 24 x .45 rz 8 ry 90 }
+  VERTEX { rz 27 x .43 rz -23 ry 90 }
+  VERTEX { rz 32 x .458 ry 90 }
+  VERTEX { rz 35 x .479 rz 15 ry 90 R .045 G .036 B .02 }
+  VERTEX { rz 38 x .455 rz -14 ry 90 }
+}
+rule BARK {
+  R .39 G .298 B .226
+  6*{rz 60} RIB {}
+  CLOSE CAP
+}
+rule RIB {
+  VERTEX { x .232 rz -13 ry 90 }
+  VERTEX { rz 18 x .251 rz 10 ry 90 R .03 G .027 B .014 }
+  VERTEX { rz 35 x .22 rz -15 ry 90 R -.04 G -.03 B -.02 }
+  VERTEX { rz 48 x .229 rz 6 ry 90 }
+}
+rule WOOD {
+  R .373 G .282 B .198
+  9*{rz 40} VERTEX { x .097 ry 90 }
+  CLOSE CAP
+}
+rule ROD {
+  R .345 G .253 B .156
+  6*{rz 60} VERTEX { x .034 ry 90 }
+  CLOSE
+}
+rule TWIG {
+  R .39 G .275 B .14
+  5*{rz 72} VERTEX { x .013 ry 90 }
+  CLOSE
+}
+rule STEM {
+  R .375 G .30 B .12
+  3*{rz 120} VERTEX { x .0046 ry 90 }
+  CLOSE
+}
+
+// These buttresses run down the trunk, then turn along the ground.
+rule ROOTS {
+  ROOT { rz 6 }
+  ROOT { rz 47 s .81 }
+  ROOT { rz 92 s 1.2 }
+  ROOT { rz 119 s .77 }
+  ROOT { rz 168 s .94 }
+  ROOT { rz 213 s 1.15 }
+  ROOT { rz 246 s .84 }
+  ROOT { rz 292 s 1.08 }
+  ROOT { rz 334 s .73 }
+}
+rule ROOT {
+  MOVETO { x .134 z .935 ry 157 }
+  LINETO(BARK) { z .24 ry -6 s 1.03 }
+  LINETO(BARK) { z .21 ry -13 s .93 }
+  LINETO(BARK) { z .23 ry -17 s .86 }
+  LINETO(BARK) { z .29 ry -11 s .87 }
+  TOE { rx 38 ry -3 s 1.28 }
+  LINETO(BARK) { z .41 ry -10 rx -10 s .8 }
+  LINETO(BARK) { z .58 ry -5 rx 7 s .53 }
+  LINETO(BARK) { z 1.21 ry -3 rx 17 s .41 }
+  LINETO(BARK) { z 1.69 ry 9 s .10 }
+}
+rule TOE {
+  MOVETO {}
+  LINETO(WOOD) { z .38 rx -9 s .76 }
+  LINETO(WOOD) { z .48 ry -8 s .6 }
+  LINETO(WOOD) { z .74 rx 17 ry -2 s .08 }
+}
+
+// Changes of scale taper the bole and also reduce the size of its offspring.
+// Each shoot starts at an actual path knot, including after edits to the trunk.
+rule TRUNK {
+  MOVETO { s 1.68 }
+  LINETO(RIDGES) { z .115 x .017 s .86 }
+  LINETO(RIDGES) { z .16 x .03 s .86 }
+  LINETO(RIDGES) { z .25 x .023 rz 2 s .88 }
+  LINETO(RIDGES) { z .28 x -.025 s .94 }
+  LINETO(RIDGES) { z .32 x -.057 y .02 rz 1 s .97 }
+  LINETO(RIDGES) { z .41 x -.094 y .035 rz 2 }
+  LINETO(RIDGES) { z .31 x -.04 s 1.045 }
+  SCAR { rz -76 x .36 z -.55 ry 61 s .54 }
+  LINETO(RIDGES) { z .27 x .017 s 1.035 }
+  SWEEP { rz 192 ry 42 rz 4 s 1.06 }
+  LINETO(RIDGES) { z .32 x .08 y -.02 rz -2 s .93 }
+  SWEEP { rz -17 ry 37 rz -9 s 1.09 }
+  LINETO(RIDGES) { z .37 x .11 rz -2 s .9 }
+  SWEEP { rz 80 ry 33 s 1.09 }
+  LINETO(RIDGES) { z .49 x .085 y .04 rz -2 s .91 }
+  FORK { rz -115 ry 32 s 1.03 }
+  LINETO(RIDGES) { z .58 x .01 y .1 s .93 }
+  FORK { rz 154 ry 55 s 1.48 }
+  LINETO(RIDGES) { z .59 x -.11 y .125 rz 3 s .89 }
+  FORK { rz 14 ry 62 s 1.51 }
+  LINETO(RIDGES) { z .64 x -.245 y .04 s .92 }
+  FORK { rz -48 ry 45 s 1.52 }
+  LINETO(RIDGES) { z .75 x -.31 y -.09 s .84 }
+  FORK { rz 88 ry 47 s 1.8 }
+  LINETO(RIDGES) { z .86 x -.16 y -.2 s .81 }
+  FORK { rz -158 ry 51 s 2.26 }
+  LINETO(RIDGES) { z 1.16 x .12 y -.21 s .79 }
+  FORK { rz 28 ry 29 s 2.47 }
+  LINETO(RIDGES) { z 1.58 x .37 s .61 }
+  LATERAL { rz -95 ry 34 s 4.12 }
+  LINETO(RIDGES) { z 2.2 x .18 y .35 s .56 }
+  LATERAL { rz 151 ry 28 s 7.9 }
+}
+
+// A healed stub left on the trunk by a lost branch.
+rule SCAR {
+  MOVETO {}
+  LINETO(BARK) { z .23 ry -7 s 1.14 }
+  LINETO(BARK) { z .115 rx 6 s .9 }
+  LINETO(BARK) { z -.026 s .56 R -.12 G -.12 B -.08 }
+}
+
+// The low limbs bow under their own weight, then turn up towards the light.
+rule SWEEP {
+  MOVETO {}
+  LINETO(BARK) { z .58 ry 10 rx 4 s .94 }
+  LINETO(BARK) { z .56 ry 14 rx -6 s .91 }
+  LATERAL { ry -42 rx 39 s .99 }
+  LINETO(BARK) { z .65 ry 17 rx -12 s .89 }
+  LATERAL { ry -37 rx -42 s 1.26 }
+  LINETO(BARK) { z .79 ry 11 rx 4 s .91 }
+  LATERAL { ry -62 rx 9 s 1.35 }
+  LINETO(BARK) { z .84 ry 3 rx 13 s .8 }
+  LATERAL { ry -35 rx 52 s 1.49 }
+  LINETO(BARK) { z 1.09 ry -12 rx 9 s .81 }
+  LATERAL { ry -34 rx -42 s 2.04 }
+  LINETO(BARK) { z 1.16 ry -18 rx -9 s .74 }
+  FLUSH { ry -56 rx 21 s 2.8 }
+  LINETO(BARK) { z 1.53 ry -21 rx -12 s .72 }
+  LATERAL { ry 4 rx -7 s 3.78 }
+}
+
+// Shorter, steeper scaffolds in the crown. Two bends break radial symmetry.
+rule FORK 3 { ASCENT { rx 8 rz 14 } }
+rule FORK 2 { ASCENT { rx -12 ry -4 rz -18 s .95 } }
+rule ASCENT {
+  MOVETO { s .89 }
+  LINETO(BARK) { z .72 ry 8 rx -6 s .91 }
+  LINETO(BARK) { z .7 ry 6 rx 12 s .87 }
+  LATERAL { ry -12 rx -44 s 1.46 }
+  LINETO(BARK) { z .81 ry -5 rx 14 s .82 }
+  LATERAL { ry -32 rx 38 s 1.57 }
+  LINETO(BARK) { z .98 ry -14 rx -6 s .79 }
+  LATERAL { ry 12 rx -52 s 1.94 }
+  LINETO(BARK) { z 1.13 ry -9 rx -14 s .74 }
+  LATERAL { ry 21 rx 43 s 2.64 }
+  LINETO(BARK) { z 1.45 ry -12 s .61 }
+  LATERAL { ry -9 rx 4 s 4.23 }
+}
+
+rule LATERAL 4 { BOUGH { rz 18 ry -3 } }
+rule LATERAL 3 { BOUGH { rz -41 rx -8 s .94 } }
+rule LATERAL 2 { BOUGH { rz 62 rx 6 s 1.07 } }
+rule BOUGH {
+  MOVETO {}
+  LINETO(WOOD) { z .44 rx -6 ry -13 s .87 }
+  LINETO(WOOD) { z .43 rx 12 ry -3 s .83 }
+  FLUSH { rx -49 ry -14 s 1.27 }
+  LINETO(WOOD) { z .52 rx 9 ry 15 s .74 }
+  FLUSH { rx 43 ry 20 s 1.83 }
+  LINETO(WOOD) { z .68 rx -19 ry 6 s .65 }
+  LINETO(WOOD) { z .82 rx -7 ry -15 s .62 }
+  FLUSH { rx 8 ry -6 s 4.75 }
+}
+
+// A tuft is built from six fans. Each fan carries five spiralling sprigs.
+rule FLUSH 3 { SPRAY { rz 17 ry 6 } }
+rule FLUSH 2 { SPRAY { rz 113 rx -12 s .91 R -.04 G -.06 B -.018 } }
+rule FLUSH 2 { SPRAY { rz 237 ry 12 s 1.04 R .056 G .063 B .009 } }
+rule SPRAY {
+  MOVETO {}
+  LINETO(ROD) { z .29 rx 9 s .86 }
+  FAN { rz 15 ry 63 s 1.15 }
+  FAN { rz 147 ry 76 s 1.21 }
+  LINETO(ROD) { z .35 ry -11 rx -11 s .72 }
+  FAN { rz 274 ry 61 s 1.42 }
+  FAN { rz 51 ry 69 s 1.69 }
+  LINETO(ROD) { z .48 ry 14 rx -6 s .75 }
+  FAN { rz 198 ry 47 s 2.32 }
+  LINETO(ROD) { z .58 ry 6 s .56 }
+  FAN { rz 331 ry 19 s 3.87 }
+}
+
+rule FAN 3 { FAN_AXIS { rz 39 rx 10 } }
+rule FAN 2 { FAN_AXIS { rz -82 rx -11 s .93 } }
+rule FAN_AXIS {
+  MOVETO {}
+  LINETO(TWIG) { z .24 ry 11 s .81 }
+  SPRIG { rz 8 ry 54 s 1.17 }
+  SPRIG { rz 143 ry 66 s 1.31 }
+  LINETO(TWIG) { z .28 rx -15 ry -7 s .69 }
+  SPRIG { rz 279 ry 71 s 1.92 }
+  SPRIG { rz 73 ry 55 s 1.47 }
+  LINETO(TWIG) { z .37 ry -12 s .56 }
+  SPRIG { rz 212 ry 18 s 3.35 }
+}
+
+// The angle between successive buds is close to the golden angle.
+rule SPRIG {
+  STALK {}
+  8*{z .053 rz 137.51} BUD { z .057 }
+}
+rule STALK {
+  MOVETO {}
+  LINETO(STEM) { z .47 s .36 }
+}
+rule BUD 3 { BLADE { ry 67 rz 22 s .1 s $LeafSize R .32 G .51 B .121 } }
+rule BUD 2 { BLADE { ry 45 rz -26 s .094 s $LeafSize R .45 G .615 B .16 } }
+rule BUD 3 { BLADE { ry 81 rz 8 s .087 s $LeafSize R .21 G .39 B .099 } }
+rule BUD 2 { BLADE { ry 55 rz 53 s .105 s $LeafSize R .37 G .56 B .112 } }
+
+// Slightly scalloped margins and a rolled tip.
+rule BLADE {
+  MOVETO { s .005 }
+  LINETO(EDGE) { z 17 s 10.65 }
+  LINETO(EDGE) { z .65 rx 6 s .84 }
+  LINETO(EDGE) { z .89 rx 9 s 1.43 }
+  LINETO(EDGE) { z 1.42 y -.24 rx 28 s .037 }
+}
+rule EDGE {
+  VERTEX { x -1 y .14 rx -90 ry 14 }
+  VERTEX { x 1 y .09 rx -90 ry -16 }
+}
