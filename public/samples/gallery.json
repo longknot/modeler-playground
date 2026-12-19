@@ -160,6 +160,22 @@
       "thumbnail": "./thumbnails/93f79f9f1830e83d2a214fd222e592c01c30b16774a7034d06e57fe3a0728761.webp"
     },
     {
+      "sample": "mechanical/kustvind.mdg",
+      "manifest": "./mechanical/kustvind.scene.json",
+      "title": "Kustvind",
+      "description": "A canvas rotor drives twelve legs along the North Sea shore. Choose the Linkage preset to see one pair of Jansen legs in motion.",
+      "tags": [
+        "mechanical",
+        "wind walker",
+        "Jansen linkage",
+        "crank",
+        "connect",
+        "animation"
+      ],
+      "alt": "Kustvind rendered at the start of the scene",
+      "thumbnail": "./thumbnails/612c59be8f80c274f8d31a7114f9d717aef31c319b9e677202cc99b28512905b.webp"
+    },
+    {
       "sample": "motion/pendulum.mdg",
       "manifest": "./motion/pendulum.scene.json",
       "title": "Pendulum",
@@ -379,6 +395,24 @@
       ],
       "alt": "Rainforest Pool rendered at the start of the scene",
       "thumbnail": "./thumbnails/98cf8ee7e6041bfcd1a3ee9f76e9ee9cc67cb231dbe8ad9d21d32d66f322cf8f.webp"
+    },
+    {
+      "sample": "nature/hidden-tide-pool.mdg",
+      "manifest": "./nature/hidden-tide-pool.scene.json",
+      "title": "Hidden Tide Pool",
+      "description": "Fish and moon jellies drift below the granite ledges of Bohuslän, Sweden. At 16 seconds, look for a crab stepping out from the rocks.",
+      "tags": [
+        "nature",
+        "tide pool",
+        "Bohuslän",
+        "coast",
+        "fish",
+        "jellyfish",
+        "crab",
+        "animation"
+      ],
+      "alt": "Hidden Tide Pool rendered at the start of the scene",
+      "thumbnail": "./thumbnails/20817e73b093693841ebd89e0b960656c59847ed0b394889978e0eb8806c31f8.webp"
     },
     {
       "sample": "nature/coral-cathedral.mdg",

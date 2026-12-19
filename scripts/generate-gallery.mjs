@@ -55,7 +55,9 @@ try {
       if (await page.locator('#source-state').textContent() !== 'Compiled') throw Error(`${item.sample}: ${await page.locator('#status').textContent()}`);
       if (await page.locator('#play').textContent() === 'Pause') await page.locator('#play').click();
       if (traced) await page.waitForFunction(() => document.querySelector('#trace-progress').dataset.complete === 'true', null, { timeout: 120000 });
-      const screenshot = await page.locator('#canvas').screenshot();
+      const screenshot = await page.locator('#canvas').screenshot({
+        style: '#scene-parameter-controls { visibility: hidden; }',
+      });
       const uri = await page.evaluate(async data => {
         const image = await createImageBitmap(new Blob([new Uint8Array(data)], { type: 'image/png' }));
         if (image.width !== image.height) throw Error('Expected a square gallery render');

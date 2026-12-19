@@ -1797,6 +1797,30 @@
         "pngSHA256": "97a6345b29811aafb9887557b3184e7fcc80b684148316a8c59fedda019ce55e",
         "webp": "./thumbnails/e493d0c9337c8f775be7e6392d2a3a002ed6fa5e11b2e6b523e31bb5ac9ce304.webp"
       }
+    },
+    "mechanical/kustvind.mdg": {
+      "sourceSHA256": "f68f0d1497d379201d4a6b82e420536c5736a2ee533dd9b95359ddd0417ae01e",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "e59cdbb28cf4269e7d88372450e442ce5cc4007e2f9215e15f0c2e873282a6dc",
+        "webp": "./thumbnails/612c59be8f80c274f8d31a7114f9d717aef31c319b9e677202cc99b28512905b.webp"
+      }
+    },
+    "nature/hidden-tide-pool.mdg": {
+      "sourceSHA256": "2c9dd2d8925505e0a6b9a9e96398ef334e2b0b87c3c0ade1104dd82ca11de5f2",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "6a6061058fd7addd3237673c77331bf77aeebe07b0915810950dbcbb0852660c",
+        "webp": "./thumbnails/20817e73b093693841ebd89e0b960656c59847ed0b394889978e0eb8806c31f8.webp"
+      }
     }
   }
 }
