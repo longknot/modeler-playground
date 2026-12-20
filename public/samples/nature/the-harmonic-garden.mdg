@@ -1,0 +1,410 @@
+// THE HARMONIC GARDEN   •   a nocturne for three water lilies
+// During each twelve-second phrase rose, azure and saffron open 2, 3 and 4 times.
+// The flowers open fully together at 0, 12 and 24 s. All lengths are in garden units.
+param int Fireflies = 1 [0,1]
+param int Ripples = 1 [0,1]
+param float Fold = -54 [-64,-25]
+preset Nocturne { Fireflies=1, Ripples=1, Fold=-54 }
+preset StillWater { Fireflies=0, Ripples=0, Fold=-35 }
+startshape GARDEN
+duration 24
+fps 24
+maxiter 150000
+background .009 .022 .052 1
+camerarule CAMERA
+cameratarget FOCUS
+lightrule DUSK
+rule DUSK {
+ LIGHT {x -11 y 13 z 6 R .95 G .752 B .65}
+ LIGHT {x 12 y 6 z -10 R .31 G .502 B .789}
+ LIGHT {x 1 y 4 z 7 R .289 G .271 B .532}
+ LIGHT {x -1 y 5 z -8 R .411 G .188 B .279}
+}
+rule CAMERA spline {
+ FRAME(0) {x 1 y 6.1 z 8.86}
+ FRAME(3) {x -2.7 y 5.13 z 8.81}
+ FRAME(6) {x -4.7 y 7.4 z 6.73}
+ FRAME(9) {x -4.1 y 10.1 z 4.1}
+ FRAME(12) {x 0 y 13.18 z 1.27}
+ FRAME(15) {x 3 y 10.35 z 4.4}
+ FRAME(18) {x 4.65 y 6.56 z 7.3}
+ FRAME(21) {x 3.13 y 5.32 z 9.48}
+ FRAME(24) {x 1 y 6.1 z 8.86}
+}
+rule FOCUS spline {
+ FRAME(0) {y .96} FRAME(6) {y .91 z .08}
+ FRAME(12) {y .53 z -.08} FRAME(18) {y .87}
+ FRAME(24) {y .96}
+}
+rule GARDEN {
+ ROSE {y 1.31 z -1.31 s 1.93}
+ AZURE {x -2.04 y .64 z 1.15 s 1.42}
+ SAFFRON {x 2.01 y .61 z 1.28 s 1.26}
+ WATER {}
+ PLANTS {}
+ $Fireflies*{} FIREFLIES {}
+}
+// One circular driver for each voice. Project x onto a common hinge guide.
+rule CLOCK {FRAME {x 1}}
+rule SLOW fps 24 {576*[rz 2.5] CLOCK {}}
+rule MEDIUM fps 24 {576*[rz 3.75] CLOCK {}}
+rule FAST fps 24 {576*[rz 5] CLOCK {}}
+rule POSE { FRAME {} }
+rule HINGE { POSE {x -1 rx $Fold} POSE {x 1 rx -2} }
+rule HALF * SLOW : connect(HINGE) { FRAME {} }
+rule THIRD * MEDIUM : connect(HINGE) { FRAME {} }
+rule FOURTH * FAST : connect(HINGE) { FRAME {} }
+
+rule ROSE {
+ HEART {}
+ 8*{ry 45} ROSEFAN {z .089 R .72 G .026 B .177}
+}
+rule AZURE {
+ HEART {}
+ 8*{ry 45} BLUEFAN {z .089 R .021 G .318 B .746}
+}
+rule SAFFRON {
+ HEART {}
+ 8*{ry 45} GOLDFAN {z .089 R .865 G .185 B .009}
+}
+rule ROSEFAN : rotation(HALF) { FAN {} }
+rule BLUEFAN : rotation(THIRD) { FAN {} }
+rule GOLDFAN : rotation(FOURTH) { FAN {} }
+// Three successive whorls share a hinge at each of eight compass points.
+rule FAN {
+ PETAL {y -.029 rx 6 s .998}
+ PETAL {y .018 ry 22.5 rx -14 s .867 R .064 G .102 B .051}
+ PETAL {y .052 rx -33 s .622 R .149 G .244 B .082}
+}
+rule PETAL {
+ MOVETO {s .044}
+ LINETO(SILK) {z 4.9 s 3.82 rx 15}
+ LINETO(SILK) {z 1.23 s 1.416 rx -7 R .082 G .042 B .064}
+ LINETO(SILK) {z .78 s .863 rx -18 R .061 G .094 B .096}
+ LINETO(SILK) {z .84 s .577 rx -18 R .135 G .196 B .207}
+ LINETO(SILK) {z .92 s .429 rx -12 R .195 G .271 B .166}
+ LINETO(SILK) {z 1.52 s .018 R .163 G .218 B .277}
+}
+rule SILK {
+ VERTEX {x -1 y .255 rz 37 rx -90 R .23 G .31 B .326}
+ VERTEX {x -.862 y .156 rz 27 rx -90 R .14 G .116 B .149}
+ VERTEX {x -.36 y .01 rz 8 rx -90}
+ VERTEX {x -.052 y .006 rz 1 rx -90}
+ VERTEX {y .029 rx -90 R .18 G .192 B .137}
+ VERTEX {x .052 y .006 rz -1 rx -90}
+ VERTEX {x .36 y .01 rz -8 rx -90}
+ VERTEX {x .862 y .156 rz -27 rx -90 R .14 G .116 B .149}
+ VERTEX {x 1 y .255 rz -37 rx -90 R .23 G .31 B .326}
+ VERTEX {x .794 y .05 rz -24 rx 90 R .109 G .128 B .109}
+ VERTEX {y -.1 rx 90 R .109 G .128 B .109}
+ VERTEX {x -.794 y .05 rz 24 rx 90 R .109 G .128 B .109}
+ CLOSE CAP
+}
+rule HEART {
+ CUP {rx -90 R .026 G .249 B .122}
+ JEWEL {y .15 s .156 R .98 G .392 B .056}
+ 21*{ry 137.507} STAMEN {z .112 rx -62}
+ 13*{ry 137.507} STAMEN {z .064 rx -76 s 1.156}
+ 16*{ry 137.507} SEED {y .269 z .093 s .018}
+}
+rule STAMEN {
+ THREAD {s .009 R .939 G .431 B .036}
+ SEED {z .237 y -.026 s .026}
+}
+rule SEED { JEWEL {R 1 G .794 B .18} }
+rule THREAD {MOVETO {} LINETO(ROUND) {z 13 rx 12} LINETO(ROUND) {z 14 s .65}}
+rule ROUND {6*{rz 60} VERTEX {x 1 ry 90} CLOSE CAP}
+rule CUP {
+ MOVETO {z -.18 s .061}
+ LINETO(CUPRIM) {z 1.67 s 2.18 G .063}
+ LINETO(CUPRIM) {z .7 s 1.34 R .202 G .067}
+ LINETO(CUPRIM) {z .4 s .66 R .35}
+}
+rule CUPRIM {16*{rz 22.5} VERTEX {x 1 ry 78} CLOSE CAP}
+rule JEWEL { JGEM {rx -90} }
+rule JGEM {
+ MOVETO {z -.96 s .22}
+ LINETO(ROUND) {z 4.36 s 4.545}
+ LINETO(ROUND) {z .74 s .68}
+ LINETO(ROUND) {z .38 s .04}
+}
+// Dark water, interrupted Fresnel lines and pools of reflected colour.
+rule WATER {
+ FLOOR {rx -90 R .013 G .103 B .192}
+ BASIN {z -1.31 s 1.93}
+ BASIN {x -2.04 z 1.15 s 1.42}
+ BASIN {x 2.01 z 1.28 s 1.26}
+ ROOT {z -1.31 s 1.31}
+ ROOT {x -2.04 z 1.15 s .64}
+ ROOT {x 2.01 z 1.28 s .61}
+ GLINTS {}
+}
+rule FLOOR {MOVETO {s .001} LINETO(POND) {z -.08 s 65000}}
+rule SHORE {64*{rz 5.625} VERTEX {x 1} CLOSE}
+rule ROOT {
+ STEM {rx -90 R .036 G .355 B .212}
+ CROWN {y .91 s .73}
+}
+rule STEM {
+ MOVETO {s .062}
+ LINETO(ROUND) {z 6.5 rx 7 s .811}
+ LINETO(ROUND) {z 4.4 rx -19 s 1.07}
+ LINETO(ROUND) {z 4.68 rx 12 s 1.34}
+ LINETO(ROUND) {z 2.3 s 1.52}
+}
+rule CROWN { 7*{ry 51.42857} SEPAL {rx -4 R .011 G .281 B .14} }
+rule SEPAL {
+ MOVETO {s .105}
+ LINETO(BLADE) {z 2 s 1.53 rx 10 G .06}
+ LINETO(BLADE) {z 1.64 s .72 rx -8 G .047}
+ LINETO(BLADE) {z 2.04 s .035 rx -31 R .32 G .195 B .187}
+}
+rule BLADE {
+ VERTEX {x -1 y .2 rz 16 rx -90 R .037 G .025 B .071}
+ VERTEX {x -.071 y -.045 rz 10 rx -90}
+ VERTEX {y .014 rx -90 R .167 G .278 B .187}
+ VERTEX {x .071 y -.045 rz -10 rx -90}
+ VERTEX {x 1 y .2 rz -16 rx -90 R .037 G .025 B .071}
+ VERTEX {y -.105 rx 90}
+ CLOSE CAP
+}
+rule BASIN {
+ BEACH {y .004 rx -90}
+ $Ripples*{} WAVES {y .023 rx -90}
+}
+rule BEACH {
+ MOVETO {s .01 R .18 G .627 B .522}
+ LINETO(POND) {z -.003 s 21 R -.119 G -.268 B -.166}
+ LINETO(POND) {z -.001 s 1.85 R -.026 G -.156 B -.081}
+ LINETO(POND) {z -.001 s 2.25 R -.022 G -.1 B -.083}
+}
+rule WAVES {
+ WAVE {s .36 R .165 G .541 B .477}
+ WAVE {s .407 rz 84 R .039 G .258 B .288}
+ WAVE {s .655 rz 24 R .027 G .267 B .296}
+ WAVE {s .864 rz 152 R .043 G .179 B .193}
+ WAVE {s .92 rz -35 R .008 G .193 B .269}
+}
+rule WAVE {
+ 3*{rz 120} CREST {}
+}
+rule CREST {
+ 23*{rz 3.75} SEG {}
+ 3*{rz 6} SEG {}
+}
+rule SEG {
+ VERTEX {x 1} VERTEX {rz 3.75 x 1} VERTEX {x .989}
+ VERTEX {x .989} VERTEX {rz 3.75 x 1} VERTEX {rz 3.75 x .989}
+}
+rule GLINTS {
+ 97*{ry 137.5077} SHIMMER {z 2.83 y .031}
+ 109*{ry 141.23} SHIMMER {z 4.74 y .036}
+}
+rule SHIMMER {DASH {z .3 x -.64 ry 32 R .055 G .328 B .371}}
+rule SHIMMER {DASH {z -.69 x .65 ry -33 s .669 R .299 G .512 B .523}}
+rule SHIMMER {DASH {z 1.19 x .95 ry 18 s 1.31 R .127 G .391 B .499}}
+rule SHIMMER {DASH {z .7 x -.95 ry 57 s .57 R .732 G .444 B .153}}
+rule DASH {
+ VERTEX {x -.09 rx -90} VERTEX {z .018 rx -90} VERTEX {x .121 rx -90}
+ VERTEX {x -.09 rx -90} VERTEX {x .081 rx -90} VERTEX {z -.018 rx -90}
+}
+rule POND {
+ VERTEX {x 1.000000 y 0.000000 ry 86}
+ VERTEX {x 0.980785 y 0.195090 ry 86}
+ VERTEX {x 0.923880 y 0.382683 ry 86}
+ VERTEX {x 0.831470 y 0.555570 ry 86}
+ VERTEX {x 0.707107 y 0.707107 ry 86}
+ VERTEX {x 0.555570 y 0.831470 ry 86}
+ VERTEX {x 0.382683 y 0.923880 ry 86}
+ VERTEX {x 0.195090 y 0.980785 ry 86}
+ VERTEX {x 0.000000 y 1.000000 ry 86}
+ VERTEX {x -0.195090 y 0.980785 ry 86}
+ VERTEX {x -0.382683 y 0.923880 ry 86}
+ VERTEX {x -0.555570 y 0.831470 ry 86}
+ VERTEX {x -0.707107 y 0.707107 ry 86}
+ VERTEX {x -0.831470 y 0.555570 ry 86}
+ VERTEX {x -0.923880 y 0.382683 ry 86}
+ VERTEX {x -0.980785 y 0.195090 ry 86}
+ VERTEX {x -1.000000 y 0.000000 ry 86}
+ VERTEX {x -0.980785 y -0.195090 ry 86}
+ VERTEX {x -0.923880 y -0.382683 ry 86}
+ VERTEX {x -0.831470 y -0.555570 ry 86}
+ VERTEX {x -0.707107 y -0.707107 ry 86}
+ VERTEX {x -0.555570 y -0.831470 ry 86}
+ VERTEX {x -0.382683 y -0.923880 ry 86}
+ VERTEX {x -0.195090 y -0.980785 ry 86}
+ VERTEX {x -0.000000 y -1.000000 ry 86}
+ VERTEX {x 0.195090 y -0.980785 ry 86}
+ VERTEX {x 0.382683 y -0.923880 ry 86}
+ VERTEX {x 0.555570 y -0.831470 ry 86}
+ VERTEX {x 0.707107 y -0.707107 ry 86}
+ VERTEX {x 0.831470 y -0.555570 ry 86}
+ VERTEX {x 0.923880 y -0.382683 ry 86}
+ VERTEX {x 0.980785 y -0.195090 ry 86}
+ CLOSE
+}
+// Pads have a radial cleft, a raised rim, and a bright central rib.
+rule PLANTS {
+ BANK {}
+ ISLAND {x -1.91 z -1.93 ry 32 s 1.06}
+ ISLAND {x 1.9 z -.95 ry -25 s .983}
+ ISLAND {x -.147 z 1.94 ry 70 s .873}
+ ISLAND {x -3.27 z 1.98 ry 144 s .785}
+ ISLAND {x 3.65 z .81 ry 46 s .618}
+ ISLAND {x -.1 z -3.56 ry -181 s 1.149}
+ 11*{ry 137.508} RIM {z 4.32}
+}
+rule ISLAND {
+ PAD {y .051 ry 28 R .01 G .238 B .199}
+ PAD {x -.94 z .456 y .093 ry -41 s .53 R .036 G .387 B .206}
+ PAD {x -.512 z .913 y .085 ry 155 s .319 R .064 G .413 B .244}
+ DEW {x -.39 y .095 z .223}
+ DEW {x -.304 y .095 z .201 s .519}
+ DEW {x .421 y .095 z -.226 s .725}
+ SPROUT {x .337 z -.483 s .803}
+}
+rule DEW { JEWEL {s .048 R .266 G .677 B .763} }
+rule PAD {
+ 10*{ry 32} VEIN {}
+}
+rule VEIN {
+ 4*{ry 8} LOBE {}
+ RIB {rx -2.24 s .007 R .104 G .189 B .047}
+}
+rule LOBE {
+ VERTEX {y .004 R .22 G .129 rx -90} VERTEX {z .75 y .025 rx -90} VERTEX {ry 8.06 z .75 y .025 rx -90}
+ VERTEX {z .75 y .025 rx -90} VERTEX {z .828 y .068 R .186 G .136 rx -90} VERTEX {ry 8.06 z .75 y .025 rx -90}
+ VERTEX {ry 8.06 z .75 y .025 rx -90} VERTEX {z .828 y .068 R .186 G .136 rx -90} VERTEX {ry 8.06 z .828 y .068 R .186 G .136 rx -90}
+}
+rule RIB {MOVETO {} LINETO(ROUND) {z 108 s .36}}
+rule RIM {
+ PATCH {x .66 s .92}
+ PATCH {x -1.197 z .99 ry 29 s 1.413}
+}
+rule PATCH {
+ PAD {y .058 ry -30 s .83 R .008 G .204 B .14}
+ SPROUT {x .218 z .361 ry 72 s 1.148}
+ SPROUT {x -.491 z -.119 ry -80 s .767}
+}
+rule SPROUT {
+ 5*{ry 137.5} REED {rz 9 rx -67 R .016 G .293 B .185}
+BLOOM {y .04 z -.035}
+}
+rule REED {
+ MOVETO {s .03}
+ LINETO(BLADE) {z 8 rx 8 s 1.73 G .079}
+ LINETO(BLADE) {z 2.91 rx 21 s .71 G .068}
+ LINETO(BLADE) {z 4.8 rx 21 s .03 R .102 G .183 B .071}
+}
+rule BLOOM { FLORET {ry 36 s .95 R .707 G .379 B .789} }
+rule BLOOM { FLORET {ry 125 s .775 R .191 G .668 B .799} }
+rule BLOOM { FLORET {ry -50 s 1.155 R .888 G .552 B .224} }
+rule FLORET {
+ STALK {rx -90}
+ DAISY {x .089 y .582 s .186}
+}
+rule STALK {
+ MOVETO {s .017 R -.165 G -.133 B -.177}
+ LINETO(ROUND) {z 18 ry 18}
+ LINETO(ROUND) {z 17 ry 6 s .72}
+}
+rule DAISY {
+ SEED {s .293 y .106}
+ 6*{ry 60} TEAR {rx -7}
+}
+rule TEAR {
+ MOVETO {s .092}
+ LINETO(BLADE) {z 6.53 rx -6 s 2.86 R .21 G .157 B .243}
+ LINETO(BLADE) {z 1.51 rx -24 s .055 R .153 G .368 B .177}
+}
+// Ferns and arching lantern stems along the far bank.
+rule BANK {
+ FRINGE {}
+ 15*{ry 15} GROVE {ry 60 z 5.8}
+ 13*{ry 17} GROVE {ry -165 z 7.23 s 1.5}
+}
+rule FRINGE {
+ WAND {x -3.32 z -2.86 ry 16 s 1.23}
+ WAND {x 3.65 z -2.38 ry 172 s 1.15}
+ WAND {x 2.44 z -4.75 ry 143 s 1.46}
+ WAND {x -2.31 z -4.25 ry 30 s 1.27}
+}
+rule GROVE {
+ TUFT {x .1 ry 48 s 1.6}
+ TUFT {x .78 ry 42 z -.38 s .88}
+ TUFT {x -.68 ry -35 z .25 s 1.08}
+}
+rule GROVE {
+ TUFT {x -.2 ry 18 s 1.1}
+ TUFT {x .6 ry 125 z .37 s 1.36}
+ TUFT {x -.8 ry 82 z -.43 s .82}
+}
+rule TUFT {
+ 6*{ry 137.507} HERB {rx -72 R .009 G .143 B .116}
+}
+rule HERB {REED {s 1.28}}
+rule HERB {REED {s 1.58 rx -18 G .035 B .03}}
+rule HERB {REED {s 1.04 rx 23 G .043}}
+rule WAND {
+ CANE {rx -90}
+ LANTERN {x .833 y 1.874 s .12}
+ LANTERN {x .539 y 1.97 s .161}
+ LANTERN {x .205 y 1.892 s .201}
+}
+rule CANE {
+ MOVETO {s .027 R .032 G .376 B .188}
+ LINETO(ROUND) {z 17 ry -9 s .92}
+ LINETO(ROUND) {z 21 ry 14 s .91}
+ LINETO(ROUND) {z 22 ry 14 s .93}
+ LINETO(ROUND) {z 16 ry 34 s .89}
+ LINETO(ROUND) {z 15 ry 34 s .91}
+ LINETO(ROUND) {z 16 ry 23 s .79}
+ LINETO(ROUND) {z 21 ry 16 s .64}
+}
+rule LANTERN {
+ CORD {rx 90 s .07 R .258 G .467 B .113}
+ BELL {y -.844 rx 90 R .79 G .252 B .049}
+ JEWEL {y -2.22 s .421 R 1 G .817 B .15}
+}
+rule CORD {MOVETO {} LINETO(ROUND) {z 13}}
+rule BELL {
+ MOVETO {s .166}
+ LINETO(ROUND) {z 1.56 s 3.8 G .292 B .053}
+ LINETO(ROUND) {z 1.15 s 1.11 R .18 G .218 B .142}
+ LINETO(ROUND) {z .66 s 1.252 G .132 B .345}
+}
+// Two counter-rotating flights, tilted so that the lights rise and dip.
+rule FIREFLIES {
+ SWARM {y 1.163 rx 11}
+ SWARM {y 1.72 rz -13 ry 45 s .81}
+ MIST {y .91}
+}
+rule WIND fps 24 {576*[ry .625] POSE {}}
+rule SWARM : WIND {
+ MOTE {x 3.54 y -.14 z .79}
+ MOTE {x 3.29 y -.017 z .83 s .61}
+ MOTE {x -2.86 z 2.24 y -.28 s .76}
+ MOTE {x -.4 z 2.91 y .35 s .79}
+ MOTE {x -.163 z 3.1 y .413 s .51}
+ MOTE {x .34 z -3.03 y .58}
+ MOTE {x -2.66 z -1.96 y .01 s .86}
+}
+rule MOTE {
+ JEWEL {s .056 R 1 G .897 B .267}
+ 3*{ry 60} STAR {s .103 R 1 G .871 B .163}
+}
+rule STAR {4*{rz 90} TIP {}}
+rule TIP {
+ VERTEX {x -.22} VERTEX {x .22}
+ VERTEX {y 1.24 R -.522 G -.541 B -.029}
+}
+rule MIST {
+ 144*{ry 137.5077} DUST {z 5.84}
+ 86*{ry 103.225} DUST {z 4.245 s .738}
+}
+rule DUST { GLIMMER {x .76 y 1.78 z .32 s .017} }
+rule DUST { GLIMMER {x 1.42 y .944 z -.4 s .025} }
+rule DUST { GLIMMER {x -.4 y -.32 z .8 s .021} }
+rule DUST { GLIMMER {x .5 y -.58 z -.2 s .018} }
+rule DUST { GLIMMER {x .1 y .26 z .146 s .013} }
+rule GLIMMER {JEWEL {R .987 G .754 B .258}}

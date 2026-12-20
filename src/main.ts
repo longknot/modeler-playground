@@ -490,7 +490,7 @@ async function initializeRenderer(): Promise<void> {
           })
         : technology === 'webgpu'
           ? await createWebGPUBackend(surface, {...imageOptions,...(environment ? { environmentMap: environment } : {})})
-          : createWebGL2Backend(surface);
+          : createWebGL2Backend(surface, imageOptions);
     if (generation !== rendererGeneration) {
       backend.dispose();
       return;
@@ -499,12 +499,19 @@ async function initializeRenderer(): Promise<void> {
     renderer = ready;
     sizeCanvas();
     const capabilities = ready.getCapabilities?.bind(ready);
+    const uploadParts = ready.uploadParts?.bind(ready);
     view = createModeler({
       meshes,
       fonts,
       params: currentParams,
       backend: {
         ...(capabilities === undefined ? {} : { getCapabilities: capabilities }),
+        ...(uploadParts ? {
+          uploadParts(parts: Parameters<typeof uploadParts>[0]) {
+            uploadParts(parts);
+            previewLighting.uploadParts(parts);
+          },
+        } : {}),
         // sizeCanvas already resized the surface before notifying the view.
         resize() {},
         upload: (buffers) => {
@@ -621,7 +628,7 @@ function showDiagnostics(result: CompileResult): void {
 function compile(preserveParameterControls = compiledSource === editor.value): void {
   if (compileEl.disabled) return;
   const names=materialTextureNames(editor.value);
-  if(backendEl.value==='webgpu'&&names){
+  if(backendEl.value!=='pathtracer'&&names){
     if(names.some(name=>!Object.hasOwn(textureImages,name)||workingManifest.resources?.[name]?.kind!=='image')){void prepareTextureSource();return;}
     if(JSON.stringify(names)!==JSON.stringify(activeTextureNames)||(names.length>0&&textureRevision!==activeTextureRevision)){switchBackend();return;}
   }
@@ -639,6 +646,7 @@ function compile(preserveParameterControls = compiledSource === editor.value): v
     authoredLights =
       parsed.ok &&
       parsed.ast.statements.some((item) => item.kind === 'directive' && item.name === 'lightrule');
+    previewLighting.beginCompile();
     const result = active.compile(editor.value);
     lightingCommitted = result.ok;
     showDiagnostics(result);
@@ -940,8 +948,9 @@ function openSource(source: string, name: string, bundledSample = false, environ
   view?.setParams({});
   compiledSource = null;
   const textureScene=(materialTextureNames(source)?.length??0)>0;
-  const textureSwitch=textureScene&&backendEl.value!=='webgpu';
-  if(textureScene)backendEl.value='webgpu';
+  const textureSwitch = textureScene && (backendEl.value === 'pathtracer' ||
+    (backendEl.value === 'webgl2' && environment !== undefined));
+  if (textureSwitch) backendEl.value = 'webgpu';
   const environmentDemo = Object.hasOwn(ENVIRONMENT_DEMOS, name);
   const selectTracer = !textureScene && bundledSample && (environmentDemo || name.split('/').at(-1)?.startsWith('trace-')) && backendEl.value !== 'pathtracer' && !(environmentDemo && backendEl.value === 'webgpu');
   if (selectTracer) {

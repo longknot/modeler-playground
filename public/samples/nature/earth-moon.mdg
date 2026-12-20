@@ -1,0 +1,28 @@
+// One lunar orbit in 24 seconds. Distances and periods are illustrative.
+startshape SYSTEM
+duration 24
+fps 24
+camerarule CAMERA
+cameratarget AIM
+rule CAMERA { FRAME {z 5.65} }
+rule AIM { FRAME {} }
+
+rule SYSTEM {
+  WORLD {rz -18 ry -10}
+  LUNAR_SYSTEM {rz 24 rx -27}
+}
+rule WORLD : SPIN {
+  MATERIAL {basecolor 1 1 1 reflectivity 0 texture "Earth" wrap "clamp" filter "linear"}
+  BALL {}
+}
+
+// The orbit carries the Moon's orientation too. Its local +Z always points inward.
+rule LUNAR_SYSTEM : ORBIT {
+  MOON {x 1.65 ry -90 s .30}
+}
+rule MOON {
+  MATERIAL {basecolor 1 1 1 reflectivity 0 texture "Moon" wrap "clamp" filter "linear"}
+  BALL {}
+}
+rule SPIN fps 1 { /24*[ry 720] FRAME {} }
+rule ORBIT fps 1 { /24*[ry 360] FRAME {} }

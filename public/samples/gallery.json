@@ -176,6 +176,23 @@
       "thumbnail": "./thumbnails/612c59be8f80c274f8d31a7114f9d717aef31c319b9e677202cc99b28512905b.webp"
     },
     {
+      "sample": "mechanical/mechanical-weaver.mdg",
+      "manifest": "./mechanical/mechanical-weaver.scene.json",
+      "title": "The Mechanical Weaver",
+      "description": "A shuttle carries thread between alternating warp threads on a working loom. Choose the Study preset to see the shafts move.",
+      "tags": [
+        "mechanical",
+        "animation",
+        "loom",
+        "weaving",
+        "textiles",
+        "shuttle",
+        "crank"
+      ],
+      "alt": "The Mechanical Weaver rendered at the start of the scene",
+      "thumbnail": "./thumbnails/eb5e4c51b021af5ca39b03748bbe498b3d5f97c8313658657871930033fd0bc1.webp"
+    },
+    {
       "sample": "motion/pendulum.mdg",
       "manifest": "./motion/pendulum.scene.json",
       "title": "Pendulum",
@@ -460,6 +477,40 @@
       ],
       "alt": "Field Oak rendered at the start of the scene",
       "thumbnail": "./thumbnails/e493d0c9337c8f775be7e6392d2a3a002ed6fa5e11b2e6b523e31bb5ac9ce304.webp"
+    },
+    {
+      "sample": "nature/the-harmonic-garden.mdg",
+      "manifest": "./nature/the-harmonic-garden.scene.json",
+      "title": "The Harmonic Garden",
+      "description": "Three water lilies open at different rhythms beneath the fireflies. Every twelve seconds, all three bloom together.",
+      "tags": [
+        "nature",
+        "animation",
+        "water lilies",
+        "flowers",
+        "fireflies",
+        "pond",
+        "ripples"
+      ],
+      "alt": "The Harmonic Garden rendered at the start of the scene",
+      "thumbnail": "./thumbnails/3c2181454fe7ee957abf52a6365d68794d6fd54ba845c1e75db3328fd2ae0f52.webp"
+    },
+    {
+      "sample": "nature/earth-moon.scene.json",
+      "manifest": "./nature/earth-moon.scene.json",
+      "title": "Earth and Moon",
+      "description": "The Moon circles a tilted, spinning Earth. Tidal locking keeps the same lunar hemisphere facing Earth throughout the orbit.",
+      "tags": [
+        "nature",
+        "textures",
+        "animation",
+        "materials",
+        "uv",
+        "orbit",
+        "tidal locking"
+      ],
+      "alt": "Earth and Moon rendered at the start of the scene",
+      "thumbnail": "./thumbnails/7fc9ead5f1fe2662c8a4d34b441d002906c4bcbf10b342b194f0bf3b7f7a14c6.webp"
     },
     {
       "sample": "bones/01-mechanical-centipede.mdg",

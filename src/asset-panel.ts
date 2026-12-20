@@ -95,7 +95,7 @@ export function createAssetPanel(host: Host) {
             : kind === 'font'
               ? 'Choose a bundled font or a TTF/OTF file.'
               : kind === 'image'
-                ? 'Choose an opaque PNG/JPEG. WebGPU raster uses explicit u/v.'
+                ? 'Choose an opaque PNG/JPEG. Both raster backends use u/v. BALL generates spherical coordinates automatically.'
                 : kind === 'mesh'
                   ? 'Choose OBJ or STL. Source units/origin are preserved; use DSL transforms to position/scale. OBJ normals/UVs preserved; MTL is not imported.'
                   : 'Choose an HDR file. Adding it also makes it active.');

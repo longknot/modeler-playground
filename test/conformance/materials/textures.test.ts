@@ -53,9 +53,27 @@ it.skipIf(process.env.MODELER_MATERIAL_TEXTURE_BROWSER !== '1')(
         env: { ...process.env, REQUIRE_WEBGPU: '1' },
       },
     );
-    expect(result.stdout).toContain('# pass 3');
+    expect(result.stdout).toContain('# pass 4');
     expect(result.stdout).toContain('# fail 0');
     expect(result.stdout).toContain('fallback=false');
   },
   550000,
 );
+
+it('[RND-R182] resolves distinct Earth and Moon maps for a two-sphere scene', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const root = new URL('../../fixtures/public/samples/textures/', import.meta.url);
+  const scene = JSON.parse(await readFile(new URL('material-quads.scene.json', root), 'utf8'));
+  const model = geometry(source('Earth {} Moon {x 2}', `
+    rule Earth { MATERIAL {texture "Quadrants"} BALL {} }
+    rule Moon { MATERIAL {texture "Tiles"} BALL {s .27} }`));
+  expect(model.primitives?.map(p => p.materialId)).toEqual([0,1]);
+  expect(model.materials?.map(m => m.texture)).toEqual(['Quadrants','Tiles']);
+  for (const material of model.materials ?? []) {
+    const resource = scene.resources[material.texture!];
+    expect(resource.kind).toBe('image');
+    const data = await readFile(new URL(resource.uri, root));
+    expect(data.readUInt32BE(0)).toBe(0x89504e47);
+  }
+  expect(new Set(model.weights).size).toBeGreaterThan(10);
+});

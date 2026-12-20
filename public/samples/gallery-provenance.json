@@ -1821,6 +1821,45 @@
         "pngSHA256": "6a6061058fd7addd3237673c77331bf77aeebe07b0915810950dbcbb0852660c",
         "webp": "./thumbnails/20817e73b093693841ebd89e0b960656c59847ed0b394889978e0eb8806c31f8.webp"
       }
+    },
+    "mechanical/mechanical-weaver.mdg": {
+      "sourceSHA256": "7321c1a46893068f95ade665745b5fe87d06eac3d25161604c54871dc95dbdba",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "af638d34c35704834a2f92d064ffecd11009a82eb16b5c4968516e04a93f9f0e",
+        "webp": "./thumbnails/eb5e4c51b021af5ca39b03748bbe498b3d5f97c8313658657871930033fd0bc1.webp"
+      }
+    },
+    "nature/the-harmonic-garden.mdg": {
+      "sourceSHA256": "6e562e20677421bf20edd23717143446e0e1c81211a96d421af9f2c04f1006f0",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "3ab1dba0b35bbf0c59c5772700b908a7f520f37d8bebcb0470934e81f05ac677",
+        "webp": "./thumbnails/3c2181454fe7ee957abf52a6365d68794d6fd54ba845c1e75db3328fd2ae0f52.webp"
+      }
+    },
+    "nature/earth-moon.scene.json": {
+      "sourceSHA256": "4bf8d89e88f054085b6c0740a178af83ff4b91276036d97542f5aa68b48bd718",
+      "dependencies": {
+        "nature/earth.png": "819a314387cd9a4fe450f9765e67ceb17e4221ea5fca143781b1fb037c16b654",
+        "nature/moon.png": "e915c13dee63e75a8cd0cae309f31ccb668c59a264036667226157b19255d37e"
+      },
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "ec55f30ef0f1f9f0188cc499464a2180cc2e91b288e9f0873f5317eb55d5d94c",
+        "webp": "./thumbnails/7fc9ead5f1fe2662c8a4d34b441d002906c4bcbf10b342b194f0bf3b7f7a14c6.webp"
+      }
     }
   }
 }

@@ -3614,12 +3614,15 @@ test('scene asset manager cancels stale edits and saves and retains editable inv
  }finally{await app.close();}
 });
 
-test('[RND-R164] [RND-R165] [RND-R166] material textures render, export, roundtrip and reject unsupported backends', {timeout:180000}, async(t)=>{
+test('[RND-R164] [RND-R165] [RND-R166] [RND-R180] material textures render, export, roundtrip and reject unsupported backends', {timeout:180000}, async(t)=>{
  const app=await openPage();const {page}=app;
  try{
   if(!(await requireWebGPU(page,t)))return;
   await selectSample(page,'textures/material-quads.scene.json');
-  assert.equal(await page.locator('#backend').inputValue(),'webgpu');
+  assert.equal(await page.locator('#backend').inputValue(),'webgl2');
+  for(const mode of ['webgl2','webgpu']){
+  if(mode==='webgpu'){await page.selectOption('#backend',mode);await waitForState(page,'Compiled');}
+  assert.equal(await page.locator('#backend').inputValue(),mode);
   await page.screenshot({path:'/tmp/material-texture-quads.png'});
   const pendingPNG=page.waitForEvent('download');await clickAction(page,'#png');
   const png=await readFile(await browserSession.downloadPath(await pendingPNG));
@@ -3628,11 +3631,13 @@ test('[RND-R164] [RND-R165] [RND-R166] material textures render, export, roundtr
    const canvas=new OffscreenCanvas(bitmap.width,bitmap.height);const ctx=canvas.getContext('2d');ctx.drawImage(bitmap,0,0);bitmap.close();const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;
    const counts=[0,0,0,0];for(let i=0;i<pixels.length;i+=4){const[r,g,b]=pixels.slice(i,i+3);if(r>g*1.6&&r>b*1.6&&r>40)counts[0]++;if(g>r*1.4&&g>b*1.4&&g>40)counts[1]++;if(b>r*1.4&&b>g*1.4&&b>40)counts[2]++;if(r>80&&g>80&&b<Math.min(r,g)*.65)counts[3]++;}return counts;
   },[...png]);assert.ok(colorCounts.every(n=>n>500),`quadrant colors: ${colorCounts}`);
+  }
   const pending=page.waitForEvent('download');await clickAction(page,'#save-scene');const bytes=await readFile(await browserSession.downloadPath(await pending));const saved=JSON.parse(bytes.toString());
   assert.ok(saved.resources.Quadrants.uri.startsWith('data:application/octet-stream;base64,'));assert.deepEqual([...Buffer.from(saved.resources.Quadrants.uri.split(',')[1],'base64').subarray(0,8)],[137,80,78,71,13,10,26,10]);assert.deepEqual(Buffer.from(saved.resources.Tiles.uri.split(',')[1],'base64'),await readFile(new URL('./fixtures/public/samples/textures/tiles.png',import.meta.url)));
   await selectSample(page,'sphere.mdg');await page.locator('#file').setInputFiles({name:'texture-roundtrip.scene.json',mimeType:'application/json',buffer:bytes});await waitForState(page,'Compiled');
-  for(const backend of ['webgl2','pathtracer']){
-   await page.selectOption('#backend',backend);await waitForState(page,'Failed');assert.match(await page.locator('#status').textContent(),/RND-E006.*texture|texture.*RND-E006/i);
+  await page.selectOption('#backend','webgl2');await waitForState(page,'Compiled');
+  {
+   await page.selectOption('#backend','pathtracer');await waitForState(page,'Failed');assert.match(await page.locator('#status').textContent(),/RND-E006.*texture|texture.*RND-E006/i);
    await page.selectOption('#backend','webgpu');await waitForState(page,'Compiled');
   }
   await selectSample(page,'textures/uv-ribbon.scene.json');await page.screenshot({path:'/tmp/material-texture-ribbon.png'});
@@ -3650,11 +3655,15 @@ test('[RND-R164] [RND-R165] [RND-R166] material textures render, export, roundtr
  }finally{await app.close();}
 });
 
-test('[RND-R164] explicit UV orientation, transforms, wrap, filters and minification sample material images', {timeout:180000}, async(t)=>{
+for(const mode of ['webgl2','webgpu']) test(`[RND-R164] [RND-R180] [RND-R181] explicit UV orientation, transforms, wrap, filters, minification and spherical mapping on ${mode}`, {timeout:180000}, async(t)=>{
  const app=await openPage();const {page}=app;
  try{
-  if(!(await requireWebGPU(page,t)))return;
+  if(mode==='webgpu'){
+   if(!(await requireWebGPU(page,t)))return;
+   await page.selectOption('#backend',mode);await waitForState(page,'Compiled');
+  }
   await selectSample(page,'textures/material-quads.scene.json');
+  assert.equal(await page.locator('#backend').inputValue(),mode);
   const source=(settings,u=.25,v=.75,variable=false)=>`startshape S
 camerarule C
 cameratarget T
@@ -3664,7 +3673,8 @@ rule S { MATERIAL {basecolor 1 1 1 reflectivity 0 texture "Quadrants" ${settings
 VERTEX {x -1 y -1 u ${u} v ${v}} VERTEX {x 1 y -1 u ${variable?u+1:u} v ${v}} VERTEX {x 1 y 1 u ${variable?u+1:u} v ${variable?v+1:v}}
 VERTEX {x -1 y -1 u ${u} v ${v}} VERTEX {x 1 y 1 u ${variable?u+1:u} v ${variable?v+1:v}} VERTEX {x -1 y 1 u ${u} v ${variable?v+1:v}} }`;
   async function sample(settings,u,v,variable){
-   await page.locator('#editor .cm-content').fill(source(settings,u,v,variable));await clickAction(page,'#compile');await waitForState(page,'Compiled');
+   const text=source(settings,u,v,variable);
+   await page.locator('#editor .cm-content').fill(variable==='sphere'?text.slice(0,text.indexOf('VERTEX'))+'BALL {} }':text);await clickAction(page,'#compile');await waitForState(page,'Compiled');
    const png=await page.locator('#canvas').screenshot();return page.evaluate(async bytes=>{const bitmap=await createImageBitmap(new Blob([new Uint8Array(bytes)]));const c=new OffscreenCanvas(bitmap.width,bitmap.height);const ctx=c.getContext('2d');ctx.drawImage(bitmap,0,0);bitmap.close();return [...ctx.getImageData(c.width>>1,c.height>>1,1,1).data].slice(0,3);},[...png]);
   }
   const red=await sample('filter "nearest"');assert.ok(red[0]>red[1]*2&&red[0]>red[2]*2,`V orientation ${red}`);
@@ -3673,6 +3683,16 @@ VERTEX {x -1 y -1 u ${u} v ${v}} VERTEX {x 1 y 1 u ${variable?u+1:u} v ${variabl
   const clamp=await sample('wrap "clamp" filter "nearest"',1.25,.75);assert.deepEqual(clamp,green);
   const nearest=await sample('filter "nearest"',.499,.75);const linear=await sample('filter "linear"',.499,.75);assert.ok(linear[1]>nearest[1]+35,`filters ${nearest} / ${linear}`);
   const mip=await sample('uvscale 10000 10000 filter "linear"',0,0,true);assert.ok(Math.min(...mip)>60&&Math.max(...mip)-Math.min(...mip)<100,`mip ${mip}`);
+  // A retained textured globe can share a draw with a dynamic construction.
+  const mixed = source('filter "nearest"').split('VERTEX')[0] +
+    'BALL {} MARKER {x 1.5 s .1} }\nrule MARKER dynamic { BALL {} }';
+  await page.locator('#editor .cm-content').fill(mixed);
+  await clickAction(page,'#compile');
+  await waitForState(page,'Compiled');
+  const globe=await sample('uvoffset -.25 .25 filter "nearest"',0,0,'sphere');
+  assert.ok(globe[0]>globe[1]*2&&globe[0]>globe[2]*2,`sphere +Z meridian ${globe}`);
+  const shifted=await sample('uvoffset .25 .25 filter "nearest"',0,0,'sphere');
+  assert.ok(shifted[1]>shifted[0]*2,`sphere offset ${shifted}`);
   assert.deepEqual(app.errors,[]);
  }finally{await app.close();}
 });

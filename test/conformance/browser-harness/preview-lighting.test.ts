@@ -175,3 +175,19 @@ it.skipIf(process.env.MODELER_PREVIEW_LIGHTING_BROWSER !== '1')(
   },
   250000,
 );
+
+it('[RND-R180] [RND-R157] uses every initial part and skips rigid scans on mixed ticks', () => {
+  const lighting = createPreviewLighting();
+  const rigid = mesh([-4, 0, 0, 1]);
+  lighting.beginCompile();
+  lighting.uploadParts([rigid, mesh([4, 0, 0, 1])]);
+  const first = lighting.frame(frame, policy);
+  expect(first.lights?.[0]?.position).toEqual([8, 12, 8]);
+  const changed = mesh([10, 0, 0, 1]);
+  Object.defineProperty(rigid, 'positions', {get() { throw Error('unexpected mesh scan'); }});
+  lighting.uploadParts([rigid, changed]);
+  expect(lighting.frame(frame, policy)).toEqual(first);
+  lighting.beginCompile();
+  lighting.uploadParts([changed]);
+  expect(lighting.frame(frame, policy).lights?.[0]?.position).toEqual([12, 3, 2]);
+});

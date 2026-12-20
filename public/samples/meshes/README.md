@@ -19,7 +19,7 @@ MESH("Pyramid") { x -1 s .5 R .2 G .65 B .95 }
 OBJ supports positions, normals, 2D UVs and simple planar polygon faces, including
 negative indices. Missing normals are generated. MTL files, imported material
 assignments and vertex colors are not imported. Use the existing MATERIAL syntax;
-textured OBJ needs complete UVs and WebGPU raster. STL has no UVs.
+textured OBJ needs complete UVs and a raster backend. STL has no UVs.
 
 ASCII and binary STL are supported. Each file is limited to 16 MiB and 100,000
 triangles; a scene accepts at most 16 meshes and 200,000 source triangles, with

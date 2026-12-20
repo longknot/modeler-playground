@@ -106,7 +106,7 @@
           <h4 id="asset-image-mode">Add image</h4>
           <label>Resource name <input id="asset-image-name" value="Albedo" aria-label="Image resource name" maxlength="256"></label>
           <label class="file-button">Choose image file<input id="asset-image-file" type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg" aria-label="Choose image file"></label>
-          <p id="asset-image-staged" class="asset-help">Choose an opaque PNG/JPEG. WebGPU raster uses explicit u/v.</p>
+          <p id="asset-image-staged" class="asset-help">Choose an opaque PNG/JPEG. Both raster backends use u/v. BALL generates spherical coordinates automatically.</p>
           <div class="asset-actions"><button id="asset-image-commit" type="button" disabled>Add image</button><button id="asset-image-cancel" type="button" hidden>Cancel replacement</button></div>
           </div></section>
           <section class="asset-section" aria-labelledby="asset-mesh-heading">

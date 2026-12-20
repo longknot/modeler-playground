@@ -1,0 +1,2130 @@
+// FROM ATOM TO GALAXY  •  A continuous, scale-compressed camera journey.
+// Oxygen-16  →  H2O  →  ice  →  Earth  →  planetary orbits  →  spiral arms.
+// The electron paths are a visual shorthand. Sizes, separations and periods
+// have independent artistic scales. +Y up, the camera retreats towards +Z.
+param int Trails = 1 [0, 1]
+param int Orbits = 1 [0, 1]
+param float Twist = 0 [-45, 45]
+preset Journey { Trails=1, Orbits=1, Twist=0 }
+preset OpenSky { Trails=0, Orbits=0, Twist=18 }
+startshape UNIVERSE
+duration 30
+fps 24
+maxiter 300000
+minsize .0000001
+background .004 .008 .023 1
+camerarule EYE
+cameratarget AIM
+lightrule LIGHTING
+rule LIGHTING {
+  LIGHT {x -6700 y 7200 z 3850 R .92 G .899 B .854}
+  LIGHT {x 6500 y 1450 z 2400 R .332 G .546 B .922}
+  LIGHT {x 3000 y -2400 z -6200 R .228 G .398 B .84}
+  LIGHT {x -1300 y -6800 z 2700 R .325 G .226 B .24}
+}
+rule UNIVERSE {
+  WATER {}
+  FROST {}
+  GLOBE {y -20 z -25}
+  SYSTEM {x -144 y -20 z -25}
+  SPIRAL {x 3200 y 395 z -1180}
+  SKY {}
+}
+rule K { FRAME {} }
+rule ROUND { 8*{rz 45} VERTEX {x 1 ry 90} CLOSE CAP }
+rule DUST {
+  VERTEX {x -1 y -.65}
+  VERTEX {x 1 y -.65}
+  VERTEX {y 1.2}
+}
+rule SPARK {
+  DUST {s .89}
+  DUST {rz 180 s .89}
+  4*{rz 90} RAY {}
+}
+rule RAY {
+  VERTEX {x -.185} VERTEX {x .185}
+  VERTEX {y 3.26 R -.27 G -.25 B -.168}
+}
+rule GRAIN {
+ VERTEX {x -1} VERTEX {y -1} VERTEX {x 1}
+ VERTEX {x 1} VERTEX {y 1} VERTEX {x -1}
+}
+// Two inner and six outer electron markers on deliberately symbolic paths.
+rule WATER : TILT {
+ OXYGEN {}
+ 2*{ry 180} HYDROGEN {rz 37.75}
+}
+rule TILT spline {
+ FRAME(0) {ry -4 rz 0} FRAME(2.8) {ry 6 rz 4}
+ FRAME(5) {ry 18 rz -5} FRAME(7.5) {ry -3 rz 0}
+ FRAME(12) {ry -30 rz 42} FRAME(30) {ry -110 rz 194}
+}
+rule HYDROGEN {
+  BOND {x .12 ry 90 R .212 G .542 B .657}
+  BALL {x .253 s .068 R .68 G .867 B 1}
+  HALO {x .253 s .079 rx -8 R .341 G .693 B .964}
+}
+rule BOND { MOVETO {s .009} LINETO(ROUND) {z 12} }
+rule OXYGEN {
+  KERNEL {}
+  ELECTRONS {}
+}
+rule KERNEL : ROTATECORE {
+  2*{ry 180} FOUR {z .009}
+  2*{ry 180} FOUR {z .027 rz 45 s .84}
+}
+rule FOUR {
+  2*{rz 180} PROTON {x .0104 y .0104}
+  2*{rz 180} NEUTRON {x -.0104 y .0104}
+}
+rule PROTON { BALL {s .0126 R 1 G .225 B .055} }
+rule NEUTRON { BALL {s .01235 R .055 G .553 B .92} }
+rule ROTATECORE fps 12 { 360*[ry 2.45] K {} }
+rule ELECTRONS : PRECESS {
+  PAIR {s .071 rx -34 rz 86 R .984 G .575 B .165}
+  PAIR {s .129 rz 14 rx 57 R .176 G .815 B 1}
+  PAIR {s .129 rz 74 rx 57 R .176 G .815 B 1}
+  PAIR {s .129 rz 134 rx 57 R .176 G .815 B 1}
+}
+rule PRECESS fps 12 { 360*[rz 1.9] K {} }
+rule PAIR {
+  $Trails*{} HALO {}
+  WAVE {}
+}
+rule WAVE : REVOLVE { 2*{rz 180} ELECTRON {x 1} }
+rule ELECTRON {
+  BALL {s .052 R .49 G .33 B .4}
+  DUST {y -.087 x -.003 s .022}
+  DUST {y -.149 x -.011 s .014}
+  DUST {y -.21 x -.022 s .009}
+}
+rule REVOLVE { 720*[rz 10] K {} }
+rule HALO { MOVETO {z -.005} LINETO(TRACE) {z .01} }
+rule TRACE {
+ CONTOUR {96*{rz 3.75} VERTEX {x 1} CLOSE}
+ CONTOUR {96*{rz -3.75} VERTEX {x .989} CLOSE}
+ CAP
+}
+// The negative space at the centre keeps the H2O silhouette readable.
+rule FROST : DRIFT {
+  6*{rz 60} LACE {z -.06}
+}
+rule DRIFT spline {
+ FRAME(0) {rz -52} FRAME(6) {rz -15 rx 23}
+ FRAME(10) {rz 14 rx 12} FRAME(15) {rz 65 rx -38}
+ FRAME(30) {rz 201 rx -102}
+}
+rule LACE {
+  RIB {x .365 s 1.65}
+  RIB {x .41 rz 120 s .415}
+  RIB {x .575 rz 120 s .575}
+  GEM {x .475 s .074}
+  FEATHER {}
+  FEATHER {rx 180}
+  GEM {x 1.92 s .122}
+  RIB {x 1.94 s .35}
+}
+rule FEATHER {
+  FORK {x .736 rz 60 s .64}
+  FORK {x 1.184 rz 59 s .79}
+  FORK {x 1.478 rz 56 s .50}
+  RIB {x 1.74 rz 54 s .28}
+}
+rule FORK {
+  RIB {}
+  RIB {x .38 rz 57 s .382}
+  RIB {x .38 rz -57 s .382}
+  RIB {x .66 rz 57 s .23}
+  RIB {x .66 rz -57 s .23}
+  GEM {x .94 s .088}
+}
+rule RIB {
+  MOVETO {ry 90 s .029 R .092 G .594 B .8}
+  LINETO(FACET) {z 26 s .91 R .35 G .214 B .2}
+  LINETO(FACET) {z 9.32 s .06 R .42 G .142 B .1}
+}
+rule FACET {
+ VERTEX {x 1 ry 65 R .49 G .33 B .19}
+ VERTEX {y 1 rx -90}
+ VERTEX {x -1 ry -65 R .49 G .33 B .19}
+ VERTEX {y -1 rx 90}
+ CLOSE CAP
+}
+rule GEM {
+ MOVETO {z -.6 s .26 R .072 G .34 B .65}
+ LINETO(HEXAGON) {z 2.3 s 3.85 G .25 B .28}
+ LINETO(HEXAGON) {z .35 s .68 R .36 G .21}
+ LINETO(HEXAGON) {z .27 s .02 R .47 G .21 B .15}
+}
+rule HEXAGON {6*{rz 60} VERTEX {x 1 ry 47} CLOSE CAP}
+// The blue planet. Land outlines sampled from Natural Earth 1:110m.
+// https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/
+rule GLOBE {
+  EARTH {rz -12 ry -4}
+  MOON {x 32 y 12 z -8 s 4.65}
+  LIMB {z -.72 s 18.09}
+}
+rule LIMB {
+ MOVETO {R .25 G .792 B 1}
+ LINETO(CIRCLE) {z -.002 s 1.014 R -.206 G -.44 B -.3}
+ LINETO(CIRCLE) {z -.002 s 1.024 R -.043 G -.269 B -.438}
+ LINETO(CIRCLE) {z -.002 s 1.048 R -.001 G -.08 B -.26}
+}
+rule CIRCLE {96*{rz 3.75} VERTEX {x 1} CLOSE}
+rule EARTH {
+ BALL {s 18 R .021 G .195 B .505}
+ LAND {}
+ CLOUDS {}
+}
+rule MOON {
+ BALL {R .505 G .52 B .56}
+ MARE {ry -23 rx -23 z .974 s .247}
+ MARE {ry -41 rx -2 z .99 s .18}
+ MARE {ry 11 rx -40 z .99 s .153}
+ MARE {ry 34 rx -21 z .979 s .205}
+ MARE {ry -7 rx 32 z .987 s .179}
+}
+rule MARE {MOVETO {s .89 R .29 G .323 B .399} LINETO(PIT) {z .036 s .02}}
+rule PIT {18*{rz 20} VERTEX {x 1 ry 18} CLOSE CAP}
+// Latitudinal strips of tiles. Each run advances the local meridian.
+rule TILE {
+ VERTEX {x -.33 y -.335} VERTEX {x .33 y -.335} VERTEX {x .33 y .335}
+ VERTEX {x -.33 y -.335} VERTEX {x .33 y .335} VERTEX {x -.33 y .335}
+}
+rule LANDTILE {
+ VERTEX {x -.22 y -.165} VERTEX {x .22 y -.165} VERTEX {x .22 y .165}
+ VERTEX {x -.22 y -.165} VERTEX {x .22 y .165} VERTEX {x -.22 y .165}
+}
+rule LAND {
+ 5*{ry 76.78} LANDTILE {ry 129.66 rx 89 z 18.13 R .78 G .914 B .967}
+ 9*{ry 38.4} LANDTILE {ry 144.1 rx 88 z 18.13 R .78 G .914 B .967}
+ 14*{ry 25.6} LANDTILE {ry 158.5 rx 87 z 18.13 R .78 G .914 B .967}
+ 19*{ry 19.21} LANDTILE {ry 160 rx 86 z 18.13 R .78 G .914 B .967}
+ 1*{ry 15.37} LANDTILE {ry 160.28 rx 85 z 18.13 R .78 G .914 B .967}
+ 21*{ry 15.37} LANDTILE {ry -178.87 rx 85 z 18.13 R .78 G .914 B .967}
+ 25*{ry 12.82} LANDTILE {ry -147.17 rx 84 z 18.13 R .78 G .914 B .967}
+ 9*{ry 11} LANDTILE {ry -112.38 rx 83 z 18.13 R .78 G .914 B .967}
+ 20*{ry 11} LANDTILE {ry -111.52 rx 83 z 18.13 R .78 G .914 B .967}
+ 9*{ry 9.63} LANDTILE {ry -66.14 rx 82 z 18.13 R .78 G .914 B .967}
+ 1*{ry 9.63} LANDTILE {ry -54.35 rx 82 z 18.13 R .78 G .914 B .967}
+ 21*{ry 9.63} LANDTILE {ry -52.93 rx 82 z 18.13 R .78 G .914 B .967}
+ 9*{ry 8.57} LANDTILE {ry -1.26 rx 81 z 18.13 R .78 G .914 B .967}
+ 23*{ry 8.57} LANDTILE {ry 33.37 rx 81 z 18.13 R .78 G .914 B .967}
+ 9*{ry 7.72} LANDTILE {ry 86.62 rx 80 z 18.13 R .78 G .914 B .967}
+ 1*{ry 7.72} LANDTILE {ry 111.7 rx 80 z 18.13 R .78 G .914 B .967}
+ 25*{ry 7.72} LANDTILE {ry 124.94 rx 80 z 18.13 R .78 G .914 B .967}
+ 1*{ry 7.02} LANDTILE {ry 158.23 rx 79 z 18.13 R .78 G .914 B .967}
+ 11*{ry 7.02} LANDTILE {ry 160.64 rx 79 z 18.13 R .78 G .914 B .967}
+ 1*{ry 7.02} LANDTILE {ry -171.61 rx 79 z 18.13 R .78 G .914 B .967}
+ 29*{ry 7.02} LANDTILE {ry -165.74 rx 79 z 18.13 R .78 G .914 B .967}
+ 13*{ry 6.45} LANDTILE {ry -129.51 rx 78 z 18.13 R .78 G .914 B .967}
+ 1*{ry 6.45} LANDTILE {ry -105.3 rx 78 z 18.13 R .78 G .914 B .967}
+ 31*{ry 6.45} LANDTILE {ry -96.88 rx 78 z 18.13 R .78 G .914 B .967}
+ 12*{ry 5.96} LANDTILE {ry -50.42 rx 77 z 18.13 R .78 G .914 B .967}
+ 32*{ry 5.96} LANDTILE {ry -1.52 rx 77 z 18.13 R .78 G .914 B .967}
+ 14*{ry 5.54} LANDTILE {ry 50.3 rx 76 z 18.13 R .78 G .914 B .967}
+ 33*{ry 5.54} LANDTILE {ry 98.4 rx 76 z 18.13 R .78 G .914 B .967}
+ 6*{ry 5.18} LANDTILE {ry 156.85 rx 75 z 18.13 R .78 G .914 B .967}
+ 1*{ry 5.18} LANDTILE {ry 158.28 rx 75 z 18.13 R .78 G .914 B .967}
+ 7*{ry 5.18} LANDTILE {ry 159.74 rx 75 z 18.13 R .78 G .914 B .967}
+ 35*{ry 5.18} LANDTILE {ry -152.95 rx 75 z 18.13 R .78 G .914 B .967}
+ 1*{ry 4.86} LANDTILE {ry -80.67 rx 74 z 18.13 R .78 G .914 B .967}
+ 1*{ry 4.86} LANDTILE {ry -78.84 rx 74 z 18.13 R .78 G .914 B .967}
+ 9*{ry 4.86} LANDTILE {ry -71.02 rx 74 z 18.13 R .78 G .914 B .967}
+ 38*{ry 4.86} LANDTILE {ry -27.37 rx 74 z 18.13 R .78 G .914 B .967}
+ 1*{ry 4.58} LANDTILE {ry 61.08 rx 73 z 18.13 R .78 G .914 B .967}
+ 1*{ry 4.58} LANDTILE {ry 68.59 rx 73 z 18.13 R .78 G .914 B .967}
+ 2*{ry 4.58} LANDTILE {ry 85.94 rx 73 z 18.13 R .78 G .914 B .967}
+ 40*{ry 4.58} LANDTILE {ry 132.29 rx 73 z 18.13 R .78 G .914 B .967}
+ 1*{ry 4.34} LANDTILE {ry -139.35 rx 72 z 18.13 R .78 G .914 B .967}
+ 1*{ry 4.34} LANDTILE {ry -115.18 rx 72 z 18.13 R .78 G .914 B .967}
+ 1*{ry 4.34} LANDTILE {ry -111.97 rx 72 z 18.13 R .78 G .914 B .967}
+ 18*{ry 4.34} LANDTILE {ry -60.54 rx 72 z 18.13 R .78 G .914 B .967}
+ 23*{ry 4.34} LANDTILE {ry -56.78 rx 72 z 18.13 R .78 G .914 B .967}
+ 1*{ry 4.12} LANDTILE {ry 60.03 rx 71 z 18.13 R .78 G .914 B .967}
+ 2*{ry 4.12} LANDTILE {ry 59.37 rx 71 z 18.13 R .78 G .914 B .967}
+ 16*{ry 4.12} LANDTILE {ry 122.92 rx 71 z 18.13 R .78 G .914 B .967}
+ 23*{ry 4.12} LANDTILE {ry 127.14 rx 71 z 18.13 R .78 G .914 B .967}
+ 1*{ry 3.92} LANDTILE {ry -113.04 rx 70 z 18.13 R .78 G .914 B .967}
+ 2*{ry 3.92} LANDTILE {ry -114.02 rx 70 z 18.13 R .78 G .914 B .967}
+ 1*{ry 3.92} LANDTILE {ry -36.12 rx 70 z 18.13 R .78 G .914 B .967}
+ 10*{ry 3.92} LANDTILE {ry -26.79 rx 70 z 18.13 R .78 G .914 B .967}
+ 22*{ry 3.92} LANDTILE {ry -21.93 rx 70 z 18.13 R .78 G .914 B .967}
+ 1*{ry 3.74} LANDTILE {ry 110.56 rx 69 z 18.13 R .78 G .914 B .967}
+ 1*{ry 3.74} LANDTILE {ry -153.08 rx 69 z 18.13 R .78 G .914 B .967}
+ 8*{ry 3.74} LANDTILE {ry -148.97 rx 69 z 18.13 R .78 G .914 B .967}
+ 21*{ry 3.74} LANDTILE {ry -141.47 rx 69 z 18.13 R .78 G .914 B .967}
+ 1*{ry 3.58} LANDTILE {ry -5.89 rx 68 z 18.13 R .78 G .914 B .967}
+ 5*{ry 3.58} LANDTILE {ry 103.56 rx 68 z 18.13 R .78 G .914 B .967}
+ 2*{ry 3.58} LANDTILE {ry 103.09 rx 68 z 18.13 R .78 G .914 B .967}
+ 19*{ry 3.58} LANDTILE {ry 113.57 rx 68 z 18.13 R .78 G .914 B .967}
+ 1*{ry 3.43} LANDTILE {ry -101.83 rx 67 z 18.13 R .78 G .914 B .967}
+ 2*{ry 3.43} LANDTILE {ry 13.23 rx 67 z 18.13 R .78 G .914 B .967}
+ 1*{ry 3.43} LANDTILE {ry 41.96 rx 67 z 18.13 R .78 G .914 B .967}
+ 5*{ry 3.43} LANDTILE {ry 52.58 rx 67 z 18.13 R .78 G .914 B .967}
+ 7*{ry 3.43} LANDTILE {ry 56.51 rx 67 z 18.13 R .78 G .914 B .967}
+ 1*{ry 3.29} LANDTILE {ry -154.57 rx 66 z 18.13 R .345 G .59 B .364}
+ 1*{ry 3.29} LANDTILE {ry -39.18 rx 66 z 18.13 R .345 G .59 B .364}
+ 1*{ry 3.29} LANDTILE {ry 6.03 rx 66 z 18.13 R .345 G .59 B .364}
+ 1*{ry 3.29} LANDTILE {ry 13.19 rx 66 z 18.13 R .345 G .59 B .364}
+ 1*{ry 3.29} LANDTILE {ry 31.63 rx 66 z 18.13 R .345 G .59 B .364}
+ 1*{ry 3.17} LANDTILE {ry -170.01 rx 65 z 18.13 R .345 G .59 B .364}
+ 1*{ry 3.06} LANDTILE {ry -169.11 rx 64 z 18.13 R .345 G .59 B .364}
+ 2*{ry 2.34} LANDTILE {ry 177.43 rx 55 z 18.13 R .345 G .59 B .364}
+ 1*{ry 2.34} LANDTILE {ry 176.94 rx 55 z 18.13 R .345 G .59 B .364}
+ 1*{ry 2.28} LANDTILE {ry 168.44 rx 54 z 18.13 R .345 G .59 B .364}
+ 2*{ry 2.28} LANDTILE {ry 168.09 rx 54 z 18.13 R .345 G .59 B .364}
+ 1*{ry 2.23} LANDTILE {ry 161.79 rx 53 z 18.13 R .345 G .59 B .364}
+ 1*{ry 2.23} LANDTILE {ry 162.39 rx 53 z 18.13 R .345 G .59 B .364}
+ 3*{ry 2.18} LANDTILE {ry 155.54 rx 52 z 18.13 R .345 G .59 B .364}
+ 1*{ry 2.18} LANDTILE {ry 162.41 rx 52 z 18.13 R .345 G .59 B .364}
+ 1*{ry 2.18} LANDTILE {ry 161.73 rx 52 z 18.13 R .345 G .59 B .364}
+ 3*{ry 2.13} LANDTILE {ry 144.52 rx 51 z 18.13 R .345 G .59 B .364}
+ 4*{ry 2.08} LANDTILE {ry 137.41 rx 50 z 18.13 R .345 G .59 B .364}
+ 4*{ry 2.04} LANDTILE {ry 129.54 rx 49 z 18.13 R .345 G .59 B .364}
+ 1*{ry 2.04} LANDTILE {ry -94.68 rx 49 z 18.13 R .345 G .59 B .364}
+ 5*{ry 2} LANDTILE {ry 119.28 rx 48 z 18.13 R .345 G .59 B .364}
+ 4*{ry 1.96} LANDTILE {ry 110.57 rx 47 z 18.13 R .345 G .59 B .364}
+ 4*{ry 1.93} LANDTILE {ry 102.03 rx 46 z 18.13 R .345 G .59 B .364}
+ 2*{ry 1.93} LANDTILE {ry -24.04 rx 46 z 18.13 R .345 G .59 B .364}
+ 5*{ry 1.9} LANDTILE {ry 90.74 rx 45 z 18.13 R .345 G .59 B .364}
+ 2*{ry 1.9} LANDTILE {ry -36.71 rx 45 z 18.13 R .345 G .59 B .364}
+ 4*{ry 1.86} LANDTILE {ry 79.34 rx 44 z 18.13 R .345 G .59 B .364}
+ 2*{ry 1.86} LANDTILE {ry -46.68 rx 44 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.83} LANDTILE {ry 66.24 rx 43 z 18.13 R .345 G .59 B .364}
+ 5*{ry 1.83} LANDTILE {ry 65.99 rx 43 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.83} LANDTILE {ry -84.21 rx 43 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.83} LANDTILE {ry -60.75 rx 43 z 18.13 R .345 G .59 B .364}
+ 5*{ry 1.8} LANDTILE {ry 52.46 rx 42 z 18.13 R .345 G .59 B .364}
+ 2*{ry 1.8} LANDTILE {ry -97.51 rx 42 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.8} LANDTILE {ry -74.27 rx 42 z 18.13 R .345 G .59 B .364}
+ 5*{ry 1.78} LANDTILE {ry 38.19 rx 41 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.78} LANDTILE {ry 38.85 rx 41 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.78} LANDTILE {ry -114.13 rx 41 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.78} LANDTILE {ry -113.66 rx 41 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.78} LANDTILE {ry -90.46 rx 41 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.78} LANDTILE {ry -89.28 rx 41 z 18.13 R .345 G .59 B .364}
+ 7*{ry 1.75} LANDTILE {ry 20.19 rx 40 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.75} LANDTILE {ry -102.87 rx 40 z 18.13 R .345 G .59 B .364}
+ 6*{ry 1.72} LANDTILE {ry 7.38 rx 39 z 18.13 R .345 G .59 B .364}
+ 2*{ry 1.72} LANDTILE {ry -115.61 rx 39 z 18.13 R .345 G .59 B .364}
+ 9*{ry 1.7} LANDTILE {ry -6.65 rx 38 z 18.13 R .345 G .59 B .364}
+ 2*{ry 1.7} LANDTILE {ry -167.75 rx 38 z 18.13 R .345 G .59 B .364}
+ 2*{ry 1.7} LANDTILE {ry -167.39 rx 38 z 18.13 R .345 G .59 B .364}
+ 2*{ry 1.7} LANDTILE {ry -140.64 rx 38 z 18.13 R .345 G .59 B .364}
+ 10*{ry 1.68} LANDTILE {ry -32.31 rx 37 z 18.13 R .345 G .59 B .364}
+ 6*{ry 1.68} LANDTILE {ry 164.17 rx 37 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.68} LANDTILE {ry -171.81 rx 37 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.68} LANDTILE {ry -172.72 rx 37 z 18.13 R .345 G .59 B .364}
+ 9*{ry 1.66} LANDTILE {ry -61.65 rx 36 z 18.13 R .345 G .59 B .364}
+ 7*{ry 1.66} LANDTILE {ry 134.91 rx 36 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.66} LANDTILE {ry 157.61 rx 36 z 18.13 R .345 G .59 B .364}
+ 9*{ry 1.64} LANDTILE {ry -89.73 rx 35 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.64} LANDTILE {ry 84.41 rx 35 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.64} LANDTILE {ry 102.84 rx 35 z 18.13 R .345 G .59 B .364}
+ 8*{ry 1.64} LANDTILE {ry 102.63 rx 35 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.64} LANDTILE {ry 123.89 rx 35 z 18.13 R .345 G .59 B .364}
+ 8*{ry 1.62} LANDTILE {ry -121.8 rx 34 z 18.13 R .345 G .59 B .364}
+ 3*{ry 1.62} LANDTILE {ry -121.47 rx 34 z 18.13 R .345 G .59 B .364}
+ 2*{ry 1.62} LANDTILE {ry -49.27 rx 34 z 18.13 R .345 G .59 B .364}
+ 3*{ry 1.62} LANDTILE {ry 43.81 rx 34 z 18.13 R .64 G .58 B .325}
+ 1*{ry 1.62} LANDTILE {ry 59.01 rx 34 z 18.13 R .64 G .58 B .325}
+ 8*{ry 1.62} LANDTILE {ry 60.24 rx 34 z 18.13 R .64 G .58 B .325}
+ 12*{ry 1.6} LANDTILE {ry -162.35 rx 33 z 18.13 R .345 G .59 B .364}
+ 6*{ry 1.6} LANDTILE {ry -91.66 rx 33 z 18.13 R .345 G .59 B .364}
+ 5*{ry 1.6} LANDTILE {ry -3.49 rx 33 z 18.13 R .64 G .58 B .325}
+ 2*{ry 1.6} LANDTILE {ry 6.97 rx 33 z 18.13 R .64 G .58 B .325}
+ 9*{ry 1.6} LANDTILE {ry 6.96 rx 33 z 18.13 R .64 G .58 B .325}
+ 12*{ry 1.58} LANDTILE {ry 143.79 rx 32 z 18.13 R .345 G .59 B .364}
+ 7*{ry 1.58} LANDTILE {ry -145.85 rx 32 z 18.13 R .345 G .59 B .364}
+ 8*{ry 1.58} LANDTILE {ry -59.46 rx 32 z 18.13 R .64 G .58 B .325}
+ 13*{ry 1.58} LANDTILE {ry -55.24 rx 32 z 18.13 R .64 G .58 B .325}
+ 13*{ry 1.56} LANDTILE {ry 80.45 rx 31 z 18.13 R .345 G .59 B .364}
+ 8*{ry 1.56} LANDTILE {ry 149.22 rx 31 z 18.13 R .345 G .59 B .364}
+ 24*{ry 1.56} LANDTILE {ry -125.48 rx 31 z 18.13 R .64 G .58 B .325}
+ 14*{ry 1.55} LANDTILE {ry 10.01 rx 30 z 18.13 R .345 G .59 B .364}
+ 9*{ry 1.55} LANDTILE {ry 76.9 rx 30 z 18.13 R .345 G .59 B .364}
+ 25*{ry 1.55} LANDTILE {ry 160.65 rx 30 z 18.13 R .64 G .58 B .325}
+ 14*{ry 1.53} LANDTILE {ry -63.9 rx 29 z 18.13 R .345 G .59 B .364}
+ 10*{ry 1.53} LANDTILE {ry 2.35 rx 29 z 18.13 R .345 G .59 B .364}
+ 25*{ry 1.53} LANDTILE {ry 85.48 rx 29 z 18.13 R .64 G .58 B .325}
+ 15*{ry 1.52} LANDTILE {ry -139.02 rx 28 z 18.13 R .345 G .59 B .364}
+ 11*{ry 1.52} LANDTILE {ry -74.79 rx 28 z 18.13 R .345 G .59 B .364}
+ 26*{ry 1.52} LANDTILE {ry 6.78 rx 28 z 18.13 R .64 G .58 B .325}
+ 15*{ry 1.5} LANDTILE {ry 142.26 rx 27 z 18.13 R .16 G .54 B .36}
+ 12*{ry 1.5} LANDTILE {ry -154.33 rx 27 z 18.13 R .16 G .54 B .36}
+ 26*{ry 1.5} LANDTILE {ry -73.34 rx 27 z 18.13 R .64 G .58 B .325}
+ 15*{ry 1.49} LANDTILE {ry 62.89 rx 26 z 18.13 R .16 G .54 B .36}
+ 12*{ry 1.49} LANDTILE {ry 126.2 rx 26 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.49} LANDTILE {ry -153.48 rx 26 z 18.13 R .64 G .58 B .325}
+ 26*{ry 1.49} LANDTILE {ry -153.72 rx 26 z 18.13 R .64 G .58 B .325}
+ 15*{ry 1.48} LANDTILE {ry -17.03 rx 25 z 18.13 R .16 G .54 B .36}
+ 13*{ry 1.48} LANDTILE {ry 45.66 rx 25 z 18.13 R .16 G .54 B .36}
+ 2*{ry 1.48} LANDTILE {ry 55.81 rx 25 z 18.13 R .16 G .54 B .36}
+ 26*{ry 1.48} LANDTILE {ry 122.77 rx 25 z 18.13 R .64 G .58 B .325}
+ 17*{ry 1.47} LANDTILE {ry -100.42 rx 24 z 18.13 R .16 G .54 B .36}
+ 14*{ry 1.47} LANDTILE {ry -39.93 rx 24 z 18.13 R .16 G .54 B .36}
+ 3*{ry 1.47} LANDTILE {ry -31.8 rx 24 z 18.13 R .16 G .54 B .36}
+ 26*{ry 1.47} LANDTILE {ry 33.78 rx 24 z 18.13 R .64 G .58 B .325}
+ 19*{ry 1.46} LANDTILE {ry 171.55 rx 23 z 18.13 R .16 G .54 B .36}
+ 14*{ry 1.46} LANDTILE {ry -130.82 rx 23 z 18.13 R .16 G .54 B .36}
+ 3*{ry 1.46} LANDTILE {ry -122.59 rx 23 z 18.13 R .16 G .54 B .36}
+ 25*{ry 1.46} LANDTILE {ry -56.3 rx 23 z 18.13 R .64 G .58 B .325}
+ 20*{ry 1.45} LANDTILE {ry 83.01 rx 22 z 18.13 R .16 G .54 B .36}
+ 15*{ry 1.45} LANDTILE {ry 138.02 rx 22 z 18.13 R .16 G .54 B .36}
+ 3*{ry 1.45} LANDTILE {ry 145.86 rx 22 z 18.13 R .16 G .54 B .36}
+ 24*{ry 1.45} LANDTILE {ry -147.33 rx 22 z 18.13 R .64 G .58 B .325}
+ 1*{ry 1.45} LANDTILE {ry -131.04 rx 22 z 18.13 R .64 G .58 B .325}
+ 20*{ry 1.44} LANDTILE {ry -8.07 rx 21 z 18.13 R .16 G .54 B .36}
+ 15*{ry 1.44} LANDTILE {ry 46.4 rx 21 z 18.13 R .16 G .54 B .36}
+ 3*{ry 1.44} LANDTILE {ry 55.36 rx 21 z 18.13 R .16 G .54 B .36}
+ 23*{ry 1.44} LANDTILE {ry 123.07 rx 21 z 18.13 R .64 G .58 B .325}
+ 1*{ry 1.44} LANDTILE {ry 138.41 rx 21 z 18.13 R .64 G .58 B .325}
+ 21*{ry 1.43} LANDTILE {ry -97.62 rx 20 z 18.13 R .16 G .54 B .36}
+ 15*{ry 1.43} LANDTILE {ry -44.38 rx 20 z 18.13 R .16 G .54 B .36}
+ 3*{ry 1.43} LANDTILE {ry -34.56 rx 20 z 18.13 R .16 G .54 B .36}
+ 20*{ry 1.43} LANDTILE {ry 36.12 rx 20 z 18.13 R .64 G .58 B .325}
+ 22*{ry 1.42} LANDTILE {ry 177.54 rx 19 z 18.13 R .16 G .54 B .36}
+ 16*{ry 1.42} LANDTILE {ry -130.3 rx 19 z 18.13 R .16 G .54 B .36}
+ 3*{ry 1.42} LANDTILE {ry -121.28 rx 19 z 18.13 R .16 G .54 B .36}
+ 18*{ry 1.42} LANDTILE {ry -48.87 rx 19 z 18.13 R .64 G .58 B .325}
+ 22*{ry 1.41} LANDTILE {ry 93.68 rx 18 z 18.13 R .16 G .54 B .36}
+ 18*{ry 1.41} LANDTILE {ry 145.04 rx 18 z 18.13 R .16 G .54 B .36}
+ 4*{ry 1.41} LANDTILE {ry 151.86 rx 18 z 18.13 R .16 G .54 B .36}
+ 17*{ry 1.41} LANDTILE {ry -135.47 rx 18 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.41} LANDTILE {ry -104.38 rx 18 z 18.13 R .16 G .54 B .36}
+ 24*{ry 1.4} LANDTILE {ry 4.5 rx 17 z 18.13 R .16 G .54 B .36}
+ 19*{ry 1.4} LANDTILE {ry 55.29 rx 17 z 18.13 R .16 G .54 B .36}
+ 4*{ry 1.4} LANDTILE {ry 60.87 rx 17 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.4} LANDTILE {ry 133.36 rx 17 z 18.13 R .16 G .54 B .36}
+ 11*{ry 1.4} LANDTILE {ry 133.44 rx 17 z 18.13 R .16 G .54 B .36}
+ 4*{ry 1.4} LANDTILE {ry 135.01 rx 17 z 18.13 R .16 G .54 B .36}
+ 25*{ry 1.39} LANDTILE {ry -85.11 rx 16 z 18.13 R .16 G .54 B .36}
+ 20*{ry 1.39} LANDTILE {ry -33.95 rx 16 z 18.13 R .16 G .54 B .36}
+ 3*{ry 1.39} LANDTILE {ry -28.29 rx 16 z 18.13 R .16 G .54 B .36}
+ 9*{ry 1.39} LANDTILE {ry 46.56 rx 16 z 18.13 R .16 G .54 B .36}
+ 3*{ry 1.39} LANDTILE {ry 50.83 rx 16 z 18.13 R .16 G .54 B .36}
+ 26*{ry 1.39} LANDTILE {ry -169.95 rx 15 z 18.13 R .16 G .54 B .36}
+ 21*{ry 1.39} LANDTILE {ry -119.02 rx 15 z 18.13 R .16 G .54 B .36}
+ 2*{ry 1.39} LANDTILE {ry -112.61 rx 15 z 18.13 R .16 G .54 B .36}
+ 8*{ry 1.39} LANDTILE {ry -38.08 rx 15 z 18.13 R .16 G .54 B .36}
+ 3*{ry 1.39} LANDTILE {ry -32.43 rx 15 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.39} LANDTILE {ry -11.86 rx 15 z 18.13 R .16 G .54 B .36}
+ 27*{ry 1.38} LANDTILE {ry 104.3 rx 14 z 18.13 R .16 G .54 B .36}
+ 20*{ry 1.38} LANDTILE {ry 155.98 rx 14 z 18.13 R .16 G .54 B .36}
+ 2*{ry 1.38} LANDTILE {ry 163.38 rx 14 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.38} LANDTILE {ry -120.84 rx 14 z 18.13 R .16 G .54 B .36}
+ 5*{ry 1.38} LANDTILE {ry -119.09 rx 14 z 18.13 R .16 G .54 B .36}
+ 2*{ry 1.38} LANDTILE {ry -114.08 rx 14 z 18.13 R .16 G .54 B .36}
+ 28*{ry 1.38} LANDTILE {ry 25.09 rx 13 z 18.13 R .16 G .54 B .36}
+ 20*{ry 1.38} LANDTILE {ry 76.18 rx 13 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.38} LANDTILE {ry 84.33 rx 13 z 18.13 R .16 G .54 B .36}
+ 5*{ry 1.38} LANDTILE {ry 164.26 rx 13 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.38} LANDTILE {ry 169.29 rx 13 z 18.13 R .16 G .54 B .36}
+ 29*{ry 1.37} LANDTILE {ry -51.26 rx 12 z 18.13 R .16 G .54 B .36}
+ 20*{ry 1.37} LANDTILE {ry -0.36 rx 12 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.37} LANDTILE {ry 91.61 rx 12 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.37} LANDTILE {ry 99.33 rx 12 z 18.13 R .16 G .54 B .36}
+ 30*{ry 1.37} LANDTILE {ry -121.79 rx 11 z 18.13 R .16 G .54 B .36}
+ 20*{ry 1.37} LANDTILE {ry -71.56 rx 11 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.37} LANDTILE {ry 29.41 rx 11 z 18.13 R .16 G .54 B .36}
+ 31*{ry 1.36} LANDTILE {ry 168.07 rx 10 z 18.13 R .16 G .54 B .36}
+ 20*{ry 1.36} LANDTILE {ry -142.91 rx 10 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.36} LANDTILE {ry -63.47 rx 10 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.36} LANDTILE {ry -61.08 rx 10 z 18.13 R .16 G .54 B .36}
+ 2*{ry 1.36} LANDTILE {ry -38.25 rx 10 z 18.13 R .16 G .54 B .36}
+ 32*{ry 1.36} LANDTILE {ry 92.78 rx 9 z 18.13 R .16 G .54 B .36}
+ 20*{ry 1.36} LANDTILE {ry 140.56 rx 9 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.36} LANDTILE {ry -142.8 rx 9 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.36} LANDTILE {ry -135.84 rx 9 z 18.13 R .16 G .54 B .36}
+ 2*{ry 1.36} LANDTILE {ry -121.18 rx 9 z 18.13 R .16 G .54 B .36}
+ 2*{ry 1.36} LANDTILE {ry -118.39 rx 9 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.36} LANDTILE {ry -107.04 rx 9 z 18.13 R .16 G .54 B .36}
+ 33*{ry 1.35} LANDTILE {ry 11.83 rx 8 z 18.13 R .16 G .54 B .36}
+ 19*{ry 1.35} LANDTILE {ry 60.03 rx 8 z 18.13 R .16 G .54 B .36}
+ 4*{ry 1.35} LANDTILE {ry 130.92 rx 8 z 18.13 R .16 G .54 B .36}
+ 4*{ry 1.35} LANDTILE {ry 153.73 rx 8 z 18.13 R .16 G .54 B .36}
+ 2*{ry 1.35} LANDTILE {ry 155.83 rx 8 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.35} LANDTILE {ry 166.15 rx 8 z 18.13 R .16 G .54 B .36}
+ 33*{ry 1.35} LANDTILE {ry -73.49 rx 7 z 18.13 R .16 G .54 B .36}
+ 20*{ry 1.35} LANDTILE {ry -25.75 rx 7 z 18.13 R .16 G .54 B .36}
+ 5*{ry 1.35} LANDTILE {ry 40.75 rx 7 z 18.13 R .16 G .54 B .36}
+ 6*{ry 1.35} LANDTILE {ry 66.67 rx 7 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.35} LANDTILE {ry 76.04 rx 7 z 18.13 R .16 G .54 B .36}
+ 34*{ry 1.35} LANDTILE {ry -162.63 rx 6 z 18.13 R .16 G .54 B .36}
+ 20*{ry 1.35} LANDTILE {ry -115.44 rx 6 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.35} LANDTILE {ry -48.46 rx 6 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.35} LANDTILE {ry -22.03 rx 6 z 18.13 R .16 G .54 B .36}
+ 7*{ry 1.35} LANDTILE {ry -19.03 rx 6 z 18.13 R .16 G .54 B .36}
+ 2*{ry 1.35} LANDTILE {ry -18.07 rx 6 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.35} LANDTILE {ry -14.88 rx 6 z 18.13 R .16 G .54 B .36}
+ 33*{ry 1.35} LANDTILE {ry 108.06 rx 5 z 18.13 R .16 G .54 B .36}
+ 20*{ry 1.35} LANDTILE {ry 156.78 rx 5 z 18.13 R .16 G .54 B .36}
+ 2*{ry 1.35} LANDTILE {ry -138.73 rx 5 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.35} LANDTILE {ry -125.63 rx 5 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.35} LANDTILE {ry -124.14 rx 5 z 18.13 R .16 G .54 B .36}
+ 7*{ry 1.35} LANDTILE {ry -110.89 rx 5 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.35} LANDTILE {ry -105.97 rx 5 z 18.13 R .16 G .54 B .36}
+ 32*{ry 1.34} LANDTILE {ry 20.55 rx 4 z 18.13 R .16 G .54 B .36}
+ 21*{ry 1.34} LANDTILE {ry 70.06 rx 4 z 18.13 R .16 G .54 B .36}
+ 3*{ry 1.34} LANDTILE {ry 132.74 rx 4 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.34} LANDTILE {ry 145.87 rx 4 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.34} LANDTILE {ry 146.56 rx 4 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.34} LANDTILE {ry 156.36 rx 4 z 18.13 R .16 G .54 B .36}
+ 8*{ry 1.34} LANDTILE {ry 156.77 rx 4 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.34} LANDTILE {ry 163.93 rx 4 z 18.13 R .16 G .54 B .36}
+ 30*{ry 1.34} LANDTILE {ry -69.5 rx 3 z 18.13 R .16 G .54 B .36}
+ 22*{ry 1.34} LANDTILE {ry -19.32 rx 3 z 18.13 R .16 G .54 B .36}
+ 3*{ry 1.34} LANDTILE {ry 42.61 rx 3 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.34} LANDTILE {ry 47.28 rx 3 z 18.13 R .16 G .54 B .36}
+ 4*{ry 1.34} LANDTILE {ry 46.82 rx 3 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.34} LANDTILE {ry 48.99 rx 3 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.34} LANDTILE {ry 49.7 rx 3 z 18.13 R .16 G .54 B .36}
+ 2*{ry 1.34} LANDTILE {ry 55.15 rx 3 z 18.13 R .16 G .54 B .36}
+ 2*{ry 1.34} LANDTILE {ry 56.93 rx 3 z 18.13 R .16 G .54 B .36}
+ 5*{ry 1.34} LANDTILE {ry 57.57 rx 3 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.34} LANDTILE {ry 66.23 rx 3 z 18.13 R .16 G .54 B .36}
+ 27*{ry 1.34} LANDTILE {ry -166.75 rx 2 z 18.13 R .16 G .54 B .36}
+ 24*{ry 1.34} LANDTILE {ry -113.08 rx 2 z 18.13 R .16 G .54 B .36}
+ 3*{ry 1.34} LANDTILE {ry -53.57 rx 2 z 18.13 R .16 G .54 B .36}
+ 5*{ry 1.34} LANDTILE {ry -48.38 rx 2 z 18.13 R .16 G .54 B .36}
+ 2*{ry 1.34} LANDTILE {ry -46.01 rx 2 z 18.13 R .16 G .54 B .36}
+ 2*{ry 1.34} LANDTILE {ry -35.89 rx 2 z 18.13 R .16 G .54 B .36}
+ 2*{ry 1.34} LANDTILE {ry -33.79 rx 2 z 18.13 R .16 G .54 B .36}
+ 24*{ry 1.34} LANDTILE {ry 106.12 rx 1 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.34} LANDTILE {ry 106.71 rx 1 z 18.13 R .16 G .54 B .36}
+ 25*{ry 1.34} LANDTILE {ry 162.06 rx 1 z 18.13 R .16 G .54 B .36}
+ 3*{ry 1.34} LANDTILE {ry -139.99 rx 1 z 18.13 R .16 G .54 B .36}
+ 6*{ry 1.34} LANDTILE {ry -134.82 rx 1 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.34} LANDTILE {ry -132.85 rx 1 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.34} LANDTILE {ry -132.07 rx 1 z 18.13 R .16 G .54 B .36}
+ 3*{ry 1.34} LANDTILE {ry -124.52 rx 1 z 18.13 R .16 G .54 B .36}
+ 22*{ry 1.34} LANDTILE {ry 21.05 rx 0 z 18.13 R .16 G .54 B .36}
+ 25*{ry 1.34} LANDTILE {ry 80.95 rx 0 z 18.13 R .16 G .54 B .36}
+ 3*{ry 1.34} LANDTILE {ry 137.77 rx 0 z 18.13 R .16 G .54 B .36}
+ 6*{ry 1.34} LANDTILE {ry 143.37 rx 0 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.34} LANDTILE {ry 145.39 rx 0 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.34} LANDTILE {ry 151.92 rx 0 z 18.13 R .16 G .54 B .36}
+ 22*{ry 1.34} LANDTILE {ry -56.07 rx -1 z 18.13 R .16 G .54 B .36}
+ 26*{ry 1.34} LANDTILE {ry 3.27 rx -1 z 18.13 R .16 G .54 B .36}
+ 3*{ry 1.34} LANDTILE {ry 57.97 rx -1 z 18.13 R .16 G .54 B .36}
+ 7*{ry 1.34} LANDTILE {ry 64.34 rx -1 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.34} LANDTILE {ry 66.19 rx -1 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.34} LANDTILE {ry 68.24 rx -1 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.34} LANDTILE {ry 70.39 rx -1 z 18.13 R .16 G .54 B .36}
+ 21*{ry 1.34} LANDTILE {ry -136.98 rx -2 z 18.13 R .16 G .54 B .36}
+ 27*{ry 1.34} LANDTILE {ry -77.02 rx -2 z 18.13 R .16 G .54 B .36}
+ 3*{ry 1.34} LANDTILE {ry -24.6 rx -2 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.34} LANDTILE {ry -24.03 rx -2 z 18.13 R .16 G .54 B .36}
+ 5*{ry 1.34} LANDTILE {ry -16.78 rx -2 z 18.13 R .16 G .54 B .36}
+ 20*{ry 1.34} LANDTILE {ry 147.61 rx -3 z 18.13 R .16 G .54 B .36}
+ 28*{ry 1.34} LANDTILE {ry -152.02 rx -3 z 18.13 R .16 G .54 B .36}
+ 2*{ry 1.34} LANDTILE {ry -101.75 rx -3 z 18.13 R .16 G .54 B .36}
+ 2*{ry 1.34} LANDTILE {ry -100.63 rx -3 z 18.13 R .16 G .54 B .36}
+ 4*{ry 1.34} LANDTILE {ry -92.1 rx -3 z 18.13 R .16 G .54 B .36}
+ 20*{ry 1.34} LANDTILE {ry 72.57 rx -4 z 18.13 R .16 G .54 B .36}
+ 29*{ry 1.34} LANDTILE {ry 132.26 rx -4 z 18.13 R .16 G .54 B .36}
+ 2*{ry 1.34} LANDTILE {ry -179.25 rx -4 z 18.13 R .16 G .54 B .36}
+ 2*{ry 1.34} LANDTILE {ry -177.38 rx -4 z 18.13 R .16 G .54 B .36}
+ 3*{ry 1.34} LANDTILE {ry -166.97 rx -4 z 18.13 R .16 G .54 B .36}
+ 19*{ry 1.35} LANDTILE {ry -2.49 rx -5 z 18.13 R .16 G .54 B .36}
+ 3*{ry 1.35} LANDTILE {ry 40.04 rx -5 z 18.13 R .16 G .54 B .36}
+ 2*{ry 1.35} LANDTILE {ry 41.95 rx -5 z 18.13 R .16 G .54 B .36}
+ 32*{ry 1.35} LANDTILE {ry 48.04 rx -5 z 18.13 R .16 G .54 B .36}
+ 2*{ry 1.35} LANDTILE {ry 94.81 rx -5 z 18.13 R .16 G .54 B .36}
+ 2*{ry 1.35} LANDTILE {ry 97.41 rx -5 z 18.13 R .16 G .54 B .36}
+ 3*{ry 1.35} LANDTILE {ry 109.01 rx -5 z 18.13 R .16 G .54 B .36}
+ 15*{ry 1.35} LANDTILE {ry -87.22 rx -6 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.35} LANDTILE {ry -85.88 rx -6 z 18.13 R .16 G .54 B .36}
+ 9*{ry 1.35} LANDTILE {ry -42.12 rx -6 z 18.13 R .16 G .54 B .36}
+ 33*{ry 1.35} LANDTILE {ry -39.06 rx -6 z 18.13 R .16 G .54 B .36}
+ 2*{ry 1.35} LANDTILE {ry 11.91 rx -6 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.35} LANDTILE {ry 25.36 rx -6 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.35} LANDTILE {ry 32.24 rx -6 z 18.13 R .16 G .54 B .36}
+ 14*{ry 1.35} LANDTILE {ry -171.07 rx -7 z 18.13 R .16 G .54 B .36}
+ 46*{ry 1.35} LANDTILE {ry -124.69 rx -7 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.35} LANDTILE {ry -94.43 rx -7 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.35} LANDTILE {ry -76.3 rx -7 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.35} LANDTILE {ry -53.12 rx -7 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.35} LANDTILE {ry -53.06 rx -7 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.35} LANDTILE {ry 98.36 rx -8 z 18.13 R .16 G .54 B .36}
+ 14*{ry 1.35} LANDTILE {ry 100.51 rx -8 z 18.13 R .16 G .54 B .36}
+ 47*{ry 1.35} LANDTILE {ry 146.58 rx -8 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.35} LANDTILE {ry 176.33 rx -8 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.35} LANDTILE {ry -166.04 rx -8 z 18.13 R .16 G .54 B .36}
+ 3*{ry 1.35} LANDTILE {ry -143.99 rx -8 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.36} LANDTILE {ry 6.01 rx -9 z 18.13 R .16 G .54 B .36}
+ 2*{ry 1.36} LANDTILE {ry 7.64 rx -9 z 18.13 R .16 G .54 B .36}
+ 12*{ry 1.36} LANDTILE {ry 8.77 rx -9 z 18.13 R .16 G .54 B .36}
+ 47*{ry 1.36} LANDTILE {ry 55.82 rx -9 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.36} LANDTILE {ry 82.14 rx -9 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.36} LANDTILE {ry 83.72 rx -9 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.36} LANDTILE {ry 101.01 rx -9 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.36} LANDTILE {ry 105.84 rx -9 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.36} LANDTILE {ry 117.01 rx -9 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.36} LANDTILE {ry 123.68 rx -9 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.36} LANDTILE {ry -88.88 rx -10 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.36} LANDTILE {ry -88.85 rx -10 z 18.13 R .16 G .54 B .36}
+ 3*{ry 1.36} LANDTILE {ry -81.42 rx -10 z 18.13 R .16 G .54 B .36}
+ 6*{ry 1.36} LANDTILE {ry -80.54 rx -10 z 18.13 R .16 G .54 B .36}
+ 48*{ry 1.36} LANDTILE {ry -32.24 rx -10 z 18.13 R .16 G .54 B .36}
+ 2*{ry 1.36} LANDTILE {ry -6.78 rx -10 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.36} LANDTILE {ry 12.35 rx -10 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.36} LANDTILE {ry 18.05 rx -10 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.36} LANDTILE {ry 29.61 rx -10 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.36} LANDTILE {ry 32.55 rx -10 z 18.13 R .16 G .54 B .36}
+ 2*{ry 1.37} LANDTILE {ry -177.41 rx -11 z 18.13 R .16 G .54 B .36}
+ 2*{ry 1.37} LANDTILE {ry -168.71 rx -11 z 18.13 R .16 G .54 B .36}
+ 2*{ry 1.37} LANDTILE {ry -167.96 rx -11 z 18.13 R .16 G .54 B .36}
+ 43*{ry 1.37} LANDTILE {ry -114.68 rx -11 z 18.13 R .16 G .54 B .36}
+ 3*{ry 1.37} LANDTILE {ry -111.36 rx -11 z 18.13 R .16 G .54 B .36}
+ 3*{ry 1.37} LANDTILE {ry -86.71 rx -11 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.37} LANDTILE {ry -68.25 rx -11 z 18.13 R .16 G .54 B .36}
+ 4*{ry 1.37} LANDTILE {ry -64.95 rx -11 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.37} LANDTILE {ry -51.71 rx -11 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.37} LANDTILE {ry -50.8 rx -11 z 18.13 R .16 G .54 B .36}
+ 2*{ry 1.37} LANDTILE {ry 97.24 rx -12 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.37} LANDTILE {ry 108.66 rx -12 z 18.13 R .16 G .54 B .36}
+ 44*{ry 1.37} LANDTILE {ry 163 rx -12 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.37} LANDTILE {ry 169.62 rx -12 z 18.13 R .16 G .54 B .36}
+ 3*{ry 1.37} LANDTILE {ry -166.46 rx -12 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.37} LANDTILE {ry -147.59 rx -12 z 18.13 R .16 G .54 B .36}
+ 5*{ry 1.37} LANDTILE {ry -144.93 rx -12 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.37} LANDTILE {ry -129.86 rx -12 z 18.13 R .16 G .54 B .36}
+ 3*{ry 1.38} LANDTILE {ry 16.82 rx -13 z 18.13 R .16 G .54 B .36}
+ 43*{ry 1.38} LANDTILE {ry 83.4 rx -13 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.38} LANDTILE {ry 84.47 rx -13 z 18.13 R .16 G .54 B .36}
+ 4*{ry 1.38} LANDTILE {ry 114.25 rx -13 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.38} LANDTILE {ry 132.53 rx -13 z 18.13 R .16 G .54 B .36}
+ 6*{ry 1.38} LANDTILE {ry 133.52 rx -13 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.38} LANDTILE {ry 144.66 rx -13 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.38} LANDTILE {ry 145.97 rx -13 z 18.13 R .16 G .54 B .36}
+ 6*{ry 1.38} LANDTILE {ry -70.02 rx -14 z 18.13 R .16 G .54 B .36}
+ 42*{ry 1.38} LANDTILE {ry -3.38 rx -14 z 18.13 R .64 G .58 B .325}
+ 3*{ry 1.38} LANDTILE {ry -1.26 rx -14 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.38} LANDTILE {ry -1.24 rx -14 z 18.13 R .64 G .58 B .325}
+ 4*{ry 1.38} LANDTILE {ry 24.41 rx -14 z 18.13 R .16 G .54 B .36}
+ 8*{ry 1.38} LANDTILE {ry 42.32 rx -14 z 18.13 R .16 G .54 B .36}
+ 2*{ry 1.38} LANDTILE {ry 53.87 rx -14 z 18.13 R .16 G .54 B .36}
+ 7*{ry 1.39} LANDTILE {ry -162.36 rx -15 z 18.13 R .16 G .54 B .36}
+ 41*{ry 1.39} LANDTILE {ry -96.13 rx -15 z 18.13 R .64 G .58 B .325}
+ 6*{ry 1.39} LANDTILE {ry -93.79 rx -15 z 18.13 R .64 G .58 B .325}
+ 4*{ry 1.39} LANDTILE {ry -70.29 rx -15 z 18.13 R .16 G .54 B .36}
+ 8*{ry 1.39} LANDTILE {ry -52.39 rx -15 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.39} LANDTILE {ry -41.2 rx -15 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.39} LANDTILE {ry 100.05 rx -16 z 18.13 R .16 G .54 B .36}
+ 4*{ry 1.39} LANDTILE {ry 101.67 rx -16 z 18.13 R .16 G .54 B .36}
+ 40*{ry 1.39} LANDTILE {ry 173.91 rx -16 z 18.13 R .64 G .58 B .325}
+ 7*{ry 1.39} LANDTILE {ry 177.41 rx -16 z 18.13 R .64 G .58 B .325}
+ 5*{ry 1.39} LANDTILE {ry -161.23 rx -16 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.39} LANDTILE {ry -147.56 rx -16 z 18.13 R .16 G .54 B .36}
+ 8*{ry 1.39} LANDTILE {ry -145.9 rx -16 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.39} LANDTILE {ry -134.29 rx -16 z 18.13 R .16 G .54 B .36}
+ 9*{ry 1.4} LANDTILE {ry 3.54 rx -17 z 18.13 R .16 G .54 B .36}
+ 39*{ry 1.4} LANDTILE {ry 75.54 rx -17 z 18.13 R .64 G .58 B .325}
+ 8*{ry 1.4} LANDTILE {ry 79.66 rx -17 z 18.13 R .64 G .58 B .325}
+ 1*{ry 1.4} LANDTILE {ry 79.76 rx -17 z 18.13 R .64 G .58 B .325}
+ 6*{ry 1.4} LANDTILE {ry 97.93 rx -17 z 18.13 R .16 G .54 B .36}
+ 9*{ry 1.4} LANDTILE {ry 110.47 rx -17 z 18.13 R .16 G .54 B .36}
+ 2*{ry 1.4} LANDTILE {ry 123.39 rx -17 z 18.13 R .16 G .54 B .36}
+ 10*{ry 1.41} LANDTILE {ry -101.84 rx -18 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.41} LANDTILE {ry -91.37 rx -18 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.41} LANDTILE {ry -87.08 rx -18 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.41} LANDTILE {ry -83.57 rx -18 z 18.13 R .16 G .54 B .36}
+ 39*{ry 1.41} LANDTILE {ry -34.14 rx -18 z 18.13 R .64 G .58 B .325}
+ 10*{ry 1.41} LANDTILE {ry -30.77 rx -18 z 18.13 R .64 G .58 B .325}
+ 7*{ry 1.41} LANDTILE {ry -13.45 rx -18 z 18.13 R .16 G .54 B .36}
+ 9*{ry 1.41} LANDTILE {ry -2.67 rx -18 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.41} LANDTILE {ry 11.27 rx -18 z 18.13 R .16 G .54 B .36}
+ 6*{ry 1.42} LANDTILE {ry 144.69 rx -19 z 18.13 R .16 G .54 B .36}
+ 3*{ry 1.42} LANDTILE {ry 149.11 rx -19 z 18.13 R .16 G .54 B .36}
+ 3*{ry 1.42} LANDTILE {ry 163.38 rx -19 z 18.13 R .16 G .54 B .36}
+ 38*{ry 1.42} LANDTILE {ry -144.29 rx -19 z 18.13 R .64 G .58 B .325}
+ 12*{ry 1.42} LANDTILE {ry -140.93 rx -19 z 18.13 R .64 G .58 B .325}
+ 8*{ry 1.42} LANDTILE {ry -125.81 rx -19 z 18.13 R .16 G .54 B .36}
+ 8*{ry 1.42} LANDTILE {ry -116.16 rx -19 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.42} LANDTILE {ry -112.75 rx -19 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.43} LANDTILE {ry -19.28 rx -20 z 18.13 R .16 G .54 B .36}
+ 6*{ry 1.43} LANDTILE {ry 30.19 rx -20 z 18.13 R .16 G .54 B .36}
+ 2*{ry 1.43} LANDTILE {ry 36.54 rx -20 z 18.13 R .16 G .54 B .36}
+ 2*{ry 1.43} LANDTILE {ry 46.61 rx -20 z 18.13 R .16 G .54 B .36}
+ 37*{ry 1.43} LANDTILE {ry 105.2 rx -20 z 18.13 R .64 G .58 B .325}
+ 12*{ry 1.43} LANDTILE {ry 108.85 rx -20 z 18.13 R .64 G .58 B .325}
+ 9*{ry 1.43} LANDTILE {ry 124.25 rx -20 z 18.13 R .16 G .54 B .36}
+ 9*{ry 1.43} LANDTILE {ry 131.41 rx -20 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.43} LANDTILE {ry 135.05 rx -20 z 18.13 R .16 G .54 B .36}
+ 6*{ry 1.44} LANDTILE {ry -81.62 rx -21 z 18.13 R .16 G .54 B .36}
+ 2*{ry 1.44} LANDTILE {ry -74.63 rx -21 z 18.13 R .16 G .54 B .36}
+ 2*{ry 1.44} LANDTILE {ry -65.98 rx -21 z 18.13 R .16 G .54 B .36}
+ 38*{ry 1.44} LANDTILE {ry -7.7 rx -21 z 18.13 R .64 G .58 B .325}
+ 14*{ry 1.44} LANDTILE {ry -6.12 rx -21 z 18.13 R .64 G .58 B .325}
+ 1*{ry 1.44} LANDTILE {ry 5.06 rx -21 z 18.13 R .16 G .54 B .36}
+ 10*{ry 1.44} LANDTILE {ry 5.95 rx -21 z 18.13 R .16 G .54 B .36}
+ 10*{ry 1.44} LANDTILE {ry 11.38 rx -21 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.44} LANDTILE {ry 13.91 rx -21 z 18.13 R .16 G .54 B .36}
+ 5*{ry 1.45} LANDTILE {ry 157.74 rx -22 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.45} LANDTILE {ry 170.67 rx -22 z 18.13 R .16 G .54 B .36}
+ 2*{ry 1.45} LANDTILE {ry 173.86 rx -22 z 18.13 R .16 G .54 B .36}
+ 37*{ry 1.45} LANDTILE {ry -125.35 rx -22 z 18.13 R .64 G .58 B .325}
+ 14*{ry 1.45} LANDTILE {ry -123.03 rx -22 z 18.13 R .64 G .58 B .325}
+ 14*{ry 1.45} LANDTILE {ry -113.52 rx -22 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.45} LANDTILE {ry -113.99 rx -22 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.45} LANDTILE {ry -114.83 rx -22 z 18.13 R .16 G .54 B .36}
+ 15*{ry 1.45} LANDTILE {ry -114.08 rx -22 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.46} LANDTILE {ry 21.93 rx -23 z 18.13 R .16 G .54 B .36}
+ 6*{ry 1.46} LANDTILE {ry 24.7 rx -23 z 18.13 R .16 G .54 B .36}
+ 2*{ry 1.46} LANDTILE {ry 39.13 rx -23 z 18.13 R .16 G .54 B .36}
+ 36*{ry 1.46} LANDTILE {ry 102.79 rx -23 z 18.13 R .64 G .58 B .325}
+ 14*{ry 1.46} LANDTILE {ry 105.63 rx -23 z 18.13 R .64 G .58 B .325}
+ 32*{ry 1.46} LANDTILE {ry 115.73 rx -23 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.46} LANDTILE {ry 119.67 rx -23 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.47} LANDTILE {ry -112.96 rx -24 z 18.13 R .16 G .54 B .36}
+ 6*{ry 1.47} LANDTILE {ry -110.13 rx -24 z 18.13 R .16 G .54 B .36}
+ 35*{ry 1.47} LANDTILE {ry -27.85 rx -24 z 18.13 R .64 G .58 B .325}
+ 13*{ry 1.47} LANDTILE {ry -25.41 rx -24 z 18.13 R .64 G .58 B .325}
+ 34*{ry 1.47} LANDTILE {ry -14.99 rx -24 z 18.13 R .64 G .58 B .325}
+ 1*{ry 1.47} LANDTILE {ry -12.35 rx -24 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.48} LANDTILE {ry 113.68 rx -25 z 18.13 R .16 G .54 B .36}
+ 7*{ry 1.48} LANDTILE {ry 116.35 rx -25 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.48} LANDTILE {ry 135.29 rx -25 z 18.13 R .16 G .54 B .36}
+ 34*{ry 1.48} LANDTILE {ry -162.59 rx -25 z 18.13 R .64 G .58 B .325}
+ 9*{ry 1.48} LANDTILE {ry -160.47 rx -25 z 18.13 R .64 G .58 B .325}
+ 1*{ry 1.48} LANDTILE {ry -160.63 rx -25 z 18.13 R .64 G .58 B .325}
+ 1*{ry 1.48} LANDTILE {ry -157.61 rx -25 z 18.13 R .64 G .58 B .325}
+ 35*{ry 1.48} LANDTILE {ry -147 rx -25 z 18.13 R .64 G .58 B .325}
+ 1*{ry 1.48} LANDTILE {ry -144.98 rx -25 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.49} LANDTILE {ry -19.88 rx -26 z 18.13 R .16 G .54 B .36}
+ 8*{ry 1.49} LANDTILE {ry -18.05 rx -26 z 18.13 R .16 G .54 B .36}
+ 1*{ry 1.49} LANDTILE {ry -2.4 rx -26 z 18.13 R .16 G .54 B .36}
+ 33*{ry 1.49} LANDTILE {ry 63.03 rx -26 z 18.13 R .64 G .58 B .325}
+ 9*{ry 1.49} LANDTILE {ry 65.27 rx -26 z 18.13 R .64 G .58 B .325}
+ 1*{ry 1.49} LANDTILE {ry 70.69 rx -26 z 18.13 R .64 G .58 B .325}
+ 42*{ry 1.49} LANDTILE {ry 70.97 rx -26 z 18.13 R .64 G .58 B .325}
+ 1*{ry 1.5} LANDTILE {ry -162.67 rx -27 z 18.13 R .16 G .54 B .36}
+ 9*{ry 1.5} LANDTILE {ry -160.89 rx -27 z 18.13 R .16 G .54 B .36}
+ 2*{ry 1.5} LANDTILE {ry -146.6 rx -27 z 18.13 R .16 G .54 B .36}
+ 31*{ry 1.5} LANDTILE {ry -80.02 rx -27 z 18.13 R .64 G .58 B .325}
+ 9*{ry 1.5} LANDTILE {ry -77.31 rx -27 z 18.13 R .64 G .58 B .325}
+ 2*{ry 1.5} LANDTILE {ry -73.79 rx -27 z 18.13 R .64 G .58 B .325}
+ 42*{ry 1.5} LANDTILE {ry -72.73 rx -27 z 18.13 R .64 G .58 B .325}
+ 1*{ry 1.52} LANDTILE {ry 52.81 rx -28 z 18.13 R .345 G .59 B .364}
+ 9*{ry 1.52} LANDTILE {ry 54.69 rx -28 z 18.13 R .345 G .59 B .364}
+ 2*{ry 1.52} LANDTILE {ry 68.75 rx -28 z 18.13 R .345 G .59 B .364}
+ 30*{ry 1.52} LANDTILE {ry 136.35 rx -28 z 18.13 R .64 G .58 B .325}
+ 1*{ry 1.52} LANDTILE {ry 136.44 rx -28 z 18.13 R .64 G .58 B .325}
+ 9*{ry 1.52} LANDTILE {ry 136.86 rx -28 z 18.13 R .64 G .58 B .325}
+ 46*{ry 1.52} LANDTILE {ry 139.37 rx -28 z 18.13 R .64 G .58 B .325}
+ 1*{ry 1.53} LANDTILE {ry -96.68 rx -29 z 18.13 R .345 G .59 B .364}
+ 11*{ry 1.53} LANDTILE {ry -95.53 rx -29 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.53} LANDTILE {ry -82.82 rx -29 z 18.13 R .345 G .59 B .364}
+ 28*{ry 1.53} LANDTILE {ry -12.12 rx -29 z 18.13 R .64 G .58 B .325}
+ 1*{ry 1.53} LANDTILE {ry -11.59 rx -29 z 18.13 R .64 G .58 B .325}
+ 9*{ry 1.53} LANDTILE {ry -11.43 rx -29 z 18.13 R .345 G .59 B .364}
+ 47*{ry 1.53} LANDTILE {ry -9.47 rx -29 z 18.13 R .64 G .58 B .325}
+ 1*{ry 1.55} LANDTILE {ry 112.29 rx -30 z 18.13 R .345 G .59 B .364}
+ 15*{ry 1.55} LANDTILE {ry 113.91 rx -30 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.55} LANDTILE {ry 117.69 rx -30 z 18.13 R .345 G .59 B .364}
+ 2*{ry 1.55} LANDTILE {ry 117.74 rx -30 z 18.13 R .345 G .59 B .364}
+ 38*{ry 1.55} LANDTILE {ry -171.15 rx -30 z 18.13 R .345 G .59 B .364}
+ 46*{ry 1.55} LANDTILE {ry -169.79 rx -30 z 18.13 R .64 G .58 B .325}
+ 1*{ry 1.56} LANDTILE {ry -47.79 rx -31 z 18.13 R .345 G .59 B .364}
+ 20*{ry 1.56} LANDTILE {ry -45.88 rx -31 z 18.13 R .345 G .59 B .364}
+ 17*{ry 1.56} LANDTILE {ry 26.27 rx -31 z 18.13 R .345 G .59 B .364}
+ 5*{ry 1.56} LANDTILE {ry 29.68 rx -31 z 18.13 R .345 G .59 B .364}
+ 2*{ry 1.56} LANDTILE {ry 30.51 rx -31 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.56} LANDTILE {ry 30.26 rx -31 z 18.13 R .64 G .58 B .325}
+ 56*{ry 1.56} LANDTILE {ry 30.99 rx -31 z 18.13 R .64 G .58 B .325}
+ 23*{ry 1.58} LANDTILE {ry 152.38 rx -32 z 18.13 R .345 G .59 B .364}
+ 16*{ry 1.58} LANDTILE {ry -136.57 rx -32 z 18.13 R .345 G .59 B .364}
+ 3*{ry 1.58} LANDTILE {ry -132.53 rx -32 z 18.13 R .345 G .59 B .364}
+ 55*{ry 1.58} LANDTILE {ry -122.2 rx -32 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.58} LANDTILE {ry -113.66 rx -32 z 18.13 R .345 G .59 B .364}
+ 24*{ry 1.6} LANDTILE {ry -2.99 rx -33 z 18.13 R .345 G .59 B .364}
+ 13*{ry 1.6} LANDTILE {ry 67.33 rx -33 z 18.13 R .345 G .59 B .364}
+ 54*{ry 1.6} LANDTILE {ry 90.15 rx -33 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.6} LANDTILE {ry 98.95 rx -33 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.6} LANDTILE {ry 99.35 rx -33 z 18.13 R .345 G .59 B .364}
+ 25*{ry 1.62} LANDTILE {ry -152.71 rx -34 z 18.13 R .345 G .59 B .364}
+ 11*{ry 1.62} LANDTILE {ry -82.05 rx -34 z 18.13 R .345 G .59 B .364}
+ 52*{ry 1.62} LANDTILE {ry -56.7 rx -34 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.62} LANDTILE {ry -46.05 rx -34 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.62} LANDTILE {ry -45.09 rx -34 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.62} LANDTILE {ry -45.04 rx -34 z 18.13 R .345 G .59 B .364}
+ 27*{ry 1.64} LANDTILE {ry 57.76 rx -35 z 18.13 R .345 G .59 B .364}
+ 10*{ry 1.64} LANDTILE {ry 128.12 rx -35 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.64} LANDTILE {ry 142.26 rx -35 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.64} LANDTILE {ry 148.37 rx -35 z 18.13 R .345 G .59 B .364}
+ 51*{ry 1.64} LANDTILE {ry 150.16 rx -35 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.64} LANDTILE {ry 157.48 rx -35 z 18.13 R .345 G .59 B .364}
+ 5*{ry 1.64} LANDTILE {ry 161.03 rx -35 z 18.13 R .345 G .59 B .364}
+ 28*{ry 1.66} LANDTILE {ry -101.01 rx -36 z 18.13 R .345 G .59 B .364}
+ 6*{ry 1.66} LANDTILE {ry -25.24 rx -36 z 18.13 R .345 G .59 B .364}
+ 51*{ry 1.66} LANDTILE {ry 0.34 rx -36 z 18.13 R .345 G .59 B .364}
+ 2*{ry 1.66} LANDTILE {ry 6.09 rx -36 z 18.13 R .345 G .59 B .364}
+ 3*{ry 1.66} LANDTILE {ry 12.33 rx -36 z 18.13 R .345 G .59 B .364}
+ 27*{ry 1.68} LANDTILE {ry 109.57 rx -37 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.68} LANDTILE {ry 177.05 rx -37 z 18.13 R .345 G .59 B .364}
+ 3*{ry 1.68} LANDTILE {ry 177.57 rx -37 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.68} LANDTILE {ry -174.66 rx -37 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.68} LANDTILE {ry -173.73 rx -37 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.68} LANDTILE {ry -170 rx -37 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.68} LANDTILE {ry -164.22 rx -37 z 18.13 R .345 G .59 B .364}
+ 57*{ry 1.68} LANDTILE {ry -160.22 rx -37 z 18.13 R .345 G .59 B .364}
+ 2*{ry 1.68} LANDTILE {ry -156.67 rx -37 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.68} LANDTILE {ry -150.42 rx -37 z 18.13 R .345 G .59 B .364}
+ 2*{ry 1.68} LANDTILE {ry -150.51 rx -37 z 18.13 R .345 G .59 B .364}
+ 27*{ry 1.7} LANDTILE {ry -54.07 rx -38 z 18.13 R .345 G .59 B .364}
+ 5*{ry 1.7} LANDTILE {ry 13.69 rx -38 z 18.13 R .345 G .59 B .364}
+ 2*{ry 1.7} LANDTILE {ry 26.4 rx -38 z 18.13 R .345 G .59 B .364}
+ 2*{ry 1.7} LANDTILE {ry 31.64 rx -38 z 18.13 R .345 G .59 B .364}
+ 54*{ry 1.7} LANDTILE {ry 33.9 rx -38 z 18.13 R .345 G .59 B .364}
+ 2*{ry 1.7} LANDTILE {ry 40.67 rx -38 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.7} LANDTILE {ry 51.31 rx -38 z 18.13 R .345 G .59 B .364}
+ 28*{ry 1.72} LANDTILE {ry 146.25 rx -39 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.72} LANDTILE {ry 145.56 rx -39 z 18.13 R .345 G .59 B .364}
+ 5*{ry 1.72} LANDTILE {ry -148.55 rx -39 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.72} LANDTILE {ry -132.35 rx -39 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.72} LANDTILE {ry -128.88 rx -39 z 18.13 R .345 G .59 B .364}
+ 53*{ry 1.72} LANDTILE {ry -124.79 rx -39 z 18.13 R .345 G .59 B .364}
+ 2*{ry 1.72} LANDTILE {ry -117.86 rx -39 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.72} LANDTILE {ry -106.2 rx -39 z 18.13 R .345 G .59 B .364}
+ 29*{ry 1.75} LANDTILE {ry -12.31 rx -40 z 18.13 R .345 G .59 B .364}
+ 5*{ry 1.75} LANDTILE {ry 52.55 rx -40 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.75} LANDTILE {ry 60.86 rx -40 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.75} LANDTILE {ry 66.04 rx -40 z 18.13 R .345 G .59 B .364}
+ 2*{ry 1.75} LANDTILE {ry 68.68 rx -40 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.75} LANDTILE {ry 68.44 rx -40 z 18.13 R .345 G .59 B .364}
+ 53*{ry 1.75} LANDTILE {ry 70.83 rx -40 z 18.13 R .345 G .59 B .364}
+ 4*{ry 1.75} LANDTILE {ry 72.45 rx -40 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.75} LANDTILE {ry 84.22 rx -40 z 18.13 R .345 G .59 B .364}
+ 28*{ry 1.78} LANDTILE {ry 178.61 rx -41 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.78} LANDTILE {ry 179.05 rx -41 z 18.13 R .345 G .59 B .364}
+ 5*{ry 1.78} LANDTILE {ry -117.67 rx -41 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.78} LANDTILE {ry -109.89 rx -41 z 18.13 R .345 G .59 B .364}
+ 2*{ry 1.78} LANDTILE {ry -106.16 rx -41 z 18.13 R .345 G .59 B .364}
+ 5*{ry 1.78} LANDTILE {ry -104.43 rx -41 z 18.13 R .345 G .59 B .364}
+ 5*{ry 1.78} LANDTILE {ry -103.18 rx -41 z 18.13 R .345 G .59 B .364}
+ 51*{ry 1.78} LANDTILE {ry -102.44 rx -41 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.78} LANDTILE {ry -92.09 rx -41 z 18.13 R .345 G .59 B .364}
+ 30*{ry 1.8} LANDTILE {ry 1.74 rx -42 z 18.13 R .345 G .59 B .364}
+ 7*{ry 1.8} LANDTILE {ry 62.86 rx -42 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.8} LANDTILE {ry 67.72 rx -42 z 18.13 R .345 G .59 B .364}
+ 2*{ry 1.8} LANDTILE {ry 69.35 rx -42 z 18.13 R .345 G .59 B .364}
+ 5*{ry 1.8} LANDTILE {ry 73.22 rx -42 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.8} LANDTILE {ry 78.61 rx -42 z 18.13 R .345 G .59 B .364}
+ 49*{ry 1.8} LANDTILE {ry 85.13 rx -42 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.8} LANDTILE {ry 94.84 rx -42 z 18.13 R .345 G .59 B .364}
+ 29*{ry 1.83} LANDTILE {ry -170.76 rx -43 z 18.13 R .345 G .59 B .364}
+ 7*{ry 1.83} LANDTILE {ry -109.27 rx -43 z 18.13 R .345 G .59 B .364}
+ 2*{ry 1.83} LANDTILE {ry -102.18 rx -43 z 18.13 R .345 G .59 B .364}
+ 6*{ry 1.83} LANDTILE {ry -99.11 rx -43 z 18.13 R .345 G .59 B .364}
+ 50*{ry 1.83} LANDTILE {ry -86.6 rx -43 z 18.13 R .345 G .59 B .364}
+ 1*{ry 1.83} LANDTILE {ry -86.28 rx -43 z 18.13 R .345 G .59 B .364}
+ 2*{ry 1.83} LANDTILE {ry -80.22 rx -43 z 18.13 R .345 G .59 B .364}
+ 30*{ry 1.86} LANDTILE {ry 11.37 rx -44 z 18.13 R .186 G .481 B .37}
+ 1*{ry 1.86} LANDTILE {ry 13.69 rx -44 z 18.13 R .186 G .481 B .37}
+ 5*{ry 1.86} LANDTILE {ry 76.88 rx -44 z 18.13 R .186 G .481 B .37}
+ 2*{ry 1.86} LANDTILE {ry 78.31 rx -44 z 18.13 R .186 G .481 B .37}
+ 7*{ry 1.86} LANDTILE {ry 80.67 rx -44 z 18.13 R .186 G .481 B .37}
+ 52*{ry 1.86} LANDTILE {ry 91.08 rx -44 z 18.13 R .186 G .481 B .37}
+ 2*{ry 1.86} LANDTILE {ry 96.54 rx -44 z 18.13 R .186 G .481 B .37}
+ 1*{ry 1.86} LANDTILE {ry 95.79 rx -44 z 18.13 R .186 G .481 B .37}
+ 30*{ry 1.9} LANDTILE {ry -174.22 rx -45 z 18.13 R .186 G .481 B .37}
+ 2*{ry 1.9} LANDTILE {ry -172.63 rx -45 z 18.13 R .186 G .481 B .37}
+ 7*{ry 1.9} LANDTILE {ry -112.11 rx -45 z 18.13 R .186 G .481 B .37}
+ 8*{ry 1.9} LANDTILE {ry -109.67 rx -45 z 18.13 R .186 G .481 B .37}
+ 1*{ry 1.9} LANDTILE {ry -105.88 rx -45 z 18.13 R .186 G .481 B .37}
+ 52*{ry 1.9} LANDTILE {ry -103.93 rx -45 z 18.13 R .186 G .481 B .37}
+ 1*{ry 1.9} LANDTILE {ry -98.98 rx -45 z 18.13 R .186 G .481 B .37}
+ 31*{ry 1.93} LANDTILE {ry -5.94 rx -46 z 18.13 R .186 G .481 B .37}
+ 1*{ry 1.93} LANDTILE {ry -3.59 rx -46 z 18.13 R .186 G .481 B .37}
+ 16*{ry 1.93} LANDTILE {ry 55.26 rx -46 z 18.13 R .186 G .481 B .37}
+ 1*{ry 1.93} LANDTILE {ry 58.47 rx -46 z 18.13 R .186 G .481 B .37}
+ 52*{ry 1.93} LANDTILE {ry 61.06 rx -46 z 18.13 R .186 G .481 B .37}
+ 27*{ry 1.96} LANDTILE {ry 158.97 rx -47 z 18.13 R .186 G .481 B .37}
+ 3*{ry 1.96} LANDTILE {ry 159.56 rx -47 z 18.13 R .186 G .481 B .37}
+ 1*{ry 1.96} LANDTILE {ry 167.6 rx -47 z 18.13 R .186 G .481 B .37}
+ 1*{ry 1.96} LANDTILE {ry 167.68 rx -47 z 18.13 R .186 G .481 B .37}
+ 20*{ry 1.96} LANDTILE {ry -141.77 rx -47 z 18.13 R .186 G .481 B .37}
+ 51*{ry 1.96} LANDTILE {ry -140.19 rx -47 z 18.13 R .186 G .481 B .37}
+ 1*{ry 1.96} LANDTILE {ry -137.27 rx -47 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2} LANDTILE {ry -45.75 rx -48 z 18.13 R .186 G .481 B .37}
+ 26*{ry 2} LANDTILE {ry -44.99 rx -48 z 18.13 R .186 G .481 B .37}
+ 2*{ry 2} LANDTILE {ry -43.98 rx -48 z 18.13 R .186 G .481 B .37}
+ 3*{ry 2} LANDTILE {ry -37.98 rx -48 z 18.13 R .186 G .481 B .37}
+ 72*{ry 2} LANDTILE {ry 10.63 rx -48 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2} LANDTILE {ry 12.39 rx -48 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2.04} LANDTILE {ry 103.2 rx -49 z 18.13 R .186 G .481 B .37}
+ 27*{ry 2.04} LANDTILE {ry 103.77 rx -49 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2.04} LANDTILE {ry 105.16 rx -49 z 18.13 R .186 G .481 B .37}
+ 2*{ry 2.04} LANDTILE {ry 111.79 rx -49 z 18.13 R .186 G .481 B .37}
+ 70*{ry 2.04} LANDTILE {ry 163.67 rx -49 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2.04} LANDTILE {ry 164.5 rx -49 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2.08} LANDTILE {ry -106.84 rx -50 z 18.13 R .186 G .481 B .37}
+ 28*{ry 2.08} LANDTILE {ry -106.04 rx -50 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2.08} LANDTILE {ry -97.64 rx -50 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2.08} LANDTILE {ry -98.53 rx -50 z 18.13 R .186 G .481 B .37}
+ 67*{ry 2.08} LANDTILE {ry -42.47 rx -50 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2.08} LANDTILE {ry -40.81 rx -50 z 18.13 R .186 G .481 B .37}
+ 32*{ry 2.13} LANDTILE {ry 47.73 rx -51 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2.13} LANDTILE {ry 49.33 rx -51 z 18.13 R .186 G .481 B .37}
+ 3*{ry 2.13} LANDTILE {ry 99.7 rx -51 z 18.13 R .186 G .481 B .37}
+ 65*{ry 2.13} LANDTILE {ry 100.34 rx -51 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2.13} LANDTILE {ry 101.67 rx -51 z 18.13 R .186 G .481 B .37}
+ 21*{ry 2.18} LANDTILE {ry -169.7 rx -52 z 18.13 R .186 G .481 B .37}
+ 11*{ry 2.18} LANDTILE {ry -167.47 rx -52 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2.18} LANDTILE {ry -121.82 rx -52 z 18.13 R .186 G .481 B .37}
+ 3*{ry 2.18} LANDTILE {ry -119.41 rx -52 z 18.13 R .186 G .481 B .37}
+ 63*{ry 2.18} LANDTILE {ry -116.8 rx -52 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2.18} LANDTILE {ry -116.76 rx -52 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2.18} LANDTILE {ry -104.07 rx -52 z 18.13 R .186 G .481 B .37}
+ 21*{ry 2.23} LANDTILE {ry -31.45 rx -53 z 18.13 R .186 G .481 B .37}
+ 10*{ry 2.23} LANDTILE {ry -27.7 rx -53 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2.23} LANDTILE {ry 19.58 rx -53 z 18.13 R .186 G .481 B .37}
+ 2*{ry 2.23} LANDTILE {ry 21.78 rx -53 z 18.13 R .186 G .481 B .37}
+ 61*{ry 2.23} LANDTILE {ry 26.69 rx -53 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2.23} LANDTILE {ry 26.98 rx -53 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2.23} LANDTILE {ry 39.74 rx -53 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2.28} LANDTILE {ry 107.55 rx -54 z 18.13 R .186 G .481 B .37}
+ 21*{ry 2.28} LANDTILE {ry 108.78 rx -54 z 18.13 R .186 G .481 B .37}
+ 10*{ry 2.28} LANDTILE {ry 111.57 rx -54 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2.28} LANDTILE {ry 159.3 rx -54 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2.28} LANDTILE {ry 163.24 rx -54 z 18.13 R .186 G .481 B .37}
+ 2*{ry 2.28} LANDTILE {ry 172.66 rx -54 z 18.13 R .186 G .481 B .37}
+ 54*{ry 2.28} LANDTILE {ry 173.48 rx -54 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2.28} LANDTILE {ry 174.16 rx -54 z 18.13 R .186 G .481 B .37}
+ 2*{ry 2.28} LANDTILE {ry -170.55 rx -54 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2.34} LANDTILE {ry -135.17 rx -55 z 18.13 R .186 G .481 B .37}
+ 21*{ry 2.34} LANDTILE {ry -104.35 rx -55 z 18.13 R .186 G .481 B .37}
+ 9*{ry 2.34} LANDTILE {ry -101.39 rx -55 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2.34} LANDTILE {ry -51.7 rx -55 z 18.13 R .186 G .481 B .37}
+ 2*{ry 2.34} LANDTILE {ry -51.31 rx -55 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2.34} LANDTILE {ry -42.4 rx -55 z 18.13 R .186 G .481 B .37}
+ 49*{ry 2.34} LANDTILE {ry -32.1 rx -55 z 18.13 R .186 G .481 B .37}
+ 3*{ry 2.34} LANDTILE {ry -12.2 rx -55 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2.4} LANDTILE {ry 24.77 rx -56 z 18.13 R .186 G .481 B .37}
+ 19*{ry 2.4} LANDTILE {ry 50.58 rx -56 z 18.13 R .186 G .481 B .37}
+ 7*{ry 2.4} LANDTILE {ry 60.13 rx -56 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2.4} LANDTILE {ry 115.15 rx -56 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2.4} LANDTILE {ry 126.25 rx -56 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2.4} LANDTILE {ry 128.34 rx -56 z 18.13 R .186 G .481 B .37}
+ 48*{ry 2.4} LANDTILE {ry 135.04 rx -56 z 18.13 R .186 G .481 B .37}
+ 3*{ry 2.4} LANDTILE {ry 153.57 rx -56 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2.46} LANDTILE {ry -167.78 rx -57 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2.46} LANDTILE {ry -166.52 rx -57 z 18.13 R .186 G .481 B .37}
+ 18*{ry 2.46} LANDTILE {ry -147.44 rx -57 z 18.13 R .186 G .481 B .37}
+ 6*{ry 2.46} LANDTILE {ry -134.51 rx -57 z 18.13 R .186 G .481 B .37}
+ 2*{ry 2.46} LANDTILE {ry -79.47 rx -57 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2.46} LANDTILE {ry -69.64 rx -57 z 18.13 R .186 G .481 B .37}
+ 2*{ry 2.46} LANDTILE {ry -68.45 rx -57 z 18.13 R .186 G .481 B .37}
+ 48*{ry 2.46} LANDTILE {ry -64.18 rx -57 z 18.13 R .186 G .481 B .37}
+ 3*{ry 2.46} LANDTILE {ry -47.26 rx -57 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2.53} LANDTILE {ry -8.06 rx -58 z 18.13 R .186 G .481 B .37}
+ 16*{ry 2.53} LANDTILE {ry 13.13 rx -58 z 18.13 R .186 G .481 B .37}
+ 6*{ry 2.53} LANDTILE {ry 28.92 rx -58 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2.53} LANDTILE {ry 85.25 rx -58 z 18.13 R .186 G .481 B .37}
+ 2*{ry 2.53} LANDTILE {ry 100.15 rx -58 z 18.13 R .186 G .481 B .37}
+ 46*{ry 2.53} LANDTILE {ry 107.77 rx -58 z 18.13 R .186 G .481 B .37}
+ 2*{ry 2.53} LANDTILE {ry 124.64 rx -58 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2.6} LANDTILE {ry 159.5 rx -59 z 18.13 R .186 G .481 B .37}
+ 3*{ry 2.6} LANDTILE {ry 158.67 rx -59 z 18.13 R .186 G .481 B .37}
+ 17*{ry 2.6} LANDTILE {ry 172.83 rx -59 z 18.13 R .186 G .481 B .37}
+ 3*{ry 2.6} LANDTILE {ry -170.23 rx -59 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2.6} LANDTILE {ry -166.31 rx -59 z 18.13 R .186 G .481 B .37}
+ 2*{ry 2.6} LANDTILE {ry -97.99 rx -59 z 18.13 R .186 G .481 B .37}
+ 3*{ry 2.6} LANDTILE {ry -97.64 rx -59 z 18.13 R .186 G .481 B .37}
+ 46*{ry 2.6} LANDTILE {ry -92.98 rx -59 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2.6} LANDTILE {ry -84.28 rx -59 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2.6} LANDTILE {ry -78.1 rx -59 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2.68} LANDTILE {ry -48.4 rx -60 z 18.13 R .186 G .481 B .37}
+ 4*{ry 2.68} LANDTILE {ry -47.25 rx -60 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2.68} LANDTILE {ry -45.39 rx -60 z 18.13 R .186 G .481 B .37}
+ 18*{ry 2.68} LANDTILE {ry -39.37 rx -60 z 18.13 R .186 G .481 B .37}
+ 3*{ry 2.68} LANDTILE {ry -22.59 rx -60 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2.68} LANDTILE {ry -19.15 rx -60 z 18.13 R .186 G .481 B .37}
+ 5*{ry 2.68} LANDTILE {ry 49.48 rx -60 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2.68} LANDTILE {ry 52.83 rx -60 z 18.13 R .186 G .481 B .37}
+ 47*{ry 2.68} LANDTILE {ry 56.95 rx -60 z 18.13 R .186 G .481 B .37}
+ 2*{ry 2.68} LANDTILE {ry 62.86 rx -60 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2.68} LANDTILE {ry 61.97 rx -60 z 18.13 R .186 G .481 B .37}
+ 5*{ry 2.76} LANDTILE {ry 88.86 rx -61 z 18.13 R .186 G .481 B .37}
+ 20*{ry 2.76} LANDTILE {ry 90.37 rx -61 z 18.13 R .186 G .481 B .37}
+ 3*{ry 2.76} LANDTILE {ry 107.22 rx -61 z 18.13 R .186 G .481 B .37}
+ 2*{ry 2.76} LANDTILE {ry 128.32 rx -61 z 18.13 R .186 G .481 B .37}
+ 4*{ry 2.76} LANDTILE {ry 177.04 rx -61 z 18.13 R .186 G .481 B .37}
+ 49*{ry 2.76} LANDTILE {ry -178.66 rx -61 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2.76} LANDTILE {ry -175.89 rx -61 z 18.13 R .186 G .481 B .37}
+ 3*{ry 2.76} LANDTILE {ry -174.1 rx -61 z 18.13 R .186 G .481 B .37}
+ 25*{ry 2.85} LANDTILE {ry -151.2 rx -62 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2.85} LANDTILE {ry -138.64 rx -62 z 18.13 R .186 G .481 B .37}
+ 2*{ry 2.85} LANDTILE {ry -138.41 rx -62 z 18.13 R .186 G .481 B .37}
+ 3*{ry 2.85} LANDTILE {ry -116.22 rx -62 z 18.13 R .186 G .481 B .37}
+ 4*{ry 2.85} LANDTILE {ry -68.9 rx -62 z 18.13 R .186 G .481 B .37}
+ 50*{ry 2.85} LANDTILE {ry -64.94 rx -62 z 18.13 R .186 G .481 B .37}
+ 4*{ry 2.85} LANDTILE {ry -64.25 rx -62 z 18.13 R .186 G .481 B .37}
+ 25*{ry 2.95} LANDTILE {ry -44.39 rx -63 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2.95} LANDTILE {ry -24.42 rx -63 z 18.13 R .186 G .481 B .37}
+ 1*{ry 2.95} LANDTILE {ry -23.62 rx -63 z 18.13 R .186 G .481 B .37}
+ 3*{ry 2.95} LANDTILE {ry -10.34 rx -63 z 18.13 R .186 G .481 B .37}
+ 4*{ry 2.95} LANDTILE {ry 38.57 rx -63 z 18.13 R .186 G .481 B .37}
+ 54*{ry 2.95} LANDTILE {ry 40.62 rx -63 z 18.13 R .186 G .481 B .37}
+ 23*{ry 3.06} LANDTILE {ry 59.94 rx -64 z 18.13 R .186 G .481 B .37}
+ 1*{ry 3.06} LANDTILE {ry 63.78 rx -64 z 18.13 R .186 G .481 B .37}
+ 1*{ry 3.06} LANDTILE {ry 63.31 rx -64 z 18.13 R .186 G .481 B .37}
+ 3*{ry 3.06} LANDTILE {ry 70.52 rx -64 z 18.13 R .186 G .481 B .37}
+ 4*{ry 3.06} LANDTILE {ry 82.39 rx -64 z 18.13 R .186 G .481 B .37}
+ 2*{ry 3.06} LANDTILE {ry 100.01 rx -64 z 18.13 R .186 G .481 B .37}
+ 4*{ry 3.06} LANDTILE {ry 125.46 rx -64 z 18.13 R .186 G .481 B .37}
+ 4*{ry 3.06} LANDTILE {ry 127.84 rx -64 z 18.13 R .186 G .481 B .37}
+ 46*{ry 3.06} LANDTILE {ry 129.36 rx -64 z 18.13 R .186 G .481 B .37}
+ 1*{ry 3.17} LANDTILE {ry 135.35 rx -65 z 18.13 R .186 G .481 B .37}
+ 25*{ry 3.17} LANDTILE {ry 141.46 rx -65 z 18.13 R .186 G .481 B .37}
+ 1*{ry 3.17} LANDTILE {ry 142.36 rx -65 z 18.13 R .186 G .481 B .37}
+ 4*{ry 3.17} LANDTILE {ry 146.81 rx -65 z 18.13 R .186 G .481 B .37}
+ 4*{ry 3.17} LANDTILE {ry 160.26 rx -65 z 18.13 R .186 G .481 B .37}
+ 3*{ry 3.17} LANDTILE {ry 177.12 rx -65 z 18.13 R .186 G .481 B .37}
+ 3*{ry 3.17} LANDTILE {ry -157.79 rx -65 z 18.13 R .186 G .481 B .37}
+ 3*{ry 3.17} LANDTILE {ry -153.54 rx -65 z 18.13 R .186 G .481 B .37}
+ 44*{ry 3.17} LANDTILE {ry -147.9 rx -65 z 18.13 R .186 G .481 B .37}
+ 3*{ry 3.29} LANDTILE {ry -147.09 rx -66 z 18.13 R .186 G .481 B .37}
+ 25*{ry 3.29} LANDTILE {ry -145.37 rx -66 z 18.13 R .186 G .481 B .37}
+ 2*{ry 3.29} LANDTILE {ry -134.33 rx -66 z 18.13 R .186 G .481 B .37}
+ 1*{ry 3.29} LANDTILE {ry -132.4 rx -66 z 18.13 R .186 G .481 B .37}
+ 5*{ry 3.29} LANDTILE {ry -122.92 rx -66 z 18.13 R .186 G .481 B .37}
+ 1*{ry 3.29} LANDTILE {ry -110.45 rx -66 z 18.13 R .186 G .481 B .37}
+ 1*{ry 3.29} LANDTILE {ry -110.01 rx -66 z 18.13 R .186 G .481 B .37}
+ 1*{ry 3.29} LANDTILE {ry -110.7 rx -66 z 18.13 R .186 G .481 B .37}
+ 3*{ry 3.29} LANDTILE {ry -82.87 rx -66 z 18.13 R .186 G .481 B .37}
+ 3*{ry 3.29} LANDTILE {ry -81.66 rx -66 z 18.13 R .186 G .481 B .37}
+ 42*{ry 3.29} LANDTILE {ry -74.47 rx -66 z 18.13 R .186 G .481 B .37}
+ 1*{ry 3.43} LANDTILE {ry -73.3 rx -67 z 18.13 R .78 G .914 B .967}
+ 1*{ry 3.43} LANDTILE {ry -73.25 rx -67 z 18.13 R .78 G .914 B .967}
+ 24*{ry 3.43} LANDTILE {ry -64.65 rx -67 z 18.13 R .78 G .914 B .967}
+ 3*{ry 3.43} LANDTILE {ry -56.71 rx -67 z 18.13 R .78 G .914 B .967}
+ 6*{ry 3.43} LANDTILE {ry -47.56 rx -67 z 18.13 R .78 G .914 B .967}
+ 8*{ry 3.43} LANDTILE {ry -0.45 rx -67 z 18.13 R .78 G .914 B .967}
+ 1*{ry 3.43} LANDTILE {ry 1.58 rx -67 z 18.13 R .78 G .914 B .967}
+ 7*{ry 3.43} LANDTILE {ry 3.05 rx -67 z 18.13 R .78 G .914 B .967}
+ 31*{ry 3.43} LANDTILE {ry 4.82 rx -67 z 18.13 R .78 G .914 B .967}
+ 1*{ry 3.58} LANDTILE {ry 4.26 rx -68 z 18.13 R .78 G .914 B .967}
+ 14*{ry 3.58} LANDTILE {ry 15.76 rx -68 z 18.13 R .78 G .914 B .967}
+ 1*{ry 3.58} LANDTILE {ry 23.62 rx -68 z 18.13 R .78 G .914 B .967}
+ 1*{ry 3.58} LANDTILE {ry 28.19 rx -68 z 18.13 R .78 G .914 B .967}
+ 2*{ry 3.58} LANDTILE {ry 28.21 rx -68 z 18.13 R .78 G .914 B .967}
+ 1*{ry 3.58} LANDTILE {ry 30.74 rx -68 z 18.13 R .78 G .914 B .967}
+ 1*{ry 3.58} LANDTILE {ry 35.15 rx -68 z 18.13 R .78 G .914 B .967}
+ 2*{ry 3.58} LANDTILE {ry 36.2 rx -68 z 18.13 R .78 G .914 B .967}
+ 6*{ry 3.58} LANDTILE {ry 48.79 rx -68 z 18.13 R .78 G .914 B .967}
+ 7*{ry 3.58} LANDTILE {ry 95.83 rx -68 z 18.13 R .78 G .914 B .967}
+ 1*{ry 3.58} LANDTILE {ry 99.21 rx -68 z 18.13 R .78 G .914 B .967}
+ 6*{ry 3.58} LANDTILE {ry 103.18 rx -68 z 18.13 R .78 G .914 B .967}
+ 29*{ry 3.58} LANDTILE {ry 106.11 rx -68 z 18.13 R .78 G .914 B .967}
+ 7*{ry 3.74} LANDTILE {ry 122.74 rx -69 z 18.13 R .78 G .914 B .967}
+ 5*{ry 3.74} LANDTILE {ry 124.29 rx -69 z 18.13 R .78 G .914 B .967}
+ 2*{ry 3.74} LANDTILE {ry 127.29 rx -69 z 18.13 R .78 G .914 B .967}
+ 1*{ry 3.74} LANDTILE {ry 128.98 rx -69 z 18.13 R .78 G .914 B .967}
+ 1*{ry 3.74} LANDTILE {ry 132.16 rx -69 z 18.13 R .78 G .914 B .967}
+ 1*{ry 3.74} LANDTILE {ry 132.6 rx -69 z 18.13 R .78 G .914 B .967}
+ 1*{ry 3.74} LANDTILE {ry 137.86 rx -69 z 18.13 R .78 G .914 B .967}
+ 2*{ry 3.74} LANDTILE {ry 143.51 rx -69 z 18.13 R .78 G .914 B .967}
+ 7*{ry 3.74} LANDTILE {ry 160.26 rx -69 z 18.13 R .78 G .914 B .967}
+ 5*{ry 3.74} LANDTILE {ry -156.55 rx -69 z 18.13 R .78 G .914 B .967}
+ 1*{ry 3.74} LANDTILE {ry -131.53 rx -69 z 18.13 R .78 G .914 B .967}
+ 1*{ry 3.74} LANDTILE {ry -128.05 rx -69 z 18.13 R .78 G .914 B .967}
+ 25*{ry 3.74} LANDTILE {ry -125.3 rx -69 z 18.13 R .78 G .914 B .967}
+ 2*{ry 3.74} LANDTILE {ry -122.36 rx -69 z 18.13 R .78 G .914 B .967}
+ 5*{ry 3.92} LANDTILE {ry -105.11 rx -70 z 18.13 R .78 G .914 B .967}
+ 1*{ry 3.92} LANDTILE {ry -106.9 rx -70 z 18.13 R .78 G .914 B .967}
+ 1*{ry 3.92} LANDTILE {ry -97.26 rx -70 z 18.13 R .78 G .914 B .967}
+ 1*{ry 3.92} LANDTILE {ry -98.48 rx -70 z 18.13 R .78 G .914 B .967}
+ 4*{ry 3.92} LANDTILE {ry -89.75 rx -70 z 18.13 R .78 G .914 B .967}
+ 1*{ry 3.92} LANDTILE {ry -84.55 rx -70 z 18.13 R .78 G .914 B .967}
+ 2*{ry 3.92} LANDTILE {ry -78.61 rx -70 z 18.13 R .78 G .914 B .967}
+ 3*{ry 3.92} LANDTILE {ry -79.37 rx -70 z 18.13 R .78 G .914 B .967}
+ 8*{ry 3.92} LANDTILE {ry -66.48 rx -70 z 18.13 R .78 G .914 B .967}
+ 3*{ry 3.92} LANDTILE {ry -24.1 rx -70 z 18.13 R .78 G .914 B .967}
+ 1*{ry 3.92} LANDTILE {ry 12.82 rx -70 z 18.13 R .78 G .914 B .967}
+ 22*{ry 3.92} LANDTILE {ry 14.6 rx -70 z 18.13 R .78 G .914 B .967}
+ 1*{ry 3.92} LANDTILE {ry 23.65 rx -70 z 18.13 R .78 G .914 B .967}
+ 1*{ry 4.12} LANDTILE {ry 29.45 rx -71 z 18.13 R .78 G .914 B .967}
+ 1*{ry 4.12} LANDTILE {ry 48.23 rx -71 z 18.13 R .78 G .914 B .967}
+ 3*{ry 4.12} LANDTILE {ry 85.02 rx -71 z 18.13 R .78 G .914 B .967}
+ 1*{ry 4.12} LANDTILE {ry 93.52 rx -71 z 18.13 R .78 G .914 B .967}
+ 4*{ry 4.12} LANDTILE {ry 97.52 rx -71 z 18.13 R .78 G .914 B .967}
+ 7*{ry 4.12} LANDTILE {ry 116.07 rx -71 z 18.13 R .78 G .914 B .967}
+ 1*{ry 4.12} LANDTILE {ry 115.27 rx -71 z 18.13 R .78 G .914 B .967}
+ 1*{ry 4.12} LANDTILE {ry 159.56 rx -71 z 18.13 R .78 G .914 B .967}
+ 1*{ry 4.12} LANDTILE {ry 158.02 rx -71 z 18.13 R .78 G .914 B .967}
+ 1*{ry 4.12} LANDTILE {ry -178.62 rx -71 z 18.13 R .78 G .914 B .967}
+ 1*{ry 4.12} LANDTILE {ry -168.35 rx -71 z 18.13 R .78 G .914 B .967}
+ 14*{ry 4.12} LANDTILE {ry -166.71 rx -71 z 18.13 R .78 G .914 B .967}
+ 5*{ry 4.12} LANDTILE {ry -166.03 rx -71 z 18.13 R .78 G .914 B .967}
+ 1*{ry 4.12} LANDTILE {ry -140.96 rx -71 z 18.13 R .78 G .914 B .967}
+ 1*{ry 4.34} LANDTILE {ry -87.66 rx -72 z 18.13 R .78 G .914 B .967}
+ 2*{ry 4.34} LANDTILE {ry -84.89 rx -72 z 18.13 R .78 G .914 B .967}
+ 1*{ry 4.34} LANDTILE {ry -84.08 rx -72 z 18.13 R .78 G .914 B .967}
+ 1*{ry 4.34} LANDTILE {ry -80.8 rx -72 z 18.13 R .78 G .914 B .967}
+ 4*{ry 4.34} LANDTILE {ry -75.42 rx -72 z 18.13 R .78 G .914 B .967}
+ 7*{ry 4.34} LANDTILE {ry -56.12 rx -72 z 18.13 R .78 G .914 B .967}
+ 1*{ry 4.34} LANDTILE {ry 19.36 rx -72 z 18.13 R .78 G .914 B .967}
+ 1*{ry 4.34} LANDTILE {ry 32.09 rx -72 z 18.13 R .78 G .914 B .967}
+ 1*{ry 4.34} LANDTILE {ry 35.75 rx -72 z 18.13 R .78 G .914 B .967}
+ 11*{ry 4.34} LANDTILE {ry 36.01 rx -72 z 18.13 R .78 G .914 B .967}
+ 2*{ry 4.34} LANDTILE {ry 47.57 rx -72 z 18.13 R .78 G .914 B .967}
+ 2*{ry 4.58} LANDTILE {ry 132.71 rx -73 z 18.13 R .78 G .914 B .967}
+ 1*{ry 4.58} LANDTILE {ry 131.6 rx -73 z 18.13 R .78 G .914 B .967}
+ 1*{ry 4.58} LANDTILE {ry 135.13 rx -73 z 18.13 R .78 G .914 B .967}
+ 1*{ry 4.58} LANDTILE {ry 138.39 rx -73 z 18.13 R .78 G .914 B .967}
+ 1*{ry 4.58} LANDTILE {ry 139.3 rx -73 z 18.13 R .78 G .914 B .967}
+ 1*{ry 4.58} LANDTILE {ry 140.75 rx -73 z 18.13 R .78 G .914 B .967}
+ 1*{ry 4.58} LANDTILE {ry 140.97 rx -73 z 18.13 R .78 G .914 B .967}
+ 1*{ry 4.58} LANDTILE {ry 141.3 rx -73 z 18.13 R .78 G .914 B .967}
+ 7*{ry 4.58} LANDTILE {ry 162.04 rx -73 z 18.13 R .78 G .914 B .967}
+ 1*{ry 4.58} LANDTILE {ry -122.38 rx -73 z 18.13 R .78 G .914 B .967}
+ 9*{ry 4.58} LANDTILE {ry -98.51 rx -73 z 18.13 R .78 G .914 B .967}
+ 1*{ry 4.58} LANDTILE {ry -96.98 rx -73 z 18.13 R .78 G .914 B .967}
+ 2*{ry 4.86} LANDTILE {ry 9.13 rx -74 z 18.13 R .78 G .914 B .967}
+ 1*{ry 4.86} LANDTILE {ry 29.22 rx -74 z 18.13 R .78 G .914 B .967}
+ 7*{ry 4.86} LANDTILE {ry 64.35 rx -74 z 18.13 R .78 G .914 B .967}
+ 1*{ry 4.86} LANDTILE {ry 139.75 rx -74 z 18.13 R .78 G .914 B .967}
+ 5*{ry 4.86} LANDTILE {ry 167.87 rx -74 z 18.13 R .78 G .914 B .967}
+ 1*{ry 5.18} LANDTILE {ry -55.32 rx -75 z 18.13 R .78 G .914 B .967}
+ 1*{ry 5.18} LANDTILE {ry -50.34 rx -75 z 18.13 R .78 G .914 B .967}
+ 1*{ry 5.18} LANDTILE {ry -51.38 rx -75 z 18.13 R .78 G .914 B .967}
+ 2*{ry 5.18} LANDTILE {ry -50.16 rx -75 z 18.13 R .78 G .914 B .967}
+ 7*{ry 5.18} LANDTILE {ry -26.62 rx -75 z 18.13 R .78 G .914 B .967}
+ 1*{ry 5.18} LANDTILE {ry 50.22 rx -75 z 18.13 R .78 G .914 B .967}
+ 5*{ry 5.18} LANDTILE {ry 76.26 rx -75 z 18.13 R .78 G .914 B .967}
+ 1*{ry 5.18} LANDTILE {ry 102.06 rx -75 z 18.13 R .78 G .914 B .967}
+ 1*{ry 5.18} LANDTILE {ry 104.46 rx -75 z 18.13 R .78 G .914 B .967}
+ 1*{ry 5.54} LANDTILE {ry -171.08 rx -76 z 18.13 R .78 G .914 B .967}
+ 1*{ry 5.54} LANDTILE {ry -169.73 rx -76 z 18.13 R .78 G .914 B .967}
+ 1*{ry 5.54} LANDTILE {ry -169.79 rx -76 z 18.13 R .78 G .914 B .967}
+ 1*{ry 5.54} LANDTILE {ry -166.54 rx -76 z 18.13 R .78 G .914 B .967}
+ 1*{ry 5.54} LANDTILE {ry -163.83 rx -76 z 18.13 R .78 G .914 B .967}
+ 7*{ry 5.54} LANDTILE {ry -134.41 rx -76 z 18.13 R .78 G .914 B .967}
+ 1*{ry 5.54} LANDTILE {ry -53.08 rx -76 z 18.13 R .78 G .914 B .967}
+ 1*{ry 5.54} LANDTILE {ry -27.04 rx -76 z 18.13 R .78 G .914 B .967}
+ 3*{ry 5.54} LANDTILE {ry -27.47 rx -76 z 18.13 R .78 G .914 B .967}
+ 1*{ry 5.54} LANDTILE {ry -3.98 rx -76 z 18.13 R .78 G .914 B .967}
+ 1*{ry 5.96} LANDTILE {ry 91.55 rx -77 z 18.13 R .78 G .914 B .967}
+ 1*{ry 5.96} LANDTILE {ry 108.49 rx -77 z 18.13 R .78 G .914 B .967}
+ 2*{ry 5.96} LANDTILE {ry 110.74 rx -77 z 18.13 R .78 G .914 B .967}
+ 9*{ry 5.96} LANDTILE {ry 117.45 rx -77 z 18.13 R .78 G .914 B .967}
+ 1*{ry 5.96} LANDTILE {ry 148.76 rx -77 z 18.13 R .78 G .914 B .967}
+ 1*{ry 5.96} LANDTILE {ry -129.4 rx -77 z 18.13 R .78 G .914 B .967}
+ 1*{ry 6.45} LANDTILE {ry 8.81 rx -78 z 18.13 R .78 G .914 B .967}
+ 1*{ry 6.45} LANDTILE {ry 32.08 rx -78 z 18.13 R .78 G .914 B .967}
+ 8*{ry 6.45} LANDTILE {ry 38.34 rx -78 z 18.13 R .78 G .914 B .967}
+ 1*{ry 6.45} LANDTILE {ry 71.63 rx -78 z 18.13 R .78 G .914 B .967}
+ 1*{ry 6.45} LANDTILE {ry 71.77 rx -78 z 18.13 R .78 G .914 B .967}
+ 1*{ry 7.02} LANDTILE {ry -61.66 rx -79 z 18.13 R .78 G .914 B .967}
+ 1*{ry 7.02} LANDTILE {ry -55.42 rx -79 z 18.13 R .78 G .914 B .967}
+ 1*{ry 7.02} LANDTILE {ry -52.61 rx -79 z 18.13 R .78 G .914 B .967}
+ 7*{ry 7.02} LANDTILE {ry -43.97 rx -79 z 18.13 R .78 G .914 B .967}
+ 1*{ry 7.02} LANDTILE {ry -11.77 rx -79 z 18.13 R .78 G .914 B .967}
+ 1*{ry 7.02} LANDTILE {ry 62.68 rx -79 z 18.13 R .78 G .914 B .967}
+ 1*{ry 7.02} LANDTILE {ry 60.49 rx -79 z 18.13 R .78 G .914 B .967}
+ 1*{ry 7.72} LANDTILE {ry -141.71 rx -80 z 18.13 R .78 G .914 B .967}
+ 2*{ry 7.72} LANDTILE {ry -140.07 rx -80 z 18.13 R .78 G .914 B .967}
+ 6*{ry 7.72} LANDTILE {ry -134.75 rx -80 z 18.13 R .78 G .914 B .967}
+ 1*{ry 7.72} LANDTILE {ry -96.54 rx -80 z 18.13 R .78 G .914 B .967}
+ 1*{ry 7.72} LANDTILE {ry -30.77 rx -80 z 18.13 R .78 G .914 B .967}
+ 1*{ry 8.57} LANDTILE {ry 131.41 rx -81 z 18.13 R .78 G .914 B .967}
+ 3*{ry 8.57} LANDTILE {ry 128.78 rx -81 z 18.13 R .78 G .914 B .967}
+ 6*{ry 8.57} LANDTILE {ry 129.46 rx -81 z 18.13 R .78 G .914 B .967}
+ 1*{ry 8.57} LANDTILE {ry -125.92 rx -81 z 18.13 R .78 G .914 B .967}
+ 3*{ry 9.63} LANDTILE {ry 42.17 rx -82 z 18.13 R .78 G .914 B .967}
+ 1*{ry 9.63} LANDTILE {ry 43.25 rx -82 z 18.13 R .78 G .914 B .967}
+ 1*{ry 9.63} LANDTILE {ry 40.95 rx -82 z 18.13 R .78 G .914 B .967}
+ 2*{ry 9.63} LANDTILE {ry 39.82 rx -82 z 18.13 R .78 G .914 B .967}
+ 1*{ry 11} LANDTILE {ry -12.94 rx -83 z 18.13 R .78 G .914 B .967}
+ 2*{ry 11} LANDTILE {ry 10.03 rx -83 z 18.13 R .78 G .914 B .967}
+}
+rule WISP {
+  7*{ry 2.2} TILE {z 18.37 s 1.08 R .638 G .834 B 1}
+  5*{ry 2.2} TILE {ry -17 rx -1.9 z 18.35 R .448 G .674 B .844}
+}
+rule CLOUDS {
+ WISP {ry 196 rx 21 rz -18}
+ WISP {ry 111 rx -32 rz -17}
+ WISP {ry 86 rx 32 rz 14}
+ WISP {ry 46 rx 37 rz 19}
+ WISP {ry 77 rx 50 rz 16}
+ WISP {ry 145 rx 39 rz 20}
+ WISP {ry 6 rx 3 rz 0}
+ WISP {ry 325 rx -39 rz -28}
+ WISP {ry 264 rx -32 rz 2}
+ WISP {ry 227 rx 34 rz -10}
+ WISP {ry 255 rx -43 rz 14}
+ WISP {ry 130 rx 25 rz -19}
+ WISP {ry 348 rx -12 rz -10}
+ WISP {ry 38 rx 16 rz 12}
+ WISP {ry 187 rx 31 rz 28}
+ WISP {ry 17 rx -26 rz -9}
+ WISP {ry 173 rx 42 rz -25}
+ WISP {ry 159 rx -41 rz -14}
+ WISP {ry 340 rx 23 rz 22}
+ WISP {ry 78 rx 51 rz 25}
+ WISP {ry 250 rx -17 rz -12}
+ WISP {ry 287 rx 42 rz -12}
+ WISP {ry 101 rx -42 rz 7}
+ WISP {ry 253 rx 47 rz -20}
+ WISP {ry 334 rx -35 rz -9}
+ WISP {ry 245 rx -28 rz 13}
+ WISP {ry 309 rx 47 rz -21}
+ WISP {ry 243 rx 11 rz -13}
+ WISP {ry 260 rx 44 rz -15}
+ WISP {ry 272 rx 48 rz -14}
+ WISP {ry 43 rx 27 rz -21}
+ WISP {ry 133 rx -13 rz 12}
+ WISP {ry 277 rx 30 rz -15}
+ WISP {ry 200 rx -27 rz 21}
+ WISP {ry 156 rx -2 rz -25}
+ WISP {ry 240 rx -7 rz 24}
+ WISP {ry 166 rx -21 rz 20}
+ WISP {ry 94 rx 42 rz 7}
+ WISP {ry 222 rx -10 rz 26}
+}
+// The Earth in the previous view is also the third planet here.
+rule SYSTEM {
+ SUN {}
+ ECLIPTIC {rx 55}
+}
+rule ECLIPTIC {
+ $Orbits*{} ELLIPSES {R .342 G .582 B .807}
+ BALL {rz 13 x 70 s 6.1 R .496 G .384 B .303}
+ BALL {rz -61 x 103 s 11 R .89 G .464 B .156}
+ BALL {rz 147 x 192 s 9.5 R .888 G .182 B .069}
+ JOVE {rz -148 x 266 rx -55 rz -8 s 33}
+ SATURN {rz 40 x 350 rx -55 rz 21 s 24}
+ BALL {rz -61 x 425 s 17 R .194 G .766 B .831}
+ BALL {rz 141 x 518 s 16 R .082 G .349 B .943}
+ 220*{rz 23.7} ROCKS {}
+}
+rule ROCKS {DUST {x 214 z 3 s 1.63 R .43 G .322 B .33}}
+rule ROCKS {DUST {x 227 z -6 s 2.26 R .612 G .53 B .44}}
+rule ROCKS {DUST {x 238 z 1 s 1.741 R .589 G .661 B .816}}
+rule ELLIPSES {
+ TRACK {s 70} TRACK {s 103} PARTIAL {s 144 rz 37} TRACK {s 192}
+ TRACK {s 266} TRACK {s 350} TRACK {s 425} TRACK {s 518}
+}
+rule TRACK { MOVETO {z -.00045} LINETO(LANE) {z .0009} }
+rule LANE {
+ CONTOUR {160*{rz 2.25} VERTEX {x 1} CLOSE}
+ CONTOUR {160*{rz -2.25} VERTEX {x .9963} CLOSE}
+ CAP
+}
+rule SATURN {
+ BALL {R .904 G .621 B .325}
+ RINGS {rx 71}
+}
+rule RINGS {
+ TORUS {s 1.45 R .606 G .495 B .367}
+ TORUS {s 1.62 R .884 G .746 B .54}
+ TORUS {s 1.814 R .995 G .87 B .712}
+ TORUS {s 2.13 R .657 G .535 B .45}
+ HALO {s 2.239 R .875 G .74 B .596}
+}
+rule TORUS {MOVETO {} LINETO(BAND) {z .008}}
+rule BAND {
+ CONTOUR {72*{rz 5} VERTEX {x 1} CLOSE}
+ CONTOUR {72*{rz -5} VERTEX {x .893} CLOSE}
+ CAP
+}
+rule SUN {
+ PHOTOSPHERE {s 38}
+ CORONA {s 38}
+ 119*{rz 137.5} FLAME {x 37 s 6.2 R 1 G .318 B .031}
+}
+rule FLAME {
+ VERTEX {y -1} VERTEX {x 1.4 R -.71 G -.251} VERTEX {y 1}
+}
+rule FLAME {
+ VERTEX {y -.45} VERTEX {x 2.7 R -.931 G -.308} VERTEX {y .45}
+}
+rule CORONA {
+ MOVETO {R 1 G .733 B .112}
+ LINETO(CIRCLE) {z -.006 s 1.06 G -.373 B -.07}
+ LINETO(CIRCLE) {z -.006 s 1.12 R -.5 G -.23 B -.04}
+ LINETO(CIRCLE) {z -.006 s 1.35 R -.417 G -.112}
+ LINETO(CIRCLE) {z -.006 s 1.48 R -.081 G -.016 B .003}
+}
+rule JOVE {
+ BALL {R .784 G .565 B .378}
+ ZONES {rx -90}
+ SPOT {ry -14 rx 19 z .989 s .152 R .874 G .252 B .092}
+}
+rule SPOT {MOVETO {} LINETO(PIT) {z .16 s .03}}
+rule PHOTOSPHERE {
+ MOVETO {z .99 s .003 R 1 G 1 B .846}
+ LINETO(CIRCLE) {z -42.333 s 166.6667 B -.422}
+ LINETO(CIRCLE) {z -.718 s 1.72 G -.11 B -.284}
+ LINETO(CIRCLE) {z -.444 s 1.147 G -.12 B -.04}
+ LINETO(CIRCLE) {z -.154 s 1.013 G -.181}
+}
+rule ZONES {
+ STRIP0 {}
+ STRIP1 {}
+ STRIP2 {}
+ STRIP3 {}
+ STRIP4 {}
+ STRIP5 {}
+ STRIP6 {}
+ STRIP7 {}
+}
+rule STRIP0 {
+ MOVETO {z -0.92268 s 0.41080 R 0.51 G 0.323 B 0.187}
+ LINETO(STRIPE) {z 0.161031 s 1.30286}
+}
+rule STRIP1 {
+ MOVETO {z -0.75058 s 0.67582 R 0.973 G 0.79 B 0.51}
+ LINETO(STRIPE) {z 0.274912 s 1.23898}
+}
+rule STRIP2 {
+ MOVETO {z -0.48966 s 0.88337 R 0.622 G 0.283 B 0.102}
+ LINETO(STRIPE) {z 0.200993 s 1.08739}
+}
+rule STRIP3 {
+ MOVETO {z -0.20999 s 0.98793 R 0.866 G 0.703 B 0.537}
+ LINETO(STRIPE) {z 0.087965 s 1.01472}
+}
+rule STRIP4 {
+ MOVETO {z 0.08803 s 1.00616 R 0.957 G 0.844 B 0.688}
+ LINETO(STRIPE) {z 0.155357 s 0.97400}
+}
+rule STRIP5 {
+ MOVETO {z 0.27839 s 0.97087 R 0.675 G 0.293 B 0.165}
+ LINETO(STRIPE) {z 0.169292 s 0.93501}
+}
+rule STRIP6 {
+ MOVETO {z 0.56478 s 0.83733 R 0.966 G 0.791 B 0.57}
+ LINETO(STRIPE) {z 0.084589 s 0.93741}
+}
+rule STRIP7 {
+ MOVETO {z 0.75058 s 0.67582 R 0.587 G 0.326 B 0.208}
+ LINETO(STRIPE) {z 0.156775 s 0.79195}
+}
+rule STRIPE {48*{rz 7.5} VERTEX {x 1 ry 90} CLOSE}
+// Leave a break near the Earth for the camera to cross the ecliptic.
+rule PARTIAL { 160*{rz 1.96} ARC {} }
+rule ARC {
+ VERTEX {x 1} VERTEX {rz 1.96 x 1} VERTEX {x .996}
+ VERTEX {x .996} VERTEX {rz 1.96 x 1} VERTEX {rz 1.96 x .996}
+}
+// A logarithmic spiral. Each step turns the group and shrinks its radius.
+// Repeated definitions select different star clusters using the scene seed.
+rule SPIRAL {
+ DISK {rz -24 ry 12 rx -35 rz $Twist}
+}
+rule DISK {
+ BULGE {}
+ 4*{rz 90} ARM {}
+ 3*{rz 120} WASH {rz 25}
+}
+rule ARM {
+ 235*{rz 1.75 s .9915} KNOT {x 3320}
+ 201*{rz 2.01 s .9902} VEIL {rz -11 x 3340}
+ 167*{rz 2.48 s .9879} EMBER {rz 6 x 3090}
+}
+rule WASH {
+ 274*{rz 2.18 s .992} VEIL {x 3310 z -190 s 1.14}
+}
+rule BULGE {
+ CORE {z -252}
+ 271*{rz 137.507 s .991} HEART {x 1320}
+}
+rule CORE {
+ MOVETO {s 1 R 1 G 1 B .968}
+ LINETO(LUMEN) {z -6 s 90 B -.19}
+ LINETO(LUMEN) {z -.1 s 2.66 G -.214 B -.42}
+ LINETO(LUMEN) {z -.1 s 1.58 R -.197 G -.424 B -.187}
+ LINETO(LUMEN) {z -.06 s 1.53 R -.422 G -.23 B -.072}
+ LINETO(LUMEN) {z -.04 s 1.47 R -.25 G -.079 B -.008}
+ LINETO(LUMEN) {z -.04 s 1.56 R -.1 G -.033 B -.033}
+ LINETO(LUMEN) {z -.04 s 1.56 R -.03 G -.014 B -.034}
+ LINETO(LUMEN) {z -.04 s 1.36 R -.001 G -.006 B -.024}
+}
+rule SKY {
+ FIELD {x 1600 z -6400 s 13500}
+ FIELD {z -980 s 1340 rz 33}
+ FIELD {z -84 s 103 rz 82}
+ FIELD {z -7 s 10 rz 131}
+ FIELD {z -.81 s 1.15 rz 167}
+}
+rule FIELD {
+ 64*{rz 137.508} SPRAY {}
+}
+
+rule KNOT {
+ GRAIN {x 52 y -386 z -104 s 16 R .67 G .9 B 1}
+ GRAIN {x -30 y 182 z -44 s 19.5 R .97 G .86 B 1}
+ GRAIN {x 0 y 64 z -134 s 15.1 R .15 G .283 B .769}
+ GRAIN {x 138 y -65 z -15 s 13.9 R .67 G .9 B 1}
+ GRAIN {x 36 y 131 z -42 s 17 R .35 G .36 B .86}
+ GRAIN {x -4 y -45 z 65 s 14.3 R .27 G .74 B 1}
+ GRAIN {x 62 y 249 z 19 s 18.6 R .27 G .74 B 1}
+ GRAIN {x 73 y 218 z 65 s 9.8 R .67 G .9 B 1}
+ GRAIN {x 24 y 40 z -11 s 9.1 R .15 G .283 B .769}
+ GRAIN {x -351 y -215 z -110 s 16.2 R .485 G .57 B 1}
+ GRAIN {x -68 y 3 z -110 s 6.7 R .24 G .62 B 1}
+ GRAIN {x 39 y 118 z -50 s 6.6 R .15 G .283 B .769}
+ GRAIN {x 218 y -54 z -105 s 7 R .67 G .9 B 1}
+ GRAIN {x -61 y -341 z -3 s 12.4 R .35 G .36 B .86}
+ GRAIN {x 28 y -202 z 80 s 8.1 R .15 G .283 B .769}
+ GRAIN {x -15 y -59 z -94 s 7.9 R .67 G .9 B 1}
+ GRAIN {x -53 y -75 z -96 s 11.9 R .485 G .57 B 1}
+ GRAIN {x -93 y 311 z 60 s 10.9 R .35 G .36 B .86}
+ GRAIN {x -98 y 128 z 37 s 16.7 R .27 G .74 B 1}
+ GRAIN {x -152 y 19 z -33 s 7.3 R .27 G .74 B 1}
+ SPARK {x -167 y -124 z -37 s 7.7 R .15 G .283 B .769}
+ GRAIN {x -1 y 62 z 94 s 9.2 R .485 G .57 B 1}
+ GRAIN {x 91 y -112 z 12 s 7 R .27 G .74 B 1}
+ GRAIN {x 149 y -76 z 54 s 14.7 R .97 G .86 B 1}
+ GRAIN {x -50 y 114 z -59 s 16.8 R .15 G .283 B .769}
+ GRAIN {x -114 y -288 z -89 s 7.7 R .97 G .86 B 1}
+ GRAIN {x -68 y 195 z -90 s 10.7 R .35 G .36 B .86}
+ GRAIN {x -201 y -67 z 81 s 19.7 R .27 G .74 B 1}
+}
+rule KNOT {
+ GRAIN {x -176 y -353 z 14 s 6.3 R .27 G .74 B 1}
+ GRAIN {x 62 y -231 z -78 s 7.3 R .67 G .9 B 1}
+ GRAIN {x -124 y -24 z -7 s 10.5 R .27 G .74 B 1}
+ GRAIN {x 123 y -118 z 143 s 11.3 R .67 G .9 B 1}
+ GRAIN {x -93 y -90 z -78 s 11.4 R .27 G .74 B 1}
+ GRAIN {x 103 y -42 z -3 s 18.4 R .67 G .9 B 1}
+ GRAIN {x -6 y -346 z 128 s 14.3 R .67 G .9 B 1}
+ GRAIN {x -32 y 328 z 19 s 16.2 R .97 G .86 B 1}
+ GRAIN {x 0 y -209 z -119 s 6.1 R .97 G .86 B 1}
+ GRAIN {x -68 y 213 z 32 s 9.9 R .67 G .9 B 1}
+ GRAIN {x 163 y -84 z -101 s 12.1 R .97 G .86 B 1}
+ GRAIN {x -57 y -21 z 53 s 20 R .27 G .74 B 1}
+ GRAIN {x -275 y 105 z -107 s 4.7 R .97 G .86 B 1}
+ GRAIN {x -111 y -135 z 104 s 9 R .485 G .57 B 1}
+ GRAIN {x 75 y 214 z 35 s 11 R .97 G .86 B 1}
+ GRAIN {x -14 y -277 z 158 s 5.6 R .24 G .62 B 1}
+ GRAIN {x 53 y -120 z -76 s 18.8 R .27 G .74 B 1}
+ GRAIN {x 79 y 117 z -24 s 20.5 R .485 G .57 B 1}
+ GRAIN {x -124 y -59 z -163 s 7.3 R .35 G .36 B .86}
+ GRAIN {x -17 y -71 z 60 s 10.3 R .27 G .74 B 1}
+ GRAIN {x -87 y -12 z 176 s 13.4 R .97 G .86 B 1}
+ GRAIN {x -319 y -175 z -191 s 7.3 R .35 G .36 B .86}
+ GRAIN {x -21 y -66 z 98 s 18.6 R .485 G .57 B 1}
+ GRAIN {x -68 y -241 z 74 s 9.3 R .35 G .36 B .86}
+ GRAIN {x -48 y -33 z -47 s 12.8 R .67 G .9 B 1}
+ GRAIN {x -53 y -199 z 61 s 15.8 R .35 G .36 B .86}
+ GRAIN {x -182 y 327 z 5 s 18.4 R .27 G .74 B 1}
+ GRAIN {x -59 y -179 z -125 s 11.1 R .67 G .9 B 1}
+}
+rule KNOT {
+ GRAIN {x 10 y -197 z 105 s 19.2 R .67 G .9 B 1}
+ GRAIN {x -82 y -61 z -71 s 18.3 R .15 G .283 B .769}
+ GRAIN {x 40 y -21 z -3 s 15.5 R .97 G .86 B 1}
+ GRAIN {x 99 y -82 z -65 s 12.3 R .97 G .86 B 1}
+ GRAIN {x -37 y -43 z -66 s 7 R .485 G .57 B 1}
+ GRAIN {x 88 y -62 z -87 s 12.8 R .35 G .36 B .86}
+ GRAIN {x -9 y -56 z 10 s 18.7 R .485 G .57 B 1}
+ GRAIN {x 117 y 97 z -12 s 4.9 R .67 G .9 B 1}
+ GRAIN {x -143 y 20 z -199 s 9.7 R .485 G .57 B 1}
+ GRAIN {x -29 y -268 z -126 s 14.6 R .97 G .86 B 1}
+ GRAIN {x -36 y 25 z 83 s 16.9 R .24 G .62 B 1}
+ GRAIN {x -16 y 233 z 196 s 19 R .97 G .86 B 1}
+ GRAIN {x 206 y 111 z 68 s 12.9 R .24 G .62 B 1}
+ GRAIN {x 21 y 374 z 162 s 16.5 R .27 G .74 B 1}
+ GRAIN {x 200 y -308 z -15 s 13.8 R .67 G .9 B 1}
+ GRAIN {x 115 y -157 z -31 s 8.3 R .24 G .62 B 1}
+ GRAIN {x -7 y -321 z -56 s 12.1 R .67 G .9 B 1}
+ GRAIN {x -180 y 190 z -18 s 18.3 R .15 G .283 B .769}
+ GRAIN {x 31 y -47 z -62 s 12.1 R .15 G .283 B .769}
+ GRAIN {x 38 y -45 z 278 s 14.1 R .27 G .74 B 1}
+ GRAIN {x -175 y 93 z -55 s 20.2 R .35 G .36 B .86}
+ GRAIN {x 131 y 224 z -62 s 14.1 R .485 G .57 B 1}
+ GRAIN {x 39 y -155 z 91 s 10.6 R .27 G .74 B 1}
+ GRAIN {x -111 y -32 z 191 s 13.7 R .27 G .74 B 1}
+ GRAIN {x -27 y 3 z -76 s 11.7 R .15 G .283 B .769}
+ GRAIN {x -10 y 131 z -47 s 8.7 R .27 G .74 B 1}
+ GRAIN {x -77 y 63 z 1 s 5.1 R .485 G .57 B 1}
+ GRAIN {x 133 y -250 z 134 s 14.4 R .35 G .36 B .86}
+}
+rule KNOT {
+ GRAIN {x -141 y -109 z -154 s 15.2 R .97 G .86 B 1}
+ GRAIN {x -2 y -97 z -105 s 7.4 R .27 G .74 B 1}
+ GRAIN {x -132 y -214 z -15 s 7.5 R .27 G .74 B 1}
+ GRAIN {x 26 y 198 z 95 s 10.2 R .67 G .9 B 1}
+ GRAIN {x -138 y -212 z -49 s 12.5 R .24 G .62 B 1}
+ GRAIN {x 8 y -73 z 21 s 19.2 R .27 G .74 B 1}
+ GRAIN {x 2 y -138 z 14 s 15.4 R .15 G .283 B .769}
+ GRAIN {x -262 y 240 z -68 s 12.6 R .485 G .57 B 1}
+ GRAIN {x 29 y -120 z 110 s 16.9 R .24 G .62 B 1}
+ GRAIN {x 270 y 70 z 20 s 7 R .24 G .62 B 1}
+ GRAIN {x -136 y 122 z -65 s 20.7 R .35 G .36 B .86}
+ GRAIN {x 35 y 1 z 117 s 9.1 R .27 G .74 B 1}
+ GRAIN {x -178 y -207 z 39 s 6.8 R .67 G .9 B 1}
+ GRAIN {x -127 y 178 z -8 s 16.4 R .67 G .9 B 1}
+ GRAIN {x 81 y 276 z -34 s 14.5 R .15 G .283 B .769}
+ GRAIN {x -171 y 58 z 28 s 17 R .35 G .36 B .86}
+ GRAIN {x -24 y -138 z -14 s 16.3 R .24 G .62 B 1}
+ GRAIN {x 152 y 32 z 53 s 19.6 R .97 G .86 B 1}
+ GRAIN {x -165 y 201 z 3 s 17.8 R .24 G .62 B 1}
+ GRAIN {x -209 y -82 z 125 s 15.9 R .485 G .57 B 1}
+ GRAIN {x -78 y 46 z -8 s 9.5 R .27 G .74 B 1}
+ GRAIN {x 178 y 299 z 44 s 18.9 R .67 G .9 B 1}
+ GRAIN {x -280 y 220 z -86 s 13.7 R .67 G .9 B 1}
+ GRAIN {x -125 y -222 z 36 s 4.7 R .97 G .86 B 1}
+ GRAIN {x 295 y 52 z -21 s 8.1 R .27 G .74 B 1}
+ GRAIN {x -208 y -193 z -20 s 16.6 R .485 G .57 B 1}
+ GRAIN {x -324 y -177 z -74 s 9.6 R .97 G .86 B 1}
+ GRAIN {x 4 y 155 z -82 s 20.1 R .485 G .57 B 1}
+}
+rule KNOT {
+ GRAIN {x -9 y 27 z -213 s 17 R .67 G .9 B 1}
+ GRAIN {x -152 y -93 z 92 s 19.3 R .485 G .57 B 1}
+ GRAIN {x -38 y 57 z -57 s 17 R .27 G .74 B 1}
+ GRAIN {x -79 y 196 z 15 s 6.5 R .15 G .283 B .769}
+ GRAIN {x 49 y -182 z -38 s 6.5 R .35 G .36 B .86}
+ GRAIN {x 29 y 139 z -130 s 14.7 R .15 G .283 B .769}
+ GRAIN {x -106 y 619 z 26 s 13.4 R .15 G .283 B .769}
+ GRAIN {x 37 y 92 z -275 s 8.9 R .24 G .62 B 1}
+ GRAIN {x -225 y 161 z -128 s 8.1 R .24 G .62 B 1}
+ GRAIN {x -73 y 322 z 71 s 14.1 R .67 G .9 B 1}
+ GRAIN {x 263 y 0 z -57 s 18.8 R .97 G .86 B 1}
+ GRAIN {x -123 y -208 z -163 s 20.4 R .97 G .86 B 1}
+ GRAIN {x -163 y -203 z -26 s 8.5 R .97 G .86 B 1}
+ GRAIN {x 14 y -136 z -121 s 11.2 R .67 G .9 B 1}
+ GRAIN {x -212 y 195 z -38 s 9.7 R .27 G .74 B 1}
+ GRAIN {x -133 y 136 z -53 s 6.7 R .35 G .36 B .86}
+ GRAIN {x 121 y -97 z -145 s 9.6 R .35 G .36 B .86}
+ GRAIN {x -203 y 84 z 151 s 20.5 R .24 G .62 B 1}
+ GRAIN {x 20 y -248 z 97 s 19.4 R .485 G .57 B 1}
+ GRAIN {x -162 y -452 z -91 s 14.4 R .97 G .86 B 1}
+ GRAIN {x 92 y -234 z 108 s 19.1 R .15 G .283 B .769}
+ GRAIN {x -67 y -25 z 92 s 17.7 R .67 G .9 B 1}
+ GRAIN {x 1 y -183 z -49 s 16 R .27 G .74 B 1}
+ GRAIN {x 61 y -109 z -144 s 18 R .15 G .283 B .769}
+ GRAIN {x -50 y -30 z 68 s 19.5 R .67 G .9 B 1}
+ GRAIN {x 1 y 143 z 3 s 5.8 R .97 G .86 B 1}
+ GRAIN {x -47 y 22 z -44 s 9.4 R .15 G .283 B .769}
+ GRAIN {x 73 y -207 z 227 s 18.2 R .27 G .74 B 1}
+}
+rule KNOT {
+ GRAIN {x -21 y 47 z 133 s 17.2 R .27 G .74 B 1}
+ GRAIN {x 12 y -161 z 54 s 12 R .67 G .9 B 1}
+ GRAIN {x -171 y -239 z 26 s 6.8 R .27 G .74 B 1}
+ GRAIN {x 36 y -2 z -39 s 11.6 R .24 G .62 B 1}
+ GRAIN {x -240 y -45 z -37 s 7.6 R .97 G .86 B 1}
+ GRAIN {x 86 y 64 z 50 s 12.9 R .67 G .9 B 1}
+ GRAIN {x 130 y -147 z 142 s 17.2 R .35 G .36 B .86}
+ GRAIN {x -53 y 137 z 39 s 17.2 R .67 G .9 B 1}
+ GRAIN {x -123 y 92 z -28 s 18 R .35 G .36 B .86}
+ GRAIN {x -64 y 426 z -4 s 13.6 R .15 G .283 B .769}
+ GRAIN {x -5 y 63 z 54 s 10.9 R .485 G .57 B 1}
+ GRAIN {x -329 y 98 z -296 s 16.7 R .67 G .9 B 1}
+ GRAIN {x -135 y 36 z 14 s 19.2 R .67 G .9 B 1}
+ GRAIN {x 8 y 151 z -34 s 16.4 R .485 G .57 B 1}
+ GRAIN {x -333 y 231 z 10 s 18.7 R .24 G .62 B 1}
+ GRAIN {x -52 y -224 z 78 s 14.8 R .35 G .36 B .86}
+ GRAIN {x -6 y -25 z 7 s 4.9 R .97 G .86 B 1}
+ GRAIN {x -26 y 200 z -20 s 14 R .67 G .9 B 1}
+ GRAIN {x -132 y -65 z 216 s 9.4 R .15 G .283 B .769}
+ GRAIN {x 6 y 226 z -26 s 4.7 R .27 G .74 B 1}
+ GRAIN {x -191 y -36 z 7 s 17.6 R .24 G .62 B 1}
+ GRAIN {x 112 y -79 z -45 s 13 R .67 G .9 B 1}
+ GRAIN {x -15 y -122 z -177 s 13.5 R .97 G .86 B 1}
+ GRAIN {x 29 y 138 z -3 s 14.9 R .97 G .86 B 1}
+ GRAIN {x -41 y -164 z 9 s 7.9 R .15 G .283 B .769}
+ GRAIN {x -127 y 7 z -58 s 11.1 R .24 G .62 B 1}
+ GRAIN {x 92 y -98 z -261 s 5.7 R .15 G .283 B .769}
+ GRAIN {x -99 y 155 z -53 s 15 R .15 G .283 B .769}
+}
+rule KNOT {
+ GRAIN {x 242 y -164 z -68 s 12.5 R .24 G .62 B 1}
+ GRAIN {x 167 y 171 z 20 s 12.2 R .27 G .74 B 1}
+ GRAIN {x -6 y -401 z -85 s 14.7 R .24 G .62 B 1}
+ SPARK {x 59 y 159 z -29 s 18 R .485 G .57 B 1}
+ GRAIN {x 210 y -151 z 82 s 15.1 R .485 G .57 B 1}
+ GRAIN {x 382 y 248 z 45 s 12 R .24 G .62 B 1}
+ GRAIN {x 148 y -179 z -95 s 13.3 R .15 G .283 B .769}
+ GRAIN {x -47 y -190 z -23 s 12.5 R .35 G .36 B .86}
+ GRAIN {x 47 y -326 z -150 s 14.2 R .35 G .36 B .86}
+ GRAIN {x 400 y -373 z 62 s 10.7 R .97 G .86 B 1}
+ GRAIN {x 201 y -73 z -24 s 10.8 R .67 G .9 B 1}
+ GRAIN {x 269 y 7 z -41 s 15.8 R .485 G .57 B 1}
+ GRAIN {x 418 y 263 z 89 s 14.9 R .24 G .62 B 1}
+ GRAIN {x 108 y 164 z 24 s 17.5 R .97 G .86 B 1}
+ GRAIN {x 25 y 25 z -53 s 6 R .485 G .57 B 1}
+ GRAIN {x -69 y 249 z -183 s 10.9 R .35 G .36 B .86}
+ GRAIN {x 275 y 320 z 50 s 20.4 R .27 G .74 B 1}
+ GRAIN {x -94 y 20 z -210 s 6.1 R .35 G .36 B .86}
+ GRAIN {x 233 y 38 z -103 s 13.9 R .485 G .57 B 1}
+ GRAIN {x 105 y -229 z -70 s 15 R .35 G .36 B .86}
+ GRAIN {x 453 y -40 z -51 s 18.2 R .27 G .74 B 1}
+ GRAIN {x 355 y 85 z 44 s 18.7 R .24 G .62 B 1}
+ GRAIN {x 141 y -57 z 101 s 6 R .67 G .9 B 1}
+ GRAIN {x 313 y -282 z 57 s 20.3 R .97 G .86 B 1}
+ GRAIN {x 158 y -182 z -76 s 10.7 R .15 G .283 B .769}
+ GRAIN {x 261 y 180 z 31 s 16.1 R .24 G .62 B 1}
+ GRAIN {x -54 y 8 z 148 s 18 R .24 G .62 B 1}
+ GRAIN {x 227 y 101 z 162 s 13.6 R .485 G .57 B 1}
+}
+rule KNOT {
+ GRAIN {x 194 y 364 z 110 s 12.9 R .485 G .57 B 1}
+ GRAIN {x 96 y 182 z -169 s 8.3 R .24 G .62 B 1}
+ GRAIN {x -78 y -4 z 31 s 6.6 R .15 G .283 B .769}
+ GRAIN {x 111 y -18 z 137 s 7.5 R .35 G .36 B .86}
+ GRAIN {x -23 y -191 z 78 s 16.4 R .97 G .86 B 1}
+ GRAIN {x -25 y 238 z -153 s 14.9 R .35 G .36 B .86}
+ GRAIN {x -113 y 166 z 19 s 7.2 R .67 G .9 B 1}
+ GRAIN {x 36 y 295 z 91 s 16.6 R .35 G .36 B .86}
+ GRAIN {x 72 y 229 z 78 s 12 R .35 G .36 B .86}
+ GRAIN {x -57 y -63 z -218 s 5.6 R .97 G .86 B 1}
+ GRAIN {x -64 y 168 z -104 s 5.3 R .67 G .9 B 1}
+ GRAIN {x 41 y -103 z -6 s 13.7 R .24 G .62 B 1}
+ GRAIN {x -34 y -46 z 55 s 16.3 R .485 G .57 B 1}
+ GRAIN {x 27 y 139 z -10 s 20.2 R .24 G .62 B 1}
+ GRAIN {x 88 y -15 z 67 s 20.3 R .24 G .62 B 1}
+ GRAIN {x -119 y 335 z 147 s 10.1 R .24 G .62 B 1}
+ GRAIN {x 2 y -24 z 147 s 10.7 R .15 G .283 B .769}
+ GRAIN {x -30 y -189 z 113 s 18.3 R .24 G .62 B 1}
+ GRAIN {x -187 y -167 z -18 s 13.3 R .485 G .57 B 1}
+ GRAIN {x 30 y -30 z -18 s 16.4 R .15 G .283 B .769}
+ GRAIN {x -25 y 31 z -26 s 9.1 R .67 G .9 B 1}
+ GRAIN {x -183 y -124 z 10 s 14.9 R .27 G .74 B 1}
+ GRAIN {x 14 y -56 z -73 s 4.6 R .15 G .283 B .769}
+ GRAIN {x -16 y 196 z -21 s 7.5 R .27 G .74 B 1}
+ GRAIN {x 143 y -31 z -92 s 13.5 R .24 G .62 B 1}
+ GRAIN {x 52 y -142 z -136 s 19.6 R .485 G .57 B 1}
+ GRAIN {x 2 y -140 z 25 s 12 R .35 G .36 B .86}
+ GRAIN {x 49 y 297 z 6 s 13.2 R .15 G .283 B .769}
+}
+rule KNOT {
+ GRAIN {x -146 y 129 z 86 s 4.8 R .27 G .74 B 1}
+ GRAIN {x 63 y -1 z 26 s 11.3 R .15 G .283 B .769}
+ GRAIN {x -27 y -115 z 57 s 20.6 R .485 G .57 B 1}
+ GRAIN {x 59 y 168 z 100 s 12.5 R .24 G .62 B 1}
+ GRAIN {x 121 y -89 z 89 s 9.4 R .35 G .36 B .86}
+ GRAIN {x -88 y -160 z -137 s 17.7 R .35 G .36 B .86}
+ GRAIN {x 155 y -185 z 5 s 9.6 R .24 G .62 B 1}
+ GRAIN {x -215 y -69 z 78 s 14.9 R .24 G .62 B 1}
+ GRAIN {x -199 y 140 z 120 s 16.5 R .67 G .9 B 1}
+ GRAIN {x -142 y 110 z 15 s 8.8 R .15 G .283 B .769}
+ GRAIN {x 64 y 327 z -309 s 17.8 R .24 G .62 B 1}
+ GRAIN {x -145 y 76 z 13 s 16.4 R .97 G .86 B 1}
+ GRAIN {x -82 y 262 z -111 s 14.5 R .24 G .62 B 1}
+ GRAIN {x 55 y 393 z -24 s 17.5 R .67 G .9 B 1}
+ GRAIN {x 96 y 46 z -45 s 15.6 R .67 G .9 B 1}
+ GRAIN {x -120 y 6 z -12 s 10.1 R .24 G .62 B 1}
+ GRAIN {x -79 y -243 z -24 s 16.7 R .35 G .36 B .86}
+ GRAIN {x -52 y 18 z 58 s 9.1 R .97 G .86 B 1}
+ GRAIN {x 157 y -51 z 142 s 14.7 R .485 G .57 B 1}
+ GRAIN {x -78 y 152 z -75 s 18.2 R .24 G .62 B 1}
+ GRAIN {x -133 y -51 z 39 s 13.1 R .485 G .57 B 1}
+ GRAIN {x -74 y 320 z 51 s 4.7 R .485 G .57 B 1}
+ GRAIN {x -55 y 54 z -93 s 15.8 R .35 G .36 B .86}
+ GRAIN {x 124 y 100 z 87 s 6.5 R .67 G .9 B 1}
+ GRAIN {x -147 y -176 z 75 s 14.9 R .67 G .9 B 1}
+ GRAIN {x -286 y -103 z -16 s 12.4 R .27 G .74 B 1}
+ GRAIN {x -43 y 91 z 79 s 11.2 R .24 G .62 B 1}
+ GRAIN {x 163 y 68 z 104 s 6.4 R .485 G .57 B 1}
+}
+rule VEIL {
+ DUST {x -718 y -897 z -97 s 17.4 R .271 G .271 B .516}
+ DUST {x 50 y -76 z -81 s 15.6 R .044 G .225 B .587}
+ DUST {x 433 y 94 z -3 s 14.6 R .034 G .187 B .433}
+ DUST {x 512 y -449 z -124 s 5.9 R .094 G .297 B .657}
+ DUST {x -138 y -199 z -49 s 10.2 R .114 G .145 B .443}
+ DUST {x -242 y -382 z 61 s 15.1 R .034 G .187 B .433}
+ DUST {x 4 y 106 z 7 s 6.5 R .271 G .271 B .516}
+ DUST {x -147 y -232 z -47 s 11.5 R .262 G .18 B .483}
+ DUST {x -45 y -105 z 45 s 12.6 R .034 G .187 B .433}
+ DUST {x 189 y 344 z -70 s 18 R .044 G .225 B .587}
+ DUST {x 78 y 71 z 43 s 8.3 R .114 G .145 B .443}
+}
+rule VEIL {
+ DUST {x -142 y -758 z 59 s 16.4 R .094 G .297 B .657}
+ DUST {x -337 y -345 z -62 s 11 R .044 G .225 B .587}
+ DUST {x 475 y -325 z 28 s 17.5 R .271 G .271 B .516}
+ DUST {x 327 y -180 z -57 s 16.2 R .271 G .271 B .516}
+ DUST {x -256 y -453 z 85 s 6.8 R .114 G .145 B .443}
+ DUST {x 120 y 318 z -135 s 8.2 R .262 G .18 B .483}
+ DUST {x 632 y 100 z 35 s 14.9 R .034 G .187 B .433}
+ DUST {x 67 y 2 z 126 s 9.7 R .262 G .18 B .483}
+ DUST {x 741 y -156 z 78 s 11.9 R .271 G .271 B .516}
+ DUST {x 107 y -88 z -57 s 7 R .114 G .145 B .443}
+ DUST {x -186 y -65 z 218 s 11.3 R .262 G .18 B .483}
+}
+rule VEIL {
+ DUST {x -512 y 276 z -22 s 13.4 R .271 G .271 B .516}
+ DUST {x -46 y 226 z 87 s 15.6 R .262 G .18 B .483}
+ DUST {x 32 y 467 z 125 s 16.5 R .114 G .145 B .443}
+ DUST {x -329 y -269 z 45 s 17.4 R .044 G .225 B .587}
+ DUST {x 315 y -170 z 150 s 10.6 R .094 G .297 B .657}
+ DUST {x -594 y -58 z 170 s 6.4 R .094 G .297 B .657}
+ DUST {x -486 y -275 z -32 s 8.7 R .114 G .145 B .443}
+ DUST {x -207 y -267 z -6 s 7.8 R .034 G .187 B .433}
+ DUST {x -263 y 136 z -10 s 10.5 R .034 G .187 B .433}
+ DUST {x -174 y -30 z 52 s 18.2 R .034 G .187 B .433}
+ DUST {x -406 y -462 z -60 s 6.7 R .044 G .225 B .587}
+}
+rule VEIL {
+ DUST {x -479 y -60 z 121 s 4.2 R .094 G .297 B .657}
+ DUST {x -602 y -294 z 44 s 14.1 R .271 G .271 B .516}
+ DUST {x -121 y 318 z -59 s 7.5 R .271 G .271 B .516}
+ DUST {x 156 y -399 z -81 s 5.2 R .114 G .145 B .443}
+ DUST {x -188 y -215 z 125 s 15.1 R .114 G .145 B .443}
+ DUST {x -272 y 187 z 31 s 13.2 R .044 G .225 B .587}
+ DUST {x -30 y -442 z 78 s 6.8 R .044 G .225 B .587}
+ DUST {x -764 y 93 z 27 s 6.7 R .114 G .145 B .443}
+ DUST {x 245 y 244 z -34 s 4.7 R .271 G .271 B .516}
+ DUST {x 125 y 651 z -37 s 9.5 R .114 G .145 B .443}
+ DUST {x 224 y 10 z 137 s 6.9 R .262 G .18 B .483}
+}
+rule VEIL {
+ DUST {x 50 y -212 z 4 s 8.6 R .114 G .145 B .443}
+ DUST {x 296 y -726 z -121 s 13.6 R .094 G .297 B .657}
+ DUST {x -632 y 840 z -18 s 12.6 R .271 G .271 B .516}
+ DUST {x 166 y -369 z 41 s 13.9 R .271 G .271 B .516}
+ DUST {x -145 y 95 z 20 s 7.6 R .271 G .271 B .516}
+ DUST {x 45 y 566 z -129 s 12.8 R .114 G .145 B .443}
+ DUST {x -54 y -209 z 45 s 4.4 R .271 G .271 B .516}
+ DUST {x -241 y -646 z 182 s 4.2 R .094 G .297 B .657}
+ DUST {x -302 y -363 z -22 s 12.8 R .271 G .271 B .516}
+ DUST {x -56 y -280 z 28 s 7.8 R .044 G .225 B .587}
+ DUST {x -715 y 129 z -122 s 13.5 R .271 G .271 B .516}
+}
+rule VEIL {
+ DUST {x -368 y 186 z 69 s 6.5 R .034 G .187 B .433}
+ DUST {x 380 y -125 z 42 s 14.4 R .044 G .225 B .587}
+ DUST {x -165 y -61 z -50 s 11.8 R .034 G .187 B .433}
+ DUST {x -247 y 93 z 57 s 7.6 R .034 G .187 B .433}
+ DUST {x 434 y 591 z 70 s 5.9 R .044 G .225 B .587}
+ DUST {x 74 y -238 z 240 s 15.7 R .262 G .18 B .483}
+ DUST {x 331 y 9 z -69 s 5.6 R .262 G .18 B .483}
+ DUST {x 231 y 255 z -28 s 5.4 R .094 G .297 B .657}
+ DUST {x -338 y -428 z 6 s 17.5 R .044 G .225 B .587}
+ DUST {x -596 y 333 z -82 s 7 R .094 G .297 B .657}
+ DUST {x -69 y -688 z 61 s 15.8 R .271 G .271 B .516}
+}
+rule EMBER {
+ GRAIN {x -185 y 125 z -10 s 13.8 R .566 G .382 B .864}
+ GRAIN {x 121 y -15 z -149 s 8.6 R .566 G .382 B .864}
+ GRAIN {x 52 y 66 z 137 s 5.7 R 1 G .675 B .59}
+ GRAIN {x -74 y -188 z -31 s 10.1 R 1 G .675 B .59}
+ GRAIN {x 109 y 9 z 80 s 16.3 R .782 G .284 B .61}
+ GRAIN {x -317 y 72 z -81 s 11.1 R .566 G .382 B .864}
+ GRAIN {x -1 y -244 z 81 s 16.4 R .566 G .382 B .864}
+ GRAIN {x -314 y 156 z -121 s 7.7 R .566 G .382 B .864}
+}
+rule EMBER {
+ GRAIN {x -23 y -18 z 80 s 9.7 R 1 G .675 B .59}
+ GRAIN {x 4 y -30 z -92 s 16.5 R .782 G .284 B .61}
+ GRAIN {x -83 y 164 z -71 s 14.7 R 1 G .398 B .464}
+ GRAIN {x 66 y -82 z 102 s 10.5 R 1 G .398 B .464}
+ GRAIN {x -274 y -40 z 18 s 8.2 R 1 G .675 B .59}
+ GRAIN {x 11 y 131 z -145 s 9.5 R 1 G .398 B .464}
+ GRAIN {x 197 y -5 z 147 s 4.3 R 1 G .675 B .59}
+ GRAIN {x 72 y 88 z 212 s 9.7 R .782 G .284 B .61}
+}
+rule EMBER {
+ GRAIN {x 154 y -119 z -84 s 15.7 R .782 G .284 B .61}
+ GRAIN {x -63 y -69 z -40 s 16.8 R .782 G .284 B .61}
+ GRAIN {x -17 y -65 z -109 s 11.3 R 1 G .675 B .59}
+ GRAIN {x -53 y 35 z -8 s 14.1 R .782 G .284 B .61}
+ GRAIN {x 119 y -21 z 78 s 7.2 R .566 G .382 B .864}
+ GRAIN {x -139 y -68 z -166 s 4.1 R .782 G .284 B .61}
+ GRAIN {x 80 y 69 z 126 s 15.8 R .48 G .38 B .865}
+ GRAIN {x 7 y 77 z 100 s 16 R 1 G .675 B .59}
+}
+rule EMBER {
+ GRAIN {x 119 y 45 z -21 s 11.8 R 1 G .675 B .59}
+ SPARK {x -44 y 94 z 19 s 10.8 R .48 G .38 B .865}
+ GRAIN {x 59 y -13 z -77 s 15.2 R .48 G .38 B .865}
+ GRAIN {x 90 y -11 z 46 s 6.3 R .566 G .382 B .864}
+ GRAIN {x 77 y 54 z 72 s 10.3 R .48 G .38 B .865}
+ GRAIN {x 84 y -106 z -26 s 7.3 R 1 G .398 B .464}
+ GRAIN {x -136 y 81 z -71 s 4.6 R .566 G .382 B .864}
+ GRAIN {x 231 y -114 z 115 s 12.2 R .566 G .382 B .864}
+}
+rule EMBER {
+ GRAIN {x 161 y -175 z 9 s 13.2 R 1 G .675 B .59}
+ GRAIN {x -3 y -56 z 61 s 13.1 R .48 G .38 B .865}
+ GRAIN {x -70 y 24 z 33 s 12 R .782 G .284 B .61}
+ GRAIN {x 111 y -120 z 3 s 4.6 R .48 G .38 B .865}
+ GRAIN {x 23 y -46 z 78 s 16.3 R 1 G .675 B .59}
+ GRAIN {x -151 y -286 z 161 s 5.1 R .48 G .38 B .865}
+ GRAIN {x -104 y -68 z 36 s 16.7 R 1 G .398 B .464}
+ GRAIN {x 78 y -16 z 123 s 6.4 R .566 G .382 B .864}
+}
+rule EMBER {
+ GRAIN {x -142 y -207 z -3 s 11 R .566 G .382 B .864}
+ GRAIN {x -97 y -99 z -12 s 14.2 R 1 G .675 B .59}
+ GRAIN {x 3 y -69 z 55 s 3.6 R .782 G .284 B .61}
+ GRAIN {x -51 y 30 z 173 s 9.6 R .566 G .382 B .864}
+ GRAIN {x 54 y 118 z 210 s 13.3 R .782 G .284 B .61}
+ GRAIN {x -165 y -39 z 27 s 5 R .566 G .382 B .864}
+ GRAIN {x -30 y 136 z 121 s 14 R .566 G .382 B .864}
+ GRAIN {x -47 y -278 z -61 s 15.3 R .782 G .284 B .61}
+}
+rule HEART {
+ DUST {x -281 y 356 z -75 s 11.2 R 1 G .974 B .872}
+ DUST {x 74 y -238 z 177 s 7.5 R 1 G .974 B .872}
+ DUST {x -179 y -17 z -170 s 11.9 R .933 G .668 B .525}
+ DUST {x -220 y -234 z 3 s 4.2 R 1 G .874 B .578}
+ DUST {x -194 y 370 z 122 s 17.8 R 1 G .874 B .578}
+ DUST {x -87 y -15 z -21 s 19.3 R 1 G .974 B .872}
+ DUST {x -161 y 376 z -148 s 6.2 R 1 G .874 B .578}
+ DUST {x 88 y 113 z 27 s 13.8 R 1 G .567 B .29}
+ DUST {x 319 y 76 z -51 s 18.8 R .933 G .668 B .525}
+ DUST {x -319 y -847 z -68 s 7.1 R 1 G .874 B .578}
+ DUST {x -56 y -250 z 104 s 12.7 R 1 G .974 B .872}
+ DUST {x 388 y -55 z 15 s 4.3 R 1 G .874 B .578}
+ DUST {x -180 y 635 z -205 s 9.7 R .933 G .668 B .525}
+}
+rule HEART {
+ DUST {x 179 y -41 z 49 s 19.3 R 1 G .974 B .872}
+ DUST {x -39 y -276 z -10 s 12.8 R 1 G .974 B .872}
+ DUST {x 229 y 215 z -88 s 19.3 R .933 G .668 B .525}
+ DUST {x 42 y -423 z 23 s 17.1 R 1 G .567 B .29}
+ DUST {x -120 y -296 z 22 s 15.9 R 1 G .974 B .872}
+ DUST {x 258 y -418 z 16 s 4.2 R 1 G .974 B .872}
+ SPARK {x -116 y -75 z 0 s 14.8 R 1 G .874 B .578}
+ DUST {x 312 y 273 z -160 s 9.5 R 1 G .974 B .872}
+ DUST {x 86 y 582 z 163 s 8.1 R 1 G .874 B .578}
+ DUST {x 108 y 41 z 56 s 19.1 R 1 G .874 B .578}
+ SPARK {x 182 y -341 z 85 s 6.1 R 1 G .874 B .578}
+ DUST {x 287 y -378 z 32 s 4.7 R .933 G .668 B .525}
+ DUST {x -197 y -70 z -72 s 16.9 R .933 G .668 B .525}
+}
+rule HEART {
+ DUST {x -226 y 229 z -16 s 11.2 R 1 G .874 B .578}
+ DUST {x -190 y -50 z 205 s 7.9 R 1 G .974 B .872}
+ DUST {x 161 y -247 z 67 s 18.1 R 1 G .974 B .872}
+ DUST {x 146 y -599 z 80 s 6.4 R .933 G .668 B .525}
+ DUST {x 85 y 3 z 74 s 16.7 R 1 G .874 B .578}
+ DUST {x 507 y 375 z -12 s 10.9 R .933 G .668 B .525}
+ DUST {x 185 y 679 z -101 s 7.3 R 1 G .567 B .29}
+ DUST {x 41 y -200 z -15 s 15.8 R 1 G .874 B .578}
+ DUST {x -196 y -83 z 58 s 10.3 R 1 G .974 B .872}
+ DUST {x 50 y 19 z -24 s 4.8 R 1 G .874 B .578}
+ DUST {x 352 y 130 z 83 s 19.2 R 1 G .874 B .578}
+ DUST {x -63 y 130 z 48 s 10.6 R 1 G .874 B .578}
+ DUST {x 46 y 119 z 6 s 18.6 R 1 G .874 B .578}
+}
+rule HEART {
+ DUST {x -125 y -338 z -71 s 12 R .933 G .668 B .525}
+ DUST {x 0 y -18 z 39 s 17 R 1 G .874 B .578}
+ DUST {x -274 y -165 z -188 s 8.8 R .933 G .668 B .525}
+ DUST {x 69 y -270 z -133 s 17.1 R 1 G .974 B .872}
+ DUST {x -157 y -136 z 103 s 13.6 R 1 G .567 B .29}
+ DUST {x -99 y 503 z -40 s 13.1 R 1 G .974 B .872}
+ DUST {x 230 y 119 z 68 s 17.9 R 1 G .567 B .29}
+ DUST {x -418 y -137 z -115 s 13.9 R .933 G .668 B .525}
+ DUST {x 233 y 62 z 95 s 13 R .933 G .668 B .525}
+ DUST {x -29 y -224 z -130 s 15.9 R 1 G .874 B .578}
+ DUST {x 83 y 118 z 36 s 7.8 R 1 G .874 B .578}
+ DUST {x 473 y 266 z -125 s 11 R 1 G .567 B .29}
+ DUST {x -120 y -50 z -214 s 12.7 R 1 G .567 B .29}
+}
+rule HEART {
+ DUST {x -185 y 357 z 99 s 16.5 R 1 G .974 B .872}
+ DUST {x 69 y -73 z -31 s 4.6 R 1 G .567 B .29}
+ DUST {x -112 y 99 z 19 s 6.2 R 1 G .874 B .578}
+ DUST {x 168 y -265 z -131 s 7 R 1 G .567 B .29}
+ DUST {x -121 y 65 z -36 s 17.6 R .933 G .668 B .525}
+ DUST {x -557 y 253 z 37 s 17.8 R .933 G .668 B .525}
+ DUST {x 20 y 186 z -119 s 10.2 R .933 G .668 B .525}
+ DUST {x -413 y 87 z 73 s 18.1 R .933 G .668 B .525}
+ DUST {x -5 y 487 z -45 s 17.2 R .933 G .668 B .525}
+ DUST {x 100 y 535 z 185 s 13.2 R 1 G .567 B .29}
+ DUST {x 80 y 40 z 182 s 19.3 R 1 G .974 B .872}
+ DUST {x -106 y 156 z 142 s 15.3 R 1 G .974 B .872}
+ DUST {x -201 y 293 z 41 s 15 R 1 G .974 B .872}
+}
+rule HEART {
+ DUST {x -273 y 246 z -171 s 6.9 R 1 G .874 B .578}
+ DUST {x 5 y 58 z 36 s 16.3 R 1 G .974 B .872}
+ DUST {x -80 y 413 z -33 s 7.2 R 1 G .567 B .29}
+ DUST {x 85 y -410 z 26 s 17.6 R 1 G .874 B .578}
+ DUST {x 95 y 170 z 55 s 16.3 R 1 G .567 B .29}
+ DUST {x 219 y -312 z 8 s 8.8 R 1 G .567 B .29}
+ SPARK {x -23 y 344 z -3 s 17.1 R 1 G .567 B .29}
+ DUST {x 173 y 50 z 66 s 17 R 1 G .974 B .872}
+ DUST {x -529 y -117 z 80 s 18.3 R 1 G .874 B .578}
+ DUST {x 102 y -9 z -26 s 7.4 R .933 G .668 B .525}
+ SPARK {x 23 y 140 z -72 s 17.8 R 1 G .567 B .29}
+ DUST {x -213 y 320 z -26 s 9.1 R 1 G .567 B .29}
+ DUST {x 39 y 256 z -23 s 14.4 R 1 G .567 B .29}
+}
+rule SPRAY {
+ DUST {x 0.3014 y 0.1149 z -0.0575 s 0.00163 R .211 G .44 B .693}
+ DUST {x -0.4797 y -0.7727 z 0.0185 s 0.00107 R .867 G .654 B .424}
+ DUST {x -0.7153 y 0.1946 z -0.0991 s 0.00124 R .244 G .344 B .614}
+ DUST {x -0.4211 y 0.8417 z 0.0254 s 0.00159 R .867 G .654 B .424}
+ DUST {x 0.4326 y -0.794 z 0.0688 s 0.0006 R .244 G .344 B .614}
+ DUST {x 0.0284 y -0.0223 z 0.0696 s 0.00061 R .867 G .654 B .424}
+ DUST {x -0.0272 y 0.205 z -0.0606 s 0.00138 R .559 G .679 B .994}
+ DUST {x -0.4432 y -0.6125 z 0.134 s 0.00119 R .559 G .679 B .994}
+ DUST {x -0.3932 y -0.8066 z 0.1281 s 0.00064 R .559 G .679 B .994}
+ DUST {x -0.319 y 0.3535 z -0.0195 s 0.00063 R .559 G .679 B .994}
+ DUST {x -0.9223 y -0.9096 z 0.1063 s 0.00141 R .69 G .78 B .922}
+ DUST {x -0.2251 y 0.2006 z -0.0165 s 0.00171 R .559 G .679 B .994}
+ DUST {x -0.6161 y -0.6734 z -0.0961 s 0.00058 R .559 G .679 B .994}
+ SPARK {x 0.8851 y 0.5729 z 0.128 s 0.00062 R .559 G .679 B .994}
+ DUST {x -0.2847 y -0.9499 z -0.0792 s 0.00102 R .867 G .654 B .424}
+ DUST {x 0.8609 y 0.3143 z -0.1256 s 0.00079 R .29 G .346 B .536}
+}
+rule SPRAY {
+ SPARK {x -0.8289 y -0.6029 z 0.0024 s 0.00117 R .867 G .654 B .424}
+ DUST {x 0.2075 y -0.093 z -0.1292 s 0.00095 R .211 G .44 B .693}
+ DUST {x 0.8737 y 0.5798 z -0.0029 s 0.00139 R .29 G .346 B .536}
+ DUST {x 0.6513 y -0.9751 z 0.1306 s 0.0011 R .29 G .346 B .536}
+ DUST {x 0.0105 y -0.3886 z 0.0705 s 0.00074 R .244 G .344 B .614}
+ DUST {x 0.8918 y 0.7292 z 0.125 s 0.00138 R .244 G .344 B .614}
+ DUST {x -0.5346 y 0.6001 z 0.0373 s 0.00111 R .244 G .344 B .614}
+ DUST {x -0.2669 y -0.6063 z 0.0348 s 0.00144 R .69 G .78 B .922}
+ DUST {x 0.0678 y -0.084 z -0.1006 s 0.00153 R .69 G .78 B .922}
+ DUST {x -0.8087 y -0.6644 z -0.1111 s 0.00155 R .559 G .679 B .994}
+ DUST {x -0.4086 y 0.057 z 0.0446 s 0.00114 R .29 G .346 B .536}
+ DUST {x 0.5474 y 0.7585 z -0.1302 s 0.00134 R .867 G .654 B .424}
+ DUST {x 0.0337 y -0.5523 z -0.0356 s 0.0006 R .244 G .344 B .614}
+ DUST {x 0.4439 y 0.39 z -0.118 s 0.00058 R .867 G .654 B .424}
+ DUST {x -0.9035 y 0.1361 z 0.0349 s 0.00151 R .867 G .654 B .424}
+ DUST {x -0.9916 y 0.4198 z -0.0982 s 0.00135 R .244 G .344 B .614}
+}
+rule SPRAY {
+ DUST {x -0.2668 y -0.0056 z -0.0557 s 0.00087 R .559 G .679 B .994}
+ DUST {x -0.6027 y -0.9715 z 0.0581 s 0.00084 R .867 G .654 B .424}
+ SPARK {x 0.9715 y -0.1282 z -0.0288 s 0.00157 R .29 G .346 B .536}
+ DUST {x 0.7245 y 0.5821 z -0.0866 s 0.00117 R .867 G .654 B .424}
+ SPARK {x -0.9828 y 0.4999 z -0.0273 s 0.00089 R .559 G .679 B .994}
+ DUST {x 0.9818 y -0.4412 z -0.0233 s 0.00092 R .69 G .78 B .922}
+ DUST {x -0.8584 y -0.203 z 0.0101 s 0.00155 R .69 G .78 B .922}
+ DUST {x 0.069 y 0.5792 z -0.0734 s 0.00152 R .244 G .344 B .614}
+ DUST {x 0.6744 y -0.7984 z 0.1022 s 0.00135 R .867 G .654 B .424}
+ DUST {x 0.6284 y 0.5504 z 0.062 s 0.0008 R .211 G .44 B .693}
+ DUST {x 0.2077 y -0.2027 z -0.0121 s 0.00106 R .559 G .679 B .994}
+ DUST {x -0.0123 y -0.619 z 0.0135 s 0.00171 R .244 G .344 B .614}
+ DUST {x 0.8555 y -0.1244 z -0.0525 s 0.00087 R .69 G .78 B .922}
+ DUST {x -0.5062 y -0.3478 z 0.0857 s 0.00151 R .211 G .44 B .693}
+ SPARK {x 0.4217 y -0.4954 z -0.1023 s 0.00056 R .559 G .679 B .994}
+ DUST {x -0.1748 y 0.3368 z 0.0701 s 0.00054 R .559 G .679 B .994}
+}
+rule SPRAY {
+ DUST {x -0.6002 y -0.7158 z -0.1336 s 0.00101 R .69 G .78 B .922}
+ DUST {x -0.2149 y 0.877 z -0.1317 s 0.0008 R .244 G .344 B .614}
+ DUST {x -0.5268 y 0.2305 z 0.0405 s 0.00171 R .244 G .344 B .614}
+ DUST {x -0.897 y 0.4598 z 0.1133 s 0.00109 R .867 G .654 B .424}
+ DUST {x 0.1905 y 0.5747 z -0.0691 s 0.0016 R .559 G .679 B .994}
+ DUST {x 0.8505 y 0.0669 z -0.025 s 0.0009 R .559 G .679 B .994}
+ DUST {x -0.9768 y 0.9707 z 0.0987 s 0.00087 R .29 G .346 B .536}
+ SPARK {x -0.3881 y -0.1574 z 0.0038 s 0.00108 R .211 G .44 B .693}
+ SPARK {x -0.4445 y 0.4227 z 0.0616 s 0.00068 R .867 G .654 B .424}
+ DUST {x 0.776 y -0.2762 z 0.0097 s 0.00059 R .867 G .654 B .424}
+ DUST {x -0.6857 y -0.5274 z 0.0399 s 0.00066 R .244 G .344 B .614}
+ DUST {x -0.5204 y -0.5486 z -0.0086 s 0.0017 R .211 G .44 B .693}
+ DUST {x 0.474 y -0.6964 z 0.0516 s 0.00148 R .867 G .654 B .424}
+ DUST {x -0.915 y 0.4447 z -0.0185 s 0.00154 R .69 G .78 B .922}
+ DUST {x -0.0778 y -0.6279 z 0.0266 s 0.0013 R .867 G .654 B .424}
+ DUST {x -0.2765 y -0.3675 z 0.1116 s 0.00169 R .211 G .44 B .693}
+}
+rule SPRAY {
+ DUST {x 0.9636 y -0.4864 z 0.0876 s 0.00129 R .559 G .679 B .994}
+ DUST {x -0.4674 y -0.902 z 0.0183 s 0.00066 R .559 G .679 B .994}
+ DUST {x -0.6832 y 0.8472 z 0.0891 s 0.00117 R .244 G .344 B .614}
+ SPARK {x 0.7231 y -0.7872 z -0.1028 s 0.00088 R .211 G .44 B .693}
+ DUST {x -0.5725 y -0.7291 z -0.0394 s 0.00164 R .29 G .346 B .536}
+ DUST {x 0.6787 y -0.5052 z -0.1325 s 0.00144 R .559 G .679 B .994}
+ DUST {x 0.0478 y -0.2677 z -0.0015 s 0.00133 R .867 G .654 B .424}
+ DUST {x -0.1442 y 0.8138 z 0.1112 s 0.00161 R .29 G .346 B .536}
+ DUST {x 0.7605 y 0.0148 z -0.0548 s 0.00161 R .69 G .78 B .922}
+ DUST {x 0.83 y 0.8388 z -0.113 s 0.00062 R .867 G .654 B .424}
+ DUST {x -0.6663 y 0.1724 z -0.0895 s 0.00106 R .559 G .679 B .994}
+ DUST {x 0.7035 y 0.922 z 0.0284 s 0.00069 R .559 G .679 B .994}
+ SPARK {x 0.8491 y 0.2876 z 0.0209 s 0.00057 R .211 G .44 B .693}
+ DUST {x 0.7718 y 0.8015 z -0.0071 s 0.00148 R .211 G .44 B .693}
+ DUST {x -0.1307 y -0.9561 z 0.0819 s 0.00063 R .29 G .346 B .536}
+ DUST {x -0.2432 y -0.1919 z 0.0595 s 0.00078 R .867 G .654 B .424}
+}
+rule SPRAY {
+ DUST {x -0.4515 y 0.2677 z -0.0172 s 0.00155 R .211 G .44 B .693}
+ DUST {x 0.2326 y 0.317 z 0.0116 s 0.00135 R .29 G .346 B .536}
+ DUST {x -0.6566 y -0.1189 z -0.1237 s 0.00101 R .211 G .44 B .693}
+ DUST {x -0.3271 y -0.2073 z -0.0445 s 0.00148 R .29 G .346 B .536}
+ DUST {x 0.3128 y 0.9981 z -0.1081 s 0.00163 R .211 G .44 B .693}
+ DUST {x 0.5353 y 0.4256 z -0.133 s 0.00103 R .211 G .44 B .693}
+ SPARK {x 0.6619 y 0.6795 z -0.0703 s 0.00062 R .867 G .654 B .424}
+ DUST {x -0.0001 y 0.2372 z -0.0136 s 0.0015 R .69 G .78 B .922}
+ DUST {x -0.5573 y 0.6916 z -0.0666 s 0.00122 R .29 G .346 B .536}
+ DUST {x -0.9584 y 0.2567 z 0.0102 s 0.00094 R .29 G .346 B .536}
+ DUST {x -0.8283 y -0.8685 z -0.0599 s 0.00074 R .211 G .44 B .693}
+ DUST {x 0.4126 y 0.8773 z -0.1223 s 0.00106 R .211 G .44 B .693}
+ DUST {x -0.5852 y 0.2787 z -0.0096 s 0.00141 R .29 G .346 B .536}
+ DUST {x 0.1933 y 0.4115 z -0.0776 s 0.00099 R .867 G .654 B .424}
+ SPARK {x 0.9971 y -0.6406 z -0.0307 s 0.0008 R .867 G .654 B .424}
+ DUST {x 0.7392 y -0.1927 z 0.0723 s 0.0015 R .559 G .679 B .994}
+}
+rule SPRAY {
+ DUST {x 0.6132 y -0.1984 z -0.1133 s 0.00166 R .29 G .346 B .536}
+ DUST {x -0.1812 y 0.3908 z 0.0847 s 0.00107 R .211 G .44 B .693}
+ DUST {x -0.8971 y -0.8042 z -0.1252 s 0.0011 R .211 G .44 B .693}
+ DUST {x -0.0145 y -0.5552 z 0.0441 s 0.0017 R .211 G .44 B .693}
+ DUST {x 0.7335 y 0.3314 z -0.1102 s 0.00147 R .244 G .344 B .614}
+ DUST {x -0.0143 y 0.1506 z -0.0152 s 0.00114 R .29 G .346 B .536}
+ DUST {x 0.4402 y 0.2088 z -0.1297 s 0.00158 R .559 G .679 B .994}
+ SPARK {x -0.7677 y 0.4687 z -0.1086 s 0.00098 R .244 G .344 B .614}
+ DUST {x 0.9862 y -0.8589 z 0.029 s 0.00095 R .211 G .44 B .693}
+ DUST {x -0.9726 y 0.8402 z -0.11 s 0.00057 R .69 G .78 B .922}
+ DUST {x 0.803 y 0.4311 z 0.0844 s 0.00066 R .867 G .654 B .424}
+ DUST {x -0.9452 y 0.3419 z -0.0864 s 0.00113 R .211 G .44 B .693}
+ DUST {x -0.359 y -0.4544 z -0.0341 s 0.001 R .867 G .654 B .424}
+ DUST {x -0.0281 y -0.9982 z 0.0984 s 0.00133 R .559 G .679 B .994}
+ DUST {x 0.8653 y 0.1339 z -0.0588 s 0.00139 R .29 G .346 B .536}
+ DUST {x 0.9028 y 0.6504 z 0.037 s 0.00061 R .29 G .346 B .536}
+}
+rule SPRAY {
+ DUST {x -0.8736 y -0.7204 z 0.0739 s 0.00093 R .559 G .679 B .994}
+ DUST {x -0.3493 y -0.2964 z -0.1317 s 0.00114 R .244 G .344 B .614}
+ DUST {x -0.8537 y 0.8834 z 0.0959 s 0.00145 R .559 G .679 B .994}
+ DUST {x 0.4799 y -0.3534 z -0.0991 s 0.00108 R .69 G .78 B .922}
+ DUST {x -0.7161 y -0.401 z -0.0029 s 0.00061 R .867 G .654 B .424}
+ DUST {x 0.5288 y 0.2234 z 0.0879 s 0.0011 R .29 G .346 B .536}
+ DUST {x -0.183 y 0.3391 z 0.0835 s 0.00138 R .559 G .679 B .994}
+ DUST {x -0.7744 y -0.6075 z 0.0568 s 0.00074 R .244 G .344 B .614}
+ DUST {x 0.7081 y 0.2442 z -0.0576 s 0.00132 R .867 G .654 B .424}
+ DUST {x 0.6394 y 0.2177 z -0.1188 s 0.0016 R .244 G .344 B .614}
+ SPARK {x -0.1237 y 0.0997 z -0.076 s 0.00137 R .29 G .346 B .536}
+ DUST {x 0.0632 y -0.9473 z -0.0728 s 0.00167 R .559 G .679 B .994}
+ SPARK {x -0.2003 y -0.8884 z 0.1172 s 0.0012 R .69 G .78 B .922}
+ DUST {x 0.7891 y 0.8708 z -0.0454 s 0.00152 R .867 G .654 B .424}
+ DUST {x 0.3124 y 0.5047 z -0.0013 s 0.00093 R .29 G .346 B .536}
+ DUST {x 0.1099 y 0.4997 z -0.1259 s 0.00163 R .559 G .679 B .994}
+}
+rule SPRAY {
+ DUST {x 0.6577 y -0.8658 z -0.0492 s 0.0007 R .69 G .78 B .922}
+ DUST {x -0.9997 y 0.0275 z 0.0333 s 0.00167 R .244 G .344 B .614}
+ DUST {x 0.0053 y -0.7739 z 0.0811 s 0.00169 R .69 G .78 B .922}
+ DUST {x -0.6501 y 0.8001 z 0.001 s 0.00098 R .69 G .78 B .922}
+ DUST {x 0.4172 y -0.7825 z -0.0057 s 0.00108 R .69 G .78 B .922}
+ DUST {x 0.5485 y -0.1712 z -0.0967 s 0.00156 R .559 G .679 B .994}
+ DUST {x 0.294 y 0.5797 z -0.0312 s 0.00074 R .69 G .78 B .922}
+ DUST {x -0.7297 y -0.616 z -0.0769 s 0.00165 R .244 G .344 B .614}
+ DUST {x -0.562 y -0.0894 z 0.0989 s 0.00115 R .211 G .44 B .693}
+ DUST {x 0.0425 y -0.2721 z -0.0012 s 0.00116 R .29 G .346 B .536}
+ DUST {x -0.1633 y 0.4854 z -0.0623 s 0.00123 R .69 G .78 B .922}
+ DUST {x 0.7949 y -0.506 z 0.0161 s 0.00126 R .69 G .78 B .922}
+ DUST {x -0.4332 y -0.977 z -0.0474 s 0.00057 R .244 G .344 B .614}
+ DUST {x -0.348 y 0.311 z -0.0423 s 0.00119 R .29 G .346 B .536}
+ DUST {x 0.8355 y -0.6644 z -0.018 s 0.00157 R .69 G .78 B .922}
+ DUST {x 0.0476 y 0.7321 z -0.0477 s 0.00133 R .69 G .78 B .922}
+}
+rule SPRAY {
+ DUST {x -0.4318 y -0.7574 z 0.0503 s 0.00058 R .29 G .346 B .536}
+ DUST {x -0.8102 y 0.8808 z 0.121 s 0.00108 R .867 G .654 B .424}
+ DUST {x -0.8133 y 0.801 z -0.1251 s 0.00169 R .244 G .344 B .614}
+ DUST {x -0.8318 y 0.9804 z -0.0933 s 0.00123 R .867 G .654 B .424}
+ DUST {x 0.7468 y 0.4119 z 0.0877 s 0.00138 R .559 G .679 B .994}
+ DUST {x 0.0002 y -0.9608 z -0.0364 s 0.00138 R .867 G .654 B .424}
+ DUST {x 0.7755 y 0.9658 z -0.0819 s 0.00091 R .559 G .679 B .994}
+ DUST {x -0.9423 y -0.1808 z -0.1057 s 0.00087 R .29 G .346 B .536}
+ SPARK {x 0.1279 y 0.6033 z 0.0197 s 0.0014 R .29 G .346 B .536}
+ DUST {x 0.5933 y -0.6657 z -0.1202 s 0.00147 R .244 G .344 B .614}
+ DUST {x 0.6823 y 0.758 z 0.0079 s 0.001 R .69 G .78 B .922}
+ SPARK {x -0.9657 y -0.0584 z 0.0003 s 0.00143 R .559 G .679 B .994}
+ DUST {x 0.0672 y 0.0368 z 0.1158 s 0.00166 R .559 G .679 B .994}
+ DUST {x -0.3748 y -0.9169 z -0.0979 s 0.00091 R .559 G .679 B .994}
+ DUST {x -0.1838 y 0.1409 z 0.0046 s 0.00153 R .244 G .344 B .614}
+ DUST {x 0.8373 y -0.876 z 0.0996 s 0.00124 R .69 G .78 B .922}
+}
+rule LUMEN {
+ VERTEX {x 1.00000 y 0.00000 ry -36 rx -46}
+ VERTEX {x 0.99144 y 0.13053 ry -36 rx -46}
+ VERTEX {x 0.96593 y 0.25882 ry -36 rx -46}
+ VERTEX {x 0.92388 y 0.38268 ry -36 rx -46}
+ VERTEX {x 0.86603 y 0.50000 ry -36 rx -46}
+ VERTEX {x 0.79335 y 0.60876 ry -36 rx -46}
+ VERTEX {x 0.70711 y 0.70711 ry -36 rx -46}
+ VERTEX {x 0.60876 y 0.79335 ry -36 rx -46}
+ VERTEX {x 0.50000 y 0.86603 ry -36 rx -46}
+ VERTEX {x 0.38268 y 0.92388 ry -36 rx -46}
+ VERTEX {x 0.25882 y 0.96593 ry -36 rx -46}
+ VERTEX {x 0.13053 y 0.99144 ry -36 rx -46}
+ VERTEX {x 0.00000 y 1.00000 ry -36 rx -46}
+ VERTEX {x -0.13053 y 0.99144 ry -36 rx -46}
+ VERTEX {x -0.25882 y 0.96593 ry -36 rx -46}
+ VERTEX {x -0.38268 y 0.92388 ry -36 rx -46}
+ VERTEX {x -0.50000 y 0.86603 ry -36 rx -46}
+ VERTEX {x -0.60876 y 0.79335 ry -36 rx -46}
+ VERTEX {x -0.70711 y 0.70711 ry -36 rx -46}
+ VERTEX {x -0.79335 y 0.60876 ry -36 rx -46}
+ VERTEX {x -0.86603 y 0.50000 ry -36 rx -46}
+ VERTEX {x -0.92388 y 0.38268 ry -36 rx -46}
+ VERTEX {x -0.96593 y 0.25882 ry -36 rx -46}
+ VERTEX {x -0.99144 y 0.13053 ry -36 rx -46}
+ VERTEX {x -1.00000 y 0.00000 ry -36 rx -46}
+ VERTEX {x -0.99144 y -0.13053 ry -36 rx -46}
+ VERTEX {x -0.96593 y -0.25882 ry -36 rx -46}
+ VERTEX {x -0.92388 y -0.38268 ry -36 rx -46}
+ VERTEX {x -0.86603 y -0.50000 ry -36 rx -46}
+ VERTEX {x -0.79335 y -0.60876 ry -36 rx -46}
+ VERTEX {x -0.70711 y -0.70711 ry -36 rx -46}
+ VERTEX {x -0.60876 y -0.79335 ry -36 rx -46}
+ VERTEX {x -0.50000 y -0.86603 ry -36 rx -46}
+ VERTEX {x -0.38268 y -0.92388 ry -36 rx -46}
+ VERTEX {x -0.25882 y -0.96593 ry -36 rx -46}
+ VERTEX {x -0.13053 y -0.99144 ry -36 rx -46}
+ VERTEX {x -0.00000 y -1.00000 ry -36 rx -46}
+ VERTEX {x 0.13053 y -0.99144 ry -36 rx -46}
+ VERTEX {x 0.25882 y -0.96593 ry -36 rx -46}
+ VERTEX {x 0.38268 y -0.92388 ry -36 rx -46}
+ VERTEX {x 0.50000 y -0.86603 ry -36 rx -46}
+ VERTEX {x 0.60876 y -0.79335 ry -36 rx -46}
+ VERTEX {x 0.70711 y -0.70711 ry -36 rx -46}
+ VERTEX {x 0.79335 y -0.60876 ry -36 rx -46}
+ VERTEX {x 0.86603 y -0.50000 ry -36 rx -46}
+ VERTEX {x 0.92388 y -0.38268 ry -36 rx -46}
+ VERTEX {x 0.96593 y -0.25882 ry -36 rx -46}
+ VERTEX {x 0.99144 y -0.13053 ry -36 rx -46}
+ CLOSE
+}
+rule EYE spline {
+ FRAME(0) {x -.016 y -.068 z .132}
+ FRAME(1) {x -.038 y -.17 z .298}
+ FRAME(2.85) {x .017 y -.23 z .471}
+ FRAME(3.7) {x .04 y -.255 z .567}
+ FRAME(5.5) {x .075 y -.42 z 1.035}
+ FRAME(6.6) {x .05 y -.595 z 1.33}
+ FRAME(7.55) {x -.13 y -1.21 z 2.55}
+ FRAME(8.7) {x -.65 y -2.35 z 5.12}
+ FRAME(10) {x -.84 y -2.93 z 7.81}
+ FRAME(11) {x -.36 y -2.45 z 10.36}
+ FRAME(12.2) {x 1.2 y 1.5 z 17.65}
+ FRAME(13.45) {x 6 y 1 z 31}
+ FRAME(15) {x 14 y -1 z 49}
+ FRAME(16.5) {x 19 y 2 z 75}
+ FRAME(17.5) {x 17 y 5 z 132}
+ FRAME(19) {x -36 y 25 z 322}
+ FRAME(20.3) {x -106 y 93 z 616}
+ FRAME(22.5) {x -218 y 167 z 1280}
+ FRAME(23.7) {x -227 y 182 z 1670}
+ FRAME(25) {x -170 y 358 z 2390}
+ FRAME(26.5) {x 430 y 831 z 4250}
+ FRAME(28.6) {x 2380 y 1370 z 7580}
+ FRAME(30) {x 3380 y 1330 z 8710}
+}
+rule AIM spline {
+ FRAME(0) {} FRAME(3.6) {}
+ FRAME(5.6) {y .072} FRAME(6.7) {y .058}
+ FRAME(9) {} FRAME(11) {}
+ FRAME(12) {y -.8 z -1}
+ FRAME(13.4) {y -10 z -14}
+ FRAME(15) {y -19 z -24}
+ FRAME(16.5) {x -4 y -19 z -25}
+ FRAME(17.5) {x -21 y -18 z -25}
+ FRAME(19.5) {x -98 y -16 z -25}
+ FRAME(21) {x -143 y -20 z -25}
+ FRAME(23) {x -144 y -20 z -25}
+ FRAME(24.5) {x -42 y 33 z -73}
+ FRAME(26) {x 950 y 153 z -420}
+ FRAME(28.6) {x 2900 y 360 z -1120}
+ FRAME(30) {x 3200 y 395 z -1180}
+}

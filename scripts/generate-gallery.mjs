@@ -36,7 +36,8 @@ try {
     const base = `http://127.0.0.1:${server.httpServer.address().port}`;
     await page.goto(base); await page.waitForFunction(() => document.querySelector('#source-state').textContent === 'Compiled');
     // Render a square camera view for gallery art, independent of the interactive layout.
-    await page.addStyleTag({ content: '#view { flex: none; width: 512px; height: 512px; }' });
+    // Integer origins keep screenshot rounding from adding a row or column.
+    await page.addStyleTag({ content: '#view { position: fixed; top: 120px; right: 0; width: 512px; height: 512px; z-index: 100; pointer-events: none; }' });
     await page.waitForFunction(() => {
       const canvas = document.querySelector('#canvas');
       return canvas.width === 512 && canvas.height === 512;

@@ -1,0 +1,860 @@
+// THE MECHANICAL WEAVER    |    eight picks in sixteen seconds
+// X across the warp, Y up, Z towards the cloth beam. 1 model unit = 1 m.
+// Hide the woodwork to study the two shafts. Pause near 0.6s or 10.6s.
+param int Woodwork = 1 [0, 1]
+param int Comb = 1 [0, 1]
+param float Dye = 0 [0, 1]
+preset Baltic { Woodwork=1, Comb=1, Dye=0 }
+preset Study { Woodwork=0, Comb=0, Dye=.09 }
+
+startshape WEAVER
+duration 16
+fps 30
+maxiter 60000
+background .022 .052 .074 1
+camerarule CAMERA
+cameratarget FOCUS
+lightrule STUDIO
+rule STUDIO {
+ LIGHT {x -4 y 7 z 4 R .98 G .834 B .68}
+ LIGHT {x 5 y 4 z 2 R .45 G .645 B .79}
+ LIGHT {x .1 y 8 z -2 R .46 G .479 B .45}
+ LIGHT {x -4 y 1 z -.7 R .28 G .187 B .14}
+}
+rule WEAVER {
+  STAGE {}
+  $Woodwork*{} CASE {}
+  MILL {y 1.82}
+}
+rule MILL {
+  WARP {x -1.17}
+  HARNESS_A {z -.72}
+  HARNESS_B {z -.63}
+  $Comb*{} REED {}
+  BOAT {}
+  THREAD {}
+  TEXTILE {z .65 H $Dye}
+  ROLLERS {}
+  DRIVE {}
+}
+rule KEY { FRAME {} }
+// One crank turn per pick. The two shafts exchange places once per turn.
+rule SHED { 4*{} EXCHANGE {} KEY {y .38} }
+rule EXCHANGE {
+  34*{} KEY {y .38}
+  CLOSESHED {}
+  47*{} KEY {y -.38}
+  CLOSESHED {rz 180}
+  13*{} KEY {y .38}
+}
+rule CLOSESHED spline {
+  FRAME(0) {y .38} FRAME(.1) {y .305}
+  FRAME(.2) {} FRAME(.3) {y -.305} FRAME(.4) {y -.38}
+}
+// Tension geometry. Project the heddle onto a sampled angle guide.
+// The two spans share a moving eye and run to fixed endpoints.
+rule LIFT * position(SHED) : connect(LONGARC) { FRAME {} }
+rule DIP * position(SHED) : connect(SHORTARC) { FRAME {} }
+rule LONGARC {
+  KEY {y -0.380 rx -15.50254}
+  KEY {y -0.285 rx -11.75159}
+  KEY {y -0.190 rx -7.89577}
+  KEY {y -0.095 rx -3.96672}
+  KEY {y 0.000 rx 0.00000}
+  KEY {y 0.095 rx 3.96672}
+  KEY {y 0.190 rx 7.89577}
+  KEY {y 0.285 rx 11.75159}
+  KEY {y 0.380 rx 15.50254}
+}
+rule SHORTARC {
+  KEY {y -0.380 rx -16.53484}
+  KEY {y -0.285 rx -12.55250}
+  KEY {y -0.190 rx -8.44319}
+  KEY {y -0.095 rx -4.24464}
+  KEY {y 0.000 rx 0.00000}
+  KEY {y 0.095 rx 4.24464}
+  KEY {y 0.190 rx 8.44319}
+  KEY {y 0.285 rx 12.55250}
+  KEY {y 0.380 rx 16.53484}
+}
+rule WARP { 19*[x .12] ENDS {} }
+rule ENDS {
+  FORE_A {z .65 R .946 G .687 B .347}
+  AFT_A {z -2 R .946 G .687 B .347}
+  FORE_B {x .06 z .65 R .27 G .666 B .724}
+  AFT_B {x .06 z -2 R .27 G .666 B .724}
+}
+rule FORE_A : rotation(LIFT) { LONGYARN {ry 180} }
+rule AFT_A : ~rotation(DIP) { SHORTYARN {} }
+rule FORE_B : ~rotation(DIP) { SHORTYARN {ry 180} }
+rule AFT_B : rotation(LIFT) { LONGYARN {} }
+rule LONGYARN { MOVETO {} LINETO(YARN) {z 1.422} }
+rule SHORTYARN { MOVETO {} LINETO(YARN) {z 1.336} }
+rule YARN { 6*{rz 60} VERTEX {x .009 ry 90} CLOSE CAP }
+rule HARNESS_A : position(SHED) { HEALDS {x -1.17} TRAIN_A {} }
+rule HARNESS_B : ~position(SHED) { HEALDS {x -1.11} TRAIN_B {} }
+rule HEALDS { 19*[x .12] EYE {} }
+rule EYE {
+  WIRE {y -.519 rx -90 R .57 G .43 B .235}
+  DISC {z -.012 s .022 R .94 G .513 B .106}
+}
+rule WIRE { MOVETO {} LINETO(FINE) {z 1.038} }
+rule FINE { 5*{rz 72} VERTEX {x .0047 ry 90} CLOSE CAP }
+// Shuttle flight and beat. The race is clear before the reed advances.
+rule FLIGHT { 4*{} ROUNDTRIP {} KEY {x -1.73} }
+rule ROUNDTRIP { PASS {} PASS {ry 180} }
+rule PASS {
+  6*{} KEY {x -1.73}
+  THROW {}
+  29*{} KEY {x 1.73}
+}
+rule THROW spline {
+  FRAME(0) {x -1.73} FRAME(.1) {x -1.504}
+  FRAME(.4) {} FRAME(.7) {x 1.504} FRAME(.8) {x 1.73}
+}
+rule BOAT : position(FLIGHT) { SHUTTLE {z .008} }
+rule BEAT { 8*{} STROKE {} KEY {z -.326} }
+rule STROKE {
+  32*{} KEY {z -.326}
+  PUSHER {}
+  2*{} KEY {z -.326}
+}
+rule PUSHER spline {
+  FRAME(0) {z -.326} FRAME(.2) {z .04}
+  FRAME(.4) {z .582} FRAME(.5) {z .588}
+  FRAME(.63333333) {z .414} FRAME(.83333333) {z -.326}
+}
+rule REED : position(BEAT) {
+  SLATS {x -1.2 y -.382}
+  BATTEN {y .382} BATTEN {y -.382}
+  BLADEARMS {}
+}
+rule SLATS { 40*[x .06] DENT {} }
+rule DENT { MOVETO {rx -90 R .66 G .53 B .332} LINETO(FINE) {z .764} }
+// The pirn pays out a continuous line made of overlapping rigid lengths.
+// Each section follows the boat until it reaches its allotted part of the pick.
+// A common second track carries them to the fell. Reset inside the brass rail.
+rule THREAD : position(PRESS) { FILAMENTS {} }
+rule PRESS { 8*{} PACKING {} KEY {} }
+rule PACKING {
+  36*{} KEY {}
+  BEATIN {}
+  2*{} KEY {z .65 y -.056}
+  2*{} KEY {z .65 y -.09}
+  7*{} KEY {y -.094}
+}
+rule BEATIN spline {
+  FRAME(0) {} FRAME(.1) {z .166} FRAME(.2333333) {z .545}
+  FRAME(.3) {z .642} FRAME(.4) {z .65 y -.056}
+}
+rule FILL { MOVETO {x -.102 ry 90 R 1 G .19 B .033} LINETO(WOOL) {z .204} }
+rule WOOL { 7*{rz 51.428571} VERTEX {x .0135 ry 90} CLOSE CAP }
+rule FILAMENTS {
+  YARN0 {}
+  YARN1 {}
+  YARN2 {}
+  YARN3 {}
+  YARN4 {}
+  YARN5 {}
+  YARN6 {}
+  YARN7 {}
+  YARN8 {}
+  YARN9 {}
+  YARN10 {}
+  YARN11 {}
+}
+rule YARN0 : position(PAY0) { FILL {} }
+rule PAY0 { 4*{} PAIR0 {} KEY {x -1.73} }
+rule PAIR0 { RUN0 {} RUN11 {ry 180} }
+rule YARN1 : position(PAY1) { FILL {} }
+rule PAY1 { 4*{} PAIR1 {} KEY {x -1.73} }
+rule PAIR1 { RUN1 {} RUN10 {ry 180} }
+rule YARN2 : position(PAY2) { FILL {} }
+rule PAY2 { 4*{} PAIR2 {} KEY {x -1.73} }
+rule PAIR2 { RUN2 {} RUN9 {ry 180} }
+rule YARN3 : position(PAY3) { FILL {} }
+rule PAY3 { 4*{} PAIR3 {} KEY {x -1.73} }
+rule PAIR3 { RUN3 {} RUN8 {ry 180} }
+rule YARN4 : position(PAY4) { FILL {} }
+rule PAY4 { 4*{} PAIR4 {} KEY {x -1.73} }
+rule PAIR4 { RUN4 {} RUN7 {ry 180} }
+rule YARN5 : position(PAY5) { FILL {} }
+rule PAY5 { 4*{} PAIR5 {} KEY {x -1.73} }
+rule PAIR5 { RUN5 {} RUN6 {ry 180} }
+rule YARN6 : position(PAY6) { FILL {} }
+rule PAY6 { 4*{} PAIR6 {} KEY {x -1.73} }
+rule PAIR6 { RUN6 {} RUN5 {ry 180} }
+rule YARN7 : position(PAY7) { FILL {} }
+rule PAY7 { 4*{} PAIR7 {} KEY {x -1.73} }
+rule PAIR7 { RUN7 {} RUN4 {ry 180} }
+rule YARN8 : position(PAY8) { FILL {} }
+rule PAY8 { 4*{} PAIR8 {} KEY {x -1.73} }
+rule PAIR8 { RUN8 {} RUN3 {ry 180} }
+rule YARN9 : position(PAY9) { FILL {} }
+rule PAY9 { 4*{} PAIR9 {} KEY {x -1.73} }
+rule PAIR9 { RUN9 {} RUN2 {ry 180} }
+rule YARN10 : position(PAY10) { FILL {} }
+rule PAY10 { 4*{} PAIR10 {} KEY {x -1.73} }
+rule PAIR10 { RUN10 {} RUN1 {ry 180} }
+rule YARN11 : position(PAY11) { FILL {} }
+rule PAY11 { 4*{} PAIR11 {} KEY {x -1.73} }
+rule PAIR11 { RUN11 {} RUN0 {ry 180} }
+rule RUN0 { BEGINPASS {} DRAW0 {} 35*{} KEY {x -1.1} 11*{} KEY {x 1.73} }
+rule RUN1 { BEGINPASS {} DRAW1 {} 34*{} KEY {x -0.9} 11*{} KEY {x 1.73} }
+rule RUN2 { BEGINPASS {} DRAW2 {} 33*{} KEY {x -0.7} 11*{} KEY {x 1.73} }
+rule RUN3 { BEGINPASS {} DRAW3 {} 32*{} KEY {x -0.5} 11*{} KEY {x 1.73} }
+rule RUN4 { BEGINPASS {} DRAW4 {} 31*{} KEY {x -0.3} 11*{} KEY {x 1.73} }
+rule RUN5 { BEGINPASS {} DRAW5 {} 30*{} KEY {x -0.1} 11*{} KEY {x 1.73} }
+rule RUN6 { BEGINPASS {} DRAW6 {} 29*{} KEY {x 0.1} 11*{} KEY {x 1.73} }
+rule RUN7 { BEGINPASS {} DRAW7 {} 28*{} KEY {x 0.3} 11*{} KEY {x 1.73} }
+rule RUN8 { BEGINPASS {} DRAW8 {} 27*{} KEY {x 0.5} 11*{} KEY {x 1.73} }
+rule RUN9 { BEGINPASS {} DRAW9 {} 26*{} KEY {x 0.7} 11*{} KEY {x 1.73} }
+rule RUN10 { BEGINPASS {} DRAW10 {} 25*{} KEY {x 0.9} 11*{} KEY {x 1.73} }
+rule RUN11 { BEGINPASS {} DRAW11 {} 24*{} KEY {x 1.1} 11*{} KEY {x 1.73} }
+rule DRAW0 { KEY {x -1.1} }
+rule DRAW1 { 1*[x .2] KEY {x -1.1} }
+rule DRAW2 { 2*[x .2] KEY {x -1.1} }
+rule DRAW3 { 3*[x .2] KEY {x -1.1} }
+rule DRAW4 { 4*[x .2] KEY {x -1.1} }
+rule DRAW5 { 5*[x .2] KEY {x -1.1} }
+rule DRAW6 { 6*[x .2] KEY {x -1.1} }
+rule DRAW7 { 7*[x .2] KEY {x -1.1} }
+rule DRAW8 { 8*[x .2] KEY {x -1.1} }
+rule DRAW9 { 9*[x .2] KEY {x -1.1} }
+rule DRAW10 { 10*[x .2] KEY {x -1.1} }
+rule DRAW11 { 11*[x .2] KEY {x -1.1} }
+rule BEGINPASS {
+  7*{} KEY {x -1.73}
+  KEY {x -1.68} KEY {x -1.61} KEY {x -1.504}
+  KEY {x -1.36} KEY {x -1.245} KEY {x -1.16}
+}
+// Cloth transport. The pattern is a symmetric, twelve-pick repeat.
+// Each rib enters the visible web as the yarn settles under the reed.
+// The unused ribs wait underneath the fell, then follow the same track.
+// The two-shaft motion is plain weave. The diamond colours are art-directed.
+// One pick spans 60 keys. Index once, only after the beat.
+rule STRAIGHT { 48*{} KEY {} 12*{z .005} KEY {} }
+rule BEND { 48*{} KEY {y .229183} 12*{rx 1.25} KEY {y .229183} }
+rule DOWN { 48*{} KEY {rx 90} 12*{y -.005} KEY {rx 90} }
+rule STORED { 60*{} KEY {z .03 y -.021} }
+rule PACK { 45*{} KEY {z .03 y -.021} 3*{} KEY {z -.003} 12*{z .005} KEY {} }
+rule FEED { 8*[z .06] STRAIGHT {} }
+rule DROP { 8*[y -.06] DOWN {} }
+// Starts on the top surface, then turns about the breast beam.
+// The common tail avoids a separate timeline for every crossing.
+rule TURN0 { BEND {rx 0} TURN1 {} }
+rule TURN1 { BEND {rx 15} TURN2 {} }
+rule TURN2 { BEND {rx 30} TURN3 {} }
+rule TURN3 { BEND {rx 45} TURN4 {} }
+rule TURN4 { BEND {rx 60} TURN5 {} }
+rule TURN5 { BEND {rx 75} DROP {z .229183} }
+rule FLAT1 { STRAIGHT {} TURN0 {z .06 y -.229183} }
+rule FLAT2 { STRAIGHT {} FLAT1 {z .06} }
+rule FLAT3 { STRAIGHT {} FLAT2 {z .06} }
+rule FLAT4 { STRAIGHT {} FLAT3 {z .06} }
+rule FLAT5 { STRAIGHT {} FLAT4 {z .06} }
+rule FLAT6 { STRAIGHT {} FLAT5 {z .06} }
+rule FLAT7 { STRAIGHT {} FLAT6 {z .06} }
+rule ADD0 { PACK {} FEED {z .06} }
+rule ADD1 { 1*{} STORED {} PACK {} FEED {z .06} }
+rule ADD2 { 2*{} STORED {} PACK {} FEED {z .06} }
+rule ADD3 { 3*{} STORED {} PACK {} FEED {z .06} }
+rule ADD4 { 4*{} STORED {} PACK {} FEED {z .06} }
+rule ADD5 { 5*{} STORED {} PACK {} FEED {z .06} }
+rule ADD6 { 6*{} STORED {} PACK {} FEED {z .06} }
+rule ADD7 { 7*{} STORED {} PACK {} FEED {z .06} }
+rule TEXTILE {
+  TOPWEB {}
+  APRON {y -.229183 z 1.069183}
+  PICK0 {}
+  PICK1 {}
+  PICK2 {}
+  PICK3 {}
+  PICK4 {}
+  PICK5 {}
+  PICK6 {}
+  PICK7 {}
+  RIB7 {z 0.42}
+  RIB8 {z 0.48}
+  RIB9 {z 0.54}
+  RIB10 {z 0.60}
+  RIB11 {z 0.66}
+  RIB12 {z 0.72}
+  RIB13 {z 0.78}
+  RIB14 {y -.229183 z .84}
+  RIB15 {y -.229183 z .84}
+  RIB16 {y -.229183 z .84}
+  RIB17 {y -.229183 z .84}
+  RIB18 {y -.229183 z .84}
+  RIB19 {y -.229183 z .84}
+}
+rule PICK0 : ADD0 { ROW0 {} }
+rule PICK1 : ADD1 { ROW11 {} }
+rule PICK2 : ADD2 { ROW10 {} }
+rule PICK3 : ADD3 { ROW9 {} }
+rule PICK4 : ADD4 { ROW8 {} }
+rule PICK5 : ADD5 { ROW7 {} }
+rule PICK6 : ADD6 { ROW6 {} }
+rule PICK7 : ADD7 { ROW5 {} }
+rule RIB7 : FLAT7 { ROW7 {} }
+rule RIB8 : FLAT6 { ROW8 {} }
+rule RIB9 : FLAT5 { ROW9 {} }
+rule RIB10 : FLAT4 { ROW10 {} }
+rule RIB11 : FLAT3 { ROW11 {} }
+rule RIB12 : FLAT2 { ROW0 {} }
+rule RIB13 : FLAT1 { ROW1 {} }
+rule RIB14 : TURN0 { ROW2 {} }
+rule RIB15 : TURN1 { ROW3 {} }
+rule RIB16 : TURN2 { ROW4 {} }
+rule RIB17 : TURN3 { ROW5 {} }
+rule RIB18 : TURN4 { ROW6 {} }
+rule RIB19 : TURN5 { ROW7 {} }
+rule TOPWEB : FEED {
+  ROW1 {z 0.06}
+  ROW2 {z 0.12}
+  ROW3 {z 0.18}
+  ROW4 {z 0.24}
+  ROW5 {z 0.30}
+  ROW6 {z 0.36}
+}
+rule APRON : DROP {
+  ROW8 {z 0.00}
+  ROW9 {z 0.06}
+  ROW10 {z 0.12}
+  ROW11 {z 0.18}
+  ROW0 {z 0.24}
+  ROW1 {z 0.30}
+  ROW2 {z 0.36}
+  ROW3 {z 0.42}
+  ROW4 {z 0.48}
+  ROW5 {z 0.54}
+  ROW6 {z 0.60}
+  ROW7 {z 0.66}
+  ROW8 {z 0.72}
+  ROW9 {z 0.78}
+  ROW10 {z 0.84}
+  TASSELS {z .87 x -1.17}
+}
+
+// Madder, saffron, unbleached linen and two depths of indigo.
+rule MADDER { LOOP {R .83 G .105 B .058} }
+rule GOLD { LOOP {R 1 G .535 B .077} }
+rule FLAX { LOOP {R .939 G .806 B .527} }
+rule DEEP { LOOP {R .016 G .101 B .158} }
+rule SEA { LOOP {R .027 G .428 B .464} }
+rule LOOP { MOVETO {z -.0305} LINETO(STITCH) {z .061} }
+rule STITCH {
+  VERTEX {x -.0302 y -.009} VERTEX {x .0302 y -.009}
+  VERTEX {x .03 y .004 rz 25 ry 90} VERTEX {x .023 y .01 rx -90} VERTEX {x .005 y .013 rx -82}
+  VERTEX {x -.004 y .013 rx -98} VERTEX {x -.023 y .010 rx -90} VERTEX {x -.03 y .004 rz 155 ry 90}
+  CLOSE CAP
+}
+rule TASSELS { 19*[x .12] TWINS {} }
+rule TWINS {
+  FRINGE {R .896 G .686 B .397}
+  FRINGE {x .06 s .89 R .752 G .472 B .192}
+}
+rule FRINGE {
+  MOVETO {}
+  LINETO(KNOT) {z .033 s .88}
+  LINETO(KNOT) {z .019 s .67}
+  LINETO(KNOT) {z .117 s 1.55}
+}
+rule KNOT { 7*{rz 51.428571} VERTEX {x .022 ry 90} CLOSE CAP }
+rule EDGE { MADDER {} GOLD {x .06} }
+rule BANDLINE { MOVETO {x -1.204 y -.001 ry 90 R .03 G .105 B .14} LINETO(SHADOW) {z 2.408} }
+rule SHADOW {
+  VERTEX {x -.031 y -.009} VERTEX {x .031 y -.009}
+  VERTEX {x .031 y .006} VERTEX {x -.031 y .006} CLOSE CAP
+}
+rule ROW0 { BORDER {} REPEAT0 {x -1.05} }
+rule ROW1 { BORDER {} REPEAT1 {x -1.05} }
+rule ROW2 { BORDER {} REPEAT2 {x -1.05} }
+rule ROW3 { BORDER {} REPEAT3 {x -1.05} }
+rule ROW4 { BORDER {} REPEAT4 {x -1.05} }
+rule ROW5 { BORDER {} REPEAT5 {x -1.05} }
+rule ROW6 { BORDER {} REPEAT6 {x -1.05} }
+rule ROW7 { BORDER {} REPEAT5 {x -1.05} }
+rule ROW8 { BORDER {} REPEAT4 {x -1.05} }
+rule ROW9 { BORDER {} REPEAT3 {x -1.05} }
+rule ROW10 { BORDER {} REPEAT2 {x -1.05} }
+rule ROW11 { BORDER {} REPEAT1 {x -1.05} }
+rule BORDER { EDGE {x -1.17} EDGE {x 1.17 ry 180} BANDLINE {} }
+rule REPEAT0 { 2*[x .72] MOTIF0 {} }
+rule MOTIF0 {
+  11*[x .06] GOLD {}
+}
+rule REPEAT1 { 2*[x .72] MOTIF1 {} }
+rule MOTIF1 {
+  DEEP {x 0.00}  DEEP {x 0.06}  DEEP {x 0.12}  DEEP {x 0.18}
+  DEEP {x 0.24}  FLAX {x 0.30}  FLAX {x 0.36}  DEEP {x 0.42}
+  DEEP {x 0.48}  DEEP {x 0.54}  DEEP {x 0.60}  DEEP {x 0.66}
+}
+rule REPEAT2 { 2*[x .72] MOTIF2 {} }
+rule MOTIF2 {
+  SEA {x 0.00}  SEA {x 0.06}  SEA {x 0.12}  DEEP {x 0.18}
+  FLAX {x 0.24}  MADDER {x 0.30}  MADDER {x 0.36}  FLAX {x 0.42}
+  DEEP {x 0.48}  SEA {x 0.54}  SEA {x 0.60}  SEA {x 0.66}
+}
+rule REPEAT3 { 2*[x .72] MOTIF3 {} }
+rule MOTIF3 {
+  DEEP {x 0.00}  DEEP {x 0.06}  DEEP {x 0.12}  FLAX {x 0.18}
+  MADDER {x 0.24}  GOLD {x 0.30}  GOLD {x 0.36}  MADDER {x 0.42}
+  FLAX {x 0.48}  DEEP {x 0.54}  DEEP {x 0.60}  DEEP {x 0.66}
+}
+rule REPEAT4 { 2*[x .72] MOTIF4 {} }
+rule MOTIF4 {
+  DEEP {x 0.00}  DEEP {x 0.06}  FLAX {x 0.12}  MADDER {x 0.18}
+  GOLD {x 0.24}  DEEP {x 0.30}  DEEP {x 0.36}  GOLD {x 0.42}
+  MADDER {x 0.48}  FLAX {x 0.54}  DEEP {x 0.60}  DEEP {x 0.66}
+}
+rule REPEAT5 { 2*[x .72] MOTIF5 {} }
+rule MOTIF5 {
+  DEEP {x 0.00}  FLAX {x 0.06}  MADDER {x 0.12}  GOLD {x 0.18}
+  DEEP {x 0.24}  SEA {x 0.30}  SEA {x 0.36}  DEEP {x 0.42}
+  GOLD {x 0.48}  MADDER {x 0.54}  FLAX {x 0.60}  DEEP {x 0.66}
+}
+rule REPEAT6 { 2*[x .72] MOTIF6 {} }
+rule MOTIF6 {
+  FLAX {x 0.00}  MADDER {x 0.06}  GOLD {x 0.12}  DEEP {x 0.18}
+  SEA {x 0.24}  FLAX {x 0.30}  FLAX {x 0.36}  SEA {x 0.42}
+  DEEP {x 0.48}  GOLD {x 0.54}  MADDER {x 0.60}  FLAX {x 0.66}
+}
+
+
+// Turned brass, cast iron and lacquered cherry. All shaft axes run along X.
+rule DISC { MOVETO {z -0.19} LINETO(DISC_SECTION) {z 0.38} }
+rule DISC_SECTION { 20*{rz 18} VERTEX {x 1 ry 90} CLOSE CAP }
+rule NUT { MOVETO {z -0.305} LINETO(NUT_SECTION) {z 0.61} }
+rule NUT_SECTION { 6*{rz 60} VERTEX {x 1 ry 90} CLOSE CAP }
+rule BOLT {
+  DISC {s 0.052 R .032 G .064 B .088}
+  DISC {z 0.014 s 0.041 R .959 G .535 B .116}
+  NUT {z 0.033 s 0.024 R 1 G .741 B .296}
+}
+rule BOSS {
+  DISC {s 0.131 R .026 G .155 B .192}
+  DISC {z 0.029 s 0.105 R .959 G .535 B .116}
+  DISC {z 0.049 s 0.078 R .032 G .064 B .088}
+  BOLT {z 0.07}
+}
+rule TRAIN_A {   HEALDFRAME {R .721 G .338 B .104} }
+rule TRAIN_B {   HEALDFRAME {R .026 G .155 B .192} }
+rule HEADRAIL { MOVETO {z -0.0335} LINETO(HEADRAIL_SECTION) {z 0.067} }
+rule HEADRAIL_SECTION { 2*{rz 180} { VERTEX {x 1.3525 y 0.037} VERTEX {x -1.3525 y 0.037} } CLOSE CAP BEVEL {width 0.009 depth 0.009 segments 2} }
+rule HEALDFRAME {
+  HEADRAIL {y 0.513}
+  HEADRAIL {y -0.513}
+  ENDSTICKS {}
+}
+rule HEALDPOST { MOVETO {z -0.0275} LINETO(HEALDPOST_SECTION) {z 0.055} }
+rule HEALDPOST_SECTION { 2*{rz 180} { VERTEX {x 0.025 y 0.525} VERTEX {x -0.025 y 0.525} } CLOSE CAP BEVEL {width 0.006 depth 0.006 segments 2} }
+rule GUIDE { MOVETO {z -0.235} LINETO(GUIDE_SECTION) {z 0.47} }
+rule GUIDE_SECTION { 12*{rz 30} VERTEX {x 0.036 ry 90} CLOSE CAP }
+rule ENDSTICKS_HALF {
+  HEALDPOST {x 1.307}
+  GUIDE {x 1.307 y 0.76 rx -90}
+  GUIDE {x 1.307 y -0.76 rx -90}
+}
+rule ENDSTICKS { 2*{ry 180} ENDSTICKS_HALF {} }
+rule BEATER { MOVETO {z -0.029} LINETO(BEATER_SECTION) {z 0.058} }
+rule BEATER_SECTION { 2*{rz 180} { VERTEX {x 1.36 y 0.0285} VERTEX {x -1.36 y 0.0285} } CLOSE CAP BEVEL {width 0.009 depth 0.009 segments 2} }
+rule RULE { MOVETO {z -0.002} LINETO(RULE_SECTION) {z 0.004} }
+rule RULE_SECTION { 2*{rz 180} { VERTEX {x 1.295 y 0.005} VERTEX {x -1.295 y 0.005} } CLOSE CAP }
+rule BATTEN {
+  BEATER {R .026 G .155 B .192}
+  RULE {z 0.031 R .959 G .535 B .116}
+}
+rule BLADEARMS {
+  ARM {x -1.336}
+  ARM {x 1.336}
+}
+rule LATH { MOVETO {z -0.03} LINETO(LATH_SECTION) {z 0.06} }
+rule LATH_SECTION { 2*{rz 180} { VERTEX {x 0.027 y 0.3815} VERTEX {x -0.027 y 0.3815} } CLOSE CAP BEVEL {width 0.008 depth 0.008 segments 2} }
+rule RAILPOST { MOVETO {z -0.029} LINETO(RAILPOST_SECTION) {z 0.058} }
+rule RAILPOST_SECTION { 2*{rz 180} { VERTEX {x 0.03 y 0.1005} VERTEX {x -0.03 y 0.1005} } CLOSE CAP }
+rule RIDER { MOVETO {z -0.089} LINETO(RIDER_SECTION) {z 0.178} }
+rule RIDER_SECTION { 2*{rz 180} { VERTEX {x 0.051 y 0.044} VERTEX {x -0.051 y 0.044} } CLOSE CAP BEVEL {width 0.009 depth 0.009 segments 2} }
+rule ARM {
+  LATH {R .721 G .338 B .104}
+  BOLT {y 0.382 z 0.036 s 0.82}
+  BOLT {y -0.382 z 0.036 s 0.82}
+  RAILPOST {y -0.5 R .327 G .477 B .503}
+  RIDER {y -0.605 R .959 G .535 B .116}
+}
+
+// Slim open boat shuttle, two polished tips and a scarlet pirn.
+rule PIRN { MOVETO {z -0.1485} LINETO(PIRN_SECTION) {z 0.297} }
+rule PIRN_SECTION { 20*{rz 18} VERTEX {x 0.067 ry 90} CLOSE CAP }
+rule PIN { MOVETO {z -0.29} LINETO(PIN_SECTION) {z 0.58} }
+rule PIN_SECTION { 12*{rz 30} VERTEX {x 0.023 ry 90} CLOSE CAP }
+rule SHUTTLE {
+  CANOE {y -0.045 rx -90 R .721 G .338 B .104}
+  PIRN {ry 90 R .781 G .086 B .033}
+  PIN {ry 90 R .959 G .535 B .116}
+  TIPS {}
+  WRAPPINGS {x -0.125 ry 90}
+}
+rule WRAPPINGS { 10*[z .025] DISC {s .069 R .94 G .135 B .038} }
+rule CANOE { MOVETO {} LINETO(BOATCUT) {z .089} }
+rule BOATCUT {
+  CONTOUR {
+    2*{rz 180} { VERTEX {x .401} VERTEX {x .22 y .099} VERTEX {x -.22 y .099} } CLOSE
+  }
+  CONTOUR {2*{rz 180} { VERTEX {x -.174 y .074} VERTEX {x .174 y .074} } CLOSE}
+  CAP BEVEL {width .008 depth .008 segments 2}
+}
+rule TIP { MOVETO {z -0.028} LINETO(TIP_SECTION) {z 0.056} }
+rule TIP_SECTION { 2*{rz 180} { VERTEX {x 0.038 y 0.033} VERTEX {x -0.038 y 0.033} } CLOSE CAP BEVEL {width 0.013 depth 0.013 segments 2} }
+rule TIPS_HALF {
+  BOLT {x 0.259 y 0.05 rx -90 s 0.59}
+  NUT {x 0.16 ry 90 s 0.068 R 1 G .741 B .296}
+  TIP {x 0.36 R .959 G .535 B .116}
+}
+rule TIPS { 2*{ry 180} TIPS_HALF {} }
+rule ROLLERS {
+  FRONTDRUM {y -0.229183 z 1.49}
+  BACKDRUM {y -0.202 z -2}
+  BAR {y -0.056 z 0.65 ry 90 R .721 G .338 B .104}
+}
+rule BAR { MOVETO {z -1.44} LINETO(BAR_SECTION) {z 2.88} }
+rule BAR_SECTION { 20*{rz 18} VERTEX {x 0.045 ry 90} CLOSE CAP }
+rule INDEX { 8*[rx 15] TICK {} }
+rule TICK { 48*{} KEY {} 12*{rx 1.25} KEY {} }
+rule FRONTDRUM : INDEX { DRUM {} }
+rule BACKDRUM : INDEX { SPOOL {} }
+rule BREAST { MOVETO {z -1.235} LINETO(BREAST_SECTION) {z 2.47} }
+rule BREAST_SECTION { 48*{rz 7.5} VERTEX {x 0.213 ry 90} CLOSE CAP }
+rule DRUM {
+  BREAST {ry 90 R .434 G .151 B .058}
+  PIVOTS {}
+}
+rule BULK { MOVETO {z -1.2055} LINETO(BULK_SECTION) {z 2.411} }
+rule BULK_SECTION { 40*{rz 9} VERTEX {x 0.198 ry 90} CLOSE CAP }
+rule SPOOL {
+  BULK {ry 90 R .946 G .805 B .544}
+  STRANDS {x -1.17}
+  PIVOTS {}
+}
+rule STRANDS { 19*[x .12] WINDINGS {} }
+rule WINDING { MOVETO {z -0.0265} LINETO(WINDING_SECTION) {z 0.053} }
+rule WINDING_SECTION { 28*{rz 12.857143} VERTEX {x 0.203 ry 90} CLOSE CAP }
+rule WINDINGS {
+  WINDING {ry 90 R 1 G .741 B .296}
+  WINDING {x 0.06 ry 90 R .071 G .341 B .341}
+}
+rule FLANGE { MOVETO {z -0.0295} LINETO(FLANGE_SECTION) {z 0.059} }
+rule FLANGE_SECTION { 40*{rz 9} VERTEX {x 0.252 ry 90} CLOSE CAP }
+rule JOURNAL { MOVETO {z -0.078} LINETO(JOURNAL_SECTION) {z 0.156} }
+rule JOURNAL_SECTION { 20*{rz 18} VERTEX {x 0.152 ry 90} CLOSE CAP }
+rule ENDPIN { MOVETO {z -0.192} LINETO(ENDPIN_SECTION) {z 0.384} }
+rule ENDPIN_SECTION { 20*{rz 18} VERTEX {x 0.077 ry 90} CLOSE CAP }
+rule PIVOTS_HALF {
+  FLANGE {x 1.249 ry 90 R .959 G .535 B .116}
+  JOURNAL {x 1.336 ry 90 R .026 G .155 B .192}
+  ENDPIN {x 1.583 ry 90 R .959 G .535 B .116}
+  BOSS {x 1.687 ry 90}
+}
+rule PIVOTS { 2*{ry 180} PIVOTS_HALF {} }
+
+// Freestanding cast base and mortised side frames.
+rule CASE {
+  PLINTH {}
+  RACE {x 1.662 y 1.82 z 0.006}
+  RACE {x -1.662 y 1.82 z 0.006 ry 180}
+  LEFT {x -1.51 rz 0}
+  LEFT {x 1.51}
+  CROWNPIECE {y 3.085 z -0.675}
+  BENCH {y 0.46 z -1.84}
+  BENCH {y 0.46 z 1.23}
+}
+rule SOLE { MOVETO {z -2.26} LINETO(SOLE_SECTION) {z 4.52} }
+rule SOLE_SECTION { 2*{rz 180} { VERTEX {x 2.34 y 0.0625} VERTEX {x -2.34 y 0.0625} } CLOSE CAP BEVEL {width 0.045 depth 0.045 segments 2} }
+rule GILT { MOVETO {z -2.2} LINETO(GILT_SECTION) {z 4.4} }
+rule GILT_SECTION { 2*{rz 180} { VERTEX {x 2.28 y 0.012} VERTEX {x -2.28 y 0.012} } CLOSE CAP BEVEL {width 0.009 depth 0.009 segments 2} }
+rule DECK { MOVETO {z -2.18} LINETO(DECK_SECTION) {z 4.36} }
+rule DECK_SECTION { 2*{rz 180} { VERTEX {x 2.26 y 0.038} VERTEX {x -2.26 y 0.038} } CLOSE CAP BEVEL {width 0.018 depth 0.018 segments 2} }
+rule MAT { MOVETO {z -1.99} LINETO(MAT_SECTION) {z 3.98} }
+rule MAT_SECTION { 2*{rz 180} { VERTEX {x 1.985 y 0.006} VERTEX {x -1.985 y 0.006} } CLOSE CAP }
+rule PLINTH {
+  SOLE {y -0.115 z -0.215 R .032 G .064 B .088}
+  GILT {y -0.042 z -0.215 R .959 G .535 B .116}
+  DECK {y 0.003 z -0.215 R .024 G .051 B .067}
+  MAT {y 0.041 z -0.215 R .008 G .015 B .02}
+}
+rule STRETCH { MOVETO {z -0.0875} LINETO(STRETCH_SECTION) {z 0.175} }
+rule STRETCH_SECTION { 2*{rz 180} { VERTEX {x 1.52 y 0.0735} VERTEX {x -1.52 y 0.0735} } CLOSE CAP BEVEL {width 0.017 depth 0.017 segments 2} }
+rule LINER { MOVETO {z -0.0065} LINETO(LINER_SECTION) {z 0.013} }
+rule LINER_SECTION { 2*{rz 180} { VERTEX {x 1.495 y 0.011} VERTEX {x -1.495 y 0.011} } CLOSE CAP }
+rule BENCH {
+  STRETCH {R .177 G .054 B .03}
+  LINER {z 0.09 R .721 G .338 B .104}
+}
+rule LONGRAIL { MOVETO {z -1.98} LINETO(LONGRAIL_SECTION) {z 3.96} }
+rule LONGRAIL_SECTION { 2*{rz 180} { VERTEX {x 0.103 y 0.0995} VERTEX {x -0.103 y 0.0995} } CLOSE CAP BEVEL {width 0.02 depth 0.02 segments 2} }
+rule HIGHLIGHT { MOVETO {z -1.895} LINETO(HIGHLIGHT_SECTION) {z 3.79} }
+rule HIGHLIGHT_SECTION { 2*{rz 180} { VERTEX {x 0.1065 y 0.012} VERTEX {x -0.1065 y 0.012} } CLOSE CAP BEVEL {width 0.004 depth 0.004 segments 2} }
+rule FOOT { MOVETO {z -2.0325} LINETO(FOOT_SECTION) {z 4.065} }
+rule FOOT_SECTION { 2*{rz 180} { VERTEX {x 0.1655 y 0.075} VERTEX {x -0.1655 y 0.075} } CLOSE CAP BEVEL {width 0.017 depth 0.017 segments 2} }
+rule LEFT {
+  UPRIGHT {z 1.49}
+  UPRIGHT {z -2}
+  MAINPOST {z -0.675}
+  LONGRAIL {y 1.201 z -0.215 R .434 G .151 B .058}
+  HIGHLIGHT {y 1.216 z -0.215 R .721 G .338 B .104}
+  FOOT {y 0.118 z -0.238 R .177 G .054 B .03}
+  BRACKETS {}
+}
+rule SLIDE { MOVETO {z -0.705} LINETO(SLIDE_SECTION) {z 1.41} }
+rule SLIDE_SECTION { 20*{rz 18} VERTEX {x 0.024 ry 90} CLOSE CAP }
+rule BRACKETS {
+  SLIDE {x -0.174 y 1.215 z 0.122 R .327 G .477 B .503}
+  SLIDE {x 0.174 y 1.215 z 0.122 R .327 G .477 B .503}
+  BOLT {y 1.195 z 1.782}
+  BOLT {y 0.466 z 1.637}
+}
+rule TRAY { MOVETO {z -0.1545} LINETO(TRAY_SECTION) {z 0.309} }
+rule TRAY_SECTION { 2*{rz 180} { VERTEX {x 0.4705 y 0.0325} VERTEX {x -0.4705 y 0.0325} } CLOSE CAP BEVEL {width 0.013 depth 0.013 segments 2} }
+rule RUNNER { MOVETO {z -0.09} LINETO(RUNNER_SECTION) {z 0.18} }
+rule RUNNER_SECTION { 2*{rz 180} { VERTEX {x 0.456 y 0.016} VERTEX {x -0.456 y 0.016} } CLOSE CAP BEVEL {width 0.006 depth 0.006 segments 2} }
+rule RACE {
+  TRAY {y -0.117 R .026 G .155 B .192}
+  RUNNER {y -0.073 R 1 G .741 B .296}
+  SHELF {x -0.152}
+}
+rule PROP { MOVETO {z -0.118} LINETO(PROP_SECTION) {z 0.236} }
+rule PROP_SECTION { 2*{rz 180} { VERTEX {x 0.0765 y 0.2045} VERTEX {x -0.0765 y 0.2045} } CLOSE CAP BEVEL {width 0.015 depth 0.015 segments 2} }
+rule SHELF {   PROP {y -0.306 R .434 G .151 B .058} }
+rule STILE { MOVETO {z -0.1165} LINETO(STILE_SECTION) {z 0.233} }
+rule STILE_SECTION { 2*{rz 180} { VERTEX {x 0.1175 y 0.7935} VERTEX {x -0.1175 y 0.7935} } CLOSE CAP BEVEL {width 0.014 depth 0.014 segments 2} }
+rule FOOTBLOCK { MOVETO {z -0.1685} LINETO(FOOTBLOCK_SECTION) {z 0.337} }
+rule FOOTBLOCK_SECTION { 2*{rz 180} { VERTEX {x 0.167 y 0.106} VERTEX {x -0.167 y 0.106} } CLOSE CAP BEVEL {width 0.018 depth 0.018 segments 2} }
+rule CUFF { MOVETO {z -0.14} LINETO(CUFF_SECTION) {z 0.28} }
+rule CUFF_SECTION { 2*{rz 180} { VERTEX {x 0.1405 y 0.021} VERTEX {x -0.1405 y 0.021} } CLOSE CAP BEVEL {width 0.009 depth 0.009 segments 2} }
+rule CAPRAIL { MOVETO {z -0.1625} LINETO(CAPRAIL_SECTION) {z 0.325} }
+rule CAPRAIL_SECTION { 2*{rz 180} { VERTEX {x 0.1635 y 0.049} VERTEX {x -0.1635 y 0.049} } CLOSE CAP BEVEL {width 0.015 depth 0.015 segments 2} }
+rule UPRIGHT {
+  STILE {y 0.967 R .564 G .233 B .067}
+  FOOTBLOCK {y 0.271 R .026 G .155 B .192}
+  CUFF {y 0.401 R .959 G .535 B .116}
+  CUFF {y 1.408 R .959 G .535 B .116}
+  CAPRAIL {y 1.772 R .177 G .054 B .03}
+  BOLT {y 1.592 z 0.12}
+  BOLT {y 0.269 z 0.165}
+  BOLT {y 0.936 z 0.126 s 0.76}
+}
+rule TALL { MOVETO {z -0.099} LINETO(TALL_SECTION) {z 0.198} }
+rule TALL_SECTION { 2*{rz 180} { VERTEX {x 0.097 y 1.455} VERTEX {x -0.097 y 1.455} } CLOSE CAP BEVEL {width 0.016 depth 0.016 segments 2} }
+rule MAINPOST {
+  TALL {y 1.637 R .434 G .151 B .058}
+  CAPRAIL {y 2.954 R .721 G .338 B .104}
+  CUFF {y 2.853 R .959 G .535 B .116}
+  CUFF {y 1.41 R .959 G .535 B .116}
+  FOOTBLOCK {y 0.271 R .026 G .155 B .192}
+  BOLT {y 2.76 z 0.111}
+  BOLT {y 2.085 z 0.111}
+}
+rule LINTEL { MOVETO {z -0.1255} LINETO(LINTEL_SECTION) {z 0.251} }
+rule LINTEL_SECTION { 2*{rz 180} { VERTEX {x 1.7455 y 0.1025} VERTEX {x -1.7455 y 0.1025} } CLOSE CAP BEVEL {width 0.023 depth 0.023 segments 2} }
+rule MOLDING { MOVETO {z -0.132} LINETO(MOLDING_SECTION) {z 0.264} }
+rule MOLDING_SECTION { 2*{rz 180} { VERTEX {x 1.7225 y 0.0145} VERTEX {x -1.7225 y 0.0145} } CLOSE CAP BEVEL {width 0.006 depth 0.006 segments 2} }
+rule ENAMEL { MOVETO {z -0.0075} LINETO(ENAMEL_SECTION) {z 0.015} }
+rule ENAMEL_SECTION { 2*{rz 180} { VERTEX {x 1.338 y 0.045} VERTEX {x -1.338 y 0.045} } CLOSE CAP BEVEL {width 0.006 depth 0.006 segments 2} }
+rule CROWNPIECE {
+  LINTEL {R .177 G .054 B .03}
+  MOLDING {y 0.064 R .959 G .535 B .116}
+  MOLDING {y -0.064 R .721 G .338 B .104}
+  ENAMEL {z 0.129 R .026 G .155 B .192}
+  RHYTHM {x -1.17 z 0.145}
+  CREST {z 0.159}
+  BOLT {x -1.51 z 0.136}
+  BOLT {x 1.51 z 0.136}
+}
+rule RHYTHM { 18*[x .13] NUT {s .021 R .978 G .594 B .18} }
+rule CREST {
+  DISC {s 0.166 R .959 G .535 B .116}
+  DISC {z 0.04 s 0.134 R .026 G .155 B .192}
+  STAR {z 0.068}
+}
+rule STAR { 8*{rz 45} LOZENGE {x .072 rz 45 s .043 R .988 G .631 B .183} }
+rule LOZENGE { MOVETO {z -0.105} LINETO(LOZENGE_SECTION) {z 0.21} }
+rule LOZENGE_SECTION { 2*{rz 180} { VERTEX {x 0.5 y 0.5} VERTEX {x -0.5 y 0.5} } CLOSE CAP }
+
+// A crank-slider at each cheek. Work in the XY plane of the wheel.
+// Find the crosshead one rod length from the eccentric. Subtract the
+// pin position and project the difference onto a circular angle guide.
+rule MOTOR { 480*[rz 6] KEY {x .287} }
+rule SLIDEWAY { KEY {x .5} KEY {x 1.45} }
+rule SLIDER * position(MOTOR) : connect(SLIDEWAY, 1) { FRAME {} }
+rule REACH * position(SLIDER) : ~position(MOTOR) { FRAME {} }
+rule ANGLE { rz -20 /160*[rz 40] KEY {x 1} }
+rule AIM * REACH : connect(ANGLE) { FRAME {} }
+rule PITMAN : position(MOTOR) : rotation(AIM) { CONNECTINGROD {} }
+rule CROSSHEAD : position(SLIDER) { SLIPPER {} }
+rule SPIN : rotation(MOTOR) { WHEEL {} }
+rule IDLER : ~rotation(MOTOR) : ~rotation(MOTOR) { GEAR {} }
+rule DRIVE {
+  TRANSMISSION {x 1.837 y -.964 z .775 ry 90}
+  FARSIDE {x -1.837 y -.964 z .775 ry 90}
+  MAINAXLE {y -.964 z .775 ry 90 R .067 G .154 B .163}
+  JACKSHAFT {y -.964 z .022 ry 90 R .28 G .186 B .091}
+}
+rule MAINAXLE { MOVETO {z -1.9} LINETO(MAINAXLE_SECTION) {z 3.8} }
+rule MAINAXLE_SECTION { 20*{rz 18} VERTEX {x 0.079 ry 90} CLOSE CAP }
+rule JACKSHAFT { MOVETO {z -1.886} LINETO(JACKSHAFT_SECTION) {z 3.772} }
+rule JACKSHAFT_SECTION { 20*{rz 18} VERTEX {x 0.052 ry 90} CLOSE CAP }
+rule TRANSMISSION {
+  SPIN {}
+  IDLER {x 0.753 rz 9}
+  PITMAN {z 0.124}
+  CROSSHEAD {z 0.124}
+  TRACKS {x 1 z 0.124}
+  BEARING {z -0.124}
+  BEARING {x 0.753 z -0.124}
+}
+// Both wheels share one shaft. Only reverse the outward-facing hardware.
+rule FARWHEEL : rotation(MOTOR) { WHEEL {rx 180} }
+rule FARSIDE {
+  FARWHEEL {}
+  IDLER {x .753 rz 9}
+  PITMAN {z -.124}
+  CROSSHEAD {z -.124 rx 180}
+  TRACKS {x 1 z -.124 rx 180}
+  BEARING {z .124 ry 180}
+  BEARING {x .753 z .124 ry 180}
+}
+rule SLEEVE { MOVETO {z -0.16} LINETO(SLEEVE_SECTION) {z 0.32} }
+rule SLEEVE_SECTION { 20*{rz 18} VERTEX {x 0.119 ry 90} CLOSE CAP }
+rule MOUNT { MOVETO {z -0.087} LINETO(MOUNT_SECTION) {z 0.174} }
+rule MOUNT_SECTION { 2*{rz 180} { VERTEX {x 0.11 y 0.3395} VERTEX {x -0.11 y 0.3395} } CLOSE CAP BEVEL {width 0.017 depth 0.017 segments 2} }
+rule FOUNDATION { MOVETO {z -0.143} LINETO(FOUNDATION_SECTION) {z 0.286} }
+rule FOUNDATION_SECTION { 2*{rz 180} { VERTEX {x 0.162 y 0.055} VERTEX {x -0.162 y 0.055} } CLOSE CAP BEVEL {width 0.018 depth 0.018 segments 2} }
+rule BEARING {
+  SLEEVE {z -0.083 R .959 G .535 B .116}
+  DISC {s 0.158 R .032 G .064 B .088}
+  MOUNT {y -0.337 z -0.183 R .026 G .155 B .192}
+  FOUNDATION {y -0.644 z -0.183 R .959 G .535 B .116}
+}
+rule TIRES { MOVETO {z -0.0335} LINETO(TIRES_SECTION) {z 0.067} }
+rule TIRES_SECTION {
+
+  CONTOUR {64*{rz 5.625} VERTEX {x 0.48} CLOSE}
+  CONTOUR {64*{rz -5.625} VERTEX {x 0.406} CLOSE} CAP
+
+}
+rule TRIM { MOVETO {z -0.0435} LINETO(TRIM_SECTION) {z 0.087} }
+rule TRIM_SECTION {
+
+  CONTOUR {64*{rz 5.625} VERTEX {x 0.467} CLOSE}
+  CONTOUR {64*{rz -5.625} VERTEX {x 0.444} CLOSE} CAP
+
+}
+rule PULLEY { MOVETO {z -0.0395} LINETO(PULLEY_SECTION) {z 0.079} }
+rule PULLEY_SECTION {
+
+  CONTOUR {48*{rz 7.5} VERTEX {x 0.23} CLOSE}
+  CONTOUR {48*{rz -7.5} VERTEX {x 0.177} CLOSE} CAP
+
+}
+rule WHEEL {
+  TIRES {R .026 G .155 B .192}
+  TRIM {R .959 G .535 B .116}
+  SPOKES {}
+  TEETH {}
+  BOSS {z 0.041}
+  CHEEK {}
+  BOLT {x 0.287 z 0.168 s 1.15}
+}
+rule SPOKES { 10*{rz 36} SPOKE {} }
+rule WEB { MOVETO {z -0.024} LINETO(WEB_SECTION) {z 0.048} }
+rule WEB_SECTION { 2*{rz 180} { VERTEX {x 0.2 y 0.0215} VERTEX {x -0.2 y 0.0215} } CLOSE CAP BEVEL {width 0.009 depth 0.009 segments 2} }
+rule SPOKE {
+  WEB {x 0.25 R .959 G .535 B .116}
+  DISC {x 0.429 z 0.038 s 0.015 R 1 G .741 B .296}
+}
+rule TEETH { 40*{rz 9} TOOTH {x .492 R .754 G .343 B .075} }
+rule TOOTH { MOVETO {z -0.0285} LINETO(TOOTH_SECTION) {z 0.057} }
+rule TOOTH_SECTION { 2*{rz 180} { VERTEX {x 0.023 y 0.017} VERTEX {x -0.023 y 0.017} } CLOSE CAP BEVEL {width 0.003 depth 0.003 segments 2} }
+rule CRANKARM { MOVETO {z -0.0285} LINETO(CRANKARM_SECTION) {z 0.057} }
+rule CRANKARM_SECTION { 2*{rz 180} { VERTEX {x 0.196 y 0.0515} VERTEX {x -0.196 y 0.0515} } CLOSE CAP BEVEL {width 0.016 depth 0.016 segments 2} }
+rule ECCENTRIC { MOVETO {z -0.062} LINETO(ECCENTRIC_SECTION) {z 0.124} }
+rule ECCENTRIC_SECTION { 20*{rz 18} VERTEX {x 0.052 ry 90} CLOSE CAP }
+rule CHEEK {
+  CRANKARM {x 0.128 z 0.055 R .781 G .086 B .033}
+  ECCENTRIC {x 0.287 z 0.103 R .959 G .535 B .116}
+}
+rule GEAR {
+  PULLEY {R .959 G .535 B .116}
+  GEARFINS {}
+  CROWNTEETH {}
+  BOSS {z 0.024 s 0.79}
+}
+rule GEARFINS { 5*{rz 72} FIN {x .11 R .068 G .221 B .233} }
+rule FIN { MOVETO {z -0.022} LINETO(FIN_SECTION) {z 0.044} }
+rule FIN_SECTION { 2*{rz 180} { VERTEX {x 0.093 y 0.021} VERTEX {x -0.093 y 0.021} } CLOSE CAP BEVEL {width 0.005 depth 0.005 segments 2} }
+rule CROWNTEETH { 20*{rz 18} TOOTH {x .242 R .953 G .594 B .121} }
+rule LINK { MOVETO {z -0.023} LINETO(LINK_SECTION) {z 0.046} }
+rule LINK_SECTION { 2*{rz 180} { VERTEX {x 0.5 y 0.0365} VERTEX {x -0.5 y 0.0365} } CLOSE CAP BEVEL {width 0.008 depth 0.008 segments 2} }
+rule FLUTE { MOVETO {z -0.004} LINETO(FLUTE_SECTION) {z 0.008} }
+rule FLUTE_SECTION { 2*{rz 180} { VERTEX {x 0.4055 y 0.013} VERTEX {x -0.4055 y 0.013} } CLOSE CAP }
+rule CONNECTINGROD {
+  LINK {x 0.5 R .327 G .477 B .503}
+  FLUTE {x 0.5 z 0.023 R 1 G .741 B .296}
+  DISC {s 0.071 R .959 G .535 B .116}
+  DISC {x 1 s 0.071 R .959 G .535 B .116}
+}
+rule PISTON { MOVETO {z -0.0585} LINETO(PISTON_SECTION) {z 0.117} }
+rule PISTON_SECTION { 2*{rz 180} { VERTEX {x 0.092 y 0.088} VERTEX {x -0.092 y 0.088} } CLOSE CAP BEVEL {width 0.012 depth 0.012 segments 2} }
+rule SLIPPER {
+  PISTON {z -0.048 R .781 G .086 B .033}
+  BOLT {z 0.043}
+  DISC {z 0.026 s 0.062 R .959 G .535 B .116}
+}
+rule RUN { MOVETO {z -0.0545} LINETO(RUN_SECTION) {z 0.109} }
+rule RUN_SECTION { 2*{rz 180} { VERTEX {x 0.47 y 0.0175} VERTEX {x -0.47 y 0.0175} } CLOSE CAP BEVEL {width 0.006 depth 0.006 segments 2} }
+rule STOP { MOVETO {z -0.093} LINETO(STOP_SECTION) {z 0.186} }
+rule STOP_SECTION { 2*{rz 180} { VERTEX {x 0.0375 y 0.144} VERTEX {x -0.0375 y 0.144} } CLOSE CAP BEVEL {width 0.01 depth 0.01 segments 2} }
+rule TRACKS {
+  RUN {y 0.112 z -0.053 R .959 G .535 B .116}
+  RUN {y -0.112 z -0.053 R .959 G .535 B .116}
+  STOP {x 0.456 z -0.056 R .026 G .155 B .192}
+  BOLT {x 0.456 z 0.035}
+}
+
+// A low, circular display stage.
+rule STAGE {
+  PLATFORM {y -.185 rx -90 R .025 G .047 B .057}
+  WALL {rx -90 z -2}
+}
+rule WALL {
+  MOVETO {R .056 G .114 B .144}
+  LINETO(COVE) {z 4 R -.017 G -.032 B -.042}
+  LINETO(COVE) {z 10 R -.029 G -.06 B -.07}
+  LINETO(COVE) {z 15}
+}
+rule COVE { 72*{rz 5} VERTEX {x 15 ry 44} CLOSE }
+rule PLATFORM { MOVETO {} LINETO(FLOORBOARD) {z -.02 s .0005} }
+rule FLOORBOARD { 72*{rz 5} VERTEX {x 15 rx 180} CLOSE }
+// From the drive side to the fell and back through the open shed.
+rule CAMERA spline {
+ FRAME(0) {x 4.78 y 4.62 z 7.32}
+ FRAME(2) {x 3.85 y 4.56 z 7.32}
+ FRAME(4) {x 1.48 y 4.68 z 5.86}
+ FRAME(6) {x -.3 y 4.36 z 4.46}
+ FRAME(8) {x -1.38 y 4.26 z 3.95}
+ FRAME(10) {x -5.3 y 2.14 z 1.1}
+ FRAME(11) {x -5.95 y 1.98 z 1.4}
+ FRAME(13) {x -4.93 y 3.26 z 5.65}
+ FRAME(16) {x -2.94 y 4.37 z 8.46}
+}
+rule FOCUS spline {
+ FRAME(0) {y 1.22}
+ FRAME(2) {y 1.5}
+ FRAME(4) {y 1.68 z .146}
+ FRAME(6) {y 1.74 z .233}
+ FRAME(8) {y 1.73 z .29}
+ FRAME(10) {y 1.82 z .056}
+ FRAME(11) {y 1.82 z .05}
+ FRAME(13) {y 1.42}
+ FRAME(16) {y 1.21}
+}
