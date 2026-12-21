@@ -1688,6 +1688,26 @@
       "thumbnail": "./thumbnails/4aca7bce0c725498425995031aa249c096be5181370f4ba6c85f958854fce00a.webp"
     },
     {
+      "sample": "architecture/11-cathedral-of-light.scene.json",
+      "manifest": "./architecture/11-cathedral-of-light.scene.json",
+      "title": "The Cathedral of Light",
+      "description": "Follow a candlelit procession through the nave as a stained-glass rose casts moving pools of colour on the stone floor.",
+      "tags": [
+        "architecture",
+        "cathedral",
+        "stained glass",
+        "rose window",
+        "animation",
+        "camera",
+        "shaders",
+        "audio",
+        "WebGL2",
+        "WebGPU"
+      ],
+      "alt": "A stained-glass rose window casts coloured light across a vaulted nave lined with candles.",
+      "thumbnail": "./thumbnails/a219355de172be7bca1788d702b3377d1d1826cc24d5641698c9e2ad0ecd57a2.webp"
+    },
+    {
       "sample": "mandala/01-angular-seed.mdg",
       "manifest": "./mandala/01-angular-seed.scene.json",
       "title": "Angular Seed",
@@ -2050,6 +2070,26 @@
       ],
       "alt": "Highmere rendered at the start of the scene",
       "thumbnail": "./thumbnails/f79d5f2cce58197b87f102f9f52272095762dc0b358f9fb419bf74cb38c072f1.webp"
+    },
+    {
+      "sample": "fantasy/08-atlantis.scene.json",
+      "manifest": "./fantasy/08-atlantis.scene.json",
+      "title": "The Lost City of Atlantis",
+      "description": "Follow a manta ray through shafts of light over a sunken city.",
+      "tags": [
+        "fantasy",
+        "atlantis",
+        "underwater",
+        "city",
+        "manta ray",
+        "animation",
+        "camera",
+        "shaders",
+        "WebGL2",
+        "WebGPU"
+      ],
+      "alt": "A manta ray glides above the towers of Atlantis between blue cliffs.",
+      "thumbnail": "./thumbnails/58ce1a6281c23205de283e7889bd7b813c9ddc8971ccc7ad5d20dbab11ddf651.webp"
     },
     {
       "sample": "meshes/imported-meshes.scene.json",

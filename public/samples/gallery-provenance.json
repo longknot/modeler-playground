@@ -1185,7 +1185,7 @@
       }
     },
     "environments/01-studio-metals.scene.json": {
-      "sourceSHA256": "b7351d91025861a564df5c0f4dbe09ea58bb63ba63a30c0d0e33e12a348009d4",
+      "sourceSHA256": "87bd0263e4e813aa0691409c82945c12a504ca549c60a39f576f0eb98311d675",
       "dependencies": {
         "environments/studio.hdr": "238532946e5d430f9510a76b64257060a5f271772c0665d12baa1103262fb41e"
       },
@@ -1764,7 +1764,9 @@
     },
     "north-pole-factory.mdg": {
       "sourceSHA256": "cf3493b2b273e3afa7e3b6fcba879de0c08e39af6897f1cef0b078155ee81215",
-      "dependencies": {},
+      "dependencies": {
+        "north-pole-factory.mp3": "158f658ab926ba44cface2f76e57c7c1aada45f4615275c90a1f8f1772125359"
+      },
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
@@ -1859,6 +1861,40 @@
       "thumbnail": {
         "pngSHA256": "ec55f30ef0f1f9f0188cc499464a2180cc2e91b288e9f0873f5317eb55d5d94c",
         "webp": "./thumbnails/7fc9ead5f1fe2662c8a4d34b441d002906c4bcbf10b342b194f0bf3b7f7a14c6.webp"
+      }
+    },
+    "fantasy/08-atlantis.scene.json": {
+      "sourceSHA256": "7bb2b85fac61050b3590608fb4a783e47d7dfbcaac454232d5017e2d44167d4a",
+      "dependencies": {
+        "fantasy/08-atlantis.vert": "1f8ae8ecee9e96bcdecc013b4ba57f13e4bd6d49fa3d9d035c75ccea93af97ee",
+        "fantasy/08-atlantis.frag": "6436474b946a0bb1d7e2d2c36fd5527839ae617a7f42f337741779e55d4ece55",
+        "fantasy/08-atlantis.wgsl": "e56b5cbba171360430e3c657faca40bbf5d043a367d8b540cdb23162e20b1b51",
+        "fantasy/08-atlantis.mp3": "8e3546e7a435e17c801258ff83e0225438741ccf004d42d492abc11e61e11790"
+      },
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "d3abf8fe7c3cae971763ed59e9977b3802fa56bf7686f00706533d3dc5ce1a57",
+        "webp": "./thumbnails/58ce1a6281c23205de283e7889bd7b813c9ddc8971ccc7ad5d20dbab11ddf651.webp"
+      }
+    },
+    "architecture/11-cathedral-of-light.scene.json": {
+      "sourceSHA256": "6b8b30a1d0580737a2454a86207fb8b0055ee7e0a239922fc4863dc8c3bba027",
+      "dependencies": {
+        "architecture/11-cathedral-of-light.vert": "311549d24c772df6de64a70f790b7da03fe7be019e1a2b84b6d93076123c2994",
+        "architecture/11-cathedral-of-light.frag": "2ee29cef9557d2563a63a6b49b0c92c37eb687772a6b8d76b4d8ded4a140b43e",
+        "architecture/11-cathedral-of-light.wgsl": "9bdc31d9f44b00698cd031dd5f44afba392fa2165c22cecd4e795ec0b4c7af3b",
+        "architecture/11-cathedral-of-light.mp3": "1d175fbf182b0e9660d51de88bc355e970bdac10d0fa8639028b75306e0112fd"
+      },
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "c0af5db02737692e7c4e5f2adf05cc86aab24e8007856678739bac83a3e19fd0",
+        "webp": "./thumbnails/a219355de172be7bca1788d702b3377d1d1826cc24d5641698c9e2ad0ecd57a2.webp"
       }
     }
   }

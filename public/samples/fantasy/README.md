@@ -1,7 +1,6 @@
 # Fantasy scenes
 
-Six original standalone models, authored in the existing MDG language and covered
-by the project license. Choose **Fantasy** in the gallery category selector.
+Choose **Fantasy** in the gallery to explore these seven MDG scenes.
 
 | Source | Composition | Reused construction |
 | --- | --- | --- |
@@ -11,6 +10,13 @@ by the project license. Choose **Fantasy** in the gallery category selector.
 | 05-arcane-observatory.mdg | Astral Cartographer: armillary sphere in a spired ritual pavilion | One ring at multiple orientations, pavilion bays and orbit beads |
 | 06-jade-dragon.mdg | Jade Cloud Dragon: horned head, four clawed legs, mane and curling whiskers | Bounded curved tapered LINETO growth, repeated body steps and shared limb/claw rules |
 | 07-highmere.mdg | Highmere, a castle on the water | Repeated towers with adjustable turrets and a working drawbridge |
+| 08-atlantis.mdg | The Lost City of Atlantis, a 24-second dive past a manta ray and a submerged city | Seven radial districts, concentric terraces and spline camera tracks |
+
+**The Lost City of Atlantis** opens with moving underwater light enabled. The scene pairs GLSL vertex and fragment shaders
+for WebGL2 with a WGSL module for WebGPU. Press **Play** or seek to six seconds
+for a view of the city from above. Enable the speaker beside the timeline
+to hear the original stereo soundtrack. **Save scene** embeds the source,
+shaders and recording in one portable file.
 
 DRY is local to each portable scene: profile definitions and motifs are reused
 through named rules, rotations and bounded repeats. No expanded per-instance

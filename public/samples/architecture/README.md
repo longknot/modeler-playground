@@ -1,9 +1,8 @@
 # Creative architecture
 
-Ten original, standalone architectural concepts built with native nested rules,
-repeated components, capped profiles and simple roof meshes. Open them in the
-sample selector or use `/?sample=architecture/01-spiral-terrace-tower.mdg` with
-any filename below. No imported models, fonts, textures or runtime resources.
+Open a scene from the gallery or use `/?sample=architecture/01-spiral-terrace-tower.mdg`
+with any filename below. The first ten scenes use standalone MDG. The Cathedral
+of Light includes custom shaders and a stereo soundtrack.
 
 | File | Architectural idea and useful edits |
 | --- | --- |
@@ -17,6 +16,13 @@ any filename below. No imported models, fonts, textures or runtime resources.
 | 08-tidal-observatory.mdg | A copper dome, finned observation drum, lookout balcony and stilted pier. Edit DRUM, dome BALL, telescope and PIER bay count. |
 | 09-cascading-hanging-gardens.mdg | Five diminishing planted terraces above a reflecting pool, with corner water ribbons. Edit TIERS scale/rise, TREE_TRIO and CASCADE. |
 | 10-hyperboloid-atrium.mdg | Crossed straight generators around six open ring floors and a roof oculus. Edit the two DIAGRID families, strut endpoints and floor radii together. |
+| 11-cathedral-of-light.scene.json | A 24-second camera path through a candlelit nave. Toggle Candles, Dust, Choir and Rays in Parameters. |
+
+For **The Cathedral of Light**, press **Play** and enable the speaker beside
+the timeline to hear *Lux Aeterna*. Seek to 16 seconds for a close view of
+the rose window. Leave **Use scene shaders** enabled on WebGL2 or WebGPU
+to see moving shafts of coloured light. **Save scene** embeds the MDG,
+both shader variants and the recording in one portable file.
 
 ## Construction
 
