@@ -230,6 +230,8 @@ let view: ModelerView | null = null;
 let renderer: RenderBackend | null = null;
 let authoredLights = false;
 let currentParams: Params = {};
+type PlaybackSnapshot = { time: number; playing: boolean };
+let pendingParameters: { timer: ReturnType<typeof setTimeout>; playback: PlaybackSnapshot } | null = null;
 let compiledSource: string | null = null;
 let hasPreview = false;
 let canExport = false;
@@ -239,6 +241,7 @@ let loadVersion = 0;
 let resizeFrame = 0;
 let resizeTimer: ReturnType<typeof setTimeout> | null = null;
 let playing = false;
+let playbackTime = 0;
 let playbackDuration = 0;
 let rendererGeneration = 0;
 let initializing = false;
@@ -280,10 +283,11 @@ function updatePlayback(current: number, total: number): void {
     playbackDuration = duration;
     timelineEl.max = String(duration);
   }
-  const clamped = Math.min(playbackDuration, Math.max(0, current));
-  timelineEl.value = String(clamped);
-  timeEl.textContent = formatPlaybackTime(clamped);
-  if (playing && playbackDuration > 0 && clamped >= playbackDuration - 1e-6) {
+  // Keep the sampled time at full precision. The range input rounds to 0.01 s.
+  playbackTime = Math.min(playbackDuration, Math.max(0, current));
+  timelineEl.value = String(playbackTime);
+  timeEl.textContent = formatPlaybackTime(playbackTime);
+  if (playing && playbackDuration > 0 && playbackTime >= playbackDuration - 1e-6) {
     playing = false;
     setPlayLabel();
   }
@@ -301,26 +305,25 @@ function pausePlayback(): void {
   }
 }
 
-function configurePlayback(active: ModelerView, source: string): void {
+function configurePlayback(active: ModelerView, source: string, restore?: PlaybackSnapshot): void {
   pausePlayback();
   playbackDuration = readDuration(source);
   timelineEl.min = '0';
   timelineEl.max = String(playbackDuration > 0 ? playbackDuration : 1);
-  timelineEl.value = '0';
   timelineEl.disabled = playbackDuration <= 0;
   playEl.disabled = playbackDuration <= 0;
-  timeEl.textContent = formatPlaybackTime(0);
-  setPlayLabel();
-  if (playbackDuration <= 0) return;
-  try {
-    active.seek(0);
-  } catch {
-    return;
+  updatePlayback(restore?.time ?? 0, playbackDuration);
+  if (playbackTime > 0) active.seek(playbackTime);
+  if (restore?.playing && playbackTime < playbackDuration) {
+    active.play();
+    playing = true;
   }
+  setPlayLabel();
 }
 
 function disablePlayback(): void {
   pausePlayback();
+  playbackTime = 0;
   playbackDuration = 0;
   playing = false;
   timelineEl.value = '0';
@@ -441,6 +444,9 @@ function watchTraceProgress(backend: WebGPUPathTracerBackend, generation: number
 
 function updateCompileButton(): void {
   compileEl.disabled = sourceLoading || initializing;
+  for (const control of document.querySelectorAll<HTMLInputElement | HTMLSelectElement>(
+    '#params input, #params select, #presets select',
+  )) control.disabled = compileEl.disabled || view === null;
   el<HTMLButtonElement>('save-scene').disabled=sourceLoading;
   el<HTMLButtonElement>('asset-save-scene').disabled=sourceLoading;
 }
@@ -483,11 +489,6 @@ async function initializeRenderer(): Promise<void> {
   stopTraceProgress();
   traceProgress.textContent = 'Starting…';
   traceProgress.dataset.complete = 'false';
-  // Metadata controls are recreated after compilation on the new backend.
-  for (const control of document.querySelectorAll<HTMLInputElement | HTMLSelectElement>(
-    '#params input, #params select, #presets select',
-  ))
-    control.disabled = true;
   updateCompileButton();
   backendStatusEl.textContent = `Starting ${label}…`;
   setStatus(`Starting ${label} preview…`);
@@ -611,6 +612,7 @@ async function initializeRenderer(): Promise<void> {
 }
 
 function switchBackend(): void {
+  cancelParameterUpdate();
   cancelPendingResize();
   stopTraceProgress();
   if (view !== null) currentParams = currentValues(view);
@@ -676,8 +678,13 @@ function showDiagnostics(result: CompileResult): void {
   }
 }
 
-function compile(preserveParameterControls = compiledSource === editor.value): void {
+function compile(reason: 'source' | 'parameters' = 'source'): void {
   if (compileEl.disabled) return;
+  const preserveParameterControls = compiledSource === editor.value;
+  const restore = reason === 'parameters' && preserveParameterControls
+    ? parameterPlayback()
+    : undefined;
+  cancelParameterUpdate();
   const names=materialTextureNames(editor.value);
   if(backendEl.value!=='pathtracer'&&names){
     if(names.some(name=>!Object.hasOwn(textureImages,name)||workingManifest.resources?.[name]?.kind!=='image')){void prepareTextureSource();return;}
@@ -701,7 +708,7 @@ function compile(preserveParameterControls = compiledSource === editor.value): v
     const result = active.compile(editor.value);
     lightingCommitted = result.ok;
     showDiagnostics(result);
-    if (result.ok) configurePlayback(active, editor.value);
+    if (result.ok) configurePlayback(active, editor.value, restore);
     else disablePlayback();
     if (preserveParameterControls && result.ok) syncParamControls(active);
     else {
@@ -729,14 +736,53 @@ function compile(preserveParameterControls = compiledSource === editor.value): v
   updateExports();
 }
 
-function setParams(next: Params, presetName = ''): void {
+function parameterPlayback(): PlaybackSnapshot {
+  return pendingParameters?.playback ?? { time: playbackTime, playing };
+}
+
+function cancelParameterUpdate(): void {
+  if (pendingParameters === null) return;
+  clearTimeout(pendingParameters.timer);
+  pendingParameters = null;
+}
+
+function invalidatePendingParameters(): void {
+  // Undo must not re-enable exports for values that never reached the renderer.
+  if (pendingParameters !== null) {
+    compiledSource = null;
+    disablePlayback();
+  }
+  cancelParameterUpdate();
+}
+
+function scheduleParameterUpdate(): void {
+  const playback = parameterPlayback();
+  if (pendingParameters === null) {
+    pausePlayback();
+    timelineEl.disabled = true;
+    playEl.disabled = true;
+    documentVersion++;
+    canExport = false;
+    updateExports();
+    setSourceState('Updating', 'warn');
+    setStatus('Updating preview…');
+  } else {
+    clearTimeout(pendingParameters.timer);
+  }
+  // Paint slider values immediately and rebuild once after the last edit in the panel.
+  pendingParameters = { playback, timer: setTimeout(() => compile('parameters'), 100) };
+}
+
+function setParams(next: Params, { presetName = '', slider = false } = {}): void {
   const active = ensureView();
-  if (active === null) return;
+  if (active === null || sourceLoading) return;
   try {
-    const preserveControls = compiledSource === editor.value;
-    active.setParams(next);
-    currentParams = { ...currentParams, ...next };
-    compile(preserveControls);
+    // Modeler replaces the entire override map. Only presets are replacements in the UI.
+    const overrides = presetName ? next : { ...currentParams, ...next };
+    active.setParams(overrides);
+    currentParams = overrides;
+    if (slider) scheduleParameterUpdate();
+    else compile('parameters');
     const preset = presetsEl.querySelector('select');
     if (preset) preset.value = presetName;
   } catch (error) {
@@ -799,10 +845,13 @@ function paramControl(param: ParamMetadata, values: Params): HTMLElement {
   setNumericBounds(range, param, Number(value));
   range.step = param.type === 'int' ? '1' : 'any';
   range.value = String(value);
-  range.addEventListener('input', () => setParams({ [param.name]: Number(range.value) }));
   const output = document.createElement('output');
   output.setAttribute('aria-hidden', 'true');
   output.textContent = String(value);
+  range.addEventListener('input', () => {
+    output.textContent = range.value;
+    setParams({ [param.name]: range.valueAsNumber }, { slider: true });
+  });
   row.append(output, range);
   return row;
 }
@@ -872,7 +921,7 @@ function renderPresets(active: ModelerView): void {
   }
   select.addEventListener('change', () => {
     const preset = presets[select.value];
-    if (preset !== undefined) setParams(preset, select.value);
+    if (preset !== undefined) setParams(preset, { presetName: select.value });
   });
   presetsEl.appendChild(select);
 }
@@ -958,6 +1007,7 @@ async function loadSample(name: string): Promise<void> {
 }
 
 function beginLoad(): number {
+  invalidatePendingParameters();
   fontLoadVersion++;
   const fontStatus = el<HTMLSpanElement>('font-status');
   if (fontStatus.textContent?.startsWith('Loading '))
@@ -1130,6 +1180,7 @@ pngEl.addEventListener('click', () => {
 });
 
 editor.onChange(() => {
+  invalidatePendingParameters();
   refreshAssets();
   acceptedSample = '';
   gallery.select('');
@@ -1236,6 +1287,7 @@ resizeObserver.observe(viewportEl);
 window.addEventListener('resize', queueResize);
 
 window.addEventListener('beforeunload', () => {
+  cancelParameterUpdate();
   gallery.dispose();
   stopTraceProgress();
   rendererGeneration++;
@@ -1276,6 +1328,7 @@ if (initialSample !== undefined) {
 
 window.addEventListener('pagehide', (event) => {
   if (!event.persisted) {
+    cancelParameterUpdate();
     gallery.dispose();
     assetPanel?.dispose();
     fontResourcesDisposed = true;

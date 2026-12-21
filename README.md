@@ -740,7 +740,12 @@ If the font cannot load, the toolbar keeps its text labels.
 The top-right Actions menu contains Compile and STL/PNG exports. Hover over the
 scene to reveal presets and vertically stacked parameters; use the Parameters
 button to pin the overlay on touch or with a keyboard. Escape dismisses it.
-Numeric sliders show current values and preserve focus while updating the scene.
+Sliders update their readouts immediately. The preview rebuilds after a 100 ms
+pause in slider input, with exports disabled until the preview is current.
+Parameter and preset edits hold the current frame during the update. Playback
+resumes from that time if it was running, and paused scenes stay paused.
+Editing one control keeps the other values. Choosing a preset applies its
+assignments and restores defaults for parameters it omits.
 
 Scenes without a `lightrule` or environment receive a shared three-light preview rig
 on WebGL2, WebGPU and ray tracing. The rig fits the initial geometry pose and stays

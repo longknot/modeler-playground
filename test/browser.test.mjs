@@ -3345,6 +3345,156 @@ test('actions overlay menu has keyboard navigation and retained compile/export a
   } finally {await app.close();}
 });
 
+test('[RND-R153] actions overlay coalesces slider work and keeps independent overrides', async () => {
+  const app = await openPage();
+  const { page } = app;
+  try {
+    await loadOverlayFixture(page);
+    await openParameters(page);
+    const preset = page.getByLabel('Parameter preset');
+    const values = () => page.locator('#params input, #params select').evaluateAll(controls =>
+      Object.fromEntries(controls.map(el => [el.name, el.type === 'checkbox' ? el.checked : el.value])),
+    );
+    await page.evaluate(() => {
+      const upload = WebGL2RenderingContext.prototype.bufferData;
+      window.parameterUploads = 0;
+      WebGL2RenderingContext.prototype.bufferData = function (...args) {
+        window.parameterUploads++;
+        return upload.apply(this, args);
+      };
+    });
+    await preset.selectOption('wide');
+    const uploadsPerCompile = await page.evaluate(() => window.parameterUploads);
+    assert.ok(uploadsPerCompile > 0);
+    const during = await page.evaluate(() => {
+      window.parameterUploads = 0;
+      const outputs = [];
+      for (const [name, value] of [['count', '4'], ['width','0.3'], ['count','7']]) {
+        const input = document.querySelector('#params input[name="' + name + '"]');
+        input.value = value;
+        input.dispatchEvent(new Event('input', { bubbles:true }));
+        outputs.push(input.closest('label').querySelector('output').textContent);
+      }
+      return {
+        uploads: window.parameterUploads, outputs,
+        preset: document.querySelector('#presets select').value,
+        disabled: ['#png','#stl'].every(id => document.querySelector(id).disabled),
+        state: document.querySelector('#source-state').textContent,
+      };
+    });
+    assert.deepEqual(during, { uploads: 0, outputs: ['4','0.3','7'], preset: '', disabled: true, state: 'Updating' });
+    await waitForState(page, 'Compiled');
+    assert.equal(await page.evaluate(() => window.parameterUploads), uploadsPerCompile);
+    const edited = { count:'7', width:'0.3', gain:'-4', enabled:false, style:'blue' };
+    assert.deepEqual(await values(), edited);
+    assert.equal(await page.locator('#stl').isEnabled(), true);
+    await page.getByRole('checkbox', {name:'enabled', exact:true}).check();
+    await page.getByRole('combobox', {name:'style', exact:true}).selectOption('red');
+    assert.deepEqual(await values(), {...edited, enabled:true, style:'red'});
+
+    // Presets replace the override map and supersede any pending slider compile.
+    await page.evaluate(() => {
+      window.parameterUploads = 0;
+      const count = document.querySelector('#params input[name=count]');
+      count.value = '8';
+      count.dispatchEvent(new Event('input', {bubbles:true}));
+      const presets = document.querySelector('#presets select');
+      presets.value = 'huge';
+      presets.dispatchEvent(new Event('change', {bubbles:true}));
+    });
+    await page.waitForTimeout(200);
+    assert.equal(await page.evaluate(() => window.parameterUploads), uploadsPerCompile);
+    assert.deepEqual(await values(), {count:'2', width:'0.2', gain:'12', enabled:true, style:'red'});
+    assert.equal(await preset.inputValue(), 'huge');
+    assert.deepEqual(app.errors, []);
+  } finally { await app.close(); }
+});
+
+test('[RND-R153] actions overlay keeps the Knots timeline through parameter edits', async () => {
+  const app = await openPage();
+  const { page } = app;
+  try {
+    await selectSample(page, 'legacy/knots.mdg');
+    await openParameters(page);
+    const timeline = page.locator('#timeline');
+    const play = page.locator('#play');
+    const seek = time => timeline.evaluate((el, t) => {
+      el.value = String(t);
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+    }, time);
+    const slide = () => page.evaluate(() => {
+      const timeline = document.querySelector('#timeline');
+      const before = timeline.value;
+      const x = document.querySelector('#params input[name=X]');
+      for (const value of ['6', '7']) {
+        x.value = value;
+        x.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      return { before, held: timeline.value, disabled: timeline.disabled && document.querySelector('#play').disabled };
+    });
+    await seek(12.34);
+    await page.getByLabel('Parameter preset').selectOption('p_5_16_18');
+    assert.equal(await timeline.inputValue(), '12.34');
+    assert.deepEqual(await slide(), { before:'12.34', held:'12.34', disabled:true });
+    await waitForState(page, 'Compiled');
+    assert.equal(await timeline.inputValue(), '12.34');
+    assert.equal(await play.getAttribute('aria-label'), 'Play');
+    await play.click();
+    await page.waitForFunction(() => document.querySelector('#timeline').valueAsNumber > 12.34);
+    const running = await slide();
+    assert.equal(running.held, running.before);
+    await waitForState(page, 'Compiled');
+    assert.equal(await play.getAttribute('aria-label'), 'Pause');
+    assert.ok(Number(await timeline.inputValue()) >= Number(running.before));
+    await page.waitForFunction(t => document.querySelector('#timeline').valueAsNumber > t, Number(running.before));
+    await seek(60);
+    await slide();
+    await waitForState(page, 'Compiled');
+    assert.equal(await timeline.inputValue(), '60');
+    assert.equal(await play.getAttribute('aria-label'), 'Play');
+    await clickAction(page, '#compile');
+    await waitForState(page, 'Compiled');
+    assert.equal(await timeline.inputValue(), '0');
+    assert.deepEqual(app.errors, []);
+  } finally { await app.close(); }
+});
+
+test('[RND-R153] actions overlay cancels slider work if a replacement scene fails to load', async () => {
+  const app = await openPage();
+  const { page } = app;
+  try {
+    await loadOverlayFixture(page);
+    await openParameters(page);
+    await page.route('**/samples/ring.scene.json', route => route.abort());
+    const disabled = await page.evaluate(() => {
+      const width = document.querySelector('#params input[name=width]');
+      width.value = '0.5';
+      width.dispatchEvent(new Event('input', {bubbles:true}));
+      const sample = document.querySelector('#sample');
+      sample.value = 'ring.mdg';
+      sample.dispatchEvent(new Event('change', {bubbles:true}));
+      return width.disabled;
+    });
+    assert.equal(disabled, true);
+    await waitForState(page, 'Load failed');
+    await page.waitForTimeout(200);
+    assert.equal(await page.textContent('#source-state'), 'Load failed');
+    const width = page.locator('#params input[name=width]');
+    assert.equal(await width.isEnabled(), true);
+    const editor = page.locator('#editor .cm-content');
+    await editor.fill(overlayFixture + '\n// edit');
+    await editor.fill(overlayFixture);
+    await waitForState(page, 'Edited');
+    assert.equal(await page.isDisabled('#stl'), true);
+    assert.equal(await page.isDisabled('#png'), true);
+    await clickAction(page, '#compile');
+    await waitForState(page, 'Compiled');
+    assert.equal(await width.inputValue(), '0.5');
+    assert.equal(await page.isEnabled('#stl'), true);
+    assert.deepEqual(app.errors, []);
+  } finally { await app.close(); }
+});
+
 test('actions overlay hover and stacked sliders preserve focus, drag and presets', async () => {
   const app=await openPage();const {page}=app;
   try {

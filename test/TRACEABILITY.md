@@ -112,7 +112,7 @@
 | RND-R150 | 0700-webapp-icon-toolbar.md | Verified | webapp | `modeler-playground/test/conformance/browser-harness/icon-toolbar.test.ts` |
 | RND-R151 | 0710-webapp-actions-and-scene-overlay.md | Verified | webapp | `modeler-playground/test/conformance/browser-harness/actions-overlay.test.ts` |
 | RND-R152 | 0710-webapp-actions-and-scene-overlay.md | Verified | webapp | `modeler-playground/test/conformance/browser-harness/actions-overlay.test.ts` |
-| RND-R153 | 0710-webapp-actions-and-scene-overlay.md | Verified | webapp | `modeler-playground/test/conformance/browser-harness/actions-overlay.test.ts` |
+| RND-R153 | 0710-webapp-actions-and-scene-overlay.md | Verified | webapp | `modeler-playground/test/browser.test.mjs`<br>`modeler-playground/test/conformance/browser-harness/actions-overlay.test.ts` |
 | RND-R154 | 0710-webapp-actions-and-scene-overlay.md | Verified | webapp | `modeler-playground/test/conformance/browser-harness/actions-overlay.test.ts` |
 | RND-R155 | 0710-webapp-actions-and-scene-overlay.md | Verified | webapp | `modeler-playground/test/conformance/browser-harness/actions-overlay.test.ts` |
 | RND-R156 | 0720-shared-preview-lighting.md | Verified | webapp | `modeler-playground/test/conformance/browser-harness/preview-lighting.test.ts` |
