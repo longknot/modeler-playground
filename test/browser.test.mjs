@@ -48,7 +48,8 @@ async function openPage(options = {}, setup) {
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await setup?.(page);
-  await page.goto(baseURL);
+  // Editor and backend-switch regressions start from a known WebGL2 baseline.
+  await page.goto(baseURL + '/?backend=webgl2');
   await waitForState(page, 'Compiled');
   // Editor workflow tests explicitly enter Editor; startup has its own assertions.
   await page.locator('#show-editor').click();
@@ -555,7 +556,7 @@ test('WebGL2 unavailability explains the failure and keeps exports disabled', as
         return type === 'webgl2' ? null : getContext.call(this, type, ...args);
       };
     });
-    await page.goto(baseURL);
+    await page.goto(baseURL + '/?backend=webgl2');
     await waitForState(page, 'Unavailable');
     assert.match(await page.locator('#preview-note').textContent(), /WebGL2/);
     assert.equal(await page.locator('#stl').isDisabled(), true);
@@ -1779,6 +1780,10 @@ test('[RND-R129] [RND-R130] [RND-R131] environment demos load atomically and exp
       document.querySelector('#trace-resolution').value = '128';
       document.querySelector('#trace-samples').value = '8';
       document.querySelector('#trace-interactions').value = '8';
+    });
+    await page.selectOption('#backend','pathtracer'); await waitForState(page,'Compiled');
+    await complete();
+    await page.evaluate(() => {
       window.environmentDemoTextures = 0;
       window.environmentDemoLightCounts = [];
       const createTexture = GPUDevice.prototype.createTexture;
@@ -1843,8 +1848,9 @@ test('[RND-R129] [RND-R130] [RND-R131] environment demos load atomically and exp
     await clickAction(page, '#compile'); await waitForState(page, 'Compiled'); await complete();
     assert.equal(await page.locator('#trace-environment-name').textContent(), 'Studio');
     assert.equal(await page.locator('#trace-environment-rotation').inputValue(), '90');
-    await page.selectOption('#backend', 'webgl2'); await waitForState(page, 'Failed');
-    assert.match(await page.locator('#status').textContent(), /RND-E006|material/i, 'Raster reports its existing unsupported-material contract');
+    await page.selectOption('#backend', 'webgl2'); await waitForState(page, 'Compiled');
+    assert.equal(await page.locator('#trace-environment-rotation').inputValue(), '90');
+    assert.ok((await coloredBounds(page, await capture())).colored > 10000);
     await page.selectOption('#backend', 'pathtracer'); await waitForState(page, 'Compiled'); await complete();
     assert.equal(await page.locator('#trace-environment-rotation').inputValue(), '90');
     await page.click('#show-editor');
@@ -1902,7 +1908,7 @@ test('[RND-R129] [RND-R130] [RND-R131] environment demos load atomically and exp
     await page.unroute('**/environments/daylight.hdr');
 
     for (const name of demos) {
-      await page.goto(`${baseURL}/?sample=${encodeURIComponent(sample(name))}`);
+      await page.goto(`${baseURL}/?backend=pathtracer&sample=${encodeURIComponent(sample(name))}`);
       await waitForState(page, 'Compiled');
       assert.equal(await page.locator('#sample').inputValue(), sample(name));
       assert.equal(await page.locator('#backend').inputValue(), 'pathtracer');
@@ -1952,6 +1958,7 @@ test('[RND-R132] [RND-R133] control panel disclosures preserve fonts, rendering 
       document.querySelector('#trace-resolution').value = '128';
       document.querySelector('#trace-samples').value = '16';
     });
+    await page.selectOption('#backend','pathtracer'); await waitForState(page,'Compiled');
     await selectSample(page, 'environments/01-studio-metals.scene.json');
     await expandRayControls(page);
     for (const [id, value] of [['#trace-environment-intensity', '0.7'], ['#trace-environment-rotation', '45']]) {
@@ -2020,8 +2027,9 @@ test('[RND-R132] [RND-R133] control panel disclosures preserve fonts, rendering 
       pipelines: window.panelPipelines, mapTextures: window.panelMapTextures,
     })), { sameCanvas: true, sameEditor: true, pipelines: 0, mapTextures: 0 });
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.selectOption('#backend', 'webgl2'); await waitForState(page, 'Failed');
-    assert.equal(await raySummary.isVisible(), false);
+    await page.selectOption('#backend', 'webgl2'); await waitForState(page, 'Compiled');
+    assert.equal(await raySummary.isVisible(), true);
+    assert.equal(await raySummary.textContent(), 'Environment controls');
     assert.equal(await rayPanel.evaluate((panel) => panel.open), false);
     await page.selectOption('#backend', 'pathtracer'); await waitForState(page, 'Compiled');
     assert.equal(await raySummary.isVisible(), true);
@@ -3224,7 +3232,7 @@ test('icon toolbar delayed readiness preserves edited scene, focus and GPU buffe
   page.on('request', request => requests.push(request.url()));
   await page.route('**/icons/codicon.ttf', async route => {await fontGate;await route.continue();});
   try {
-    await page.goto(baseURL,{waitUntil:'domcontentloaded'});
+    await page.goto(baseURL+'/?backend=webgl2',{waitUntil:'domcontentloaded'});
     await waitForState(page,'Compiled');
     assert.equal(await page.locator('#show-gallery').getAttribute('aria-pressed'),'true');
     assert.equal(await page.locator('#compile').innerText(),'Compile');
@@ -3764,6 +3772,36 @@ test('scene asset manager cancels stale edits and saves and retains editable inv
  }finally{await app.close();}
 });
 
+test('[RND-R195] textured metals compile and export on both studio previews', {timeout: 120000}, async t => {
+  const app = await openPage();
+  const { page } = app;
+  try {
+    await selectSample(page, 'textures/material-quads.scene.json');
+    const original = await page.locator('#editor').evaluate(el => el.value);
+    const metal = original.replace('reflectivity 0', 'metallicity 1 glossiness .8');
+    assert.notEqual(metal, original);
+    await page.locator('#editor .cm-content').fill(metal);
+    await clickAction(page, '#compile');
+    await waitForState(page, 'Compiled');
+    for (const mode of ['webgl2','webgpu']) {
+      if (mode === 'webgpu') {
+        if (!(await requireWebGPU(page, t))) return;
+        await page.selectOption('#backend',mode);
+        await waitForState(page, 'Compiled');
+      }
+      assert.equal(await page.locator('#backend').inputValue(),mode);
+      const downloaded = page.waitForEvent('download');
+      await clickAction(page, '#png');
+      const png = await readFile(await browserSession.downloadPath(await downloaded));
+      assert.ok((await coloredBounds(page,png)).colored > 1000);
+    }
+    await page.selectOption('#backend','pathtracer');
+    await waitForState(page,'Failed');
+    assert.match(await page.textContent('#status'),/RND-E006.*texture|texture.*RND-E006/i);
+    assert.deepEqual(app.errors, []);
+  } finally { await app.close(); }
+});
+
 test('[RND-R164] [RND-R165] [RND-R166] [RND-R180] material textures render, export, roundtrip and reject unsupported backends', {timeout:180000}, async(t)=>{
  const app=await openPage();const {page}=app;
  try{
@@ -4149,4 +4187,97 @@ test('[RND-R187] [RND-R188] scene audio controls and portable assets', async () 
     assert.equal(await tracks.locator('fieldset').count(),0);
     assert.deepEqual(app.errors,[]);
   } finally { await app.close(); }
+});
+
+async function compileStudioMaterial(page, backend) {
+  await page.click('#show-editor');
+  await page.locator('#editor .cm-content').fill(`startshape S
+material METAL { metallicity 1 }
+material GOLD : METAL { basecolor .95 .59 .18 glossiness .65 }
+rule S { BALL { material GOLD } }`);
+  await waitForState(page, 'Edited');
+  await clickAction(page, '#compile');
+  await waitForState(page, 'Compiled');
+  assert.equal(await page.textContent('#backend-status'), backend);
+  assert.equal(await page.locator('#png').isEnabled(), true);
+}
+
+test('[RND-R192] automatic WebGPU startup also supports mapped scenes', { timeout: 120000 }, async (t) => {
+  const context = await browser.newContext();
+  try {
+    await browserSession.prepareContext(context);
+    const page = await context.newPage();
+    await page.goto(baseURL);
+    if (!(await requireWebGPU(page, t))) return;
+    await waitForState(page, 'Compiled');
+    assert.equal(await page.locator('#backend').inputValue(), 'webgpu');
+    assert.equal(await page.textContent('#backend-status'), 'WebGPU');
+    await compileStudioMaterial(page, 'WebGPU');
+    await page.goto(baseURL + '/?sample=environments/01-studio-metals.scene.json');
+    await waitForState(page, 'Compiled');
+    assert.equal(await page.textContent('#backend-status'), 'WebGPU');
+    assert.equal(await page.textContent('#trace-environment-name'), 'Studio');
+  } finally { await context.close(); }
+});
+
+test('[RND-R192] automatic startup falls back on missing and stalled adapters and honors explicit choices', { timeout: 120000 }, async () => {
+  const context = await browser.newContext();
+  try {
+    await browserSession.prepareContext(context);
+    const page = await context.newPage();
+    await page.addInitScript(() => Object.defineProperty(navigator, 'gpu', { value: {
+      requestAdapter: async () => location.search.includes('stall') ? new Promise(() => {}) : null,
+    } }));
+    for (const suffix of ['/?stall', '']) {
+      await page.goto(baseURL + suffix);
+      await waitForState(page, 'Compiled');
+      assert.equal(await page.textContent('#backend-status'), 'WebGL2');
+      assert.equal(await page.locator('#backend').inputValue(), 'webgl2');
+      assert.equal(new URL(page.url()).searchParams.has('backend'), false);
+    }
+    await compileStudioMaterial(page, 'WebGL2');
+    await page.selectOption('#backend', 'webgpu');
+    await waitForState(page, 'Unavailable');
+    assert.equal(new URL(page.url()).searchParams.get('backend'), 'webgpu');
+    await page.goto(baseURL + '/?backend=webgpu');
+    await waitForState(page, 'Unavailable');
+    assert.equal(await page.locator('#backend').inputValue(), 'webgpu');
+    await page.goto(baseURL + '/?backend=webgl2');
+    await waitForState(page, 'Compiled');
+    assert.equal(await page.locator('#backend').inputValue(), 'webgl2');
+  } finally { await context.close(); }
+});
+
+test('[RND-R199] WebGL2 raster environment survives selection and automatic fallback', {timeout:180000}, async()=>{
+  const app=await openPage(); const {page}=app;
+  const capture=async()=>{
+    const pending=page.waitForEvent('download'); await clickAction(page,'#png');
+    return readFile(await browserSession.downloadPath(await pending));
+  };
+  const change=async(id,value)=>{
+    await fillTraceField(page,id,value); await page.locator(id).dispatchEvent('change');
+    await waitForState(page,'Compiled');
+  };
+  try {
+    await selectSample(page,'environments/01-studio-metals.scene.json');
+    assert.equal(await page.locator('#backend').inputValue(),'webgl2');
+    await expandRayControls(page);
+    assert.equal(await page.textContent('#trace-controls-summary'),'Environment controls');
+    assert.equal(await page.locator('#trace-only-controls').isVisible(),false);
+    await page.locator('#canvas').screenshot({path:'/tmp/webgl2-host-01-studio-metals.png'});
+    const before=await capture();
+    assert.ok((await coloredBounds(page,before)).colored>10000);
+    assert.ok(before.equals(await capture()));
+    await change('#trace-environment-rotation','90');
+    assert.ok(!before.equals(await capture()));
+    await change('#trace-environment-intensity','0');
+    assert.equal((await coloredBounds(page,await capture())).colored,0);
+    await page.addInitScript(()=>Object.defineProperty(navigator,'gpu',{value:undefined}));
+    await page.goto(baseURL+'/?sample=environments/01-studio-metals.scene.json');
+    await waitForState(page,'Compiled');
+    assert.equal(await page.textContent('#backend-status'),'WebGL2');
+    assert.equal(await page.textContent('#trace-environment-name'),'Studio');
+    assert.ok((await coloredBounds(page,await capture())).colored>10000);
+    assert.deepEqual(app.errors,[]);
+  } finally {await app.close();}
 });

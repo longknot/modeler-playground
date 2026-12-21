@@ -20,6 +20,8 @@ import {
 } from '@modeler';
 import { parse } from '@modeler/language';
 import {
+  RenderError,
+  type WebGPUBackendOptions,
   type RenderBackend,
   type EnvironmentMap,
   type RenderFrame,
@@ -80,9 +82,9 @@ let canvas = el<HTMLCanvasElement>('canvas');
 const backendEl = el<HTMLSelectElement>('backend');
 const backendStatusEl = el<HTMLSpanElement>('backend-status');
 const query = new URL(location.href).searchParams;
-backendEl.value = ['webgpu', 'pathtracer'].includes(query.get('backend') ?? '')
-  ? (query.get('backend') as string)
-  : 'webgl2';
+const requestedBackend = query.get('backend');
+let automaticRaster = !['webgpu', 'webgl2', 'pathtracer'].includes(requestedBackend ?? '');
+backendEl.value = automaticRaster ? 'webgpu' : requestedBackend!;
 const traceControls = el<HTMLDetailsElement>('trace-controls');
 const traceResolution = el<HTMLSelectElement>('trace-resolution');
 const traceSamples = el<HTMLSelectElement>('trace-samples');
@@ -222,7 +224,7 @@ async function applyAssets(next: SceneManifest): Promise<boolean> {
     const restartShader = acceptShaders(prepared.shaders);
     workingManifest=prepared.manifest;replaceFonts(prepared.fonts);replaceMeshes(prepared.meshes??{});acceptImages(prepared.images);refreshAssets();
     el('asset-status').textContent='Assets updated';
-    if(changed){sceneEnvironment=prepared.environment??undefined;sceneEnvironmentName=newEnv?.resource??'None';updateEnvironmentControls();if(sceneEnvironment&&backendEl.value==='webgl2')backendEl.value='webgpu';switchBackend();}
+    if(changed){sceneEnvironment=prepared.environment??undefined;sceneEnvironmentName=newEnv?.resource??'None';updateEnvironmentControls();switchBackend();}
     else if (restartShader) switchBackend();
     else compile();
     return true;
@@ -487,12 +489,32 @@ function ensureView(): ModelerView | null {
 }
 
 function adaptPreviewLighting(frame: RenderFrame, technology: string, hasEnvironment: boolean): RenderFrame {
-  const shared = previewLighting.frame(frame, { authoredLights, hasEnvironment, rayTraced: technology === 'pathtracer'||(technology==='webgpu'&&activeTextureNames.length>0) });
+  const shared = previewLighting.frame(frame, { authoredLights, hasEnvironment, rayTraced: technology === 'pathtracer' });
   if (shared !== frame || technology !== 'pathtracer') return shared;
   return tracerPreviewFrame(frame, authoredLights, {
     ...sceneLighting,
     physical: hasEnvironment || traceLighting.value === 'physical',
   });
+}
+
+async function startWebGPU(surface: HTMLCanvasElement, options: WebGPUBackendOptions) {
+  const pending = createWebGPUBackend(surface, options);
+  if (!automaticRaster) return pending;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    const ready = await Promise.race([
+      pending,
+      new Promise<null>((resolve) => {
+        timer = setTimeout(() => resolve(null), 10000);
+      }),
+    ]);
+    if (ready) return ready;
+    // The fallback owns a fresh canvas. Ignore any late result on the old one.
+    void pending.then((late) => late.dispose(), () => {});
+    throw new RenderError('RND-E007', 'WebGPU startup timed out');
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 async function initializeRenderer(): Promise<void> {
@@ -509,7 +531,7 @@ async function initializeRenderer(): Promise<void> {
   useShaders.title = customShader ? variant.message : 'Use the shaders assigned to this scene';
   const label = backendLabel();
   initializing = true;
-  const mappedRaster = technology === 'webgpu' && environment !== undefined;
+  const mappedRaster = technology !== 'pathtracer' && environment !== undefined;
   traceControls.hidden = technology !== 'pathtracer' && !mappedRaster;
   el<HTMLElement>('trace-controls-summary').textContent = technology === 'pathtracer' ? 'Ray-tracing controls' : 'Environment controls';
   el<HTMLDivElement>('trace-only-controls').hidden = technology !== 'pathtracer';
@@ -560,13 +582,16 @@ async function initializeRenderer(): Promise<void> {
                 : { mode: 'stochastic', isolate: traceIsolate.checked },
           })
         : technology === 'webgpu'
-          ? await createWebGPUBackend(surface, {
+          ? await startWebGPU(surface, {
+              materialPreview: !variant.shader && !environment,
               ...imageOptions,
               ...(variant.shader ? { shader: variant.shader } : {}),
               ...(environment ? { environmentMap: environment } : {}),
             })
           : createWebGL2Backend(surface, {
+              materialPreview: !variant.shaders && !environment,
               ...imageOptions,
+              ...(environment ? { environmentMap: environment } : {}),
               ...(variant.shaders ? { shaders: variant.shaders } : {}),
             });
     if (generation !== rendererGeneration) {
@@ -621,6 +646,13 @@ async function initializeRenderer(): Promise<void> {
   } catch (error) {
     backend?.dispose();
     if (generation !== rendererGeneration) return;
+    if (!backend && automaticRaster && technology === 'webgpu' &&
+        error instanceof RenderError &&
+        (error.code === 'RND-E007' || (!customShader && error.code === 'RND-E002'))) {
+      backendEl.value = 'webgl2';
+      switchBackend();
+      return;
+    }
     renderer = null;
     backendStatusEl.textContent = `${label} unavailable`;
     const log = error instanceof Error && 'log' in error && typeof error.log === 'string' && !error.message.includes(error.log) ? error.log : '';
@@ -667,7 +699,8 @@ function switchBackend(): void {
   canvas.replaceWith(replacement);
   canvas = replacement;
   const url = new URL(location.href);
-  url.searchParams.set('backend', backendEl.value);
+  if (automaticRaster && backendEl.value !== 'pathtracer') url.searchParams.delete('backend');
+  else url.searchParams.set('backend', backendEl.value);
   history.replaceState(null, '', url);
   setSourceState('Starting', 'warn');
   previewNote(`Starting ${backendLabel()} preview…`);
@@ -1081,11 +1114,9 @@ function openSource(source: string, name: string, bundledSample = false, environ
   view?.setParams({});
   compiledSource = null;
   const textureScene=(materialTextureNames(source)?.length??0)>0;
-  const textureSwitch = textureScene && (backendEl.value === 'pathtracer' ||
-    (backendEl.value === 'webgl2' && environment !== undefined));
+  const textureSwitch = textureScene && backendEl.value === 'pathtracer';
   if (textureSwitch) backendEl.value = 'webgpu';
-  const environmentDemo = Object.hasOwn(ENVIRONMENT_DEMOS, name);
-  const selectTracer = !textureScene && bundledSample && (environmentDemo || name.split('/').at(-1)?.startsWith('trace-')) && backendEl.value !== 'pathtracer' && !(environmentDemo && backendEl.value === 'webgpu');
+  const selectTracer = !textureScene && bundledSample && name.split('/').at(-1)?.startsWith('trace-') && backendEl.value !== 'pathtracer';
   if (selectTracer) {
     backendEl.value = 'pathtracer';
   }
@@ -1110,7 +1141,10 @@ function loadFailed(error: unknown): void {
   setStatus(`Could not load source: ${formatError(error)}`, 'error');
 }
 
-backendEl.addEventListener('change', switchBackend);
+backendEl.addEventListener('change', () => {
+  automaticRaster = false;
+  switchBackend();
+});
 useShaders.addEventListener('change', switchBackend);
 el('assign-shaders').addEventListener('click', () => {
   try {
@@ -1270,7 +1304,6 @@ fileEl.addEventListener('change', async () => {
       const prepared=await prepareDocument(JSON.parse(source));if(version!==loadVersion)return;
       if(assetVersion!==fontLoadVersion){loadFailed(Error('Scene load canceled by newer asset change'));return;}
       workingManifest=prepared.manifest;manifestBaseURL=location.href;replaceFonts(prepared.fonts);replaceMeshes(prepared.meshes??{});acceptImages(prepared.images);refreshAssets();
-      if(prepared.environment&&backendEl.value==='webgl2')backendEl.value='webgpu';
       openSource(prepared.source,file.name,false,prepared.environment??undefined,prepared.manifest.render?.environment?.resource??'None',prepared.shaders);
     }else if(version===loadVersion){workingManifest={version:1,source:sourceURI(source)};manifestBaseURL=location.href;replaceFonts({});replaceMeshes({});acceptImages({});refreshAssets();openSource(source,file.name);}
   } catch (error) {

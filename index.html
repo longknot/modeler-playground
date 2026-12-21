@@ -174,9 +174,9 @@
       <section class="view-pane" aria-labelledby="preview-heading">
         <div class="pane-header">
           <h2 id="preview-heading">Preview</h2>
-          <select id="backend" aria-label="Rendering backend"><option value="webgl2">WebGL2</option><option value="webgpu">WebGPU</option><option value="pathtracer" title="WebGPU progressive ray tracing">Ray tracing</option></select>
+          <select id="backend" aria-label="Rendering backend"><option value="webgpu">WebGPU</option><option value="webgl2">WebGL2</option><option value="pathtracer" title="WebGPU progressive ray tracing">Ray tracing</option></select>
           <label id="shader-controls" hidden><input id="use-shaders" type="checkbox" autocomplete="off"> Use scene shaders</label>
-          <span id="backend-status" class="pane-hint" role="status">WebGL2</span>
+          <span id="backend-status" class="pane-hint" role="status">Starting…</span>
           <button id="reset-camera" type="button" title="Restore the scene's camera view" disabled class="icon-only" aria-label="Reset view"><span class="ui-icon codicon-debug-restart" aria-hidden="true"></span><span class="button-label">Reset view</span></button>
         </div>
         <div id="shader-status" role="status"></div>
@@ -207,7 +207,7 @@
           <span id="trace-progress" aria-label="Ray tracing progress"></span>
           <p>Diffuse lighting, soft shadows and ideal mirrors. BVH maps approximate indirect light on diffuse triangles; mirrors and balls retain stochastic tracing. Targeted replacement samples reflected spherical LIGHTs; suppression can remove energy. Photon mapping gathers smoothed light from ideal mirrors; its radius can blur or leak detail. Quality changes restart the view.</p>
           </div>
-          <p id="raster-environment-note" hidden>WebGPU environment lighting uses approximations: no shadows or reflections of other scene objects; glass refracts the panorama at each visible surface.</p>
+          <p id="raster-environment-note" hidden>Raster environment lighting omits shadows and reflections of other scene objects. Glass refracts the panorama at each visible surface.</p>
         </div>
         </details>
         <div id="view">

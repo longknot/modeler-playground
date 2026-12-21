@@ -143,3 +143,6 @@
 | RND-R186 | 0960-scene-audio.md | Verified | webapp | `modeler-playground/test/conformance/scene/audio.test.ts` |
 | RND-R187 | 0960-scene-audio.md | Verified | webapp | `modeler-playground/test/browser.test.mjs`<br>`modeler-playground/test/conformance/scene/audio.test.ts` |
 | RND-R188 | 0960-scene-audio.md | Verified | webapp | `modeler-playground/test/browser.test.mjs`<br>`modeler-playground/test/conformance/scene/audio.test.ts` |
+| RND-R192 | 0980-automatic-raster-preview.md | Verified | webapp | `modeler-playground/test/browser.test.mjs` |
+| RND-R195 | 0990-studio-textures.md | Verified | webapp | `modeler-playground/test/browser.test.mjs` |
+| RND-R199 | 1000-raster-hdr.md | Verified | webapp | `modeler-playground/test/browser.test.mjs` |

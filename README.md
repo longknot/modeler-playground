@@ -86,26 +86,27 @@ other resources, subject to the 16 MiB per-resource and 64 MiB JSON limits.
 Ray-tracing controls remain a native disclosure, collapsed on reload.
 Ray tracing defaults to **128 samples** at **Canvas · 1×** resolution. Expand the
 disclosure to adjust them. The ray-tracing panel appears only while
-Ray tracing is selected. With an environment map, WebGPU raster reuses the same
+Ray tracing is selected. With an environment map, either raster renderer reuses the same
 disclosure as **Environment controls** and hides tracer-only quality fields.
 
 Environment mapping demos are available at the end of the sample selector:
 **Environment · Studio metals**, **Environment · Daylight diffuse**, and
 **Environment · Glass gallery**. They load bundled HDR panoramas through scene
-manifests and default to Ray tracing, preserving an already selected WebGPU mode.
+manifests. They retain the selected renderer. Automatic startup prefers WebGPU
+and falls back to WebGL2 with the same panorama.
 Use **Intensity** and **Rotation °** in the
-ray-tracing controls to explore the lighting; intensity 0 removes all illumination
+environment controls to explore the lighting. Intensity 0 removes all illumination
 in these examples. For glass, 6–8 Interactions and 128+ Samples give cleaner paths.
 Existing quality settings are retained. See [demo details and asset origin](public/samples/environments/README.md).
 
 Direct links use, for example,
 `?sample=environments/01-studio-metals.scene.json`. Opening a plain `.mdg` sample
 or file clears the map; source edits, quality changes and renderer switching retain
-the active map. Choose **WebGPU** for raster environment lighting or **Ray tracing**
+the active map. Choose **WebGPU** or **WebGL2** for raster lighting or **Ray tracing**
 for traced visibility. Direct raster links add `backend=webgpu`, for example
 `?backend=webgpu&sample=environments/01-studio-metals.scene.json`.
 Raster uses approximate diffuse illumination, rough reflections and single-interface
-glass without shadows or reflections of other scene objects. WebGL2 remains unchanged.
+glass without shadows or reflections of other scene objects. Use `backend=webgl2` to open a scene directly in WebGL2.
 
 `npm run build` type-checks and produces a static build in `dist/`.
 
@@ -207,12 +208,18 @@ Resizing updates the camera projection without recompiling the scene.
 Raster PNG exports and gallery thumbnails retain their square framing at
 1024 × 1024 and 192 × 192 respectively.
 
-Choose **WebGPU** in the Preview pane's renderer selector, or open
-`http://localhost:5174/?backend=webgpu`. WebGL2 remains the default. Switching
-keeps the source and parameter values, pauses playback, and recompiles at time
-zero on a fresh canvas. WebGPU initialization is asynchronous; compile/exports
-remain disabled until ready. A failure names the selected backend; choose
-WebGL2 explicitly to recover. No automatic fallback is performed.
+The playground tries **WebGPU** raster first. For raster scenes with or without HDR, it switches
+to **WebGL2** on a fresh canvas if startup fails or takes over ten seconds.
+The Preview selector and status show the renderer that started. Use the
+selector or open `?backend=webgpu` or `?backend=webgl2` to require one.
+An explicit choice, custom shader error, invalid map or later device loss
+does not trigger automatic fallback. Switching keeps source and parameters,
+pauses playback and recompiles at time zero. Compilation and exports remain
+disabled until initialization finishes.
+
+Both built-in raster previews show textured and untextured materials with approximate
+studio lighting or HDR lighting. Use Ray tracing for reflections
+of objects in the scene.
 
 Scenes with assigned shaders use them automatically when opened from the
 gallery or a local file. Open files from sources you trust. To switch to built-in
@@ -391,10 +398,8 @@ the current three-interaction webapp budget. Small bright reflected emitters can
 still produce indirect noise; no biased suppression or denoising is enabled.
 The scenes author inverse-square light powers appropriate for the tracer.
 
-The wrapper forwards backend capabilities, so MATERIAL scenes reach the production
-tracer. Choosing a raster backend for these material scenes gives an explicit
-unsupported-material error; choose an existing raster sample to recover. WebGPU
-startup/device failure is shown without automatic fallback. Backend switching
+Switching to raster gives a direct-light preview of untextured MATERIAL
+scenes. Tracer startup and device failures remain visible. Backend switching
 uses a fresh canvas and cancels obsolete initialization/progress polling.
 
 Focused browser checks build their isolated fixture app automatically:
@@ -777,7 +782,7 @@ name an opaque PNG or JPEG `Albedo`, click Add image, then compile this example.
 ```mdg
 startshape GLOBE
 rule GLOBE {
-  MATERIAL { basecolor 1 1 1 texture "Albedo" wrap "clamp" filter "linear" }
+  MATERIAL { basecolor 1 1 1 texture "Albedo" glossiness .7 wrap "clamp" filter "linear" }
   BALL {}
 }
 ```
@@ -789,8 +794,9 @@ Use `uvscale 2 2 uvoffset 0 0 wrap "repeat"` to tile the image. Choose
 `nearest` or `linear` filtering. Both use sRGB-correct mipmaps.
 `texture ""` clears an inherited texture.
 
-WebGL2 uses Phong lighting. Leave optical material settings at their defaults
-or set `reflectivity 0`. Use WebGPU raster for textured environments. Ray
+Both raster previews combine textures with metallicity, glossiness,
+reflectivity, transmission and emission. Set `basecolor 1 1 1` to preserve
+the texture colors. A black base color hides the image. Both raster backends support HDR environments with textures. Ray
 tracing and transparent images are unsupported. Images are limited to 4096
 pixels per axis, 16 names and 16,777,216 decoded pixels in total. Save scene
 embeds the PNG or JPEG files for portable reopening.
