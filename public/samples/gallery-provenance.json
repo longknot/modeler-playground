@@ -1535,15 +1535,15 @@
       }
     },
     "nature/coral-cathedral.mdg": {
-      "sourceSHA256": "7b003fb1397c83629caa33eb77f6a885078ac7d4275d80947f98fc0aca32785b",
+      "sourceSHA256": "5afdf681fe54afdc3f573f0e9eb2291365bc068db420efea61276c1368cd1409",
       "dependencies": {},
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
       "height": 192,
       "thumbnail": {
-        "pngSHA256": "64964907a992ab75c04cf308faf02baaae2a52c65cdaafc77bca4e3756b22eb2",
-        "webp": "./thumbnails/3e821aedd28c33a98f3664bfbf78536c6a0996bc128bde7f8822b8751874b66a.webp"
+        "pngSHA256": "1c13d3b20b17e4e8adcc94e5ba4738d581b43461b5102281ce235c886a83073d",
+        "webp": "./thumbnails/88e523c3b187870214762e2cb2d8b874c21ec3a3d522ddc02741c052d7b76c67.webp"
       }
     },
     "nature/sakura.mdg": {
