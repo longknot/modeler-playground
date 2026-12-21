@@ -32,17 +32,22 @@ interface Host {
   error(error: unknown): void;
 }
 const node = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-const plural = (kind: AssetKind) => kind === 'mesh' ? 'meshes' : kind + 's';
+function decodeRecording(bytes: Uint8Array) {
+  // Validate without opening an output device or playing a sound.
+  return new OfflineAudioContext(1, 1, 44100).decodeAudioData(bytes.slice().buffer);
+}
+const plural = (kind: AssetKind) => kind === 'mesh' ? 'meshes' : kind === 'audio' ? 'recordings' : kind + 's';
 const bytesText = (n: number) =>
   n < 1024 ? `${n} B` : `${(n / 1024).toFixed(n < 10240 ? 1 : 0)} KiB`;
 let familyID = 0;
 export function createAssetPanel(host: Host) {
-  const kinds: AssetKind[] = ['font', 'image', 'mesh', 'environment', 'shader'];
+  const kinds: AssetKind[] = ['font', 'image', 'mesh', 'environment', 'shader', 'audio'];
   const defaults = {
     font: 'local-font',
     image: 'Albedo',
     mesh: 'Mesh',
     shader: 'Shader',
+    audio: 'Soundtrack',
     environment: 'SceneEnvironment',
   };
   const provenance = new Map<string, { uri: string; filename: string }>();
@@ -100,6 +105,7 @@ export function createAssetPanel(host: Host) {
                 ? 'Choose an opaque PNG/JPEG. Both raster backends use u/v. BALL generates spherical coordinates automatically.'
                 : kind === 'mesh'
                   ? 'Choose OBJ or STL. Source units/origin are preserved; use DSL transforms to position/scale. OBJ normals/UVs preserved; MTL is not imported.'
+                  : kind === 'audio' ? 'Choose a browser-decodable recording such as MP3 or WAV. Adding audio creates a track.'
                   : kind === 'shader' ? 'Choose a GLSL vertex or fragment shader, or a complete WGSL module.'
                   : 'Choose an HDR file. Adding it also makes it active.');
     }
@@ -191,6 +197,7 @@ export function createAssetPanel(host: Host) {
               throw Error(`${decoded.diagnostics[0].code}: ${decoded.diagnostics[0].message}`);
             resource = { ...resource, format: extension };
           } else if (kind === 'image') await decodeTextureImage(bytes);
+          else if (kind === 'audio') await decodeRecording(bytes);
           else if (kind === 'shader') decodeShaderSource(bytes);
           else {
             const env = await loadSceneEnvironment({
@@ -291,11 +298,12 @@ export function createAssetPanel(host: Host) {
         }
         source.textContent = origin;
         const reasons = usage.byName[name] ?? [];
+        const detachable = kind === 'shader' || kind === 'audio';
         const used = document.createElement('p');
         used.className = 'asset-help';
         used.textContent = [
           ...(reasons.length
-            ? [`Used by ${reasons.join(', ')}. ${kind === 'shader' ? 'Removal clears the affected shader assignments.' : 'Edit or detach these references before removal.'}`]
+            ? [`Used by ${reasons.join(', ')}. ${detachable ? 'Removal clears the affected assignments.' : 'Edit or detach these references before removal.'}`]
             : []),
           ...(!usage.parsed
             ? ['Model usage unknown: source has errors. Remove only if you know it is not needed.']
@@ -317,11 +325,11 @@ export function createAssetPanel(host: Host) {
         };
         const remove = document.createElement('button');
         remove.type = 'button';
-        const detach = kind === 'shader' && reasons.length > 0;
+        const detach = detachable && reasons.length > 0;
         remove.textContent = detach ? 'Detach and remove' : 'Remove';
         remove.setAttribute('aria-label', `${remove.textContent} ${name}`);
-        remove.disabled = kind !== 'shader' && reasons.length > 0;
-        remove.title = detach ? 'Remove shader and clear its assignments' : reasons.length
+        remove.disabled = !detachable && reasons.length > 0;
+        remove.title = detach ? `Remove ${kind} and clear its assignments` : reasons.length
           ? `In use: ${reasons.join(', ')}. Edit or detach these references first.`
           : usage.parsed
             ? 'Remove resource'
@@ -444,6 +452,10 @@ export function createAssetPanel(host: Host) {
                 } finally {
                   original.width = original.height = 0;
                 }
+              } else if (kind === 'audio') {
+                const audio = await decodeRecording(bytes);
+                if (!current()) return;
+                preview.textContent = `${audio.duration.toFixed(2)} s · ${audio.numberOfChannels} channels · ${bytesText(bytes.length)}`;
               } else if (kind === 'shader') {
                 const code = document.createElement('pre');
                 const limit = 64 * 1024;

@@ -1,6 +1,8 @@
 import { bundledURL } from './bundled-url';
 import type {MeshResources} from '../../modeler-v2/src/meshes/index.js';
 import { cameraNeedsReset } from './reset-view';
+import { audioTracks } from './audio-tracks';
+import { sceneSound } from './scene-audio';
 import { createAssetPanel } from './asset-panel';
 import { assetOperationError } from './asset-panel-model';
 import {loadMaterialImages, materialTextureNames} from './texture-assets';
@@ -30,7 +32,7 @@ import { createSourceEditor } from './source-editor';
 import { ENVIRONMENT_DEMOS } from './scene-samples';
 import { assignShaders, sceneShadersEnabled, selectShader } from './scene-shaders';
 import type { SceneManifest, SceneResource, SceneShaders } from '../../modeler-v2/src/scene/index.js';
-import { SCENE_LIMIT, serializeScene, checkedManifest, sourceURI, prepareDocument, portableManifest, removeResource } from './scene-document';
+import { SCENE_LIMIT, serializeScene, checkedManifest, sourceURI, prepareDocument, portableManifest, withTracks, removeResource } from './scene-document';
 import { SAMPLES, sampleSourcePath } from './sample-library';
 import { createGallery } from './gallery';
 import { tracerPreviewFrame, tracerSceneLighting } from './tracer-adapter';
@@ -128,6 +130,10 @@ const stlEl = el<HTMLButtonElement>('stl');
 const pngEl = el<HTMLButtonElement>('png');
 const resetCameraEl = el<HTMLButtonElement>('reset-camera');
 const playEl = el<HTMLButtonElement>('play');
+const sound = sceneSound(el<HTMLButtonElement>('scene-sound'), el('audio-status'));
+const showTracks = audioTracks(el<HTMLFormElement>('audio-bindings'), tracks => {
+  applyAudio(withTracks(workingManifest, tracks));
+});
 const timelineEl = el<HTMLInputElement>('timeline');
 const timeEl = el<HTMLSpanElement>('time');
 
@@ -194,6 +200,7 @@ function refreshAssets(): void {
   el<HTMLInputElement>('asset-title').value=workingManifest.title??'';
   el<HTMLTextAreaElement>('asset-description').value=workingManifest.description??'';
   assetPanel?.refresh();
+  showTracks(workingManifest, assetDocumentVersion);
   const select=el<HTMLSelectElement>('asset-environment');select.replaceChildren(new Option('None',''));
   for(const [name,resource] of Object.entries(workingManifest.resources??{}))if(resource.kind==='environment')select.add(new Option(name,name));
   select.value=workingManifest.render?.environment?.resource??'';
@@ -221,9 +228,29 @@ async function applyAssets(next: SceneManifest): Promise<boolean> {
     return true;
   }catch(error){if(token===fontLoadVersion)assetError(error);return false;}
 }
+// Audio edits do not change the renderer, timeline or compiled source.
+function applyAudio(next: SceneManifest): boolean {
+  if (sourceLoading) return false;
+  try {
+    workingManifest = checkedManifest(next);
+    fontLoadVersion++;
+    sound.reset(workingManifest, manifestBaseURL);
+    refreshAssets();
+    el('asset-status').textContent = 'Audio updated';
+    return true;
+  } catch (error) {
+    assetError(error);
+    return false;
+  }
+}
 async function putResource(name: string, resource: SceneResource, replace?:string): Promise<boolean> {
   const error=assetOperationError(workingManifest,name,resource.kind,replace);if(error)throw Error(error);
   const next={...workingManifest,resources:{...workingManifest.resources,[name]:resource}};
+  if (resource.kind === 'audio') {
+    return applyAudio(replace === undefined
+      ? withTracks(next, [...(next.audio?.tracks ?? []), {resource: name}])
+      : next);
+  }
   return applyAssets(resource.kind==='environment'&&replace===undefined?{...next,render:{...next.render,environment:{resource:name,intensity:1,rotation:0}}}:next);
 }
 let view: ModelerView | null = null;
@@ -271,6 +298,7 @@ function setPlayLabel(): void {
   el('play-icon').className = `ui-icon codicon-${playing ? 'debug-pause' : 'play'}`;
   playEl.setAttribute('aria-label', label);
   playEl.title = label;
+  sound.update(playbackTime, playbackDuration, playing);
 }
 
 function formatPlaybackTime(value: number): string {
@@ -287,6 +315,7 @@ function updatePlayback(current: number, total: number): void {
   playbackTime = Math.min(playbackDuration, Math.max(0, current));
   timelineEl.value = String(playbackTime);
   timeEl.textContent = formatPlaybackTime(playbackTime);
+  sound.update(playbackTime, playbackDuration, playing);
   if (playing && playbackDuration > 0 && playbackTime >= playbackDuration - 1e-6) {
     playing = false;
     setPlayLabel();
@@ -1013,6 +1042,7 @@ function beginLoad(): number {
   if (fontStatus.textContent?.startsWith('Loading '))
     fontStatus.textContent = 'Font load canceled · previous binding retained';
   pausePlayback();
+  sound.reset();
   documentVersion += 1;
   loadVersion += 1;
   canExport = false;
@@ -1029,6 +1059,7 @@ function beginLoad(): number {
 function openSource(source: string, name: string, bundledSample = false, environment?: EnvironmentMap, environmentName = 'None', shaders: SceneShaders | null = null): void {
   const resetShader = acceptShaders(shaders, true);
   assetDocumentVersion++;
+  sound.reset(workingManifest, manifestBaseURL);
   const environmentChanged = sceneEnvironment !== environment;
   sceneEnvironment = environment;
   sceneEnvironmentName = environmentName;
@@ -1065,6 +1096,7 @@ function openSource(source: string, name: string, bundledSample = false, environ
 }
 
 function loadFailed(error: unknown): void {
+  sound.reset(workingManifest, manifestBaseURL);
   editor.disabled = false;
   sourceLoading = false;
   updateCompileButton();
@@ -1301,6 +1333,7 @@ window.addEventListener('beforeunload', () => {
   detachOrbit?.();
   detachOrbit = null;
   pausePlayback();
+  sound.dispose();
   view?.dispose();
   view = null;
 });
@@ -1309,7 +1342,9 @@ assetPanel=createAssetPanel({
  snapshot:()=>({manifest:workingManifest,source:editor.value,baseURL:manifestBaseURL,document:assetDocumentVersion}),
  invalidate:()=>{const token=++fontLoadVersion,version=documentVersion,document=loadVersion;return ()=>token===fontLoadVersion&&version===documentVersion&&document===loadVersion&&!fontResourcesDisposed;},
  commit:putResource,
- remove:async name=>applyAssets(removeResource(workingManifest,name)),
+ remove:async name=>workingManifest.resources?.[name]?.kind === 'audio'
+   ? applyAudio(removeResource(workingManifest,name))
+   : applyAssets(removeResource(workingManifest,name)),
  error:assetError,
 });
 el('asset-save-scene').addEventListener('click',()=>el<HTMLButtonElement>('save-scene').click());
@@ -1330,6 +1365,7 @@ window.addEventListener('pagehide', (event) => {
   if (!event.persisted) {
     cancelParameterUpdate();
     gallery.dispose();
+    sound.dispose();
     assetPanel?.dispose();
     fontResourcesDisposed = true;
     fontLoadVersion++;

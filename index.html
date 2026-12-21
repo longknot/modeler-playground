@@ -148,7 +148,24 @@
           <label>WebGL2 fragment <select id="shader-fragment"></select></label>
           <label>WebGPU module <select id="shader-webgpu"></select></label>
           <button type="button" id="assign-shaders">Apply assignments</button>
-          </div></section></div>
+          </div></section>
+          <section class="asset-section" aria-labelledby="asset-audio-heading">
+            <h3 id="asset-audio-heading">Audio <span id="asset-audio-count"></span></h3>
+            <ul id="asset-audio-list" class="asset-list"></ul>
+            <div class="asset-import" role="group" aria-label="Audio import">
+              <h4 id="asset-audio-mode">Add audio</h4>
+              <label>Resource name <input id="asset-audio-name" value="Soundtrack" maxlength="256"></label>
+              <label class="file-button">Choose audio file<input id="asset-audio-file" type="file" accept="audio/*,.wav,.mp3" aria-label="Choose audio file"></label>
+              <p id="asset-audio-staged" class="asset-help"></p>
+              <div class="asset-actions"><button id="asset-audio-commit" type="button" disabled>Add audio</button><button id="asset-audio-cancel" type="button" hidden>Clear selection</button></div>
+            </div>
+            <form id="audio-bindings" hidden>
+              <h3>Scene tracks</h3>
+              <p class="asset-help">Start sets the scene time. Offset skips into the recording. Apply changes before saving.</p>
+              <div id="audio-tracks"></div>
+              <div class="asset-actions"><button type="button" id="add-audio-track">Add track</button><button id="apply-audio" type="submit">Apply tracks</button></div>
+            </form>
+          </section></div>
           <p id="asset-status" role="status" aria-live="polite"></p>
           <details><summary>Manifest preview</summary><textarea id="asset-manifest" readonly aria-label="Scene manifest" spellcheck="false"></textarea></details>
         </div>
@@ -205,8 +222,16 @@
             </section>
           </div>
         </div>
+        <div id="audio-status" role="status"></div>
         <div class="playback" aria-label="Playback">
           <button id="play" type="button" disabled class="icon-only" aria-label="Play" title="Play"><span id="play-icon" class="ui-icon codicon-play" aria-hidden="true"></span><span id="play-label" class="button-label">Play</span></button>
+          <button type="button" id="scene-sound" aria-label="Scene audio" aria-pressed="false" title="Enable scene audio" hidden disabled>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+              <path d="M3 9h4l5-4v14l-5-4H3Z"/>
+              <path class="muted" d="m16 10 5 5m0-5-5 5"/>
+              <path class="audible" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
+            </svg>
+          </button>
           <input id="timeline" type="range" min="0" max="1" step="0.01" value="0" aria-label="Timeline" disabled />
           <span id="time" class="playback-time">0.00 / 0.00s</span>
         </div>

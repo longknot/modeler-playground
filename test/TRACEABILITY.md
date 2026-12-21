@@ -140,3 +140,6 @@
 | RND-R182 | 0940-spherical-uv.md | Verified | webapp | `modeler-playground/test/conformance/materials/textures.test.ts` |
 | RND-R184 | 0950-scene-shaders.md | Verified | webapp | `modeler-playground/test/browser.test.mjs`<br>`modeler-playground/test/conformance/scene/shaders.test.ts` |
 | RND-R185 | 0950-scene-shaders.md | Verified | webapp | `modeler-playground/test/browser.test.mjs`<br>`modeler-playground/test/conformance/scene/shaders.test.ts` |
+| RND-R186 | 0960-scene-audio.md | Verified | webapp | `modeler-playground/test/conformance/scene/audio.test.ts` |
+| RND-R187 | 0960-scene-audio.md | Verified | webapp | `modeler-playground/test/browser.test.mjs`<br>`modeler-playground/test/conformance/scene/audio.test.ts` |
+| RND-R188 | 0960-scene-audio.md | Verified | webapp | `modeler-playground/test/browser.test.mjs`<br>`modeler-playground/test/conformance/scene/audio.test.ts` |

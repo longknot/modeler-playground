@@ -4069,3 +4069,84 @@ test('[RND-R184] [RND-R185] scene shaders default on beside the backend selector
     assert.deepEqual(app.errors, []);
   } finally { await app.close(); }
 });
+
+test('[RND-R187] [RND-R188] scene audio controls and portable assets', async () => {
+  const app = await openPage();
+  const { page } = app;
+  try {
+    await loadOverlayFixture(page);
+    const sound = page.locator('#scene-sound');
+    assert.equal(await sound.isVisible(), false);
+    await page.locator('#file').setInputFiles({name:'sound.mdg',mimeType:'text/plain',
+      buffer:Buffer.from('duration 30\n' + overlayFixture)});
+    await waitForState(page, 'Compiled');
+    await page.click('#show-assets');
+    // A one-second silent PCM recording, decoded by the real browser.
+    const wav = Buffer.alloc(16044);
+    wav.write('RIFF'); wav.writeUInt32LE(wav.length-8,4); wav.write('WAVEfmt ',8);
+    wav.writeUInt32LE(16,16); wav.writeUInt16LE(1,20); wav.writeUInt16LE(1,22);
+    wav.writeUInt32LE(8000,24); wav.writeUInt32LE(16000,28); wav.writeUInt16LE(2,32);
+    wav.writeUInt16LE(16,34); wav.write('data',36); wav.writeUInt32LE(16000,40);
+    const upload = async buffer => {
+      await page.locator('#asset-audio-file').setInputFiles({name:'sea.wav',mimeType:'audio/wav',buffer});
+      await page.click('#asset-audio-commit');
+    };
+    await upload(wav);
+    await page.waitForSelector('#asset-audio-list .asset-row');
+    const tracks = page.locator('#audio-tracks');
+    await tracks.getByLabel('Loop').check();
+    await tracks.getByLabel('Volume').fill('0.4');
+    await page.click('#apply-audio');
+    await page.click('#add-audio-track');
+    await tracks.getByLabel('Start (s)').last().fill('5');
+    await page.click('#apply-audio');
+    assert.equal(await sound.getAttribute('aria-pressed'),'false');
+    await page.setViewportSize({width:320,height:820});
+    assert.ok(await page.locator('.playback').evaluate(el=>el.scrollWidth <= el.clientWidth));
+    await page.setViewportSize({width:1280,height:840});
+    await page.getByRole('button',{name:'Replace Soundtrack',exact:true}).click();
+    await upload(Buffer.from('not audio'));
+    await page.waitForFunction(()=>document.querySelector('#asset-status').textContent.includes('Asset error'));
+    await page.click('#asset-audio-cancel');
+    const event=page.waitForEvent('download');
+    await page.click('#asset-save-scene');
+    const bytes=await readFile(await browserSession.downloadPath(await event));
+    const saved=JSON.parse(bytes.toString());
+    assert.deepEqual(Buffer.from(saved.resources.Soundtrack.uri.split(',')[1],'base64'),wav);
+    assert.equal(saved.audio.tracks[0].volume,0.4);
+    assert.equal(saved.audio.tracks[0].loop,true);
+    assert.equal(saved.audio.tracks[1].start,5);
+    await page.evaluate(()=>{
+      window.audioEvents=[];
+      for (const key of ['start','stop']) {
+        const original=AudioBufferSourceNode.prototype[key];
+        AudioBufferSourceNode.prototype[key]=function(...args){
+          window.audioEvents.push([key,...args]);
+          return original.apply(this,args);
+        };
+      }
+    });
+    await page.locator('#file').setInputFiles({name:'saved.scene.json',mimeType:'application/json',buffer:bytes});
+    await page.waitForFunction(()=>document.querySelector('#document-name').textContent==='saved.scene.json');
+    await waitForState(page,'Compiled');
+    await page.click('#play');
+    assert.deepEqual(await page.evaluate(()=>window.audioEvents),[]);
+    await sound.click();
+    await page.waitForFunction(()=>window.audioEvents.some(([name])=>name==='start'));
+    await page.click('#play');
+    assert.deepEqual(await page.evaluate(()=>window.audioEvents.at(-1)),['stop']);
+    await page.locator('#timeline').evaluate(el=>{el.value='8.5'; el.dispatchEvent(new Event('input'));});
+    await page.click('#play');
+    assert.equal(await page.evaluate(()=>window.audioEvents.filter(([n])=>n==='start').at(-1)[2]),0.5);
+    await page.locator('#params input[name=count]').evaluate(el=>{el.value='4';el.dispatchEvent(new Event('input'));});
+    await waitForState(page,'Compiled');
+    assert.equal(await sound.getAttribute('aria-pressed'),'true');
+    assert.equal(await page.locator('#play').getAttribute('aria-label'),'Pause');
+    await sound.click();
+    assert.deepEqual(await page.evaluate(()=>window.audioEvents.at(-1)),['stop']);
+    await page.getByRole('button',{name:'Detach and remove Soundtrack'}).click();
+    await page.waitForFunction(()=>document.querySelector('#scene-sound').hidden);
+    assert.equal(await tracks.locator('fieldset').count(),0);
+    assert.deepEqual(app.errors,[]);
+  } finally { await app.close(); }
+});

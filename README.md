@@ -58,7 +58,7 @@ The Editor/Gallery toggle buttons also work with Enter and Space on narrow and
 short screens. Hiding panes preserves the source, selection, undo history,
 diagnostics, current model and playback.
 
-Click **Assets** to manage named fonts, images, OBJ/STL meshes, HDR environment maps and raster shaders.
+Click **Assets** to manage named fonts, images, OBJ/STL meshes, HDR environment maps, audio and raster shaders.
 The Assets, Editor and Gallery buttons select one workspace pane; clicking the
 selected button hides it. Assets includes a resource inventory and read-only manifest
 preview. Imports use the resource name consumed by the model (usually local-font
@@ -68,6 +68,20 @@ for fonts); select a source, then explicitly Add or Replace it.
 current MDG source and embedded resources. Open that JSON through the document picker
 to restore fonts and environment settings. This downloads a local file; it does not
 write to the bundled repository. Existing metadata, presets and thumbnail are retained.
+
+**Scene audio** starts muted. Try **The Lost City of Atlantis**, press **Play**
+and select the speaker beside the timeline. Enabling audio loads the recordings
+and starts them at the current scene time. Pausing, seeking and editing
+parameters keep sound aligned with the animation. Hiding the tab silences it.
+
+In **Assets → Audio**, choose a browser-supported file such as MP3 or WAV,
+then click **Add audio**. Each recording gets a track. **Add track** lets you
+reuse a recording. **Start** sets when it plays in the scene and **Offset**
+skips into the recording. Set volume from 0 to 1 and fade times in seconds.
+Looping repeats until the scene ends. Click **Apply tracks** before saving.
+Audio edits mute playback until you enable it again. A scene needs a positive
+MDG `duration` for playback. **Save scene** embeds the audio along with the
+other resources, subject to the 16 MiB per-resource and 64 MiB JSON limits.
 
 Ray-tracing controls remain a native disclosure, collapsed on reload.
 Ray tracing defaults to **128 samples** at **Canvas · 1×** resolution. Expand the

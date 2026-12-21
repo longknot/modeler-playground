@@ -61,6 +61,7 @@ export function resourceUsage(
     add(render?.shaders?.webgl2?.fragment,scope+' WebGL2 fragment');
     add(render?.shaders?.webgpu,scope+' WebGPU');
   }
+  manifest.audio?.tracks.forEach((track, i) => add(track.resource, `Audio track ${i+1}`));
   shaderUsage(manifest.render,'Scene');
   add(manifest.thumbnail?.resource, 'Gallery thumbnail');
   add(manifest.render?.environment?.resource, 'Active environment');

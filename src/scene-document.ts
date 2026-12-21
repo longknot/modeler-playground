@@ -1,6 +1,6 @@
 import {detachShader} from './scene-shaders';
 import {loadMaterialImages} from './texture-assets';
-import { fetchSceneResource, loadScene, loadSceneEnvironment, loadSceneShaders, loadSceneResource, parseSceneManifest, type SceneManifest, type SceneResourceLoader, type SceneResource } from '../../modeler-v2/src/scene/index.js';
+import { fetchSceneResource, loadScene, loadSceneEnvironment, loadSceneShaders, loadSceneResource, parseSceneManifest, type SceneAudioTrack, type SceneManifest, type SceneResourceLoader, type SceneResource } from '../../modeler-v2/src/scene/index.js';
 export const SCENE_LIMIT = 64 * 1024 * 1024;
 export function dataURI(bytes: Uint8Array, mime = 'application/octet-stream'): string {
   let binary = '';
@@ -37,6 +37,10 @@ export async function portableManifest(manifest: SceneManifest, source: string, 
   await prepareDocument(saved);
   return saved;
 }
+export function withTracks(manifest: SceneManifest, tracks: readonly SceneAudioTrack[]): SceneManifest {
+  const { audio: _old, ...rest } = manifest;
+  return tracks.length ? { ...rest, audio: { tracks } } : rest;
+}
 export function removeResource(manifest: SceneManifest, name: string): SceneManifest {
   const next=structuredClone(manifest);const resources={...next.resources};delete resources[name];
   const result: SceneManifest={...next,resources};
@@ -44,5 +48,5 @@ export function removeResource(manifest: SceneManifest, name: string): SceneMani
   if(result.render?.environment?.resource===name)delete (result.render as {environment?:unknown}).environment;
   detachShader(result.render,name);
   for(const preset of Object.values(result.presets??{}))detachShader(preset.render,name);
-  return checkedManifest(result);
+  return checkedManifest(withTracks(result, result.audio?.tracks.filter(t => t.resource !== name) ?? []));
 }
