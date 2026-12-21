@@ -3864,7 +3864,7 @@ test('[RND-R166] [MSH-R007] newly opened textured MDG reports missing images aft
 });
 
 
-test('[RND-R184] [RND-R185] scene shaders require opt-in and allow recovery after a compiler error', {timeout: 90000}, async () => {
+test('[RND-R184] [RND-R185] scene shaders default on beside the backend selector and allow recovery after a compiler error', {timeout: 90000}, async () => {
   const app = await openPage();
   const { page } = app;
   try {
@@ -3878,27 +3878,43 @@ test('[RND-R184] [RND-R185] scene shaders require opt-in and allow recovery afte
     await page.selectOption('#shader-vertex', 'Broken');
     await page.selectOption('#shader-fragment', 'Broken');
     await page.click('#assign-shaders');
-    await page.locator('#use-shaders').waitFor();
+    const toggle = page.getByRole('checkbox', {name:'Use scene shaders'});
+    await toggle.waitFor();
+    assert.equal(await toggle.isChecked(), true);
+    await waitForState(page, 'Unavailable');
+    assert.match(await page.textContent('#status'), /RND-E002/);
+    assert.ok(await page.locator('#status').evaluate(el => el.offsetHeight <= innerHeight / 3));
+    await toggle.uncheck();
     await waitForState(page, 'Compiled');
-    assert.equal(await page.isChecked('#use-shaders'), false);
+    for (const width of [1440,390,320]) {
+      await page.setViewportSize({width,height:844});
+      const box = await toggle.boundingBox();
+      const selector = await page.locator('#backend').boundingBox();
+      assert.ok(box && selector && box.x >= selector.x + selector.width && box.x < width);
+      assert.ok(box.y >= selector.y && box.y + box.height <= selector.y + selector.height);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
+    }
+    await page.setViewportSize({width:1440,height:900});
+    await page.click('#assign-shaders');
+    await page.waitForFunction(()=>document.querySelector('#asset-status').textContent === 'Assets updated');
+    assert.equal(await toggle.isChecked(), false);
     const saved = page.waitForEvent('download');
     await page.click('#asset-save-scene');
     const buffer = await readFile(await browserSession.downloadPath(await saved));
     assert.deepEqual(JSON.parse(buffer).render.shaders.webgl2,{vertex:'Broken',fragment:'Broken'});
-    await page.check('#use-shaders');
+    await toggle.check();
     await waitForState(page, 'Unavailable');
-    assert.match(await page.textContent('#status'), /RND-E002/);
-    assert.ok(await page.locator('#status').evaluate(el => el.offsetHeight <= innerHeight / 3));
-    await page.uncheck('#use-shaders');
+    await toggle.uncheck();
     await waitForState(page, 'Compiled');
-    await page.check('#use-shaders');
-    await waitForState(page, 'Unavailable');
     await page.locator('#file').setInputFiles({name:'shader.scene.json',mimeType:'application/json',buffer});
     await page.waitForFunction(()=>document.querySelector('#document-name').textContent==='shader.scene.json');
-    await waitForState(page, 'Compiled');
-    assert.equal(await page.isChecked('#use-shaders'),false);
+    await waitForState(page, 'Unavailable');
+    assert.equal(await toggle.isChecked(),true);
+    assert.match(await page.textContent('#status'), /RND-E002/);
     await page.getByRole('button',{name:'Detach and remove Broken'}).click();
     await page.locator('#shader-controls').waitFor({state:'hidden'});
+    await waitForState(page, 'Compiled');
+    assert.equal(await page.isChecked('#use-shaders'),false);
     assert.equal(JSON.parse(await page.inputValue('#asset-manifest')).render?.shaders,undefined);
     assert.deepEqual(app.errors, []);
   } finally { await app.close(); }

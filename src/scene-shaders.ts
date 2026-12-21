@@ -32,13 +32,17 @@ export function detachShader(
   else delete render.shaders;
 }
 
+export function sceneShadersEnabled(group: SceneShaders | null, preference = true): boolean {
+  return group !== null && preference;
+}
+
 export function selectShader(
   group: SceneShaders | null,
   enabled: boolean,
   backend: string,
   mapped: boolean,
 ): { message: string; shader?: string; shaders?: SceneShaders['webgl2'] } {
-  if (!group || !enabled) return { message: 'Enable only for scenes you trust.' };
+  if (!group || !enabled) return { message: '' };
   if (backend === 'pathtracer')
     return { message: 'Built-in shading · Scene shaders require a raster backend.' };
   if (mapped)

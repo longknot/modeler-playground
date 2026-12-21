@@ -200,18 +200,22 @@ zero on a fresh canvas. WebGPU initialization is asynchronous; compile/exports
 remain disabled until ready. A failure names the selected backend; choose
 WebGL2 explicitly to recover. No automatic fallback is performed.
 
-Both raster backends start with Modeler's built-in shaders. For custom lighting
-or animated effects, open **Assets → Shaders** and add named UTF-8 files.
-Assign a GLSL ES 300 vertex and fragment pair for WebGL2, a complete WGSL
-module for WebGPU, or both. Click **Apply assignments**, then enable
-**Use scene shaders** in Preview for a scene you trust. Shader files can
-be inspected in **Preview & file details** before enabling them.
+Scenes with assigned shaders use them automatically when opened from the
+gallery or a local file. Open files from sources you trust. To switch to built-in
+shading, clear **Use scene shaders** beside the Preview renderer selector.
+The checkbox appears only for scenes with shader assignments. Your choice
+persists across edits and backend switches until you reopen the scene or
+remove the last assignment.
+
+To add custom lighting or animated effects, open **Assets → Shaders** and
+add named UTF-8 files. Assign a GLSL ES 300 vertex and fragment pair for
+WebGL2, a complete WGSL module for WebGPU, or both. Click **Apply assignments**
+to preview the first assigned group. **Save scene** embeds the files and assignments.
 
 The preview uses the root `render.shaders` assignments. Switching backend
 selects the matching variant and restarts playback. Unassigned backends,
 ray tracing, material images and environment maps use built-in shading.
-Disable scene shaders to recover from a compiler error. **Save scene**
-embeds the files and assignments. Reopened files start with shaders disabled.
+Clear the checkbox to recover from a shader compiler error.
 
 For animation use `uniform float uTime;` in GLSL or `state.time` in Modeler's
 default WGSL layout. Both follow playback in seconds. See the [library shader

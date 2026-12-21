@@ -5,7 +5,7 @@ import {
   removeResource,
   sourceURI,
 } from '../../../src/scene-document';
-import { assignShaders, selectShader } from '../../../src/scene-shaders';
+import { assignShaders, sceneShadersEnabled, selectShader } from '../../../src/scene-shaders';
 import { resourceUsage } from '../../../src/asset-panel-model';
 
 it('[RND-R184] round trips bindings and removes only dependent variants', async () => {
@@ -39,9 +39,12 @@ it('[RND-R184] round trips bindings and removes only dependent variants', async 
   expect(next.resources?.v).toBeDefined();
   expect(assignShaders(next, '', '', '').render?.shaders).toBeUndefined();
 });
-it('[RND-R185] requires opt-in and selects only compatible variants', () => {
+it('[RND-R185] defaults to assigned scene shaders and selects only compatible variants', () => {
   const webgl2 = { vertex: 'v', fragment: 'f' };
   const variants = { webgl2, webgpu: 'w' };
+  expect(sceneShadersEnabled(variants)).toBe(true);
+  expect(sceneShadersEnabled(variants, false)).toBe(false);
+  expect(sceneShadersEnabled(null, true)).toBe(false);
   expect(selectShader(variants, false, 'webgpu', false).shader).toBeUndefined();
   expect(selectShader(variants, true, 'webgpu', false).shader).toBe('w');
   expect(selectShader(variants, true, 'webgl2', false).shaders).toBe(webgl2);

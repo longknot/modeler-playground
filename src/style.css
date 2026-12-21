@@ -724,7 +724,31 @@ button.primary:hover {
   .link-button { min-height: 44px; }
 }
 
-#shader-controls { padding:.45rem 1rem; font-size:.85rem; }
-#shader-controls label { white-space:nowrap; cursor:pointer; }
-#shader-status { color:var(--muted); margin-left:.5rem; overflow-wrap:anywhere; }
+#shader-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 40px;
+  font-size: .8rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+#use-shaders { margin: 0; accent-color: var(--accent); cursor: pointer; }
+#shader-status:empty { display: none; }
+#shader-status { padding: .4rem 1rem; color: var(--muted); font-size: .8rem; overflow-wrap: anywhere; }
+@media (max-width: 430px) {
+  .view-pane .pane-header:has(#shader-controls:not([hidden])) {
+    padding-inline: .5rem;
+    gap: .4rem;
+  }
+  .pane-header:has(#shader-controls:not([hidden])) #preview-heading {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  #backend { padding-inline: .4rem; }
+  #reset-camera { margin-left: auto; }
+}
 .asset-preview pre { white-space:pre-wrap; max-height:16rem; overflow:auto; font-size:.8rem; }

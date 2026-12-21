@@ -28,7 +28,7 @@ import {
 } from '@modeler/render';
 import { createSourceEditor } from './source-editor';
 import { ENVIRONMENT_DEMOS } from './scene-samples';
-import {assignShaders, selectShader} from './scene-shaders';
+import { assignShaders, sceneShadersEnabled, selectShader } from './scene-shaders';
 import type { SceneManifest, SceneResource, SceneShaders } from '../../modeler-v2/src/scene/index.js';
 import { SCENE_LIMIT, serializeScene, checkedManifest, sourceURI, prepareDocument, portableManifest, removeResource } from './scene-document';
 import { SAMPLES, sampleSourcePath } from './sample-library';
@@ -181,11 +181,12 @@ function acceptShaders(group: SceneShaders | null, opening = false): boolean {
   const changed = opening || sceneShaders?.webgpu !== group?.webgpu ||
     sceneShaders?.webgl2?.vertex !== group?.webgl2?.vertex ||
     sceneShaders?.webgl2?.fragment !== group?.webgl2?.fragment;
+  const preference = opening || !sceneShaders ? undefined : wasEnabled;
+  useShaders.checked = sceneShadersEnabled(group, preference);
   sceneShaders = group;
-  if (opening || !group) useShaders.checked = false;
   el('shader-controls').hidden = !group;
-  if (!useShaders.checked) shaderStatus.textContent = selectShader(group, false, backendEl.value, false).message;
-  return changed && wasEnabled;
+  if (!useShaders.checked) shaderStatus.textContent = '';
+  return changed && (wasEnabled || useShaders.checked);
 }
 
 function refreshAssets(): void {
@@ -468,7 +469,9 @@ async function initializeRenderer(): Promise<void> {
   activeTextureNames=names;activeTextureRevision=textureRevision;
   const imageOptions=names.length?{images:Object.fromEntries(names.filter(name=>Object.hasOwn(textureImages,name)).map(name=>[name,textureImages[name]!]))}:{};
   const variant = selectShader(sceneShaders, useShaders.checked, technology, names.length > 0 || !!environment);
-  shaderStatus.textContent = variant.message;
+  const customShader = variant.shaders || variant.shader;
+  shaderStatus.textContent = customShader ? '' : variant.message;
+  useShaders.title = customShader ? variant.message : 'Use the shaders assigned to this scene';
   const label = backendLabel();
   initializing = true;
   const mappedRaster = technology === 'webgpu' && environment !== undefined;
@@ -592,10 +595,10 @@ async function initializeRenderer(): Promise<void> {
     backendStatusEl.textContent = `${label} unavailable`;
     const log = error instanceof Error && 'log' in error && typeof error.log === 'string' && !error.message.includes(error.log) ? error.log : '';
     setStatus(`Preview unavailable: ${formatError(error)} ${log}`.trim(), 'error');
-    if (variant.shaders || variant.shader) shaderStatus.textContent = 'Shader failed. Disable scene shaders to recover.';
+    if (customShader) shaderStatus.textContent = 'Shader failed. Disable scene shaders to recover.';
     setSourceState('Unavailable', 'error');
     previewNote(
-      variant.shaders || variant.shader ? 'Shader failed. Disable scene shaders or replace the shader file in Assets.' :
+      customShader ? 'Shader failed. Disable scene shaders or replace the shader file in Assets.' :
       `Could not start the preview. ${label} is required. Choose another rendering backend to retry.`,
     );
   } finally {

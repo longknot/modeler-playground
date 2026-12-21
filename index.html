@@ -143,7 +143,7 @@
           <div class="asset-actions"><button id="asset-shader-commit" type="button" disabled>Add shader</button><button id="asset-shader-cancel" type="button" hidden>Clear selection</button></div>
           </div>
           <div id="shader-bindings" hidden>
-          <p class="asset-help">Assign a complete pair for WebGL2 or a module for WebGPU. Both can travel with the scene. Enable trusted shaders in Preview.</p>
+          <p class="asset-help">Assign a complete pair for WebGL2 or a module for WebGPU. Both can travel with the scene. Preview uses assigned shaders by default.</p>
           <label>WebGL2 vertex <select id="shader-vertex"></select></label>
           <label>WebGL2 fragment <select id="shader-fragment"></select></label>
           <label>WebGPU module <select id="shader-webgpu"></select></label>
@@ -158,13 +158,11 @@
         <div class="pane-header">
           <h2 id="preview-heading">Preview</h2>
           <select id="backend" aria-label="Rendering backend"><option value="webgl2">WebGL2</option><option value="webgpu">WebGPU</option><option value="pathtracer" title="WebGPU progressive ray tracing">Ray tracing</option></select>
+          <label id="shader-controls" hidden><input id="use-shaders" type="checkbox" autocomplete="off"> Use scene shaders</label>
           <span id="backend-status" class="pane-hint" role="status">WebGL2</span>
           <button id="reset-camera" type="button" title="Restore the scene's camera view" disabled class="icon-only" aria-label="Reset view"><span class="ui-icon codicon-debug-restart" aria-hidden="true"></span><span class="button-label">Reset view</span></button>
         </div>
-        <div id="shader-controls" class="control-panel" hidden>
-          <label><input id="use-shaders" type="checkbox" autocomplete="off"> Use scene shaders</label>
-          <span id="shader-status" role="status"></span>
-        </div>
+        <div id="shader-status" role="status"></div>
         <details id="trace-controls" class="control-panel" hidden>
           <summary id="trace-controls-summary" aria-controls="trace-control-fields">Ray-tracing controls</summary>
         <div id="trace-control-fields" class="trace-controls">
