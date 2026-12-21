@@ -1,5 +1,6 @@
 import { bundledURL } from './bundled-url';
 import { parseMesh } from '../../modeler-v2/src/meshes/index.js';
+import { decodeShaderSource } from '../../modeler-v2/src/scene/shader-source.js';
 import { meshPreview } from './mesh-preview';
 import { loadFont } from '../../modeler-v2/src/fonts/index.js';
 import {
@@ -31,16 +32,17 @@ interface Host {
   error(error: unknown): void;
 }
 const node = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-const label = (kind: AssetKind) => (kind === 'environment' ? 'environment' : kind);
+const plural = (kind: AssetKind) => kind === 'mesh' ? 'meshes' : kind + 's';
 const bytesText = (n: number) =>
   n < 1024 ? `${n} B` : `${(n / 1024).toFixed(n < 10240 ? 1 : 0)} KiB`;
 let familyID = 0;
 export function createAssetPanel(host: Host) {
-  const kinds: AssetKind[] = ['font', 'image', 'mesh', 'environment'];
+  const kinds: AssetKind[] = ['font', 'image', 'mesh', 'environment', 'shader'];
   const defaults = {
     font: 'local-font',
     image: 'Albedo',
     mesh: 'Mesh',
+    shader: 'Shader',
     environment: 'SceneEnvironment',
   };
   const provenance = new Map<string, { uri: string; filename: string }>();
@@ -79,10 +81,10 @@ export function createAssetPanel(host: Host) {
       const error = assetOperationError(host.snapshot().manifest, target, kind, state.replace);
       const selected = state.selected?.name || state.style;
       mode.textContent =
-        state.replace === undefined ? `Add ${label(kind)}` : `Replace “${state.replace}”`;
+        state.replace === undefined ? `Add ${kind}` : `Replace “${state.replace}”`;
       name.readOnly = state.replace !== undefined;
       commit.textContent =
-        state.replace === undefined ? `Add ${label(kind)}` : `Replace ${label(kind)}`;
+        state.replace === undefined ? `Add ${kind}` : `Replace ${kind}`;
       commit.disabled = state.busy || !selected || Boolean(error);
       cancel.hidden = state.replace === undefined && !selected;
       cancel.textContent = state.replace === undefined ? 'Clear selection' : 'Cancel replacement';
@@ -98,6 +100,7 @@ export function createAssetPanel(host: Host) {
                 ? 'Choose an opaque PNG/JPEG. Both raster backends use u/v. BALL generates spherical coordinates automatically.'
                 : kind === 'mesh'
                   ? 'Choose OBJ or STL. Source units/origin are preserved; use DSL transforms to position/scale. OBJ normals/UVs preserved; MTL is not imported.'
+                  : kind === 'shader' ? 'Choose a GLSL vertex or fragment shader, or a complete WGSL module.'
                   : 'Choose an HDR file. Adding it also makes it active.');
     }
     function invalidate() {
@@ -188,6 +191,7 @@ export function createAssetPanel(host: Host) {
               throw Error(`${decoded.diagnostics[0].code}: ${decoded.diagnostics[0].message}`);
             resource = { ...resource, format: extension };
           } else if (kind === 'image') await decodeTextureImage(bytes);
+          else if (kind === 'shader') decodeShaderSource(bytes);
           else {
             const env = await loadSceneEnvironment({
               version: 1,
@@ -263,7 +267,7 @@ export function createAssetPanel(host: Host) {
       if (!resources.length) {
         const empty = document.createElement('li');
         empty.className = 'asset-empty';
-        empty.textContent = `No ${kind === 'font' ? 'fonts' : kind === 'image' ? 'images' : kind === 'mesh' ? 'meshes' : 'environments'} added.`;
+        empty.textContent = `No ${plural(kind)} added.`;
         list.append(empty);
       }
       for (const [name, resource] of resources) {
@@ -291,7 +295,7 @@ export function createAssetPanel(host: Host) {
         used.className = 'asset-help';
         used.textContent = [
           ...(reasons.length
-            ? [`Used by ${reasons.join(', ')}. Edit or detach these references before removal.`]
+            ? [`Used by ${reasons.join(', ')}. ${kind === 'shader' ? 'Removal clears the affected shader assignments.' : 'Edit or detach these references before removal.'}`]
             : []),
           ...(!usage.parsed
             ? ['Model usage unknown: source has errors. Remove only if you know it is not needed.']
@@ -313,10 +317,11 @@ export function createAssetPanel(host: Host) {
         };
         const remove = document.createElement('button');
         remove.type = 'button';
-        remove.textContent = 'Remove';
-        remove.setAttribute('aria-label', `Remove ${name}`);
-        remove.disabled = reasons.length > 0;
-        remove.title = reasons.length
+        const detach = kind === 'shader' && reasons.length > 0;
+        remove.textContent = detach ? 'Detach and remove' : 'Remove';
+        remove.setAttribute('aria-label', `${remove.textContent} ${name}`);
+        remove.disabled = kind !== 'shader' && reasons.length > 0;
+        remove.title = detach ? 'Remove shader and clear its assignments' : reasons.length
           ? `In use: ${reasons.join(', ')}. Edit or detach these references first.`
           : usage.parsed
             ? 'Remove resource'
@@ -439,6 +444,12 @@ export function createAssetPanel(host: Host) {
                 } finally {
                   original.width = original.height = 0;
                 }
+              } else if (kind === 'shader') {
+                const code = document.createElement('pre');
+                const limit = 64 * 1024;
+                code.textContent = new TextDecoder().decode(bytes.subarray(0, limit)) +
+                  (bytes.length > limit ? '\n… Preview limited to 64 KiB.' : '');
+                preview.replaceChildren(code);
               } else if (kind === 'mesh') {
                 if (resource.format !== 'obj' && resource.format !== 'stl')
                   throw Error('Invalid mesh format');

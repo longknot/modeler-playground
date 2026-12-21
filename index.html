@@ -131,6 +131,23 @@
           <label class="file-button">Choose HDR file<input id="asset-environment-file" type="file" accept=".hdr" aria-label="Choose HDR file"></label>
           <p id="asset-environment-staged" class="asset-help">Choose an HDR file. Adding it also makes it active.</p>
           <div class="asset-actions"><button id="asset-environment-commit" type="button" disabled>Add environment</button><button id="asset-environment-cancel" type="button" hidden>Cancel replacement</button></div>
+          </div></section>
+          <section class="asset-section" aria-labelledby="asset-shader-heading">
+          <h3 id="asset-shader-heading">Shaders <span id="asset-shader-count"></span></h3>
+          <ul id="asset-shader-list" class="asset-list"></ul>
+          <div class="asset-import" role="group" aria-label="Shader import">
+          <h4 id="asset-shader-mode">Add shader</h4>
+          <label>Resource name <input id="asset-shader-name" value="Shader" maxlength="256"></label>
+          <label class="file-button">Choose shader file<input id="asset-shader-file" type="file" accept=".vert,.frag,.glsl,.wgsl,.txt" aria-label="Choose shader file"></label>
+          <p id="asset-shader-staged" class="asset-help"></p>
+          <div class="asset-actions"><button id="asset-shader-commit" type="button" disabled>Add shader</button><button id="asset-shader-cancel" type="button" hidden>Clear selection</button></div>
+          </div>
+          <div id="shader-bindings" hidden>
+          <p class="asset-help">Assign a complete pair for WebGL2 or a module for WebGPU. Both can travel with the scene. Enable trusted shaders in Preview.</p>
+          <label>WebGL2 vertex <select id="shader-vertex"></select></label>
+          <label>WebGL2 fragment <select id="shader-fragment"></select></label>
+          <label>WebGPU module <select id="shader-webgpu"></select></label>
+          <button type="button" id="assign-shaders">Apply assignments</button>
           </div></section></div>
           <p id="asset-status" role="status" aria-live="polite"></p>
           <details><summary>Manifest preview</summary><textarea id="asset-manifest" readonly aria-label="Scene manifest" spellcheck="false"></textarea></details>
@@ -143,6 +160,10 @@
           <select id="backend" aria-label="Rendering backend"><option value="webgl2">WebGL2</option><option value="webgpu">WebGPU</option><option value="pathtracer" title="WebGPU progressive ray tracing">Ray tracing</option></select>
           <span id="backend-status" class="pane-hint" role="status">WebGL2</span>
           <button id="reset-camera" type="button" title="Restore the scene's camera view" disabled class="icon-only" aria-label="Reset view"><span class="ui-icon codicon-debug-restart" aria-hidden="true"></span><span class="button-label">Reset view</span></button>
+        </div>
+        <div id="shader-controls" class="control-panel" hidden>
+          <label><input id="use-shaders" type="checkbox" autocomplete="off"> Use scene shaders</label>
+          <span id="shader-status" role="status"></span>
         </div>
         <details id="trace-controls" class="control-panel" hidden>
           <summary id="trace-controls-summary" aria-controls="trace-control-fields">Ray-tracing controls</summary>

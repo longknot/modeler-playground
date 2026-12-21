@@ -28,7 +28,8 @@ import {
 } from '@modeler/render';
 import { createSourceEditor } from './source-editor';
 import { ENVIRONMENT_DEMOS } from './scene-samples';
-import type { SceneManifest, SceneResource } from '../../modeler-v2/src/scene/index.js';
+import {assignShaders, selectShader} from './scene-shaders';
+import type { SceneManifest, SceneResource, SceneShaders } from '../../modeler-v2/src/scene/index.js';
 import { SCENE_LIMIT, serializeScene, checkedManifest, sourceURI, prepareDocument, portableManifest, removeResource } from './scene-document';
 import { SAMPLES, sampleSourcePath } from './sample-library';
 import { createGallery } from './gallery';
@@ -155,7 +156,40 @@ async function prepareTextureSource():Promise<void>{
   acceptImages(images);compile();
  }catch(error){if(version===documentVersion&&generation===loadVersion&&assets===fontLoadVersion){setSourceState('Failed','error');canExport=false;updateExports();assetError(error);}}
 }
+const useShaders = el<HTMLInputElement>('use-shaders');
+const shaderStatus = el('shader-status');
+const vertexSelect = el<HTMLSelectElement>('shader-vertex');
+const fragmentSelect = el<HTMLSelectElement>('shader-fragment');
+const moduleSelect = el<HTMLSelectElement>('shader-webgpu');
+let sceneShaders: SceneShaders | null = null;
+
+function refreshShaderBindings(): void {
+  const names = Object.entries(workingManifest.resources ?? {}).filter(([, r]) => r.kind === 'shader');
+  el('shader-bindings').hidden = !names.length;
+  for (const select of [vertexSelect, fragmentSelect, moduleSelect]) {
+    select.replaceChildren(new Option('None', ''));
+    for (const [name] of names) select.add(new Option(name, name));
+  }
+  const bindings = workingManifest.render?.shaders;
+  vertexSelect.value = bindings?.webgl2?.vertex ?? '';
+  fragmentSelect.value = bindings?.webgl2?.fragment ?? '';
+  moduleSelect.value = bindings?.webgpu ?? '';
+}
+
+function acceptShaders(group: SceneShaders | null, opening = false): boolean {
+  const wasEnabled = useShaders.checked;
+  const changed = opening || sceneShaders?.webgpu !== group?.webgpu ||
+    sceneShaders?.webgl2?.vertex !== group?.webgl2?.vertex ||
+    sceneShaders?.webgl2?.fragment !== group?.webgl2?.fragment;
+  sceneShaders = group;
+  if (opening || !group) useShaders.checked = false;
+  el('shader-controls').hidden = !group;
+  if (!useShaders.checked) shaderStatus.textContent = selectShader(group, false, backendEl.value, false).message;
+  return changed && wasEnabled;
+}
+
 function refreshAssets(): void {
+  refreshShaderBindings();
   el<HTMLInputElement>('asset-title').value=workingManifest.title??'';
   el<HTMLTextAreaElement>('asset-description').value=workingManifest.description??'';
   assetPanel?.refresh();
@@ -177,9 +211,11 @@ async function applyAssets(next: SceneManifest): Promise<boolean> {
     if(token!==fontLoadVersion||version!==documentVersion||document!==loadVersion||fontResourcesDisposed)return false;
     const oldEnv=workingManifest.render?.environment,newEnv=next.render?.environment;
     const changed=JSON.stringify([oldEnv,oldEnv?workingManifest.resources?.[oldEnv.resource]:null])!==JSON.stringify([newEnv,newEnv?next.resources?.[newEnv.resource]:null]);
+    const restartShader = acceptShaders(prepared.shaders);
     workingManifest=prepared.manifest;replaceFonts(prepared.fonts);replaceMeshes(prepared.meshes??{});acceptImages(prepared.images);refreshAssets();
     el('asset-status').textContent='Assets updated';
     if(changed){sceneEnvironment=prepared.environment??undefined;sceneEnvironmentName=newEnv?.resource??'None';updateEnvironmentControls();if(sceneEnvironment&&backendEl.value==='webgl2')backendEl.value='webgpu';switchBackend();}
+    else if (restartShader) switchBackend();
     else compile();
     return true;
   }catch(error){if(token===fontLoadVersion)assetError(error);return false;}
@@ -431,6 +467,8 @@ async function initializeRenderer(): Promise<void> {
   const names=materialTextureNames(editor.value)??[];
   activeTextureNames=names;activeTextureRevision=textureRevision;
   const imageOptions=names.length?{images:Object.fromEntries(names.filter(name=>Object.hasOwn(textureImages,name)).map(name=>[name,textureImages[name]!]))}:{};
+  const variant = selectShader(sceneShaders, useShaders.checked, technology, names.length > 0 || !!environment);
+  shaderStatus.textContent = variant.message;
   const label = backendLabel();
   initializing = true;
   const mappedRaster = technology === 'webgpu' && environment !== undefined;
@@ -489,8 +527,15 @@ async function initializeRenderer(): Promise<void> {
                 : { mode: 'stochastic', isolate: traceIsolate.checked },
           })
         : technology === 'webgpu'
-          ? await createWebGPUBackend(surface, {...imageOptions,...(environment ? { environmentMap: environment } : {})})
-          : createWebGL2Backend(surface, imageOptions);
+          ? await createWebGPUBackend(surface, {
+              ...imageOptions,
+              ...(variant.shader ? { shader: variant.shader } : {}),
+              ...(environment ? { environmentMap: environment } : {}),
+            })
+          : createWebGL2Backend(surface, {
+              ...imageOptions,
+              ...(variant.shaders ? { shaders: variant.shaders } : {}),
+            });
     if (generation !== rendererGeneration) {
       backend.dispose();
       return;
@@ -545,9 +590,12 @@ async function initializeRenderer(): Promise<void> {
     if (generation !== rendererGeneration) return;
     renderer = null;
     backendStatusEl.textContent = `${label} unavailable`;
-    setStatus(`Preview unavailable: ${formatError(error)}`, 'error');
+    const log = error instanceof Error && 'log' in error && typeof error.log === 'string' && !error.message.includes(error.log) ? error.log : '';
+    setStatus(`Preview unavailable: ${formatError(error)} ${log}`.trim(), 'error');
+    if (variant.shaders || variant.shader) shaderStatus.textContent = 'Shader failed. Disable scene shaders to recover.';
     setSourceState('Unavailable', 'error');
     previewNote(
+      variant.shaders || variant.shader ? 'Shader failed. Disable scene shaders or replace the shader file in Assets.' :
       `Could not start the preview. ${label} is required. Choose another rendering backend to retry.`,
     );
   } finally {
@@ -900,7 +948,7 @@ async function loadSample(name: string): Promise<void> {
     if(version!==loadVersion)return;
     if(fontVersion!==fontLoadVersion){loadFailed(Error('Scene load canceled by newer asset change'));return;}
     workingManifest=prepared.manifest;manifestBaseURL=response.url;replaceFonts(prepared.fonts);replaceMeshes(prepared.meshes??{});acceptImages(prepared.images);refreshAssets();
-    openSource(prepared.source,name,true,prepared.environment??undefined,prepared.manifest.render?.environment?.resource??'None');
+    openSource(prepared.source,name,true,prepared.environment??undefined,prepared.manifest.render?.environment?.resource??'None',prepared.shaders);
   } catch (error) {
     if (version === loadVersion) loadFailed(error);
   }
@@ -925,7 +973,8 @@ function beginLoad(): number {
   return loadVersion;
 }
 
-function openSource(source: string, name: string, bundledSample = false, environment?: EnvironmentMap, environmentName = 'None'): void {
+function openSource(source: string, name: string, bundledSample = false, environment?: EnvironmentMap, environmentName = 'None', shaders: SceneShaders | null = null): void {
+  const resetShader = acceptShaders(shaders, true);
   assetDocumentVersion++;
   const environmentChanged = sceneEnvironment !== environment;
   sceneEnvironment = environment;
@@ -957,7 +1006,7 @@ function openSource(source: string, name: string, bundledSample = false, environ
     backendEl.value = 'pathtracer';
   }
   refreshAssets();
-  if (selectTracer || environmentChanged || textureSwitch) {
+  if (resetShader || selectTracer || environmentChanged || textureSwitch) {
     switchBackend();
   } else compile();
 }
@@ -977,6 +1026,14 @@ function loadFailed(error: unknown): void {
 }
 
 backendEl.addEventListener('change', switchBackend);
+useShaders.addEventListener('change', switchBackend);
+el('assign-shaders').addEventListener('click', () => {
+  try {
+    void applyAssets(assignShaders(workingManifest, vertexSelect.value, fragmentSelect.value, moduleSelect.value));
+  } catch (error) {
+    assetError(error);
+  }
+});
 function updateEnvironmentControls(): void {
   environmentNameEl.textContent = sceneEnvironmentName;
   environmentIntensityEl.disabled = sceneEnvironment === undefined;
@@ -1128,7 +1185,7 @@ fileEl.addEventListener('change', async () => {
       if(assetVersion!==fontLoadVersion){loadFailed(Error('Scene load canceled by newer asset change'));return;}
       workingManifest=prepared.manifest;manifestBaseURL=location.href;replaceFonts(prepared.fonts);replaceMeshes(prepared.meshes??{});acceptImages(prepared.images);refreshAssets();
       if(prepared.environment&&backendEl.value==='webgl2')backendEl.value='webgpu';
-      openSource(prepared.source,file.name,false,prepared.environment??undefined,prepared.manifest.render?.environment?.resource??'None');
+      openSource(prepared.source,file.name,false,prepared.environment??undefined,prepared.manifest.render?.environment?.resource??'None',prepared.shaders);
     }else if(version===loadVersion){workingManifest={version:1,source:sourceURI(source)};manifestBaseURL=location.href;replaceFonts({});replaceMeshes({});acceptImages({});refreshAssets();openSource(source,file.name);}
   } catch (error) {
     if (version === loadVersion) loadFailed(error);

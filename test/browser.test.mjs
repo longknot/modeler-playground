@@ -3863,3 +3863,43 @@ test('[RND-R166] [MSH-R007] newly opened textured MDG reports missing images aft
  }finally{await app.close();}
 });
 
+
+test('[RND-R184] [RND-R185] scene shaders require opt-in and allow recovery after a compiler error', {timeout: 90000}, async () => {
+  const app = await openPage();
+  const { page } = app;
+  try {
+    await selectSample(page, 'sphere.mdg');
+    await selectAssetTarget(page, 'shader', 'Broken');
+    const invalid = '#version 300 es\n' + Array.from({length: 80}, (_, i) => '#error diagnostic_' + i).join('\n');
+    await page.locator('#asset-shader-file').setInputFiles({
+      name:'broken.glsl', mimeType:'text/plain', buffer:Buffer.from(invalid),
+    });
+    await page.click('#asset-shader-commit');
+    await page.selectOption('#shader-vertex', 'Broken');
+    await page.selectOption('#shader-fragment', 'Broken');
+    await page.click('#assign-shaders');
+    await page.locator('#use-shaders').waitFor();
+    await waitForState(page, 'Compiled');
+    assert.equal(await page.isChecked('#use-shaders'), false);
+    const saved = page.waitForEvent('download');
+    await page.click('#asset-save-scene');
+    const buffer = await readFile(await browserSession.downloadPath(await saved));
+    assert.deepEqual(JSON.parse(buffer).render.shaders.webgl2,{vertex:'Broken',fragment:'Broken'});
+    await page.check('#use-shaders');
+    await waitForState(page, 'Unavailable');
+    assert.match(await page.textContent('#status'), /RND-E002/);
+    assert.ok(await page.locator('#status').evaluate(el => el.offsetHeight <= innerHeight / 3));
+    await page.uncheck('#use-shaders');
+    await waitForState(page, 'Compiled');
+    await page.check('#use-shaders');
+    await waitForState(page, 'Unavailable');
+    await page.locator('#file').setInputFiles({name:'shader.scene.json',mimeType:'application/json',buffer});
+    await page.waitForFunction(()=>document.querySelector('#document-name').textContent==='shader.scene.json');
+    await waitForState(page, 'Compiled');
+    assert.equal(await page.isChecked('#use-shaders'),false);
+    await page.getByRole('button',{name:'Detach and remove Broken'}).click();
+    await page.locator('#shader-controls').waitFor({state:'hidden'});
+    assert.equal(JSON.parse(await page.inputValue('#asset-manifest')).render?.shaders,undefined);
+    assert.deepEqual(app.errors, []);
+  } finally { await app.close(); }
+});

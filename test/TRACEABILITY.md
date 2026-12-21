@@ -138,3 +138,5 @@
 | RND-R180 | 0930-webgl2-textures.md | Verified | webapp | `modeler-playground/test/browser.test.mjs`<br>`modeler-playground/test/conformance/browser-harness/preview-lighting.test.ts` |
 | RND-R181 | 0940-spherical-uv.md | Verified | modeler-v2 | `modeler-playground/test/browser.test.mjs`<br>External ownership; not audited |
 | RND-R182 | 0940-spherical-uv.md | Verified | webapp | `modeler-playground/test/conformance/materials/textures.test.ts` |
+| RND-R184 | 0950-scene-shaders.md | Verified | webapp | `modeler-playground/test/browser.test.mjs`<br>`modeler-playground/test/conformance/scene/shaders.test.ts` |
+| RND-R185 | 0950-scene-shaders.md | Verified | webapp | `modeler-playground/test/browser.test.mjs`<br>`modeler-playground/test/conformance/scene/shaders.test.ts` |

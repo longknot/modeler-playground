@@ -1,5 +1,5 @@
 import { parse } from '../../modeler-v2/src/language/index.js';
-import type { SceneManifest, SceneResource } from '../../modeler-v2/src/scene/index.js';
+import type { SceneManifest, SceneResource, SceneRender } from '../../modeler-v2/src/scene/index.js';
 export type AssetKind = SceneResource['kind'];
 export function assetOperationError(
   manifest: SceneManifest,
@@ -26,7 +26,7 @@ export function assetReference(name: string, kind: AssetKind): string {
       ? `MATERIAL { texture ${quoted(name)} }`
       : kind === 'mesh'
         ? `MESH(${quoted(name)}) { R .8 G .8 B .8 }`
-        : JSON.stringify({ resource: name });
+        : kind === 'shader' ? JSON.stringify(name) : JSON.stringify({ resource: name });
 }
 export function resourceUsage(
   manifest: SceneManifest,
@@ -56,9 +56,16 @@ export function resourceUsage(
     for (const item of Object.values(node)) visit(item);
   }
   if (parsed.ok) visit(parsed.ast);
+  function shaderUsage(render:SceneRender|undefined,scope:string) {
+    add(render?.shaders?.webgl2?.vertex,scope+' WebGL2 vertex');
+    add(render?.shaders?.webgl2?.fragment,scope+' WebGL2 fragment');
+    add(render?.shaders?.webgpu,scope+' WebGPU');
+  }
+  shaderUsage(manifest.render,'Scene');
   add(manifest.thumbnail?.resource, 'Gallery thumbnail');
   add(manifest.render?.environment?.resource, 'Active environment');
   for (const [name, preset] of Object.entries(manifest.presets ?? {})) {
+    shaderUsage(preset.render,'Preset '+name);
     add(preset.render?.environment?.resource, `Preset ${name}`);
     add(preset.thumbnail?.resource, `Preset ${name} thumbnail`);
   }

@@ -58,7 +58,7 @@ The Editor/Gallery toggle buttons also work with Enter and Space on narrow and
 short screens. Hiding panes preserves the source, selection, undo history,
 diagnostics, current model and playback.
 
-Click **Assets** to manage named fonts, images, OBJ/STL meshes and HDR environment maps.
+Click **Assets** to manage named fonts, images, OBJ/STL meshes, HDR environment maps and raster shaders.
 The Assets, Editor and Gallery buttons select one workspace pane; clicking the
 selected button hides it. Assets includes a resource inventory and read-only manifest
 preview. Imports use the resource name consumed by the model (usually local-font
@@ -200,10 +200,22 @@ zero on a fresh canvas. WebGPU initialization is asynchronous; compile/exports
 remain disabled until ready. A failure names the selected backend; choose
 WebGL2 explicitly to recover. No automatic fallback is performed.
 
-The two raster backends use matching GLSL/WGSL sample shaders. Studio lighting includes
-three fill lights and scene lights. Tendrils uses direct-RGB Phong lighting
-(`H 1` in the sample shaders), preserving its green/gold/orange palette and
-white highlights. Both preserve additive opacity.
+Both raster backends start with Modeler's built-in shaders. For custom lighting
+or animated effects, open **Assets → Shaders** and add named UTF-8 files.
+Assign a GLSL ES 300 vertex and fragment pair for WebGL2, a complete WGSL
+module for WebGPU, or both. Click **Apply assignments**, then enable
+**Use scene shaders** in Preview for a scene you trust. Shader files can
+be inspected in **Preview & file details** before enabling them.
+
+The preview uses the root `render.shaders` assignments. Switching backend
+selects the matching variant and restarts playback. Unassigned backends,
+ray tracing, material images and environment maps use built-in shading.
+Disable scene shaders to recover from a compiler error. **Save scene**
+embeds the files and assignments. Reopened files start with shaders disabled.
+
+For animation use `uniform float uTime;` in GLSL or `state.time` in Modeler's
+default WGSL layout. Both follow playback in seconds. See the [library shader
+example](https://github.com/longknot/modeler/blob/main/README.md#animated-scene-shaders) for the manifest format.
 
 Compile with the toolbar button or Ctrl/⌘ + Enter. Editing source marks the
 preview as the last successful render and disables exports until compilation
@@ -322,8 +334,7 @@ STL geometry stays unchanged. Controls work with all three rendering backends.
 
 - The camera keeps its vertical field of view as the pane changes shape.
   Narrow panes show less of the scene horizontally. Zoom out to fit more.
-- The sample supplies its own lit shaders, using the library's additive alpha
-  convention: geometry is opaque by default and `A` offsets that opacity.
+- Built-in shaders use additive alpha. Geometry is opaque by default and `A` offsets that opacity.
 - `modeler-v2` includes `npm run test:browser` (after `npm run build`) for a
   headless real-WebGL2 non-black smoke check.
 

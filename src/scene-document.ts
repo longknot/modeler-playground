@@ -1,5 +1,6 @@
+import {detachShader} from './scene-shaders';
 import {loadMaterialImages} from './texture-assets';
-import { fetchSceneResource, loadScene, loadSceneEnvironment, loadSceneResource, parseSceneManifest, type SceneManifest, type SceneResourceLoader, type SceneResource } from '../../modeler-v2/src/scene/index.js';
+import { fetchSceneResource, loadScene, loadSceneEnvironment, loadSceneShaders, loadSceneResource, parseSceneManifest, type SceneManifest, type SceneResourceLoader, type SceneResource } from '../../modeler-v2/src/scene/index.js';
 export const SCENE_LIMIT = 64 * 1024 * 1024;
 export function dataURI(bytes: Uint8Array, mime = 'application/octet-stream'): string {
   let binary = '';
@@ -17,11 +18,12 @@ export function checkedManifest(manifest: SceneManifest): SceneManifest {
 export async function prepareDocument(manifest: SceneManifest, baseURL?: string) {
   const accepted=checkedManifest(manifest);
   const options={...(baseURL ? {baseURL}:{}),load:fetchSceneResource};
-  const [scene,environment]=await Promise.all([loadScene(accepted,options),loadSceneEnvironment(accepted,options)]);
+  const [scene,environment,shaders]=await Promise.all([loadScene(accepted,options),loadSceneEnvironment(accepted,options),loadSceneShaders(accepted,options)]);
   if(!scene.ok)throw Error(scene.diagnostics[0]?.message);
   if(!environment.ok)throw Error(environment.diagnostics[0]?.message);
+  if(!shaders.ok)throw Error(shaders.diagnostics[0]?.message);
   const images=await loadMaterialImages(accepted,scene.value.source,baseURL);
-  return {...scene.value,environment:environment.value,images};
+  return {...scene.value,environment:environment.value,shaders:shaders.value,images};
 }
 export async function portableManifest(manifest: SceneManifest, source: string, baseURL: string, load: SceneResourceLoader=fetchSceneResource): Promise<SceneManifest> {
   if(new TextEncoder().encode(source).length>16*1024*1024)throw Error('Source exceeds 16MiB');
@@ -40,5 +42,7 @@ export function removeResource(manifest: SceneManifest, name: string): SceneMani
   const result: SceneManifest={...next,resources};
   if(result.thumbnail?.resource===name)delete (result as {thumbnail?:unknown}).thumbnail;
   if(result.render?.environment?.resource===name)delete (result.render as {environment?:unknown}).environment;
+  detachShader(result.render,name);
+  for(const preset of Object.values(result.presets??{}))detachShader(preset.render,name);
   return checkedManifest(result);
 }
