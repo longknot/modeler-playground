@@ -432,6 +432,25 @@
       "thumbnail": "./thumbnails/20817e73b093693841ebd89e0b960656c59847ed0b394889978e0eb8806c31f8.webp"
     },
     {
+      "sample": "nature/northbound.scene.json",
+      "manifest": "./nature/northbound.scene.json",
+      "title": "Northbound",
+      "description": "A blue whale carries a lighthouse and a snow-covered village beneath the northern lights. A calf follows on the 24-second crossing.",
+      "tags": [
+        "nature",
+        "whale",
+        "lighthouse",
+        "aurora",
+        "winter",
+        "animation",
+        "camera",
+        "HDR",
+        "audio"
+      ],
+      "alt": "Northbound rendered at the start of the scene",
+      "thumbnail": "./thumbnails/2cd12c1e060cf9b1ff73b3ec9071255e15be939d22e2aba8394e3524d3c6ba29.webp"
+    },
+    {
       "sample": "nature/coral-cathedral.mdg",
       "manifest": "./nature/coral-cathedral.scene.json",
       "title": "Coral Cathedral",

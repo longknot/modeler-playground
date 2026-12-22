@@ -31,6 +31,7 @@ export const SAMPLES = [
   'motion/robotic-arm.mdg',
   'nature/rainforest-pool.mdg',
   'nature/hidden-tide-pool.mdg',
+  'nature/northbound.scene.json',
   'nature/coral-cathedral.mdg',
   'nature/sakura.mdg',
   'nature/field-oak.mdg',

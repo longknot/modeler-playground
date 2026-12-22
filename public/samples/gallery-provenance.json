@@ -1896,6 +1896,21 @@
         "pngSHA256": "c0af5db02737692e7c4e5f2adf05cc86aab24e8007856678739bac83a3e19fd0",
         "webp": "./thumbnails/a219355de172be7bca1788d702b3377d1d1826cc24d5641698c9e2ad0ecd57a2.webp"
       }
+    },
+    "nature/northbound.scene.json": {
+      "sourceSHA256": "3476c4b8289f114b1aae3e30e0934a48f1735ce0d28894eb8623d975cf56ddde",
+      "dependencies": {
+        "nature/northbound.hdr": "a70139dae965cc8317027bef191900233c45a734d85b658fed0d442b57dd07dd",
+        "nature/northbound.mp3": "dbe4adb262438fe0db7882625df3c03bff62088511b55d2e1295725a70f8cbd6"
+      },
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "a57a1490f1934289f85e47c188f248c2b9689881584486954f3a63262325e438",
+        "webp": "./thumbnails/2cd12c1e060cf9b1ff73b3ec9071255e15be939d22e2aba8394e3524d3c6ba29.webp"
+      }
     }
   }
 }

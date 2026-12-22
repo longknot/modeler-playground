@@ -1,0 +1,1140 @@
+// NORTHBOUND  /  The lighthouse that swims
+// A winter crossing in three strokes. Lengths are in model units.
+// X points aft, Y is up. Orbit below to see the pleats and the calf.
+startshape CROSSING
+duration 24
+fps 30
+minsize .0000001
+maxiter 60000
+camerarule PASS
+cameratarget LOOK
+lightrule LIGHTS
+param float Calf = .31 [.18, .345]
+param int Lanterns = 9 [3, 14]
+
+material COAL { basecolor .003 .009 .022 glossiness .38 }
+material NIGHT { basecolor .005 .022 .052 glossiness .53 }
+material BRASS { basecolor .94 .48 .115 metallicity .59 glossiness .56 reflectivity .55 }
+material COPPER { basecolor .52 .14 .028 metallicity .65 glossiness .5 }
+material ICE { basecolor .18 .68 .94 emission .19 .84 1.45 }
+material MILK { basecolor .79 .94 .99 emission .78 1.9 2.5 }
+material OPAL { basecolor .07 .31 .38 emission .065 .46 .57 }
+material HONEY { basecolor 1 .6 .13 emission 3 .97 .14 }
+material FLAME { basecolor 1 .85 .36 emission 6 3.2 .78 }
+material IVORY { basecolor .97 .81 .55 glossiness .21 }
+material RED { basecolor .95 .037 .012 glossiness .32 }
+material SPRUCE { basecolor .008 .087 .088 glossiness .15 }
+material PINE { basecolor .014 .195 .16 glossiness .2 }
+material SNOW { basecolor .76 .915 1 glossiness .17 emission .07 .103 .15 }
+material SLATE { basecolor .026 .069 .117 glossiness .18 }
+
+rule LOOK { FRAME { x .275 y .29 } }
+rule PASS fps 24 spline {
+  FRAME(0)  { x -3.76 y 1.65 z 9.72 }
+  FRAME(6)  { x -1.78 y 1.37 z 10.36 }
+  FRAME(12) { x 1.17 y 1.27 z 10.9 }
+  FRAME(18) { x -1.32 y 2.94 z 10.39 }
+  FRAME(24) { x -3.76 y 1.65 z 9.72 }
+}
+rule LIGHTS {
+  LIGHT { x -4 y 6 z 5 s .3 R 1 G .89 B .72 }
+  LIGHT { x 5 y 2 z -4 s .3 R .25 G .52 B .86 }
+  HEARTH {}
+  LIGHT {x -2 y -3 z 3 s .2 R 1.6 G 2.8 B 4.7}
+}
+rule HEARTH : HEAVE { LIGHT { x -.75 y 1.69 z .82 s .09 R 2.8 G 1.08 B .22 } }
+rule CROSSING {
+  MOTHER {}
+  CALF {}
+  DRIFT {}
+}
+rule MOTHER : HEAVE {
+  WHALE {}
+  ISLAND {}
+}
+rule WHALE {
+  BODY {}
+  FACE {}
+  BEAR {}
+  LEFT_FIN { x -1.21 y -.115 z .845 s .847 }
+  RIGHT_FIN { x -1.21 y -.115 z -.845 s .847 }
+  TAIL { x 1.47 y .006 }
+}
+rule CALF : FOLLOW { PUP {s $Calf} }
+rule PUP {
+  BODY {}
+  FACE {}
+  PUP_TREE {}
+  PUP_LEFT { x -1.21 y -.115 z .845 s .847 }
+  PUP_RIGHT { x -1.21 y -.115 z -.845 s .847 }
+  PUP_TAIL { x 1.47 y .006 }
+}
+rule PUP_LEFT : FLUTTER { PECTORAL {} }
+rule PUP_RIGHT : ~FLUTTER { FAR_FIN {} }
+rule PUP_TAIL : FLICK { STOCK {} PUP_LOBES { x 1.91 y .35 } }
+rule PUP_LOBES : LITTLE_WAVE { FANS {} }
+rule LEFT_FIN : STROKE { PECTORAL {} }
+rule RIGHT_FIN : ~STROKE { FAR_FIN {} }
+rule TAIL : KICK {
+  STOCK {}
+  LOBES { x 1.91 y .35 }
+}
+rule LOBES : FEATHER { FANS {} }
+rule FANS {
+  FLUKE {}
+  FAR_FLUKE {}
+}
+
+rule HEAVE fps 24 spline {
+  FRAME(0) {  rz -1.6 rx 0.909 }
+  FRAME(1) { y 0.1131 rz -1.131 rx 2.251 }
+  FRAME(2) { y 0.16 rz 0 rx 2.275 }
+  FRAME(3) { y 0.1131 rz 1.131 rx 0.966 }
+  FRAME(4) {  rz 1.6 rx -0.909 }
+  FRAME(5) { y -0.1131 rz 1.131 rx -2.251 }
+  FRAME(6) { y -0.16 rz 0 rx -2.275 }
+  FRAME(7) { y -0.1131 rz -1.131 rx -0.966 }
+  FRAME(8) {  rz -1.6 rx 0.909 }
+  FRAME(9) { y 0.1131 rz -1.131 rx 2.251 }
+  FRAME(10) { y 0.16 rz 0 rx 2.275 }
+  FRAME(11) { y 0.1131 rz 1.131 rx 0.966 }
+  FRAME(12) {  rz 1.6 rx -0.909 }
+  FRAME(13) { y -0.1131 rz 1.131 rx -2.251 }
+  FRAME(14) { y -0.16 rz 0 rx -2.275 }
+  FRAME(15) { y -0.1131 rz -1.131 rx -0.966 }
+  FRAME(16) {  rz -1.6 rx 0.909 }
+  FRAME(17) { y 0.1131 rz -1.131 rx 2.251 }
+  FRAME(18) { y 0.16 rz 0 rx 2.275 }
+  FRAME(19) { y 0.1131 rz 1.131 rx 0.966 }
+  FRAME(20) {  rz 1.6 rx -0.909 }
+  FRAME(21) { y -0.1131 rz 1.131 rx -2.251 }
+  FRAME(22) { y -0.16 rz 0 rx -2.275 }
+  FRAME(23) { y -0.1131 rz -1.131 rx -0.966 }
+  FRAME(24) {  rz -1.6 rx 0.909 }
+}
+
+rule STROKE fps 24 spline {
+  FRAME(0) { rx -9.757 ry 2.5 }
+  FRAME(1) { rx -5.189 ry 1.768 }
+  FRAME(2) { rx 1.247 ry 0 }
+  FRAME(3) { rx 7.478 ry -1.768 }
+  FRAME(4) { rx 8.157 ry -2.5 }
+  FRAME(5) { rx 1.189 ry -1.768 }
+  FRAME(6) { rx -7.647 ry 0 }
+  FRAME(7) { rx -11.478 ry 1.768 }
+  FRAME(8) { rx -9.757 ry 2.5 }
+  FRAME(9) { rx -5.189 ry 1.768 }
+  FRAME(10) { rx 1.247 ry 0 }
+  FRAME(11) { rx 7.478 ry -1.768 }
+  FRAME(12) { rx 8.157 ry -2.5 }
+  FRAME(13) { rx 1.189 ry -1.768 }
+  FRAME(14) { rx -7.647 ry 0 }
+  FRAME(15) { rx -11.478 ry 1.768 }
+  FRAME(16) { rx -9.757 ry 2.5 }
+  FRAME(17) { rx -5.189 ry 1.768 }
+  FRAME(18) { rx 1.247 ry 0 }
+  FRAME(19) { rx 7.478 ry -1.768 }
+  FRAME(20) { rx 8.157 ry -2.5 }
+  FRAME(21) { rx 1.189 ry -1.768 }
+  FRAME(22) { rx -7.647 ry 0 }
+  FRAME(23) { rx -11.478 ry 1.768 }
+  FRAME(24) { rx -9.757 ry 2.5 }
+}
+
+rule KICK fps 24 spline {
+  FRAME(0) { rz 8.468 }
+  FRAME(1) { rz 9.749 }
+  FRAME(2) { rz 5.319 }
+  FRAME(3) { rz -2.227 }
+  FRAME(4) { rz -8.468 }
+  FRAME(5) { rz -9.749 }
+  FRAME(6) { rz -5.319 }
+  FRAME(7) { rz 2.227 }
+  FRAME(8) { rz 8.468 }
+  FRAME(9) { rz 9.749 }
+  FRAME(10) { rz 5.319 }
+  FRAME(11) { rz -2.227 }
+  FRAME(12) { rz -8.468 }
+  FRAME(13) { rz -9.749 }
+  FRAME(14) { rz -5.319 }
+  FRAME(15) { rz 2.227 }
+  FRAME(16) { rz 8.468 }
+  FRAME(17) { rz 9.749 }
+  FRAME(18) { rz 5.319 }
+  FRAME(19) { rz -2.227 }
+  FRAME(20) { rz -8.468 }
+  FRAME(21) { rz -9.749 }
+  FRAME(22) { rz -5.319 }
+  FRAME(23) { rz 2.227 }
+  FRAME(24) { rz 8.468 }
+}
+
+rule FEATHER fps 24 spline {
+  FRAME(0) { rz 1.707 rx 17.395 }
+  FRAME(1) { rz 13.878 rx 15.572 }
+  FRAME(2) { rz 17.919 rx 4.627 }
+  FRAME(3) { rz 11.463 rx -9.028 }
+  FRAME(4) { rz -1.707 rx -17.395 }
+  FRAME(5) { rz -13.878 rx -15.572 }
+  FRAME(6) { rz -17.919 rx -4.627 }
+  FRAME(7) { rz -11.463 rx 9.028 }
+  FRAME(8) { rz 1.707 rx 17.395 }
+  FRAME(9) { rz 13.878 rx 15.572 }
+  FRAME(10) { rz 17.919 rx 4.627 }
+  FRAME(11) { rz 11.463 rx -9.028 }
+  FRAME(12) { rz -1.707 rx -17.395 }
+  FRAME(13) { rz -13.878 rx -15.572 }
+  FRAME(14) { rz -17.919 rx -4.627 }
+  FRAME(15) { rz -11.463 rx 9.028 }
+  FRAME(16) { rz 1.707 rx 17.395 }
+  FRAME(17) { rz 13.878 rx 15.572 }
+  FRAME(18) { rz 17.919 rx 4.627 }
+  FRAME(19) { rz 11.463 rx -9.028 }
+  FRAME(20) { rz -1.707 rx -17.395 }
+  FRAME(21) { rz -13.878 rx -15.572 }
+  FRAME(22) { rz -17.919 rx -4.627 }
+  FRAME(23) { rz -11.463 rx 9.028 }
+  FRAME(24) { rz 1.707 rx 17.395 }
+}
+
+rule FLUTTER fps 24 spline {
+  FRAME(0) { rx -9.019 ry 3 }
+  FRAME(1) { rx 4.764 ry 1.5 }
+  FRAME(2) { rx 13.783 ry -1.5 }
+  FRAME(3) { rx 9.019 ry -3 }
+  FRAME(4) { rx -4.764 ry -1.5 }
+  FRAME(5) { rx -13.783 ry 1.5 }
+  FRAME(6) { rx -9.019 ry 3 }
+  FRAME(7) { rx 4.764 ry 1.5 }
+  FRAME(8) { rx 13.783 ry -1.5 }
+  FRAME(9) { rx 9.019 ry -3 }
+  FRAME(10) { rx -4.764 ry -1.5 }
+  FRAME(11) { rx -13.783 ry 1.5 }
+  FRAME(12) { rx -9.019 ry 3 }
+  FRAME(13) { rx 4.764 ry 1.5 }
+  FRAME(14) { rx 13.783 ry -1.5 }
+  FRAME(15) { rx 9.019 ry -3 }
+  FRAME(16) { rx -4.764 ry -1.5 }
+  FRAME(17) { rx -13.783 ry 1.5 }
+  FRAME(18) { rx -9.019 ry 3 }
+  FRAME(19) { rx 4.764 ry 1.5 }
+  FRAME(20) { rx 13.783 ry -1.5 }
+  FRAME(21) { rx 9.019 ry -3 }
+  FRAME(22) { rx -4.764 ry -1.5 }
+  FRAME(23) { rx -13.783 ry 1.5 }
+  FRAME(24) { rx -9.019 ry 3 }
+}
+
+rule FLICK fps 24 spline {
+  FRAME(0) { rz 10.656 }
+  FRAME(1) { rz 7.692 }
+  FRAME(2) { rz -2.964 }
+  FRAME(3) { rz -10.656 }
+  FRAME(4) { rz -7.692 }
+  FRAME(5) { rz 2.964 }
+  FRAME(6) { rz 10.656 }
+  FRAME(7) { rz 7.692 }
+  FRAME(8) { rz -2.964 }
+  FRAME(9) { rz -10.656 }
+  FRAME(10) { rz -7.692 }
+  FRAME(11) { rz 2.964 }
+  FRAME(12) { rz 10.656 }
+  FRAME(13) { rz 7.692 }
+  FRAME(14) { rz -2.964 }
+  FRAME(15) { rz -10.656 }
+  FRAME(16) { rz -7.692 }
+  FRAME(17) { rz 2.964 }
+  FRAME(18) { rz 10.656 }
+  FRAME(19) { rz 7.692 }
+  FRAME(20) { rz -2.964 }
+  FRAME(21) { rz -10.656 }
+  FRAME(22) { rz -7.692 }
+  FRAME(23) { rz 2.964 }
+  FRAME(24) { rz 10.656 }
+}
+
+rule LITTLE_WAVE fps 24 spline {
+  FRAME(0) { rz 8.178 rx 16 }
+  FRAME(1) { rz 20.84 rx 8 }
+  FRAME(2) { rz 12.662 rx -8 }
+  FRAME(3) { rz -8.178 rx -16 }
+  FRAME(4) { rz -20.84 rx -8 }
+  FRAME(5) { rz -12.662 rx 8 }
+  FRAME(6) { rz 8.178 rx 16 }
+  FRAME(7) { rz 20.84 rx 8 }
+  FRAME(8) { rz 12.662 rx -8 }
+  FRAME(9) { rz -8.178 rx -16 }
+  FRAME(10) { rz -20.84 rx -8 }
+  FRAME(11) { rz -12.662 rx 8 }
+  FRAME(12) { rz 8.178 rx 16 }
+  FRAME(13) { rz 20.84 rx 8 }
+  FRAME(14) { rz 12.662 rx -8 }
+  FRAME(15) { rz -8.178 rx -16 }
+  FRAME(16) { rz -20.84 rx -8 }
+  FRAME(17) { rz -12.662 rx 8 }
+  FRAME(18) { rz 8.178 rx 16 }
+  FRAME(19) { rz 20.84 rx 8 }
+  FRAME(20) { rz 12.662 rx -8 }
+  FRAME(21) { rz -8.178 rx -16 }
+  FRAME(22) { rz -20.84 rx -8 }
+  FRAME(23) { rz -12.662 rx 8 }
+  FRAME(24) { rz 8.178 rx 16 }
+}
+
+rule FOLLOW fps 24 spline {
+  FRAME(0) { x 2.735 y -1.64 z .33 rz 8 ry 9 }
+  FRAME(3) { x 2.935 y -1.736 z .26 rz -6 ry 1 }
+  FRAME(6) { x 2.466 y -1.651 z .46 rz 5 ry -7 }
+  FRAME(9) { x 2.315 y -1.44 z .17 rz -10 ry 4 }
+  FRAME(12) { x 2.419 y -1.52 z .19 rz 6 ry 11 }
+  FRAME(15) { x 2.693 y -1.16 z .39 rz -10 ry 12 }
+  FRAME(18) { x 2.957 y -1.17 z .699 rz 9 ry 4 }
+  FRAME(21) { x 2.942 y -1.37 z .47 rz -2 ry -5 }
+  FRAME(24) { x 2.735 y -1.64 z .33 rz 8 ry 9 }
+}
+
+// The whale -----------------------------------------------------
+
+rule BALEEN {
+  VERTEX { x 1 rz 0 ry 90 R 0.002 G 0.008 B 0.018}
+  VERTEX { x 0.999921 y 0.011435 rz 0.7912 ry 90 R 0.003 G 0.009 B 0.019}
+  VERTEX { x 0.999123 y 0.038107 rz 2.637043 ry 90 R 0.008 G 0.065 B 0.09}
+  VERTEX { x 0.996195 y 0.079312 rz 5.491617 ry 90 R 0.009 G 0.095 B 0.134}
+  VERTEX { x 0.984808 y 0.15802 rz 10.966075 ry 90 R 0.009 G 0.068 B 0.123}
+  VERTEX { x 0.951057 y 0.281205 rz 19.64934 ry 90 R 0.006 G 0.043 B 0.098}
+  VERTEX { x 0.882948 y 0.427219 rz 30.297576 ry 90 R 0.007 G 0.065 B 0.132}
+  VERTEX { x 0.788011 y 0.560252 rz 40.647925 ry 90 R 0.012 G 0.12 B 0.19}
+  VERTEX { x 0.669131 y 0.676262 rz 50.669917 ry 90 R 0.013 G 0.149 B 0.271}
+  VERTEX { x 0.529919 y 0.771724 rz 60.376093 ry 90 R 0.012 G 0.185 B 0.257}
+  VERTEX { x 0.358368 y 0.849558 rz 70.744861 ry 90 R 0.009 G 0.075 B 0.151}
+  VERTEX { x 0.173648 y 0.896175 rz 80.884163 ry 90 R 0.005 G 0.024 B 0.066}
+  VERTEX { y 0.91 rz 90 ry 90 R 0.004 G 0.023 B 0.041}
+  VERTEX { x -0.173648 y 0.896175 rz 99.115837 ry 90 R 0.005 G 0.024 B 0.066}
+  VERTEX { x -0.358368 y 0.849558 rz 109.255139 ry 90 R 0.009 G 0.075 B 0.151}
+  VERTEX { x -0.529919 y 0.771724 rz 119.623907 ry 90 R 0.012 G 0.185 B 0.257}
+  VERTEX { x -0.669131 y 0.676262 rz 129.330083 ry 90 R 0.013 G 0.149 B 0.271}
+  VERTEX { x -0.788011 y 0.560252 rz 139.352075 ry 90 R 0.012 G 0.12 B 0.19}
+  VERTEX { x -0.882948 y 0.427219 rz 149.702424 ry 90 R 0.007 G 0.065 B 0.132}
+  VERTEX { x -0.951057 y 0.281205 rz 160.35066 ry 90 R 0.006 G 0.043 B 0.098}
+  VERTEX { x -0.984808 y 0.15802 rz 169.033925 ry 90 R 0.009 G 0.068 B 0.123}
+  VERTEX { x -0.996195 y 0.079312 rz 174.508383 ry 90 R 0.009 G 0.095 B 0.134}
+  VERTEX { x -0.999123 y 0.038107 rz 177.362957 ry 90 R 0.008 G 0.065 B 0.09}
+  VERTEX { x -0.999921 y 0.011435 rz 179.2088 ry 90 R 0.003 G 0.009 B 0.019}
+  VERTEX { x -1 rz 180 ry 90 R 0.002 G 0.008 B 0.018}
+  VERTEX { x -0.999903 y -0.014521 rz -179.230765 ry 90 R 0.004 G 0.012 B 0.02}
+  VERTEX { x -0.999123 y -0.043551 rz -177.692206 ry 90 R 0.23 G 0.56 B 0.58}
+  VERTEX { x -0.997441 y -0.074357 rz -176.057185 ry 90 R 0.74 G 0.94 B 0.9}
+  VERTEX { x -0.994522 y -0.10871 rz -174.229181 ry 90 R 0.24 G 0.54 B 0.56}
+  VERTEX { x -0.984808 y -0.180594 rz -170.377284 ry 90 R 0.035 G 0.16 B 0.24}
+  VERTEX { x -0.978148 y -0.216228 rz -168.448897 ry 90 R 0.032 G 0.22 B 0.29}
+  VERTEX { x -0.965926 y -0.269172 rz -165.552327 ry 90 R 0.45 G 0.68 B 0.69}
+  VERTEX { x -0.951057 y -0.321378 rz -162.650006 ry 90 R 0.83 G 0.92 B 0.84}
+  VERTEX { x -0.946052 y -0.346484 rz -159.293327 ry 90 R 0.77 G 0.91 B 0.86}
+  VERTEX { x -0.921202 y -0.412601 rz -160.505364 ry 90 R 0.69 G 0.86 B 0.83}
+  VERTEX { x -0.899176 y -0.440643 rz -164.625635 ry 90 R 0.073 G 0.21 B 0.278}
+  VERTEX { x -0.893401 y -0.453171 rz -145.874661 ry 90 R 0.103 G 0.28 B 0.333}
+  VERTEX { x -0.890479 y -0.480044 rz -151.507683 ry 90 R 0.77 G 0.91 B 0.86}
+  VERTEX { x -0.857022 y -0.541921 rz -152.688395 ry 90 R 0.69 G 0.86 B 0.83}
+  VERTEX { x -0.831459 y -0.566502 rz -156.791844 ry 90 R 0.073 G 0.21 B 0.278}
+  VERTEX { x -0.824063 y -0.578071 rz -138.033934 ry 90 R 0.103 G 0.28 B 0.333}
+  VERTEX { x -0.817573 y -0.60426 rz -143.65404 ry 90 R 0.77 G 0.91 B 0.86}
+  VERTEX { x -0.776162 y -0.660692 rz -144.796897 ry 90 R 0.69 G 0.86 B 0.83}
+  VERTEX { x -0.747557 y -0.681334 rz -148.880735 ry 90 R 0.073 G 0.21 B 0.278}
+  VERTEX { x -0.738686 y -0.69172 rz -130.114866 ry 90 R 0.103 G 0.28 B 0.333}
+  VERTEX { x -0.728754 y -0.716715 rz -135.720326 ry 90 R 0.77 G 0.91 B 0.86}
+  VERTEX { x -0.680194 y -0.766604 rz -136.821448 ry 90 R 0.69 G 0.86 B 0.83}
+  VERTEX { x -0.649106 y -0.782905 rz -140.884297 ry 90 R 0.073 G 0.21 B 0.278}
+  VERTEX { x -0.638931 y -0.791906 rz -122.11002 ry 90 R 0.103 G 0.28 B 0.333}
+  VERTEX { x -0.625751 y -0.81522 rz -127.700173 ry 90 R 0.77 G 0.91 B 0.86}
+  VERTEX { x -0.570987 y -0.857595 rz -128.758798 ry 90 R 0.69 G 0.86 B 0.83}
+  VERTEX { x -0.53802 y -0.869237 rz -132.800877 ry 90 R 0.073 G 0.21 B 0.278}
+  VERTEX { x -0.52674 y -0.876678 rz -114.018394 ry 90 R 0.103 G 0.28 B 0.333}
+  VERTEX { x -0.510569 y -0.897857 rz -119.593772 ry 90 R 0.77 G 0.91 B 0.86}
+  VERTEX { x -0.450667 y -0.931894 rz -120.612514 ry 90 R 0.69 G 0.86 B 0.83}
+  VERTEX { x -0.416463 y -0.938651 rz -124.635735 ry 90 R 0.073 G 0.21 B 0.278}
+  VERTEX { x -0.404296 y -0.944387 rz -105.845922 ry 90 R 0.103 G 0.28 B 0.333}
+  VERTEX { x -0.385448 y -0.963019 rz -111.408279 ry 90 R 0.77 G 0.91 B 0.86}
+  VERTEX { x -0.321575 y -0.988054 rz -112.393118 ry 90 R 0.69 G 0.86 B 0.83}
+  VERTEX { x -0.286799 y -0.989795 rz -116.401013 ry 90 R 0.073 G 0.21 B 0.278}
+  VERTEX { x -0.273984 y -0.993714 rz -97.60538 ry 90 R 0.103 G 0.28 B 0.333}
+  VERTEX { x -0.252826 y -1.009437 rz -103.157611 ry 90 R 0.77 G 0.91 B 0.86}
+  VERTEX { x -0.186224 y -1.024983 rz -104.117535 ry 90 R 0.69 G 0.86 B 0.83}
+  VERTEX { x -0.151554 y -1.021674 rz -108.115021 ry 90 R 0.073 G 0.21 B 0.278}
+  VERTEX { x -0.138338 y -1.0237 rz -89.315609 ry 90 R 0.103 G 0.28 B 0.333}
+  VERTEX { x -0.115282 y -1.036207 rz -94.861531 ry 90 R 0.77 G 0.91 B 0.86}
+  VERTEX { x -0.047248 y -1.041962 rz -95.80783 ry 90 R 0.69 G 0.86 B 0.83}
+  VERTEX { x -0.013358 y -1.033667 rz -99.800796 ry 90 R 0.073 G 0.21 B 0.278}
+  VERTEX { y -1.03376 rz -81 ry 90 R 0.103 G 0.28 B 0.333}
+  VERTEX { x 0.024505 y -1.042809 rz -86.544024 ry 90 R 0.77 G 0.91 B 0.86}
+  VERTEX { x 0.092648 y -1.03866 rz -87.48928 ry 90 R 0.69 G 0.86 B 0.83}
+  VERTEX { x 0.125098 y -1.025541 rz -91.484044 ry 90 R 0.073 G 0.21 B 0.278}
+  VERTEX { x 0.138338 y -1.0237 rz -72.684391 ry 90 R 0.103 G 0.28 B 0.333}
+  VERTEX { x 0.163816 y -1.029113 rz -78.231109 ry 90 R 0.77 G 0.91 B 0.86}
+  VERTEX { x 0.23074 y -1.015142 rz -79.188003 ry 90 R 0.69 G 0.86 B 0.83}
+  VERTEX { x 0.261118 y -0.997453 rz -83.190712 ry 90 R 0.073 G 0.21 B 0.278}
+  VERTEX { x 0.273984 y -0.993714 rz -64.39462 ry 90 R 0.103 G 0.28 B 0.333}
+  VERTEX { x 0.299938 y -0.995387 rz -69.94837 ry 90 R 0.77 G 0.91 B 0.86}
+  VERTEX { x 0.364341 y -0.971866 rz -70.928476 ry 90 R 0.69 G 0.86 B 0.83}
+  VERTEX { x 0.392057 y -0.949952 rz -74.944527 ry 90 R 0.073 G 0.21 B 0.278}
+  VERTEX { x 0.404296 y -0.944387 rz -56.154078 ry 90 R 0.103 G 0.28 B 0.333}
+  VERTEX { x 0.430222 y -0.942287 rz -61.718536 ry 90 R 0.77 G 0.91 B 0.86}
+  VERTEX { x 0.490851 y -0.909673 rz -62.731276 ry 90 R 0.69 G 0.86 B 0.83}
+  VERTEX { x 0.515364 y -0.883961 rz -66.764842 ry 90 R 0.073 G 0.21 B 0.278}
+  VERTEX { x 0.52674 y -0.876678 rz -47.981606 ry 90 R 0.103 G 0.28 B 0.333}
+  VERTEX { x 0.552132 y -0.870847 rz -53.559477 ry 90 R 0.77 G 0.91 B 0.86}
+  VERTEX { x 0.607806 y -0.829774 rz -54.611352 ry 90 R 0.69 G 0.86 B 0.83}
+  VERTEX { x 0.62864 y -0.800764 rz -58.665066 ry 90 R 0.073 G 0.21 B 0.278}
+  VERTEX { x 0.638931 y -0.791906 rz -39.88998 ry 90 R 0.103 G 0.28 B 0.333}
+  VERTEX { x 0.663296 y -0.782456 rz -45.482808 ry 90 R 0.77 G 0.91 B 0.86}
+  VERTEX { x 0.712932 y -0.733725 rz -46.576989 ry 90 R 0.69 G 0.86 B 0.83}
+  VERTEX { x 0.729681 y -0.701982 rz -50.651802 ry 90 R 0.073 G 0.21 B 0.278}
+  VERTEX { x 0.738686 y -0.69172 rz -31.885134 ry 90 R 0.103 G 0.28 B 0.333}
+  VERTEX { x 0.761549 y -0.678836 rz -37.493236 ry 90 R 0.77 G 0.91 B 0.86}
+  VERTEX { x 0.804181 y -0.623395 rz -38.629498 ry 90 R 0.69 G 0.86 B 0.83}
+  VERTEX { x 0.816519 y -0.589536 rz -42.724706 ry 90 R 0.073 G 0.21 B 0.278}
+  VERTEX { x 0.824063 y -0.578071 rz -23.966066 ry 90 R 0.103 G 0.28 B 0.333}
+  VERTEX { x 0.84498 y -0.562003 rz -29.588585 ry 90 R 0.77 G 0.91 B 0.86}
+  VERTEX { x 0.879778 y -0.500931 rz -30.763527 ry 90 R 0.69 G 0.86 B 0.83}
+  VERTEX { x 0.887465 y -0.465616 rz -34.876923 ry 90 R 0.073 G 0.21 B 0.278}
+  VERTEX { x 0.893401 y -0.453171 rz -16.125339 ry 90 R 0.103 G 0.28 B 0.333}
+  VERTEX { x 0.911964 y -0.434231 rz -21.760375 ry 90 R 0.77 G 0.91 B 0.86}
+  VERTEX { x 0.93825 y -0.368717 rz -22.96786 ry 90 R 0.69 G 0.86 B 0.83}
+  VERTEX { x 0.941137 y -0.332633 rz -27.095978 ry 90 R 0.073 G 0.21 B 0.278}
+  VERTEX { x 0.94535 y -0.319449 rz -8.349994 ry 90 R 0.103 G 0.28 B 0.333}
+  VERTEX { x 0.951057 y -0.321378 rz 342.650006 ry 90 R 0.83 G 0.92 B 0.84}
+  VERTEX { x 0.965926 y -0.269172 rz 345.552327 ry 90 R 0.45 G 0.68 B 0.69}
+  VERTEX { x 0.978148 y -0.216228 rz 348.448897 ry 90 R 0.032 G 0.22 B 0.29}
+  VERTEX { x 0.984808 y -0.180594 rz 350.377284 ry 90 R 0.035 G 0.16 B 0.24}
+  VERTEX { x 0.994522 y -0.10871 rz 354.229181 ry 90 R 0.24 G 0.54 B 0.56}
+  VERTEX { x 0.997441 y -0.074357 rz 356.057185 ry 90 R 0.74 G 0.94 B 0.9}
+  VERTEX { x 0.999123 y -0.043551 rz 357.692206 ry 90 R 0.23 G 0.56 B 0.58}
+  VERTEX { x 0.999903 y -0.014521 rz 359.230765 ry 90 R 0.004 G 0.012 B 0.02}
+  CLOSE
+}
+
+rule BODY {
+  MOVETO { ry 90 y 0.215 z -4.22 s 0.00011 }
+  LINETO(BALEEN) { y -109.090909 z 363.636364 s 2300 }
+  LINETO(BALEEN) { y -0.130435 z 0.474308 s 1.897233 }
+  LINETO(BALEEN) { y -0.127083 z 0.40625 s 1.416667 }
+  LINETO(BALEEN) { y -0.094118 z 0.389706 s 1.232353 }
+  LINETO(BALEEN) { y -0.077566 z 0.334129 s 1.145585 }
+  LINETO(BALEEN) { y -0.044792 z 0.385417 s 1.098958 }
+  LINETO(BALEEN) { y 0.000948 z 0.312796 s 1.058768 }
+  LINETO(BALEEN) { y 0.033124 z 0.34915 s 1.025067 }
+  LINETO(BALEEN) { y 0.032314 z 0.331878 s 1.021834 }
+  LINETO(BALEEN) { y 0.005128 z 0.418803 s 1.012821 }
+  LINETO(BALEEN) { y -0.008439 z 0.489451 s 0.978903 }
+  LINETO(BALEEN) { y -0.019828 z 0.482759 s 0.932759 }
+  LINETO(BALEEN) { y -0.02403 z 0.462107 s 0.887246 }
+  LINETO(BALEEN) { y -0.003125 z 0.5 s 0.833333 }
+  LINETO(BALEEN) { y 0.03375 z 0.5125 s 0.80875 }
+  LINETO(BALEEN) { y 0.035549 z 0.463679 s 0.843895 }
+  LINETO(BALEEN) { y 0.014652 z 0.164835 s 0.917582 }
+  LINETO(BALEEN) { y 0.011976 z 0.159681 s 0.822355 }
+}
+
+rule FOIL {
+  VERTEX { x -1 rz 180 ry 90 R 0.42 G 0.79 B 0.8}
+  VERTEX { x -0.98 y 0.044 rz 138 ry 90 R 0.36 G 0.82 B 0.83}
+  VERTEX { x -0.9 y 0.095 rz 109 ry 90 R 0.064 G 0.43 B 0.48}
+  VERTEX { x -0.72 y 0.148 rz 100 ry 90 R 0.014 G 0.17 B 0.27}
+  VERTEX { x -0.39 y 0.182 rz 94 ry 90 R 0.01 G 0.09 B 0.16}
+  VERTEX { y 0.177 rz 86 ry 90 R 0.006 G 0.05 B 0.106}
+  VERTEX { x 0.45 y 0.115 rz 80 ry 90 R 0.007 G 0.072 B 0.118}
+  VERTEX { x 0.86 y 0.052 rz 81 ry 90 R 0.025 G 0.24 B 0.31}
+  VERTEX { x 1 rz 0 ry 90 R 0.32 G 0.81 B 0.81}
+  VERTEX { x 0.82 y -0.043 rz -81 ry 90 R 0.36 G 0.69 B 0.76}
+  VERTEX { x 0.23 y -0.118 rz -83 ry 90 R 0.65 G 0.84 B 0.83}
+  VERTEX { x -0.31 y -0.14 rz -93 ry 90 R 0.75 G 0.93 B 0.87}
+  VERTEX { x -0.79 y -0.105 rz -100 ry 90 R 0.55 G 0.86 B 0.84}
+  VERTEX { x -0.964 y -0.047 rz -127 ry 90 R 0.32 G 0.71 B 0.72}
+  CLOSE
+}
+
+rule MIRROR {
+  VERTEX { x 0.964 y -0.047 rz 307 ry 90 R 0.32 G 0.71 B 0.72}
+  VERTEX { x 0.79 y -0.105 rz 280 ry 90 R 0.55 G 0.86 B 0.84}
+  VERTEX { x 0.31 y -0.14 rz 273 ry 90 R 0.75 G 0.93 B 0.87}
+  VERTEX { x -0.23 y -0.118 rz 263 ry 90 R 0.65 G 0.84 B 0.83}
+  VERTEX { x -0.82 y -0.043 rz 261 ry 90 R 0.36 G 0.69 B 0.76}
+  VERTEX { x -1 rz 180 ry 90 R 0.32 G 0.81 B 0.81}
+  VERTEX { x -0.86 y 0.052 rz 99 ry 90 R 0.025 G 0.24 B 0.31}
+  VERTEX { x -0.45 y 0.115 rz 100 ry 90 R 0.007 G 0.072 B 0.118}
+  VERTEX { y 0.177 rz 94 ry 90 R 0.006 G 0.05 B 0.106}
+  VERTEX { x 0.39 y 0.182 rz 86 ry 90 R 0.01 G 0.09 B 0.16}
+  VERTEX { x 0.72 y 0.148 rz 80 ry 90 R 0.014 G 0.17 B 0.27}
+  VERTEX { x 0.9 y 0.095 rz 71 ry 90 R 0.064 G 0.43 B 0.48}
+  VERTEX { x 0.98 y 0.044 rz 42 ry 90 R 0.36 G 0.82 B 0.83}
+  VERTEX { x 1 rz 0 ry 90 R 0.42 G 0.79 B 0.8}
+  CLOSE
+}
+
+rule FLUKE {
+  MOVETO { x -0.11 y 0.02 s 0.24 }
+  LINETO(FOIL) { x 0.791667 z 0.875 s 1.875 }
+  LINETO(FOIL) { x 0.244444 y 0.033333 z 0.488889 s 1.244444 }
+  LINETO(FOIL) { x 0.214286 y 0.067857 z 0.446429 s 1.008929 }
+  LINETO(FOIL) { x 0.19469 y 0.083186 z 0.442478 s 0.929204 }
+  LINETO(FOIL) { x 0.238095 y 0.154286 z 0.457143 s 0.855238 }
+  LINETO(FOIL) { x 0.420935 y 0.242762 z 0.556793 s 0.757238 }
+  LINETO(FOIL) { x 0.544118 y 0.320588 z 0.588235 s 0.682353 }
+  LINETO(FOIL) { x 0.818966 y 0.443966 z 0.646552 s 0.525862 }
+  LINETO(FOIL) { x 1.565574 y 0.672131 z 0.877049 s 0.065574 }
+}
+
+rule FAR_FLUKE {
+  MOVETO { ry 180 x 0.11 y 0.02 s 0.24 }
+  LINETO(MIRROR) { x -0.791667 z 0.875 s 1.875 }
+  LINETO(MIRROR) { x -0.244444 y 0.033333 z 0.488889 s 1.244444 }
+  LINETO(MIRROR) { x -0.214286 y 0.067857 z 0.446429 s 1.008929 }
+  LINETO(MIRROR) { x -0.19469 y 0.083186 z 0.442478 s 0.929204 }
+  LINETO(MIRROR) { x -0.238095 y 0.154286 z 0.457143 s 0.855238 }
+  LINETO(MIRROR) { x -0.420935 y 0.242762 z 0.556793 s 0.757238 }
+  LINETO(MIRROR) { x -0.544118 y 0.320588 z 0.588235 s 0.682353 }
+  LINETO(MIRROR) { x -0.818966 y 0.443966 z 0.646552 s 0.525862 }
+  LINETO(MIRROR) { x -1.565574 y 0.672131 z 0.877049 s 0.065574 }
+}
+
+rule PECTORAL {
+  MOVETO {  s 0.316 }
+  LINETO(FOIL) { x 0.158228 y -0.335443 z 0.924051 s 1.329114 }
+  LINETO(FOIL) { x 0.204762 y -0.361905 z 0.721429 s 1.12381 }
+  LINETO(FOIL) { x 0.305085 y -0.25 z 0.694915 s 0.978814 }
+  LINETO(FOIL) { x 0.497835 y -0.19697 z 0.593074 s 0.924242 }
+  LINETO(FOIL) { x 0.676815 y -0.17096 z 0.747073 s 0.922717 }
+  LINETO(FOIL) { x 0.763959 y -0.058376 z 0.596447 s 0.85533 }
+  LINETO(FOIL) { x 0.913947 y 0.038576 z 0.578635 s 0.768546 }
+  LINETO(FOIL) { x 1.084942 y 0.15444 z 0.490347 s 0.679537 }
+  LINETO(FOIL) { x 1.431818 y 0.267045 z 0.392045 s 0.522727 }
+  LINETO(FOIL) { x 2.271739 y 0.554348 z 0.467391 s 0.065217 }
+}
+
+rule FAR_FIN {
+  MOVETO { ry 180  s 0.316 }
+  LINETO(MIRROR) { x -0.158228 y -0.335443 z 0.924051 s 1.329114 }
+  LINETO(MIRROR) { x -0.204762 y -0.361905 z 0.721429 s 1.12381 }
+  LINETO(MIRROR) { x -0.305085 y -0.25 z 0.694915 s 0.978814 }
+  LINETO(MIRROR) { x -0.497835 y -0.19697 z 0.593074 s 0.924242 }
+  LINETO(MIRROR) { x -0.676815 y -0.17096 z 0.747073 s 0.922717 }
+  LINETO(MIRROR) { x -0.763959 y -0.058376 z 0.596447 s 0.85533 }
+  LINETO(MIRROR) { x -0.913947 y 0.038576 z 0.578635 s 0.768546 }
+  LINETO(MIRROR) { x -1.084942 y 0.15444 z 0.490347 s 0.679537 }
+  LINETO(MIRROR) { x -1.431818 y 0.267045 z 0.392045 s 0.522727 }
+  LINETO(MIRROR) { x -2.271739 y 0.554348 z 0.467391 s 0.065217 }
+}
+
+rule STOCK {
+  MOVETO { ry 90 y -0.01 z -0.22 s 0.523 }
+  LINETO(BALEEN) { y 0.01912 z 0.305927 s 1.068834 }
+  LINETO(BALEEN) { y 0.003578 z 0.293381 s 0.905188 }
+  LINETO(BALEEN) { y 0.029644 z 0.442688 s 0.871542 }
+  LINETO(BALEEN) { y 0.120181 z 0.639456 s 0.843537 }
+  LINETO(BALEEN) { y 0.233871 z 0.817204 s 0.817204 }
+  LINETO(BALEEN) { y 0.292763 z 0.973684 s 0.792763 }
+  LINETO(BALEEN) { y 0.286307 z 1.232365 s 0.809129 }
+  LINETO(BALEEN) { y 0.148718 z 1.14359 s 0.85641 }
+  LINETO(BALEEN) { y 0.041916 z 1.137725 s 0.892216 }
+  LINETO(BALEEN) { y 0.060403 z 1.147651 s 0.496644 }
+  LINETO(BALEEN) { y 0.202703 z 1.405405 s 0.054054 }
+}
+
+// Eye cups and constellations -----------------------------------
+
+rule FACET {
+  VERTEX {z 1}
+  VERTEX {x 1 ry 90}
+  VERTEX {y 1 rx -90}
+  VERTEX {z -1 ry 180}
+  VERTEX {y 1 rx -90}
+  VERTEX {x 1 ry 90}
+}
+rule PEARL { 4*{rz 90} FACET {} }
+rule EYE {
+  BALL { z -.063 s .198 material NIGHT }
+  BALL { z -.035 s .181 material BRASS { emission .18 .077 .018 } }
+  BALL { z .011 s .148 material COAL }
+  BALL { x -.008 y .01 z .047 s .108 material COAL }
+  BALL { x -.049 y .053 z .149 s .029 material FLAME }
+  BALL { x .013 y -.012 z .15 s .011 material ICE }
+}
+rule FACE {
+  EYE {x -2.055 y .209 z 1.076 ry -6 rx -12}
+  EYE {x -2.055 y .209 z -1.076 ry 186 rx -12}
+  PATTERN {}
+}
+
+rule PATTERN {
+  PEARL { x -3.985 y 0.421 z 0.463 s 0.02 material OPAL }
+  PEARL { x -3.83 y 0.4598 z 0.5717 s 0.0279 material ICE }
+  PEARL { x -3.675 y 0.471 z 0.6485 s 0.0225 material OPAL }
+  PEARL { x -3.52 y 0.4593 z 0.7285 s 0.0129 material OPAL }
+  PEARL { x -3.365 y 0.4228 z 0.8077 s 0.0152 material OPAL }
+  PEARL { x -3.21 y 0.3764 z 0.8737 s 0.0256 material OPAL }
+  PEARL { x -3.055 y 0.3304 z 0.9324 s 0.0266 material OPAL }
+  PEARL { x -2.9 y 0.2996 z 0.9831 s 0.0166 material OPAL }
+  PEARL { x -2.745 y 0.2984 z 1.0162 s 0.0123 material ICE }
+  PEARL { x -2.59 y 0.3232 z 1.0323 s 0.021 material OPAL }
+  PEARL { x -2.435 y 0.3774 z 1.0241 s 0.028 material OPAL }
+  PEARL { x -2.28 y 0.4467 z 1.0089 s 0.0216 material OPAL }
+  PEARL { x -2.125 y 0.5183 z 0.9886 s 0.0125 material OPAL }
+  PEARL { x -1.97 y 0.5788 z 0.9686 s 0.016 material OPAL }
+  PEARL { x -1.815 y 0.616 z 0.9581 s 0.0262 material OPAL }
+  PEARL { x -1.66 y 0.6185 z 0.9635 s 0.026 material ICE }
+  PEARL { x 0.82 y 0.2757 z 0.6915 s 0.0178 material OPAL }
+  PEARL { x 0.975 y 0.2314 z 0.6535 s 0.0273 material OPAL }
+  PEARL { x 1.13 y 0.2023 z 0.6096 s 0.0245 material OPAL }
+  PEARL { x 1.285 y 0.1923 z 0.5636 s 0.0142 material OPAL }
+  PEARL { x -3.6136 y 0.4707 z 0.678 s 0.0374 material ICE }
+  PEARL { x -2.7669 y 0.4311 z 0.9376 s 0.0282 material MILK }
+  PEARL { x 0.8051 y 0.4296 z 0.5776 s 0.0358 material OPAL }
+  PEARL { x 0.4825 y 0.506 z 0.6559 s 0.0086 material OPAL }
+  PEARL { x -1.7189 y 0.7283 z 0.8703 s 0.008 material ICE }
+  PEARL { x -3.8642 y 0.7035 z 0.1828 s 0.0086 material OPAL }
+  PEARL { x 0.78 y 0.1774 z 0.7485 s 0.0269 material OPAL }
+  PEARL { x 0.5912 y 0.6988 z 0.2419 s 0.0273 material OPAL }
+  PEARL { x -2.0922 y 0.6832 z 0.8627 s 0.0092 material OPAL }
+  PEARL { x -0.811 y 1.0128 z 0.3497 s 0.0169 material OPAL }
+  PEARL { x -1.061 y 0.8885 z 0.6662 s 0.008 material MILK }
+  PEARL { x -1.24 y 0.9678 z 0.542 s 0.008 material OPAL }
+  PEARL { x -0.1614 y 0.864 z 0.4426 s 0.0098 material OPAL }
+  PEARL { x 0.8298 y 0.6294 z 0.2364 s 0.0085 material ICE }
+  PEARL { x -0.0268 y 0.8219 z 0.4477 s 0.0096 material OPAL }
+  PEARL { x -3.197 y 0.7672 z 0.4442 s 0.0235 material ICE }
+  PEARL { x -0.1706 y 0.8852 z 0.3934 s 0.0125 material OPAL }
+  PEARL { x 0.8078 y 0.4309 z 0.5756 s 0.0343 material OPAL }
+  PEARL { x -3.2042 y 0.159 z 0.9621 s 0.0211 material MILK }
+  PEARL { x -3.275 y 0.7367 z 0.4838 s 0.0208 material ICE }
+  PEARL { x -0.85 y 0.9761 z 0.4671 s 0.0107 material OPAL }
+  PEARL { x 0.583 y 0.7102 z 0.2225 s 0.0093 material OPAL }
+  PEARL { x -0.9918 y 0.9472 z 0.5508 s 0.0127 material ICE }
+  PEARL { x -2.5122 y 0.9361 z 0.2837 s 0.0123 material OPAL }
+  PEARL { x -0.2788 y 0.8127 z 0.6018 s 0.0081 material OPAL }
+  PEARL { x 0.1721 y 0.7415 z 0.4794 s 0.0326 material ICE }
+  PEARL { x -3.4887 y 0.3812 z 0.7836 s 0.0352 material OPAL }
+  PEARL { x 0.0612 y 0.0706 z 1.0022 s 0.0236 material MILK }
+  PEARL { x -3.6686 y 0.2965 z 0.7469 s 0.0311 material ICE }
+  PEARL { x -0.6234 y 0.7849 z 0.7417 s 0.0086 material OPAL }
+  PEARL { x 1.199 y 0.0592 z 0.63 s 0.0092 material OPAL }
+  PEARL { x -1.3754 y 0.9472 z 0.5963 s 0.0086 material OPAL }
+  PEARL { x -2.0005 y 0.707 z 0.856 s 0.0096 material OPAL }
+  PEARL { x -2.3817 y 0.9424 z 0.3296 s 0.0273 material ICE }
+  PEARL { x -2.3516 y 0.8662 z 0.547 s 0.0158 material MILK }
+  PEARL { x -1.9475 y 0.5647 z 0.9829 s 0.0121 material OPAL }
+  PEARL { x 1.2589 y 0.4245 z 0.3864 s 0.012 material ICE }
+  PEARL { x -2.5176 y 0.453 z 0.9744 s 0.0127 material OPAL }
+  PEARL { x 1.2362 y 0.3011 z 0.5168 s 0.0178 material OPAL }
+  PEARL { x -0.517 y 0.7819 z 0.708 s 0.0349 material OPAL }
+  PEARL { x -3.5477 y 0.3951 z 0.7612 s 0.0083 material ICE }
+  PEARL { x -3.2212 y 0.7714 z 0.4246 s 0.0283 material OPAL }
+  PEARL { x -1.4304 y 0.819 z 0.7837 s 0.0165 material OPAL }
+  PEARL { x 1.2777 y 0.1101 z 0.5944 s 0.0099 material OPAL }
+  PEARL { x -3.8026 y 0.1932 z 0.7067 s 0.0099 material MILK }
+  PEARL { x -2.9471 y 0.6542 z 0.6988 s 0.0104 material OPAL }
+  PEARL { x -2.7138 y 0.5528 z 0.8617 s 0.0193 material OPAL }
+  PEARL { x -3.93 y 0.2036 z 0.6012 s 0.03 material OPAL }
+  PEARL { x -3.815 y 0.197 z 0.6947 s 0.0295 material OPAL }
+  PEARL { x -3.7 y 0.1906 z 0.7604 s 0.0289 material OPAL }
+  PEARL { x -3.585 y 0.1788 z 0.8246 s 0.0284 material OPAL }
+  PEARL { x -3.47 y 0.1571 z 0.8747 s 0.0278 material OPAL }
+  PEARL { x -3.355 y 0.1264 z 0.9264 s 0.0273 material OPAL }
+  PEARL { x -3.24 y 0.0958 z 0.9649 s 0.0268 material OPAL }
+  PEARL { x -3.125 y 0.0657 z 0.9972 s 0.0262 material OPAL }
+  PEARL { x -3.01 y 0.0381 z 1.0288 s 0.0257 material OPAL }
+  PEARL { x -3.985 y 0.421 z -0.463 s 0.02 material OPAL }
+  PEARL { x -3.83 y 0.4598 z -0.5717 s 0.0279 material ICE }
+  PEARL { x -3.675 y 0.471 z -0.6485 s 0.0225 material OPAL }
+  PEARL { x -3.52 y 0.4593 z -0.7285 s 0.0129 material OPAL }
+  PEARL { x -3.365 y 0.4228 z -0.8077 s 0.0152 material OPAL }
+  PEARL { x -3.21 y 0.3764 z -0.8737 s 0.0256 material OPAL }
+  PEARL { x -3.055 y 0.3304 z -0.9324 s 0.0266 material OPAL }
+  PEARL { x -2.9 y 0.2996 z -0.9831 s 0.0166 material OPAL }
+  PEARL { x -2.745 y 0.2984 z -1.0162 s 0.0123 material ICE }
+  PEARL { x -2.59 y 0.3232 z -1.0323 s 0.021 material OPAL }
+  PEARL { x -2.435 y 0.3774 z -1.0241 s 0.028 material OPAL }
+  PEARL { x -2.28 y 0.4467 z -1.0089 s 0.0216 material OPAL }
+  PEARL { x -2.125 y 0.5183 z -0.9886 s 0.0125 material OPAL }
+  PEARL { x -1.97 y 0.5788 z -0.9686 s 0.016 material OPAL }
+  PEARL { x -1.815 y 0.616 z -0.9581 s 0.0262 material OPAL }
+  PEARL { x -1.66 y 0.6185 z -0.9635 s 0.026 material ICE }
+  PEARL { x -1.505 y 0.5988 z -0.9878 s 0.0157 material OPAL }
+  PEARL { x -1.35 y 0.5585 z -1.0215 s 0.0127 material OPAL }
+  PEARL { x -1.195 y 0.4987 z -1.0458 s 0.022 material OPAL }
+  PEARL { x -1.04 y 0.4429 z -1.0647 s 0.028 material OPAL }
+  PEARL { x -0.885 y 0.4039 z -1.0761 s 0.0206 material OPAL }
+  PEARL { x -0.73 y 0.3866 z -1.0716 s 0.0122 material OPAL }
+  PEARL { x -0.575 y 0.3889 z -1.0434 s 0.0169 material ICE }
+  PEARL { x -0.42 y 0.4115 z -1.0037 s 0.0268 material OPAL }
+  PEARL { x -0.265 y 0.4452 z -0.9584 s 0.0253 material OPAL }
+  PEARL { x -0.11 y 0.4712 z -0.9024 s 0.0149 material OPAL }
+  PEARL { x 0.045 y 0.4802 z -0.8463 s 0.0131 material OPAL }
+  PEARL { x 0.2 y 0.4686 z -0.8007 s 0.0229 material OPAL }
+  PEARL { x 0.355 y 0.4371 z -0.7657 s 0.0278 material OPAL }
+  PEARL { x 0.51 y 0.3901 z -0.7394 s 0.0196 material ICE }
+  PEARL { x 0.665 y 0.3327 z -0.7187 s 0.012 material OPAL }
+  PEARL { x 0.82 y 0.2757 z -0.6915 s 0.0178 material OPAL }
+  PEARL { x 0.975 y 0.2314 z -0.6535 s 0.0273 material OPAL }
+  PEARL { x 1.13 y 0.2023 z -0.6096 s 0.0245 material OPAL }
+  PEARL { x 1.285 y 0.1923 z -0.5636 s 0.0142 material OPAL }
+  PEARL { x 0.1559 y 0.6937 z -0.578 s 0.014 material ICE }
+  PEARL { x 0.1345 y 0.6334 z -0.6667 s 0.0217 material MILK }
+  PEARL { x -2.6633 y 0.3043 z -1.0253 s 0.0335 material OPAL }
+  PEARL { x -3.9839 y 0.448 z -0.4466 s 0.008 material OPAL }
+  PEARL { x -3.0074 y 0.763 z -0.5174 s 0.0085 material ICE }
+  PEARL { x -0.0656 y 0.3979 z -0.9301 s 0.0254 material OPAL }
+  PEARL { x -1.5212 y 0.6155 z -0.9749 s 0.0158 material OPAL }
+  PEARL { x -0.806 y 0.2832 z -1.1128 s 0.0367 material OPAL }
+  PEARL { x 0.9599 y 0.5637 z -0.3052 s 0.0197 material ICE }
+  PEARL { x 0.5216 y 0.4148 z -0.7195 s 0.0085 material OPAL }
+  PEARL { x -1.2505 y 0.5862 z -0.9907 s 0.0369 material OPAL }
+  PEARL { x -2.4844 y 0.629 z -0.8419 s 0.0108 material OPAL }
+  PEARL { x 1.233 y 0.4465 z -0.3646 s 0.0166 material MILK }
+  PEARL { x -0.7954 y 0.6889 z -0.8842 s 0.0116 material OPAL }
+  PEARL { x -2.9964 y 0.0692 z -1.0287 s 0.0227 material OPAL }
+  PEARL { x 0.4295 y 0.5385 z -0.6442 s 0.0163 material OPAL }
+  PEARL { x 1.1858 y 0.0983 z -0.6251 s 0.0186 material ICE }
+  PEARL { x -3.7557 y 0.4774 z -0.5993 s 0.0243 material OPAL }
+  PEARL { x -0.0216 y 0.1444 z -1.0106 s 0.0268 material OPAL }
+  PEARL { x -3.528 y 0.6343 z -0.5561 s 0.008 material OPAL }
+  PEARL { x -1.1447 y 0.2788 z -1.1355 s 0.0163 material ICE }
+  PEARL { x 0.7846 y 0.0521 z -0.776 s 0.0358 material OPAL }
+  PEARL { x -1.0878 y 0.9091 z -0.6305 s 0.0193 material OPAL }
+  PEARL { x -2.4894 y 0.9202 z -0.3409 s 0.0341 material MILK }
+  PEARL { x 1.1039 y 0.0725 z -0.6569 s 0.0307 material ICE }
+  PEARL { x -3.9768 y 0.4364 z -0.4629 s 0.0084 material OPAL }
+  PEARL { x -0.3172 y 0.4595 z -0.9631 s 0.011 material OPAL }
+  PEARL { x -1.161 y 0.9817 z -0.5 s 0.0084 material OPAL }
+  PEARL { x -2.7855 y 0.15 z -1.058 s 0.0113 material ICE }
+  PEARL { x -2.4582 y 0.8357 z -0.5685 s 0.021 material OPAL }
+  PEARL { x 1.1254 y 0.246 z -0.5939 s 0.0081 material OPAL }
+  PEARL { x -0.0643 y 0.8773 z -0.318 s 0.0214 material OPAL }
+  PEARL { x 0.0193 y 0.4683 z -0.8614 s 0.0199 material ICE }
+  PEARL { x -2.8616 y 0.8231 z -0.4394 s 0.0164 material OPAL }
+  PEARL { x -1.3536 y 0.4212 z -1.0966 s 0.0089 material MILK }
+  PEARL { x -0.1154 y 0.8508 z -0.441 s 0.0111 material ICE }
+  PEARL { x -0.0119 y 0.2582 z -0.9797 s 0.0137 material OPAL }
+  PEARL { x -0.5633 y 0.849 z -0.6211 s 0.0375 material OPAL }
+  PEARL { x 0.0534 y 0.4667 z -0.8545 s 0.008 material OPAL }
+  PEARL { x -0.6949 y 0.9897 z -0.3586 s 0.0347 material ICE }
+  PEARL { x -0.518 y 0.492 z -0.9791 s 0.0164 material OPAL }
+  PEARL { x -2.2033 y 0.8843 z -0.5575 s 0.0227 material OPAL }
+  PEARL { x 0.3683 y 0.422 z -0.7701 s 0.0328 material OPAL }
+  PEARL { x -2.9705 y 0.2031 z -1.0017 s 0.0315 material ICE }
+  PEARL { x -3.9559 y 0.3606 z -0.5239 s 0.0378 material OPAL }
+  PEARL { x -1.5657 y 0.1699 z -1.1583 s 0.0367 material OPAL }
+  PEARL { x 1.3077 y 0.2903 z -0.4977 s 0.0259 material ICE }
+  PEARL { x 0.4699 y 0.0866 z -0.8822 s 0.0145 material OPAL }
+  PEARL { x -3.2612 y 0.4748 z -0.801 s 0.0124 material OPAL }
+  PEARL { x -3.2591 y 0.5941 z -0.693 s 0.0132 material OPAL }
+  PEARL { x -3.8827 y 0.2319 z -0.6469 s 0.0101 material ICE }
+  PEARL { x -2.3809 y 0.9457 z -0.3184 s 0.0266 material OPAL }
+  PEARL { x -0.93 y 0.8752 z -0.6716 s 0.0135 material OPAL }
+  PEARL { x 0.7545 y 0.5112 z -0.5126 s 0.0225 material OPAL }
+  PEARL { x -0.5491 y 0.5293 z -0.9581 s 0.0282 material MILK }
+  PEARL { x -1.1785 y 0.9412 z -0.5786 s 0.0287 material OPAL }
+  PEARL { x -2.8687 y 0.3243 z -0.9779 s 0.0176 material OPAL }
+  PEARL { x -3.93 y 0.2036 z -0.6012 s 0.03 material OPAL }
+  PEARL { x -3.815 y 0.197 z -0.6947 s 0.0295 material OPAL }
+  PEARL { x -3.7 y 0.1906 z -0.7604 s 0.0289 material OPAL }
+  PEARL { x -3.585 y 0.1788 z -0.8246 s 0.0284 material OPAL }
+  PEARL { x -3.47 y 0.1571 z -0.8747 s 0.0278 material OPAL }
+  PEARL { x -3.355 y 0.1264 z -0.9264 s 0.0273 material OPAL }
+  PEARL { x -3.24 y 0.0958 z -0.9649 s 0.0268 material OPAL }
+  PEARL { x -3.125 y 0.0657 z -0.9972 s 0.0262 material OPAL }
+  PEARL { x -3.01 y 0.0381 z -1.0288 s 0.0257 material OPAL }
+}
+
+// Snow, stone and salt ------------------------------------------
+
+// All rounds run along local Z. The town uses Y as its vertical.
+rule DISC { 24*{rz 15} VERTEX {x 1 ry 90} CLOSE CAP }
+rule OCT { 8*{rz 45} VERTEX {x 1 ry 90} CLOSE CAP }
+rule CIRCLE { 8*{rz 45} VERTEX {x .01 ry 90} CLOSE }
+rule RAIL {
+  MOVETO {x .317}
+  40*{} LINETO(CIRCLE) {ry -4.5 z .049744 ry -4.5}
+}
+rule STAKE { MOVETO {rx -90 s .009} LINETO(OCT) {z 15.4} }
+rule ROCK {
+  MOVETO {rx -90 z -.194 s .84}
+  LINETO(OCT) {z .18 s 1.19}
+  LINETO(OCT) {z .105 s .88}
+  LINETO(OCT) {z .108 s .65}
+}
+rule SNOWDRIFT {
+  MOVETO {x 1}
+  24*{} LINETO(DRIFT_PROFILE) {ry -7.5 z .2610524 ry -7.5}
+}
+rule DRIFT_PROFILE {
+  VERTEX {x -1 y .119 rz 90 ry 90}
+  VERTEX {x -.54 y .114 rz 87 ry 90}
+  VERTEX {x -.27 y .089 rz 78 ry 90}
+  VERTEX {x -.074 y .053 rz 57 ry 90}
+  VERTEX {x -.02 y .019 rz 12 ry 90}
+  VERTEX {x -.053 y -.019 rz -45 ry 90}
+  VERTEX {x -.24 y -.066 rz -90 ry 90}
+  VERTEX {x -1 y -.073 rz -90 ry 90}
+  CLOSE
+}
+rule SKERRY {
+  ROCK {material SLATE}
+  SNOWDRIFT {y .104 material SNOW}
+}
+rule BRANCHES {
+  MOVETO {rx -90 s .19}
+  LINETO(OCT) {z .22 s 1.07}
+  LINETO(OCT) {z 2.45 s .035}
+}
+rule TIER {
+  BRANCHES {}
+  BRANCHES {y .126 s .82 material SNOW}
+}
+rule PUP_TREE {
+  SKERRY {x -.92 y 1.017 s .438}
+  CHRISTMAS {x -.92 y 1.075 s 1.29}
+}
+rule CHRISTMAS {
+  FIR {}
+  8*{ry 45} PEARL {z .205 y .273 s .038 material HONEY}
+  6*{ry 60} PEARL {z .16 y .5 s .035 material FLAME}
+  5*{ry 72} PEARL {z .131 y .713 s .031 material HONEY}
+  GEM {y 1.253 s .226 material HONEY}
+}
+rule FIR {
+  STAKE {s 4.5 material COPPER}
+  TIER {y .16 s 1.21 material SPRUCE}
+  TIER {y .4 s .96 ry 20 material PINE}
+  TIER {y .62 s .77 ry 40 material SPRUCE}
+  TIER {y .82 s .57 ry 55 material PINE}
+}
+rule COPSE {
+  FIR {x -.164 z .053 s .73}
+  FIR {x .121 z -.11 s 1.04}
+  FIR {x .19 z .18 s .56}
+}
+rule ISLAND {
+  SKERRY {x -.76 y .997 z -.01 s .842 ry 20}
+  SKERRY {x -1.67 y 1.012 z -.003 s .601 ry 5}
+  SKERRY {x -2.153 y .973 z .055 s .404 ry 14}
+  SKERRY {x -2.51 y .927 z -.07 s .258}
+  SKERRY {x .108 y .884 z .025 s .619 ry 31}
+  SKERRY {x .603 y .729 z -.02 s .45 ry 5}
+  SKERRY {x .978 y .57 z -.056 s .282 ry 12}
+  SKERRY {x -1.396 y .965 z .355 s .329}
+  SKERRY {x -1.917 y .945 z .317 s .284}
+  SKERRY {x -.34 y .85 z .459 s .316}
+  SKERRY {x .308 y .771 z .36 s .244}
+
+  BEACON {x -.741 y 1.134 z -.035 ry -18}
+  COTTAGE {x -1.452 y 1.121 z .182 ry -14 s .442 material RED}
+  COTTAGE {x -1.963 y 1.069 z .168 ry -48 s .344 material IVORY}
+  COTTAGE {x -.022 y 1.001 z .174 ry 16 s .445 material RED}
+  COTTAGE {x .453 y .874 z .069 ry -18 s .33 material RED}
+
+  COPSE {x -2.356 y 1.008 z -.007 s .413}
+  FIR {x -2.087 y 1.039 z -.215 s .61}
+  FIR {x -1.74 y 1.07 z -.31 s .461}
+  COPSE {x -1.374 y 1.107 z -.4 s .59}
+  FIR {x -1.123 y 1.103 z .286 s .41}
+  COPSE {x -1.71 y 1.025 z .47 s .248}
+  FIR {x -.47 y 1.068 z .452 s .296}
+  FIR {x -.299 y 1.047 z -.422 s .642}
+  FIR {x -.018 y .983 z -.314 s .62}
+  COPSE {x .331 y .911 z -.27 s .484}
+  FIR {x .252 y .896 z .373 s .285}
+  COPSE {x .817 y .668 z .081 s .401}
+  FIR {x 1.044 y .598 z -.055 s .29}
+  FIR {x -.966 y 1.082 z .562 s .341}
+  FIR {x -.219 y .952 z .585 s .254}
+  COPSE {x .01 y .94 z .491 s .211}
+  WHARF {x -.741 y 1.17 z -.035}
+}
+rule WHARF {
+  $Lanterns/$Lanterns*[ry 360] BOLLARD { z .661 }
+}
+rule BOLLARD {
+  STAKE {y -.113 s 1.35 material COPPER}
+  BALL {y .078 s .037 material HONEY}
+}
+
+// The keeper and the lamps --------------------------------------
+
+rule HOUSE { MOVETO {z -0.401} LINETO(HOUSE_P) {z 0.802} }
+
+rule HOUSE_P {
+  VERTEX { x -0.5 y -0.1 rz -145 ry 90 }
+  VERTEX { x 0.5 y -0.1 rz -35 ry 90 }
+  VERTEX { x 0.5 y 0.53 rz 10 ry 90 }
+  VERTEX { y 0.96 rz 90 ry 90 }
+  VERTEX { x -0.5 y 0.53 rz 170 ry 90 }
+  CLOSE CAP
+}
+
+rule EAVES { MOVETO {z -0.485} LINETO(EAVES_P) {z 0.97} }
+
+rule EAVES_P {
+  VERTEX { x -0.594 y 0.526 rz -122 ry 90 }
+  VERTEX { y 0.977 rz -90 ry 90 }
+  VERTEX { x 0.594 y 0.526 rz -58 ry 90 }
+  VERTEX { x 0.594 y 0.622 rz 35 ry 90 }
+  VERTEX { y 1.079 rz 90 ry 90 }
+  VERTEX { x -0.594 y 0.622 rz 145 ry 90 }
+  CLOSE CAP
+}
+
+rule CHIMNEY {
+  MOVETO {z -0.071}
+  LINETO(CHIMNEY_P) {z 0.142}
+}
+
+rule CHIMNEY_P {
+  VERTEX { x -0.059 rz -135 ry 90 }
+  VERTEX { x 0.059 rz -45 ry 90 }
+  VERTEX { x 0.059 y 0.397 rz 45 ry 90 }
+  VERTEX { x -0.059 y 0.397 rz 135 ry 90 }
+  CLOSE CAP
+}
+
+rule WINDOW {
+  MOVETO {z -0.025}
+  LINETO(WINDOW_P) {z 0.05}
+}
+
+rule WINDOW_P {
+  VERTEX { x -0.073 rz -135 ry 90 }
+  VERTEX { x 0.073 rz -45 ry 90 }
+  VERTEX { x 0.073 y 0.226 rz 45 ry 90 }
+  VERTEX { x -0.073 y 0.226 rz 135 ry 90 }
+  CLOSE CAP
+}
+
+rule DOOR {
+  MOVETO {z -0.026}
+  LINETO(DOOR_P) {z 0.052}
+}
+
+rule DOOR_P {
+  VERTEX { x -0.1 y -0.12 rz -135 ry 90 }
+  VERTEX { x 0.1 y -0.12 rz -45 ry 90 }
+  VERTEX { x 0.1 y 0.407 rz 45 ry 90 }
+  VERTEX { x -0.1 y 0.407 rz 135 ry 90 }
+  CLOSE CAP
+}
+
+rule PANE {
+  WINDOW {z -.017 s 1.24 y -.029 material COAL}
+  WINDOW {material FLAME}
+  STAKE {z .028 s 1.63 material COPPER}
+}
+rule WALL {
+  PANE {x -.303 y .131}
+  PANE {x .303 y .131}
+  PANE {y .596 s .68}
+  DOOR {material NIGHT}
+  WINDOW {z .013 y .175 s .67 material HONEY}
+}
+rule SIDE {
+  PANE {x -.172 y .143}
+  PANE {x .172 y .143}
+}
+rule COTTAGE {
+  HOUSE {}
+  EAVES {y -.027 material SLATE}
+  EAVES {y .031 material SNOW}
+  CHIMNEY {x .264 y .741 z -.18 material COPPER}
+  WALL {z .415}
+  WALL {ry 180 z .415}
+  SIDE {ry 90 z .514}
+  SIDE {ry -90 z .514}
+}
+
+rule FOOT {
+  MOVETO {rx -90 z -.064 s .326}
+  LINETO(DISC) {z .336}
+  LINETO(DISC) {z .097 s .91}
+}
+rule BAND {
+  MOVETO {rx -90 s .28}
+  LINETO(DISC) {z 1.255 s .887}
+}
+rule MOULDING {
+  MOVETO {rx -90 s .303}
+  LINETO(DISC) {z .076}
+}
+rule DECK {
+  MOVETO {rx -90 s .202}
+  LINETO(DISC) {z .481 s 1.74}
+  LINETO(DISC) {z .125}
+}
+rule EYELET {
+  MOVETO {z -.024 s .046}
+  LINETO(DISC) {z .98}
+}
+rule PORTHOLE {
+  EYELET {material COAL}
+  EYELET {s .69 z .01 material FLAME}
+}
+rule LANTERN {
+  MOVETO {rx -90 s .163}
+  LINETO(DISC) {z .16 s 1.02}
+  LINETO(DISC) {z 1.482}
+  LINETO(DISC) {z .24 s .76}
+}
+rule CUPOLA {
+  MOVETO {rx -90 s .272}
+  LINETO(DISC) {z .096}
+  LINETO(DISC) {z .12 s .815}
+  LINETO(DISC) {z .425 s .8}
+  LINETO(DISC) {z .341 s .51}
+  LINETO(DISC) {z .49 s .37}
+}
+rule BEACON {
+  FOOT {material SLATE}
+  BAND {y .062 material IVORY}
+  BAND {y .412 s .887 material RED}
+  BAND {y .723 s .787 material IVORY}
+  BAND {y .999 s .699 material RED}
+  MOULDING {y .065 material BRASS}
+  MOULDING {y 1.224 s .733 material BRASS}
+  DOOR {z .255 y .044 s .64 material NIGHT}
+  WINDOW {z .267 y .106 s .615 material HONEY}
+  PORTHOLE {y .572 z .231}
+  PORTHOLE {y .875 z .205}
+  PORTHOLE {y 1.112 z .18}
+  PORTHOLE {ry 90 y .87 z .207}
+  PORTHOLE {ry -90 y .87 z .207}
+  PORTHOLE {ry 180 y .87 z .207}
+  DECK {y 1.247 material NIGHT}
+  MOULDING {y 1.375 s 1.178 material BRASS}
+  14*{ry 25.7142857} STAKE {y 1.398 z .317 material NIGHT}
+  RAIL {y 1.531 material BRASS}
+  LANTERN {y 1.397 material FLAME}
+  8*{ry 45} STAKE {y 1.397 z .197 s 2.33 material COAL}
+  MOULDING {y 1.70 s .9 material BRASS}
+  CUPOLA {y 1.717 material RED}
+  STAKE {y 1.94 s 1.22 material BRASS}
+  BALL {y 2.093 s .046 material HONEY}
+  LENS {y 1.552}
+}
+rule TURN fps 6 { FRAME {ry 84} 144*{ry 10} FRAME {} }
+rule LENS : TURN {
+  2*{ry 180} FLASH {z .212}
+}
+rule FLASH {
+  BALL {s .095 material HONEY}
+  GEM {z .086 s .154 material FLAME}
+  GEM {z .406 s .067 material HONEY}
+  PEARL {z .587 s .024 material HONEY}
+  PEARL {z .814 s .018 material FLAME}
+  GEM {z 1.143 s .047 material HONEY}
+  PEARL {z 1.467 s .016 material FLAME}
+  GEM {z 1.879 s .036 material FLAME}
+  PEARL {z 2.25 s .01 material FLAME}
+}
+rule RAY {
+  VERTEX {y 1}
+  VERTEX {x -.167 y .167}
+  VERTEX {z .154}
+  VERTEX {y 1}
+  VERTEX {z .154}
+  VERTEX {x .167 y .167}
+}
+rule QUATRE { 4*{rz 90} RAY {} }
+rule GEM {
+  QUATRE {}
+  QUATRE {ry 180}
+  QUATRE {ry 90}
+  QUATRE {ry -90}
+  PEARL {s .26}
+}
+
+// Seven stars of the Little Bear --------------------------------
+
+material WIRE {basecolor .62 .355 .106 emission .51 .286 .095}
+
+rule WICK { MOVETO {s .032} LINETO(LINE) {z 31.25} }
+rule LINE {5*{rz 72} VERTEX {x 1 ry 90} CLOSE}
+
+rule BEAR {
+  WICK { x -1.48 y 0.526 z 1.048237 ry 79.21309 rx 14.486084 s 0.121263 material WIRE }
+  WICK { x -1.364667 y 0.495667 z 1.070211 ry 85.13774 rx 14.68468 s 0.119658 material WIRE }
+  WICK { x -1.249333 y 0.465333 z 1.080022 ry 85.835865 rx 14.698198 s 0.119551 material WIRE }
+  WICK { x -1.134 y 0.435 z 1.088419 ry 88.870027 rx 9.154671 s 0.102661 material WIRE }
+  WICK { x -1.032667 y 0.418667 z 1.090417 ry 88.996092 rx 9.15504 s 0.102657 material WIRE }
+  WICK { x -0.931333 y 0.402333 z 1.092193 ry 89.121548 rx 9.155363 s 0.102653 material WIRE }
+  WICK { x -0.83 y 0.386 z 1.093747 ry 99.470417 rx -6.771019 s 0.110261 material WIRE }
+  WICK { x -0.722 y 0.399 z 1.075731 ry 102.695225 rx -6.697437 s 0.111467 material WIRE }
+  WICK { x -0.614 y 0.412 z 1.051402 ry 103.057864 rx -6.687842 s 0.111626 material WIRE }
+  WICK { x -0.506 y 0.425 z 1.026353 ry 122.485642 rx -33.874185 s 0.13755 material WIRE }
+  WICK { x -0.409667 y 0.501667 z 0.965016 ry 127.602187 rx -32.232391 s 0.143744 material WIRE }
+  WICK { x -0.313333 y 0.578333 z 0.890823 ry 133.405089 rx -30.036254 s 0.153166 material WIRE }
+  WICK { x -0.217 y 0.655 z 0.799709 ry 104.637049 rx 6.835597 s 0.156835 material WIRE }
+  WICK { x -0.066333 y 0.636333 z 0.76036 ry 104.806034 rx 6.830352 s 0.156955 material WIRE }
+  WICK { x 0.084333 y 0.617667 z 0.720535 ry 105.004717 rx 6.82411 s 0.157098 material WIRE }
+  WICK { x 0.235 y 0.599 z 0.68015 ry -29.630796 rx 34.868161 s 0.158594 material WIRE }
+  WICK { x 0.170667 y 0.508333 z 0.793256 ry -36.520568 rx 39.986766 s 0.141091 material WIRE }
+  WICK { x 0.106333 y 0.417667 z 0.880132 ry -43.435097 rx 44.096757 s 0.130292 material WIRE }
+  WICK { x 0.042 y 0.327 z 0.948079 ry -78.35578 rx -9.934679 s 0.189344 material WIRE }
+  WICK { x -0.140667 y 0.359667 z 0.985722 ry -82.143058 rx -10.045912 s 0.187269 material WIRE }
+  WICK { x -0.323333 y 0.392333 z 1.01093 ry -85.173668 rx -10.103937 s 0.186204 material WIRE }
+  GEM { x -1.48 y 0.526 z 1.048237 s 0.074 material FLAME }
+  PEARL { x -1.134 y 0.435 z 1.088419 s 0.031 material HONEY }
+  PEARL { x -0.83 y 0.386 z 1.093747 s 0.029 material HONEY }
+  PEARL { x -0.506 y 0.425 z 1.026353 s 0.026 material HONEY }
+  GEM { x -0.217 y 0.655 z 0.799709 s 0.057 material FLAME }
+  PEARL { x 0.235 y 0.599 z 0.68015 s 0.032 material HONEY }
+  GEM { x 0.042 y 0.327 z 0.948079 s 0.054 material FLAME }
+}
+
+// The wake ------------------------------------------------------
+
+rule CURRENT fps 24 spline {
+  FRAME(0) { y 0.39 rx 0 }
+  FRAME(3) { x 0.9475 y 0.2758 z 0.44 rx 3.182 }
+  FRAME(6) { x 1.34 rx 4.5 }
+  FRAME(9) { x 0.9475 y -0.2758 z -0.44 rx 3.182 }
+  FRAME(12) { y -0.39 rx 0 }
+  FRAME(15) { x -0.9475 y -0.2758 z 0.44 rx -3.182 }
+  FRAME(18) { x -1.34 rx -4.5 }
+  FRAME(21) { x -0.9475 y 0.2758 z -0.44 rx -3.182 }
+  FRAME(24) { y 0.39 rx 0 }
+}
+
+rule DRIFT : CURRENT {
+  FLAKES {x -6.03 y .84 z -1.8 s .83}
+  FLAKES {x 5.59 y -1.12 z .11 ry 164 rz 68 s .76}
+  FLAKES {x 2.149 y 2 z -3.76 ry 13 rz 50 s .73}
+  FLAKES {x 1.978 y -3.12 z -.21 ry 174 rz -112 s .721}
+  FLAKES {x -3.23 y -2.046 z -2.13 ry 12 rz 164 s .628}
+}
+
+rule FLAKES {
+  GEM { x -0.322 y 1.181 z -0.5413 s 0.0894 material MILK }
+  GEM { x 0.884 y -1.8866 z -0.9885 s 0.0782 material HONEY }
+  PEARL { x -2.2258 y 1.2663 z -0.4168 s 0.0214 material ICE }
+  PEARL { x 0.1593 y -2.7947 z 0.4796 s 0.0263 material ICE }
+  PEARL { x -2.1631 y 0.2416 z -0.2315 s 0.011 material MILK }
+  PEARL { x 0.7827 y -1.6544 z -0.2924 s 0.0148 material ICE }
+  PEARL { x 2.264 y 0.4253 z -0.6375 s 0.024 material ICE }
+  PEARL { x -1.0195 y -1.9693 z 0.359 s 0.0097 material ICE }
+  PEARL { x -0.7718 y 1.3123 z -0.3403 s 0.0276 material ICE }
+  PEARL { x 0.9522 y 1.717 z -0.5474 s 0.0181 material HONEY }
+  PEARL { x -1.3068 y -1.9165 z -0.8802 s 0.022 material HONEY }
+  PEARL { x -1.5318 y 0.7998 z -0.7112 s 0.0166 material ICE }
+  PEARL { x 0.0872 y -0.6637 z 0.3816 s 0.0214 material MILK }
+  PEARL { x -0.5237 y 0.1625 z -0.4875 s 0.0249 material ICE }
+  PEARL { x -0.6843 y -1.1212 z -0.7763 s 0.0151 material ICE }
+  PEARL { x 1.2771 y 2.3789 z -0.7847 s 0.0214 material ICE }
+  PEARL { x 0.1824 y -1.3924 z -0.576 s 0.0126 material ICE }
+  PEARL { x -1.2487 y 1.4083 z 0.0036 s 0.0096 material ICE }
+  PEARL { x 0.6323 y 1.8792 z 0.2297 s 0.0226 material ICE }
+  PEARL { x 0.0335 y -2.1998 z -0.6149 s 0.0173 material ICE }
+  PEARL { x -1.9948 y -0.2766 z 0.3526 s 0.021 material ICE }
+  PEARL { x 0.628 y -1.5343 z -1.1586 s 0.0192 material ICE }
+  PEARL { x 1.6237 y 1.902 z 0.0052 s 0.011 material ICE }
+  PEARL { x -1.5019 y 1.0595 z -0.2212 s 0.0144 material MILK }
+  PEARL { x -1.3985 y -0.7376 z -0.4389 s 0.0142 material ICE }
+  PEARL { x 2.3908 y -0.5613 z 0.2625 s 0.0091 material ICE }
+  PEARL { x -2.3953 y 0.5305 z 0.2447 s 0.0163 material HONEY }
+  PEARL { x 0.6289 y 2.6884 z -0.5434 s 0.023 material MILK }
+}
