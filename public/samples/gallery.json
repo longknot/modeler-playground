@@ -170,10 +170,13 @@
         "Jansen linkage",
         "crank",
         "connect",
-        "animation"
+        "animation",
+        "cyclic",
+        "sample",
+        "reverse"
       ],
       "alt": "Kustvind rendered at the start of the scene",
-      "thumbnail": "./thumbnails/612c59be8f80c274f8d31a7114f9d717aef31c319b9e677202cc99b28512905b.webp"
+      "thumbnail": "./thumbnails/ec48274fe3d03bdb5df8c8b54c1b36fde32f965a28fbcbb33444de0df0a868c3.webp"
     },
     {
       "sample": "mechanical/mechanical-weaver.mdg",
@@ -449,6 +452,24 @@
       ],
       "alt": "Northbound rendered at the start of the scene",
       "thumbnail": "./thumbnails/2cd12c1e060cf9b1ff73b3ec9071255e15be939d22e2aba8394e3524d3c6ba29.webp"
+    },
+    {
+      "sample": "nature/bramble-brook.scene.json",
+      "manifest": "./nature/bramble-brook.scene.json",
+      "title": "Bramble Brook",
+      "description": "A waterwheel turns beside a pixel-textured mill, with ducks in the brook and a wooden bridge leading to the orchard.",
+      "tags": [
+        "nature",
+        "watermill",
+        "waterwheel",
+        "voxel",
+        "textures",
+        "animation",
+        "HDR",
+        "audio"
+      ],
+      "alt": "Bramble Brook rendered at the start of the scene",
+      "thumbnail": "./thumbnails/ad980bb6dc2b66d18bf7b15e6fe28b2ca3db93adb57cf2512adf6ec1803bd1ce.webp"
     },
     {
       "sample": "nature/coral-cathedral.mdg",
@@ -997,14 +1018,17 @@
       "sample": "experimental/lathe-vase.mdg",
       "manifest": "./experimental/lathe-vase.scene.json",
       "title": "Lathe Vase",
-      "description": "Lathe vase on a disc. World Y is the revolution axis (up).",
+      "description": "Adjust the belly and neck of a hollow turquoise vase. Cubic Bézier curves shape the body, rolled lip and inner wall.",
       "tags": [
         "experimental",
         "lathe",
-        "vase"
+        "vase",
+        "BEZIERTO",
+        "Bézier",
+        "parameters"
       ],
       "alt": "Lathe Vase rendered at the start of the scene",
-      "thumbnail": "./thumbnails/c2f2263d2d114c3b2733220f9414cf17f30e8ddf7e47a8cd3d07afc40b398432.webp"
+      "thumbnail": "./thumbnails/01fa18a161bfb404987f7792de2629f1e03527c0cc6c97df60e759a072c170a7.webp"
     },
     {
       "sample": "experimental/maple-leaf.mdg",

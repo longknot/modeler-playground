@@ -1,0 +1,2556 @@
+// Bramble Brook • one grid unit per block, +Y up, +Z downstream
+startshape VALLEY
+duration 36
+fps 24
+minsize .0001
+maxiter 350000
+background .49 .81 .93
+camerarule EYE
+cameratarget AIM
+lightrule SUN
+rule EYE { FRAME { x 8.6 y 12.6 z 22.8 } }
+rule AIM { FRAME { y 1.2 } }
+rule SUN {
+  KEY {}
+  SKY {}
+}
+rule KEY { R 1 G .92 B .75 LIGHT { x -10 y 19 z 12 } }
+rule SKY { R .41 G .51 B .62 LIGHT { x 12 y 8 z 5 } }
+
+material Meadow { basecolor 1 1 1 reflectivity 0 glossiness .05 texture "Meadow" wrap "repeat" filter "nearest" }
+material Sod { basecolor 1 1 1 reflectivity 0 glossiness .05 texture "Sod" wrap "repeat" filter "nearest" }
+material Granite { basecolor 1 1 1 reflectivity 0 glossiness .05 texture "Granite" wrap "repeat" filter "nearest" }
+material Slate { basecolor 1 1 1 reflectivity 0 glossiness .05 texture "Slate" wrap "repeat" filter "nearest" }
+material River { basecolor 1 1 1 reflectivity 0 glossiness .05 texture "River" wrap "repeat" filter "nearest" }
+material Cedar { basecolor 1 1 1 reflectivity 0 glossiness .05 texture "Cedar" wrap "repeat" filter "nearest" }
+material Pine { basecolor 1 1 1 reflectivity 0 glossiness .05 texture "Pine" wrap "repeat" filter "nearest" }
+material Lime { basecolor 1 1 1 reflectivity 0 glossiness .05 texture "Lime" wrap "repeat" filter "nearest" }
+material Clay { basecolor 1 1 1 reflectivity 0 glossiness .05 texture "Clay" wrap "repeat" filter "nearest" }
+material Honey { basecolor 1 1 1 reflectivity 0 glossiness .05 texture "Honey" wrap "repeat" filter "nearest" }
+material Limewash { basecolor 1 1 1 reflectivity 0 glossiness .05 texture "Limewash" wrap "repeat" filter "nearest" }
+material Glass { basecolor 1 1 1 reflectivity 0 glossiness .05 texture "Glass" wrap "repeat" filter "nearest" }
+material Trail { basecolor 1 1 1 reflectivity 0 glossiness .05 texture "Trail" wrap "repeat" filter "nearest" }
+material White { basecolor 1.0 0.9647 0.8078 reflectivity 0 glossiness .05 }
+material Gold { basecolor 1.0 0.6706 0.098 reflectivity 0 glossiness .05 }
+material Jet { basecolor 0.1608 0.1216 0.1686 reflectivity 0 glossiness .05 }
+material Red { basecolor 1.0 0.2235 0.1686 reflectivity 0 glossiness .05 }
+material Leaf { basecolor 0.2902 0.5059 0.149 reflectivity 0 glossiness .05 }
+material Mint { basecolor 0.6745 1.0 0.9255 reflectivity 0 glossiness .05 }
+material Teal { basecolor 0.0784 0.4627 0.5255 reflectivity 0 glossiness .05 }
+material Iron { basecolor 0.2588 0.2118 0.2863 reflectivity 0 glossiness .05 }
+material Amber { basecolor 1.0 0.8118 0.2235 reflectivity 0 glossiness .05 }
+material Snow { basecolor 1.0 1.0 1.0 reflectivity 0 glossiness .05 }
+
+rule SPIN fps 8 { FRAME {} 288*{rz -3.75} FRAME {} }
+
+rule VALLEY {
+  BANKS { }
+  MILL { }
+  ORCHARD { }
+  GARDEN { }
+  BRIDGE { }
+  STREAM { }
+  WHEEL { x 2.45 y 1.56 z 1.4 }
+}
+
+rule TURF {
+  BLOCK { material Sod }
+  GRASS { y 0.501 rx -90 material Meadow }
+}
+
+rule BANKS {
+  BLOCK { x -5 y -1.5 z -5 material Slate }
+  BLOCK { x -5 y -0.5 z -5 material Granite }
+  BLOCK { x -5 y 0.5 z -5 material Granite }
+  BLOCK { x -5 y 1.5 z -5 material Granite }
+  TURF { x -5 y 2.5 z -5 }
+  BLOCK { x -4 y -1.5 z -5 material Slate }
+  BLOCK { x -4 y -0.5 z -5 material Granite }
+  BLOCK { x -4 y 0.5 z -5 material Granite }
+  TURF { x -4 y 1.5 z -5 }
+  BLOCK { x -3 y -1.5 z -5 material Slate }
+  BLOCK { x -3 y -0.5 z -5 material Granite }
+  BLOCK { x -3 y 0.5 z -5 material Granite }
+  TURF { x -3 y 1.5 z -5 }
+  BLOCK { x -2 y -1.5 z -5 material Slate }
+  BLOCK { x -2 y -0.5 z -5 material Granite }
+  BLOCK { x -2 y 0.5 z -5 material Granite }
+  TURF { x -2 y 1.5 z -5 }
+  BLOCK { x -1 y -1.5 z -5 material Slate }
+  BLOCK { x -1 y -0.5 z -5 material Granite }
+  BLOCK { x -1 y 0.5 z -5 material Granite }
+  TURF { x -1 y 1.5 z -5 }
+  BLOCK { y -1.5 z -5 material Slate }
+  BLOCK { y -0.5 z -5 material Granite }
+  BLOCK { y 0.5 z -5 material Granite }
+  TURF { y 1.5 z -5 }
+  BLOCK { x 1 y -1.5 z -5 material Slate }
+  BOX_1 { x 1 y -0.96 z -5 material Slate }
+  BLOCK { x 2 y -1.5 z -5 material Slate }
+  BOX_1 { x 2 y -0.96 z -5 material Slate }
+  BLOCK { x 3 y -1.5 z -5 material Slate }
+  BOX_1 { x 3 y -0.96 z -5 material Slate }
+  BLOCK { x 4 y -1.5 z -5 material Slate }
+  BOX_1 { x 4 y -0.96 z -5 material Slate }
+  BLOCK { x 5 y -1.5 z -5 material Slate }
+  BLOCK { x 5 y -0.5 z -5 material Granite }
+  BLOCK { x 5 y 0.5 z -5 material Granite }
+  BLOCK { x 5 y 1.5 z -5 material Granite }
+  TURF { x 5 y 2.5 z -5 }
+  BLOCK { x -6 y -1.5 z -4 material Slate }
+  BLOCK { x -6 y -0.5 z -4 material Granite }
+  BLOCK { x -6 y 0.5 z -4 material Granite }
+  BLOCK { x -6 y 1.5 z -4 material Granite }
+  TURF { x -6 y 2.5 z -4 }
+  BLOCK { x -5 y -1.5 z -4 material Slate }
+  BLOCK { x -5 y -0.5 z -4 material Granite }
+  BLOCK { x -5 y 0.5 z -4 material Granite }
+  BLOCK { x -5 y 1.5 z -4 material Granite }
+  TURF { x -5 y 2.5 z -4 }
+  BLOCK { x -4 y -1.5 z -4 material Slate }
+  BLOCK { x -4 y -0.5 z -4 material Granite }
+  BLOCK { x -4 y 0.5 z -4 material Granite }
+  TURF { x -4 y 1.5 z -4 }
+  BLOCK { x -3 y -1.5 z -4 material Slate }
+  BLOCK { x -3 y -0.5 z -4 material Granite }
+  BLOCK { x -3 y 0.5 z -4 material Granite }
+  TURF { x -3 y 1.5 z -4 }
+  BLOCK { x -2 y -1.5 z -4 material Slate }
+  BLOCK { x -2 y -0.5 z -4 material Granite }
+  BLOCK { x -2 y 0.5 z -4 material Granite }
+  TURF { x -2 y 1.5 z -4 }
+  BLOCK { x -1 y -1.5 z -4 material Slate }
+  BLOCK { x -1 y -0.5 z -4 material Granite }
+  BLOCK { x -1 y 0.5 z -4 material Granite }
+  TURF { x -1 y 1.5 z -4 }
+  BLOCK { y -1.5 z -4 material Slate }
+  BLOCK { y -0.5 z -4 material Granite }
+  BLOCK { y 0.5 z -4 material Granite }
+  TURF { y 1.5 z -4 }
+  BLOCK { x 1 y -1.5 z -4 material Slate }
+  BOX_1 { x 1 y -0.96 z -4 material Slate }
+  BLOCK { x 2 y -1.5 z -4 material Slate }
+  BOX_1 { x 2 y -0.96 z -4 material Slate }
+  BLOCK { x 3 y -1.5 z -4 material Slate }
+  BOX_1 { x 3 y -0.96 z -4 material Slate }
+  BLOCK { x 4 y -1.5 z -4 material Slate }
+  BOX_1 { x 4 y -0.96 z -4 material Slate }
+  BLOCK { x 5 y -1.5 z -4 material Slate }
+  BLOCK { x 5 y -0.5 z -4 material Granite }
+  BLOCK { x 5 y 0.5 z -4 material Granite }
+  BLOCK { x 5 y 1.5 z -4 material Granite }
+  TURF { x 5 y 2.5 z -4 }
+  BLOCK { x 6 y -1.5 z -4 material Slate }
+  BLOCK { x 6 y -0.5 z -4 material Granite }
+  BLOCK { x 6 y 0.5 z -4 material Granite }
+  BLOCK { x 6 y 1.5 z -4 material Granite }
+  TURF { x 6 y 2.5 z -4 }
+  BLOCK { x -7 y -1.5 z -3 material Slate }
+  BLOCK { x -7 y -0.5 z -3 material Granite }
+  BLOCK { x -7 y 0.5 z -3 material Granite }
+  TURF { x -7 y 1.5 z -3 }
+  BLOCK { x -6 y -1.5 z -3 material Slate }
+  BLOCK { x -6 y -0.5 z -3 material Granite }
+  BLOCK { x -6 y 0.5 z -3 material Granite }
+  TURF { x -6 y 1.5 z -3 }
+  BLOCK { x -5 y -1.5 z -3 material Slate }
+  BLOCK { x -5 y -0.5 z -3 material Granite }
+  TURF { x -5 y 0.5 z -3 }
+  BLOCK { x -4 y -1.5 z -3 material Slate }
+  BLOCK { x -4 y -0.5 z -3 material Granite }
+  TURF { x -4 y 0.5 z -3 }
+  BLOCK { x -3 y -1.5 z -3 material Slate }
+  BLOCK { x -3 y -0.5 z -3 material Granite }
+  TURF { x -3 y 0.5 z -3 }
+  BLOCK { x -2 y -1.5 z -3 material Slate }
+  BLOCK { x -2 y -0.5 z -3 material Granite }
+  TURF { x -2 y 0.5 z -3 }
+  BLOCK { x -1 y -1.5 z -3 material Slate }
+  BLOCK { x -1 y -0.5 z -3 material Granite }
+  TURF { x -1 y 0.5 z -3 }
+  BLOCK { y -1.5 z -3 material Slate }
+  BLOCK { y -0.5 z -3 material Granite }
+  TURF { y 0.5 z -3 }
+  BLOCK { x 1 y -1.5 z -3 material Slate }
+  BOX_1 { x 1 y -0.96 z -3 material Slate }
+  BLOCK { x 2 y -1.5 z -3 material Slate }
+  BOX_1 { x 2 y -0.96 z -3 material Slate }
+  BLOCK { x 3 y -1.5 z -3 material Slate }
+  BOX_1 { x 3 y -0.96 z -3 material Slate }
+  BLOCK { x 4 y -1.5 z -3 material Slate }
+  BOX_1 { x 4 y -0.96 z -3 material Slate }
+  BLOCK { x 5 y -1.5 z -3 material Slate }
+  BLOCK { x 5 y -0.5 z -3 material Granite }
+  BLOCK { x 5 y 0.5 z -3 material Granite }
+  TURF { x 5 y 1.5 z -3 }
+  BLOCK { x 6 y -1.5 z -3 material Slate }
+  BLOCK { x 6 y -0.5 z -3 material Granite }
+  BLOCK { x 6 y 0.5 z -3 material Granite }
+  TURF { x 6 y 1.5 z -3 }
+  BLOCK { x 7 y -1.5 z -3 material Slate }
+  BLOCK { x 7 y -0.5 z -3 material Granite }
+  BLOCK { x 7 y 0.5 z -3 material Granite }
+  TURF { x 7 y 1.5 z -3 }
+  BLOCK { x -7 y -1.5 z -2 material Slate }
+  BLOCK { x -7 y -0.5 z -2 material Granite }
+  BLOCK { x -7 y 0.5 z -2 material Granite }
+  TURF { x -7 y 1.5 z -2 }
+  BLOCK { x -6 y -1.5 z -2 material Slate }
+  BLOCK { x -6 y -0.5 z -2 material Granite }
+  BLOCK { x -6 y 0.5 z -2 material Granite }
+  TURF { x -6 y 1.5 z -2 }
+  BLOCK { x -5 y -1.5 z -2 material Slate }
+  BLOCK { x -5 y -0.5 z -2 material Granite }
+  TURF { x -5 y 0.5 z -2 }
+  BLOCK { x -4 y -1.5 z -2 material Slate }
+  BLOCK { x -4 y -0.5 z -2 material Granite }
+  TURF { x -4 y 0.5 z -2 }
+  BLOCK { x -3 y -1.5 z -2 material Slate }
+  BLOCK { x -3 y -0.5 z -2 material Granite }
+  TURF { x -3 y 0.5 z -2 }
+  BLOCK { x -2 y -1.5 z -2 material Slate }
+  BLOCK { x -2 y -0.5 z -2 material Granite }
+  TURF { x -2 y 0.5 z -2 }
+  BLOCK { x -1 y -1.5 z -2 material Slate }
+  BLOCK { x -1 y -0.5 z -2 material Granite }
+  TURF { x -1 y 0.5 z -2 }
+  BLOCK { y -1.5 z -2 material Slate }
+  BLOCK { y -0.5 z -2 material Granite }
+  TURF { y 0.5 z -2 }
+  BLOCK { x 1 y -1.5 z -2 material Slate }
+  BOX_1 { x 1 y -0.96 z -2 material Slate }
+  BLOCK { x 2 y -1.5 z -2 material Slate }
+  BOX_1 { x 2 y -0.96 z -2 material Slate }
+  BLOCK { x 3 y -1.5 z -2 material Slate }
+  BOX_1 { x 3 y -0.96 z -2 material Slate }
+  BLOCK { x 4 y -1.5 z -2 material Slate }
+  BOX_1 { x 4 y -0.96 z -2 material Slate }
+  BLOCK { x 5 y -1.5 z -2 material Slate }
+  BLOCK { x 5 y -0.5 z -2 material Granite }
+  BLOCK { x 5 y 0.5 z -2 material Granite }
+  TURF { x 5 y 1.5 z -2 }
+  BLOCK { x 6 y -1.5 z -2 material Slate }
+  BLOCK { x 6 y -0.5 z -2 material Granite }
+  BLOCK { x 6 y 0.5 z -2 material Granite }
+  TURF { x 6 y 1.5 z -2 }
+  BLOCK { x 7 y -1.5 z -2 material Slate }
+  BLOCK { x 7 y -0.5 z -2 material Granite }
+  BLOCK { x 7 y 0.5 z -2 material Granite }
+  TURF { x 7 y 1.5 z -2 }
+  BLOCK { x -7 y -1.5 z -1 material Slate }
+  BLOCK { x -7 y -0.5 z -1 material Granite }
+  BLOCK { x -7 y 0.5 z -1 material Granite }
+  TURF { x -7 y 1.5 z -1 }
+  BLOCK { x -6 y -1.5 z -1 material Slate }
+  BLOCK { x -6 y -0.5 z -1 material Granite }
+  BLOCK { x -6 y 0.5 z -1 material Granite }
+  TURF { x -6 y 1.5 z -1 }
+  BLOCK { x -5 y -1.5 z -1 material Slate }
+  BLOCK { x -5 y -0.5 z -1 material Granite }
+  TURF { x -5 y 0.5 z -1 }
+  BLOCK { x -4 y -1.5 z -1 material Slate }
+  BLOCK { x -4 y -0.5 z -1 material Granite }
+  TURF { x -4 y 0.5 z -1 }
+  BLOCK { x -3 y -1.5 z -1 material Slate }
+  BLOCK { x -3 y -0.5 z -1 material Granite }
+  TURF { x -3 y 0.5 z -1 }
+  BLOCK { x -2 y -1.5 z -1 material Slate }
+  BLOCK { x -2 y -0.5 z -1 material Granite }
+  TURF { x -2 y 0.5 z -1 }
+  BLOCK { x -1 y -1.5 z -1 material Slate }
+  BLOCK { x -1 y -0.5 z -1 material Granite }
+  TURF { x -1 y 0.5 z -1 }
+  BLOCK { y -1.5 z -1 material Slate }
+  BLOCK { y -0.5 z -1 material Granite }
+  TURF { y 0.5 z -1 }
+  BLOCK { x 1 y -1.5 z -1 material Slate }
+  BOX_1 { x 1 y -0.96 z -1 material Slate }
+  BLOCK { x 2 y -1.5 z -1 material Slate }
+  BOX_1 { x 2 y -0.96 z -1 material Slate }
+  BLOCK { x 3 y -1.5 z -1 material Slate }
+  BOX_1 { x 3 y -0.96 z -1 material Slate }
+  BLOCK { x 4 y -1.5 z -1 material Slate }
+  BOX_1 { x 4 y -0.96 z -1 material Slate }
+  BLOCK { x 5 y -1.5 z -1 material Slate }
+  BLOCK { x 5 y -0.5 z -1 material Granite }
+  TURF { x 5 y 0.5 z -1 }
+  BLOCK { x 6 y -1.5 z -1 material Slate }
+  BLOCK { x 6 y -0.5 z -1 material Granite }
+  TURF { x 6 y 0.5 z -1 }
+  BLOCK { x 7 y -1.5 z -1 material Slate }
+  BLOCK { x 7 y -0.5 z -1 material Granite }
+  TURF { x 7 y 0.5 z -1 }
+  BLOCK { x -7 y -1.5 material Slate }
+  BLOCK { x -7 y -0.5 material Granite }
+  BLOCK { x -7 y 0.5 material Granite }
+  TURF { x -7 y 1.5 }
+  BLOCK { x -6 y -1.5 material Slate }
+  BLOCK { x -6 y -0.5 material Granite }
+  BLOCK { x -6 y 0.5 material Granite }
+  TURF { x -6 y 1.5 }
+  BLOCK { x -5 y -1.5 material Slate }
+  BLOCK { x -5 y -0.5 material Granite }
+  TURF { x -5 y 0.5 }
+  BLOCK { x -4 y -1.5 material Slate }
+  BLOCK { x -4 y -0.5 material Granite }
+  TURF { x -4 y 0.5 }
+  BLOCK { x -3 y -1.5 material Slate }
+  BLOCK { x -3 y -0.5 material Granite }
+  TURF { x -3 y 0.5 }
+  BLOCK { x -2 y -1.5 material Slate }
+  BLOCK { x -2 y -0.5 material Granite }
+  TURF { x -2 y 0.5 }
+  BLOCK { x -1 y -1.5 material Slate }
+  BLOCK { x -1 y -0.5 material Granite }
+  TURF { x -1 y 0.5 }
+  BLOCK { y -1.5 material Slate }
+  BLOCK { y -0.5 material Granite }
+  TURF { y 0.5 }
+  BLOCK { x 1 y -1.5 material Slate }
+  BOX_1 { x 1 y -0.96 material Slate }
+  BLOCK { x 2 y -1.5 material Slate }
+  BOX_1 { x 2 y -0.96 material Slate }
+  BLOCK { x 3 y -1.5 material Slate }
+  BOX_1 { x 3 y -0.96 material Slate }
+  BLOCK { x 4 y -1.5 material Slate }
+  BOX_1 { x 4 y -0.96 material Slate }
+  BLOCK { x 5 y -1.5 material Slate }
+  BLOCK { x 5 y -0.5 material Granite }
+  TURF { x 5 y 0.5 }
+  BLOCK { x 6 y -1.5 material Slate }
+  BLOCK { x 6 y -0.5 material Granite }
+  TURF { x 6 y 0.5 }
+  BLOCK { x 7 y -1.5 material Slate }
+  BLOCK { x 7 y -0.5 material Granite }
+  TURF { x 7 y 0.5 }
+  BLOCK { x -7 y -1.5 z 1 material Slate }
+  BLOCK { x -7 y -0.5 z 1 material Granite }
+  BLOCK { x -7 y 0.5 z 1 material Granite }
+  TURF { x -7 y 1.5 z 1 }
+  BLOCK { x -6 y -1.5 z 1 material Slate }
+  BLOCK { x -6 y -0.5 z 1 material Granite }
+  BLOCK { x -6 y 0.5 z 1 material Granite }
+  TURF { x -6 y 1.5 z 1 }
+  BLOCK { x -5 y -1.5 z 1 material Slate }
+  BLOCK { x -5 y -0.5 z 1 material Granite }
+  TURF { x -5 y 0.5 z 1 }
+  BLOCK { x -4 y -1.5 z 1 material Slate }
+  BLOCK { x -4 y -0.5 z 1 material Granite }
+  TURF { x -4 y 0.5 z 1 }
+  BLOCK { x -3 y -1.5 z 1 material Slate }
+  BLOCK { x -3 y -0.5 z 1 material Granite }
+  TURF { x -3 y 0.5 z 1 }
+  BLOCK { x -2 y -1.5 z 1 material Slate }
+  BLOCK { x -2 y -0.5 z 1 material Granite }
+  TURF { x -2 y 0.5 z 1 }
+  BLOCK { x -1 y -1.5 z 1 material Slate }
+  BLOCK { x -1 y -0.5 z 1 material Granite }
+  TURF { x -1 y 0.5 z 1 }
+  BLOCK { y -1.5 z 1 material Slate }
+  BLOCK { y -0.5 z 1 material Granite }
+  TURF { y 0.5 z 1 }
+  BLOCK { x 1 y -1.5 z 1 material Slate }
+  BOX_1 { x 1 y -0.96 z 1 material Slate }
+  BLOCK { x 2 y -1.5 z 1 material Slate }
+  BOX_1 { x 2 y -0.96 z 1 material Slate }
+  BLOCK { x 3 y -1.5 z 1 material Slate }
+  BOX_1 { x 3 y -0.96 z 1 material Slate }
+  BLOCK { x 4 y -1.5 z 1 material Slate }
+  BOX_1 { x 4 y -0.96 z 1 material Slate }
+  BLOCK { x 5 y -1.5 z 1 material Slate }
+  BLOCK { x 5 y -0.5 z 1 material Granite }
+  TURF { x 5 y 0.5 z 1 }
+  BLOCK { x 6 y -1.5 z 1 material Slate }
+  BLOCK { x 6 y -0.5 z 1 material Granite }
+  TURF { x 6 y 0.5 z 1 }
+  BLOCK { x 7 y -1.5 z 1 material Slate }
+  BLOCK { x 7 y -0.5 z 1 material Granite }
+  TURF { x 7 y 0.5 z 1 }
+  BLOCK { x -7 y -1.5 z 2 material Slate }
+  BLOCK { x -7 y -0.5 z 2 material Granite }
+  TURF { x -7 y 0.5 z 2 }
+  BLOCK { x -6 y -1.5 z 2 material Slate }
+  BLOCK { x -6 y -0.5 z 2 material Granite }
+  TURF { x -6 y 0.5 z 2 }
+  BLOCK { x -5 y -1.5 z 2 material Slate }
+  BLOCK { x -5 y -0.5 z 2 material Granite }
+  TURF { x -5 y 0.5 z 2 }
+  BLOCK { x -4 y -1.5 z 2 material Slate }
+  BLOCK { x -4 y -0.5 z 2 material Granite }
+  TURF { x -4 y 0.5 z 2 }
+  BLOCK { x -3 y -1.5 z 2 material Slate }
+  BLOCK { x -3 y -0.5 z 2 material Granite }
+  TURF { x -3 y 0.5 z 2 }
+  BLOCK { x -2 y -1.5 z 2 material Slate }
+  BLOCK { x -2 y -0.5 z 2 material Granite }
+  BLOCK { x -2 y 0.5 z 2 material Trail }
+  BLOCK { x -1 y -1.5 z 2 material Slate }
+  BLOCK { x -1 y -0.5 z 2 material Granite }
+  TURF { x -1 y 0.5 z 2 }
+  BLOCK { y -1.5 z 2 material Slate }
+  BLOCK { y -0.5 z 2 material Granite }
+  TURF { y 0.5 z 2 }
+  BLOCK { x 1 y -1.5 z 2 material Slate }
+  BOX_1 { x 1 y -0.96 z 2 material Slate }
+  BLOCK { x 2 y -1.5 z 2 material Slate }
+  BOX_1 { x 2 y -0.96 z 2 material Slate }
+  BLOCK { x 3 y -1.5 z 2 material Slate }
+  BOX_1 { x 3 y -0.96 z 2 material Slate }
+  BLOCK { x 4 y -1.5 z 2 material Slate }
+  BOX_1 { x 4 y -0.96 z 2 material Slate }
+  BLOCK { x 5 y -1.5 z 2 material Slate }
+  BLOCK { x 5 y -0.5 z 2 material Granite }
+  TURF { x 5 y 0.5 z 2 }
+  BLOCK { x 6 y -1.5 z 2 material Slate }
+  BLOCK { x 6 y -0.5 z 2 material Granite }
+  TURF { x 6 y 0.5 z 2 }
+  BLOCK { x 7 y -1.5 z 2 material Slate }
+  BLOCK { x 7 y -0.5 z 2 material Granite }
+  TURF { x 7 y 0.5 z 2 }
+  BLOCK { x -7 y -1.5 z 3 material Slate }
+  BLOCK { x -7 y -0.5 z 3 material Granite }
+  TURF { x -7 y 0.5 z 3 }
+  BLOCK { x -6 y -1.5 z 3 material Slate }
+  BLOCK { x -6 y -0.5 z 3 material Granite }
+  TURF { x -6 y 0.5 z 3 }
+  BLOCK { x -5 y -1.5 z 3 material Slate }
+  BLOCK { x -5 y -0.5 z 3 material Granite }
+  TURF { x -5 y 0.5 z 3 }
+  BLOCK { x -4 y -1.5 z 3 material Slate }
+  BLOCK { x -4 y -0.5 z 3 material Granite }
+  TURF { x -4 y 0.5 z 3 }
+  BLOCK { x -3 y -1.5 z 3 material Slate }
+  BLOCK { x -3 y -0.5 z 3 material Granite }
+  TURF { x -3 y 0.5 z 3 }
+  BLOCK { x -2 y -1.5 z 3 material Slate }
+  BLOCK { x -2 y -0.5 z 3 material Granite }
+  BLOCK { x -2 y 0.5 z 3 material Trail }
+  BLOCK { x -1 y -1.5 z 3 material Slate }
+  BLOCK { x -1 y -0.5 z 3 material Granite }
+  TURF { x -1 y 0.5 z 3 }
+  BLOCK { y -1.5 z 3 material Slate }
+  BLOCK { y -0.5 z 3 material Granite }
+  TURF { y 0.5 z 3 }
+  BLOCK { x 1 y -1.5 z 3 material Slate }
+  BOX_1 { x 1 y -0.96 z 3 material Slate }
+  BLOCK { x 2 y -1.5 z 3 material Slate }
+  BOX_1 { x 2 y -0.96 z 3 material Slate }
+  BLOCK { x 3 y -1.5 z 3 material Slate }
+  BOX_1 { x 3 y -0.96 z 3 material Slate }
+  BLOCK { x 4 y -1.5 z 3 material Slate }
+  BOX_1 { x 4 y -0.96 z 3 material Slate }
+  BLOCK { x 5 y -1.5 z 3 material Slate }
+  BLOCK { x 5 y -0.5 z 3 material Granite }
+  TURF { x 5 y 0.5 z 3 }
+  BLOCK { x 6 y -1.5 z 3 material Slate }
+  BLOCK { x 6 y -0.5 z 3 material Granite }
+  TURF { x 6 y 0.5 z 3 }
+  BLOCK { x 7 y -1.5 z 3 material Slate }
+  BLOCK { x 7 y -0.5 z 3 material Granite }
+  TURF { x 7 y 0.5 z 3 }
+  BLOCK { x -6 y -1.5 z 4 material Slate }
+  BLOCK { x -6 y -0.5 z 4 material Granite }
+  TURF { x -6 y 0.5 z 4 }
+  BLOCK { x -5 y -1.5 z 4 material Slate }
+  BLOCK { x -5 y -0.5 z 4 material Granite }
+  TURF { x -5 y 0.5 z 4 }
+  BLOCK { x -4 y -1.5 z 4 material Slate }
+  BLOCK { x -4 y -0.5 z 4 material Granite }
+  TURF { x -4 y 0.5 z 4 }
+  BLOCK { x -3 y -1.5 z 4 material Slate }
+  BLOCK { x -3 y -0.5 z 4 material Granite }
+  TURF { x -3 y 0.5 z 4 }
+  BLOCK { x -2 y -1.5 z 4 material Slate }
+  BLOCK { x -2 y -0.5 z 4 material Granite }
+  BLOCK { x -2 y 0.5 z 4 material Trail }
+  BLOCK { x -1 y -1.5 z 4 material Slate }
+  BLOCK { x -1 y -0.5 z 4 material Granite }
+  BLOCK { x -1 y 0.5 z 4 material Trail }
+  BLOCK { y -1.5 z 4 material Slate }
+  BLOCK { y -0.5 z 4 material Granite }
+  BLOCK { y 0.5 z 4 material Trail }
+  BLOCK { x 1 y -1.5 z 4 material Slate }
+  BOX_1 { x 1 y -0.96 z 4 material Slate }
+  BLOCK { x 2 y -1.5 z 4 material Slate }
+  BOX_1 { x 2 y -0.96 z 4 material Slate }
+  BLOCK { x 3 y -1.5 z 4 material Slate }
+  BOX_1 { x 3 y -0.96 z 4 material Slate }
+  BLOCK { x 4 y -1.5 z 4 material Slate }
+  BOX_1 { x 4 y -0.96 z 4 material Slate }
+  BLOCK { x 5 y -1.5 z 4 material Slate }
+  BLOCK { x 5 y -0.5 z 4 material Granite }
+  BLOCK { x 5 y 0.5 z 4 material Trail }
+  BLOCK { x 6 y -1.5 z 4 material Slate }
+  BLOCK { x 6 y -0.5 z 4 material Granite }
+  TURF { x 6 y 0.5 z 4 }
+  BLOCK { x -5 y -1.5 z 5 material Slate }
+  BLOCK { x -5 y -0.5 z 5 material Granite }
+  TURF { x -5 y 0.5 z 5 }
+  BLOCK { x -4 y -1.5 z 5 material Slate }
+  BLOCK { x -4 y -0.5 z 5 material Granite }
+  TURF { x -4 y 0.5 z 5 }
+  BLOCK { x -3 y -1.5 z 5 material Slate }
+  BLOCK { x -3 y -0.5 z 5 material Granite }
+  TURF { x -3 y 0.5 z 5 }
+  BLOCK { x -2 y -1.5 z 5 material Slate }
+  BLOCK { x -2 y -0.5 z 5 material Granite }
+  BLOCK { x -2 y 0.5 z 5 material Trail }
+  BLOCK { x -1 y -1.5 z 5 material Slate }
+  BLOCK { x -1 y -0.5 z 5 material Granite }
+  TURF { x -1 y 0.5 z 5 }
+  BLOCK { y -1.5 z 5 material Slate }
+  BLOCK { y -0.5 z 5 material Granite }
+  TURF { y 0.5 z 5 }
+  BLOCK { x 1 y -1.5 z 5 material Slate }
+  BOX_1 { x 1 y -0.96 z 5 material Slate }
+  BLOCK { x 2 y -1.5 z 5 material Slate }
+  BOX_1 { x 2 y -0.96 z 5 material Slate }
+  BLOCK { x 3 y -1.5 z 5 material Slate }
+  BOX_1 { x 3 y -0.96 z 5 material Slate }
+  BLOCK { x 4 y -1.5 z 5 material Slate }
+  BOX_1 { x 4 y -0.96 z 5 material Slate }
+  BLOCK { x 5 y -1.5 z 5 material Slate }
+  BLOCK { x 5 y -0.5 z 5 material Granite }
+  TURF { x 5 y 0.5 z 5 }
+}
+
+rule STREAM {
+  CHANNEL { x 1 y -0.39 z -5 }
+  CHANNEL { x 2 y -0.39 z -5 }
+  CHANNEL { x 3 y -0.39 z -5 }
+  CHANNEL { x 4 y -0.39 z -5 }
+  BOX_2 { x 2.05978 y 0.12 z -2.86591 material Mint }
+  BOX_2 { x 1.26434 y 0.12 z 4.34094 material Mint }
+  BOX_2 { x 2.78837 y 0.12 z 1.9809 material Mint }
+  BOX_2 { x 2.69632 y 0.12 z -1.25361 material Mint }
+  BOX_2 { x 3.35701 y 0.12 z 0.78131 material Mint }
+  BOX_2 { x 3.54048 y 0.12 z 1.67968 material Mint }
+  BOX_2 { x 3.7554 y 0.12 z -0.66439 material Mint }
+  BOX_2 { x 1.22368 y 0.12 z -3.71924 material Mint }
+  BOX_2 { x 3.32573 y 0.12 z -3.53276 material Mint }
+  BOX_2 { x 3.07222 y 0.12 z 1.24916 material Mint }
+  BOX_2 { x 0.87015 y 0.12 z 2.97452 material Mint }
+  BOX_2 { x 0.77212 y 0.12 z 3.84571 material Mint }
+  BOX_2 { x 3.76187 y 0.12 z -3.02254 material Mint }
+  BOX_2 { x 3.33708 y 0.12 z 2.42619 material Mint }
+  BOX_2 { x 1.11251 y 0.12 z 1.768 material Mint }
+  BOX_2 { x 1.10794 y 0.12 z 4.33449 material Mint }
+  BOX_2 { x 3.19875 y 0.12 z 5.03905 material Mint }
+  BOX_2 { x 0.84806 y 0.12 z -1.94721 material Mint }
+  BOX_2 { x 2.94363 y 0.12 z 1.11658 material Mint }
+  BOX_2 { x 1.32373 y 0.12 z 4.06608 material Mint }
+  BOX_2 { x 3.78215 y 0.12 z -2.12006 material Mint }
+  BOX_2 { x 1.18986 y 0.12 z 1.7438 material Mint }
+  DUCK { x 3.65 y 0.12 z 2.77 ry -30 }
+  DUCK { x 1.48 y 0.12 z 4.96 ry 48 s .74 }
+}
+
+rule CHANNEL {
+  11*{z 1} BLOCK { material River }
+}
+
+rule DUCK {
+  BOX_3 { y 0.135 material White }
+  BOX_4 { y 0.36 z 0.19 material White }
+  BOX_5 { y 0.32 z 0.41 material Gold }
+  BOX_6 { x -0.16 y 0.4 z 0.24 material Jet }
+  BOX_6 { x 0.16 y 0.4 z 0.24 material Jet }
+}
+
+rule MILL {
+  BOX_7 { x -2 y 2.5 z -1 material Limewash }
+  BOX_8 { x -4.43 y 2.5 z 1.51 material Cedar }
+  BOX_8 { x -4.43 y 2.5 z -3.51 material Cedar }
+  BOX_8 { x -2.62 y 2.5 z 1.51 material Cedar }
+  BOX_8 { x -2.62 y 2.5 z -3.51 material Cedar }
+  BOX_8 { x -1.38 y 2.5 z 1.51 material Cedar }
+  BOX_8 { x -1.38 y 2.5 z -3.51 material Cedar }
+  BOX_8 { x 0.43 y 2.5 z 1.51 material Cedar }
+  BOX_8 { x 0.43 y 2.5 z -3.51 material Cedar }
+  BOX_9 { x -2 y 1.18 z -1 material Cedar }
+  BOX_9 { x -2 y 3.91 z -1 material Cedar }
+  WINDOW { x -3.55 y 2.58 z 1.57 }
+  WINDOW { x -0.45 y 2.58 z 1.57 }
+  WINDOW { x -4.52 y 2.58 z -2.32 ry -90 }
+  WINDOW { x -4.52 y 2.58 z 0.19 ry -90 }
+  WINDOW { x 0.52 y 2.58 z -2.32 ry 90 }
+  WINDOW { x 0.52 y 2.58 z 0.19 ry 90 }
+  BOX_10 { x -2 y 2.15 z 1.57 material Teal }
+  BOX_11 { x -2 y 1.13 z 1.95 material Honey }
+  BOX_12 { x -1.68 y 2.04 z 1.73 material Gold }
+  BOX_13 { x -2 y 2.79 z 1.7 material Glass }
+  BOX_14 { x -2 y 3.48 z 1.82 material Honey }
+  BOX_15 { x -2 y 4.23 z -1 material Limewash }
+  BOX_16 { x -4.84 y 4.09 z -1 material Cedar }
+  BOX_17 { x -4.84 y 4.4 z -1 material Clay }
+  BOX_16 { x 0.84 y 4.09 z -1 material Cedar }
+  BOX_17 { x 0.84 y 4.4 z -1 material Clay }
+  BOX_18 { x -2 y 4.86 z -1 material Limewash }
+  BOX_16 { x -4.13 y 4.72 z -1 material Cedar }
+  BOX_17 { x -4.13 y 5.03 z -1 material Clay }
+  BOX_16 { x 0.13 y 4.72 z -1 material Cedar }
+  BOX_17 { x 0.13 y 5.03 z -1 material Clay }
+  BOX_19 { x -2 y 5.49 z -1 material Limewash }
+  BOX_16 { x -3.42 y 5.35 z -1 material Cedar }
+  BOX_17 { x -3.42 y 5.66 z -1 material Clay }
+  BOX_16 { x -0.58 y 5.35 z -1 material Cedar }
+  BOX_17 { x -0.58 y 5.66 z -1 material Clay }
+  BOX_20 { x -2 y 6.12 z -1 material Limewash }
+  BOX_16 { x -2.71 y 5.98 z -1 material Cedar }
+  BOX_17 { x -2.71 y 6.29 z -1 material Clay }
+  BOX_16 { x -1.29 y 5.98 z -1 material Cedar }
+  BOX_17 { x -1.29 y 6.29 z -1 material Clay }
+  BOX_21 { x -2 y 6.89 z -1 material Clay }
+  WINDOW { x -2 y 5 z 1.53 s .81 }
+  BOX_22 { x -3.63 y 6.24 z -2.11 material Granite }
+  BOX_23 { x -3.63 y 7.63 z -2.11 material Iron }
+  BOX_24 { x -3.63 y 7.76 z -2.11 material Jet }
+  BOX_25 { x 1.98 y 1.03 z -0.05 material Granite }
+  BOX_26 { x 2.45 y 1.56 z 0.84 material Cedar }
+}
+
+rule WINDOW {
+  BOX_27 { material Iron }
+  BOX_28 { z 0.09 material Glass }
+  BOX_29 { z 0.14 material Cedar }
+  BOX_30 { z 0.14 material Cedar }
+  BOX_31 { y -0.74 z 0.06 material Honey }
+}
+
+rule WHEEL : SPIN {
+  12*{rz 30} PADDLE { }
+  BOX_32 { material Iron }
+  BOX_33 { z 0.61 material Gold }
+}
+
+rule PADDLE {
+  BOX_34 { y 0.73 material Cedar }
+  BOX_35 { y 1.44 z -0.44 material Honey }
+  BOX_36 { y 1.44 z -0.528 material Iron }
+  BOX_35 { y 1.44 z 0.44 material Honey }
+  BOX_36 { y 1.44 z 0.528 material Iron }
+  BOX_37 { y 1.48 material Honey }
+}
+
+rule BRIDGE {
+  PLANKS { x 0.35 y 1.09 z 3.88 }
+  BOX_38 { x 2.5 y 0.9 z 3.27 material Cedar }
+  BOX_39 { x 0.22 y 1.31 z 3.27 material Cedar }
+  BOX_40 { x 0.22 y 1.88 z 3.27 material Gold }
+  BOX_39 { x 4.78 y 1.31 z 3.27 material Cedar }
+  BOX_40 { x 4.78 y 1.88 z 3.27 material Gold }
+  BOX_38 { x 2.5 y 0.9 z 4.49 material Cedar }
+  BOX_39 { x 0.22 y 1.31 z 4.49 material Cedar }
+  BOX_40 { x 0.22 y 1.88 z 4.49 material Gold }
+  BOX_39 { x 4.78 y 1.31 z 4.49 material Cedar }
+  BOX_40 { x 4.78 y 1.88 z 4.49 material Gold }
+}
+
+rule PLANKS {
+  11*{x .43} BOX_41 { material Honey }
+}
+
+rule ORCHARD {
+  FIR { x -6 y 2 z -2 s 1.13 }
+  FIR { x -6.3 y 2 z 0.75 s 0.84 }
+  FIR { x 6 y 2 z -2.9 s 1.3 }
+  FIR { x 5.93 y 1 z 0.18 s 0.92 }
+  BLOCK { x 3.8 y 0.5 z -4.75 material Granite }
+  FIR { x 3.8 y 1 z -4.75 s 0.79 }
+  FIR { x -0.6 y 2 z -4.7 s 1.06 }
+  APPLE { x -5.3 y 1 z 3.2 s .87 }
+}
+
+rule FIR {
+  BOX_42 { y 1.57 material Cedar }
+  BOX_43 { y 1.76 material Pine }
+  BOX_44 { x -1.345 y 1.54 material Pine }
+  BOX_45 { y 1.54 z -1.345 material Pine }
+  BOX_44 { x 1.345 y 1.54 material Pine }
+  BOX_45 { y 1.54 z 1.345 material Pine }
+  BOX_46 { y 2.7 material Pine }
+  BOX_47 { x -1.05 y 2.48 material Pine }
+  BOX_48 { y 2.48 z -1.05 material Pine }
+  BOX_47 { x 1.05 y 2.48 material Pine }
+  BOX_48 { y 2.48 z 1.05 material Pine }
+  BOX_49 { y 3.64 material Pine }
+  BOX_50 { x -0.755 y 3.42 material Pine }
+  BOX_51 { y 3.42 z -0.755 material Pine }
+  BOX_50 { x 0.755 y 3.42 material Pine }
+  BOX_51 { y 3.42 z 0.755 material Pine }
+  BOX_52 { y 4.58 material Lime }
+  BOX_53 { x -0.46 y 4.36 material Pine }
+  BOX_54 { y 4.36 z -0.46 material Pine }
+  BOX_53 { x 0.46 y 4.36 material Pine }
+  BOX_54 { y 4.36 z 0.46 material Pine }
+}
+
+rule APPLE {
+  BOX_55 { y 1.35 material Cedar }
+  BOX_56 { y 2.45 material Lime }
+  BOX_56 { x 0.72 y 2.25 material Lime }
+  BOX_56 { x -0.72 y 2.25 material Lime }
+  BOX_56 { y 2.25 z 0.78 material Lime }
+  BOX_56 { y 2.25 z -0.78 material Lime }
+  BOX_56 { y 3.29 material Lime }
+  BOX_57 { x 0.5 y 2.39 z 1.55 material Red }
+  BOX_57 { x -0.5 y 1.88 z 1.55 material Red }
+  BOX_57 { x 1.54 y 2.12 z 0.1 material Red }
+  BOX_57 { x 0.1 y 3.12 z 0.82 material Red }
+}
+
+rule GARDEN {
+  BLOOM { x -4 y 1 z 2.8 s 1 }
+  BLOOM { x -3.2 y 1 z 3.2 s 0.74 }
+  BLOOM { x -0.7 y 1 z 3 s 1.23 }
+  BLOOM { x -4.3 y 1 z 4.65 s 1.23 }
+  BLOOM { x 5.6 y 1 z 2.14 s 1 }
+  BLOOM { x 5.3 y 1 z 1.4 s 1 }
+  BLOOM { x 6.21 y 1 z 2.8 s 0.74 }
+  BLOOM { x -1 y 1 z 4.94 s 0.74 }
+  BLOOM { x -3.35 y 1 z 4.55 s 0.74 }
+  BLOOM { x -5 y 1 z 1.65 s 0.74 }
+  BLOOM { x -0.04 y 1 z 2.76 s 0.74 }
+  BLOOM { x 5 y 1 z -1.1 s 1 }
+  BLOOM { x 5.4 y 1 z 4.83 s 1.23 }
+}
+
+rule BLOOM {
+  BOX_58 { y 0.24 material Leaf }
+  BOX_59 { x 0.1 y 0.2 material Leaf }
+  BOX_60 { y 0.52 material Red }
+  BOX_61 { y 0.64 material Amber }
+}
+
+// Local box faces, counterclockwise winding and outward normals.
+
+rule BLOCK {
+  FACE_0 { z 0.5 }
+  FACE_0 { z -0.5 ry 180 }
+  FACE_0 { x 0.5 ry 90 }
+  FACE_0 { x -0.5 ry -90 }
+  FACE_0 { y 0.5 rx -90 }
+  FACE_0 { y -0.5 rx 90 }
+}
+
+rule BOX_1 {
+  FACE_1 { z 0.5 }
+  FACE_1 { z -0.5 ry 180 }
+  FACE_1 { x 0.5 ry 90 }
+  FACE_1 { x -0.5 ry -90 }
+  FACE_0 { y 0.085 rx -90 }
+  FACE_0 { y -0.085 rx 90 }
+}
+
+rule BOX_2 {
+  FACE_2 { z 0.03 }
+  FACE_2 { z -0.03 ry 180 }
+  FACE_3 { x 0.13 ry 90 }
+  FACE_3 { x -0.13 ry -90 }
+  FACE_4 { y 0.009 rx -90 }
+  FACE_4 { y -0.009 rx 90 }
+}
+
+rule BOX_3 {
+  FACE_5 { z 0.305 }
+  FACE_5 { z -0.305 ry 180 }
+  FACE_6 { x 0.215 ry 90 }
+  FACE_6 { x -0.215 ry -90 }
+  FACE_7 { y 0.14 rx -90 }
+  FACE_7 { y -0.14 rx 90 }
+}
+
+rule BOX_4 {
+  FACE_8 { z 0.16 }
+  FACE_8 { z -0.16 ry 180 }
+  FACE_8 { x 0.16 ry 90 }
+  FACE_8 { x -0.16 ry -90 }
+  FACE_8 { y 0.16 rx -90 }
+  FACE_8 { y -0.16 rx 90 }
+}
+
+rule BOX_5 {
+  FACE_9 { z 0.09 }
+  FACE_9 { z -0.09 ry 180 }
+  FACE_10 { x 0.13 ry 90 }
+  FACE_10 { x -0.13 ry -90 }
+  FACE_11 { y 0.05 rx -90 }
+  FACE_11 { y -0.05 rx 90 }
+}
+
+rule BOX_6 {
+  FACE_12 { z 0.0275 }
+  FACE_12 { z -0.0275 ry 180 }
+  FACE_13 { x 0.02 ry 90 }
+  FACE_13 { x -0.02 ry -90 }
+  FACE_12 { y 0.0275 rx -90 }
+  FACE_12 { y -0.0275 rx 90 }
+}
+
+rule BOX_7 {
+  FACE_14 { z 2.5 }
+  FACE_14 { z -2.5 ry 180 }
+  FACE_14 { x 2.5 ry 90 }
+  FACE_14 { x -2.5 ry -90 }
+  FACE_15 { y 1.5 rx -90 }
+  FACE_15 { y -1.5 rx 90 }
+}
+
+rule BOX_8 {
+  FACE_16 { z 0.12 }
+  FACE_16 { z -0.12 ry 180 }
+  FACE_16 { x 0.12 ry 90 }
+  FACE_16 { x -0.12 ry -90 }
+  FACE_17 { y 1.53 rx -90 }
+  FACE_17 { y -1.53 rx 90 }
+}
+
+rule BOX_9 {
+  FACE_18 { z 2.59 }
+  FACE_18 { z -2.59 ry 180 }
+  FACE_19 { x 2.575 ry 90 }
+  FACE_19 { x -2.575 ry -90 }
+  FACE_20 { y 0.14 rx -90 }
+  FACE_20 { y -0.14 rx 90 }
+}
+
+rule BOX_10 {
+  FACE_21 { z 0.11 }
+  FACE_21 { z -0.11 ry 180 }
+  FACE_22 { x 0.52 ry 90 }
+  FACE_22 { x -0.52 ry -90 }
+  FACE_23 { y 1.15 rx -90 }
+  FACE_23 { y -1.15 rx 90 }
+}
+
+rule BOX_11 {
+  FACE_24 { z 0.38 }
+  FACE_24 { z -0.38 ry 180 }
+  FACE_25 { x 0.785 ry 90 }
+  FACE_25 { x -0.785 ry -90 }
+  FACE_26 { y 0.125 rx -90 }
+  FACE_26 { y -0.125 rx 90 }
+}
+
+rule BOX_12 {
+  FACE_27 { z 0.07 }
+  FACE_27 { z -0.07 ry 180 }
+  FACE_27 { x 0.07 ry 90 }
+  FACE_27 { x -0.07 ry -90 }
+  FACE_27 { y 0.07 rx -90 }
+  FACE_27 { y -0.07 rx 90 }
+}
+
+rule BOX_13 {
+  FACE_28 { z 0.03 }
+  FACE_28 { z -0.03 ry 180 }
+  FACE_29 { x 0.29 ry 90 }
+  FACE_29 { x -0.29 ry -90 }
+  FACE_30 { y 0.26 rx -90 }
+  FACE_30 { y -0.26 rx 90 }
+}
+
+rule BOX_14 {
+  FACE_31 { z 0.44 }
+  FACE_31 { z -0.44 ry 180 }
+  FACE_32 { x 0.88 ry 90 }
+  FACE_32 { x -0.88 ry -90 }
+  FACE_33 { y 0.09 rx -90 }
+  FACE_33 { y -0.09 rx 90 }
+}
+
+rule BOX_15 {
+  FACE_34 { z 2.5 }
+  FACE_34 { z -2.5 ry 180 }
+  FACE_34 { x 2.5 ry 90 }
+  FACE_34 { x -2.5 ry -90 }
+  FACE_15 { y 0.33 rx -90 }
+  FACE_15 { y -0.33 rx 90 }
+}
+
+rule BOX_16 {
+  FACE_35 { z 3.05 }
+  FACE_35 { z -3.05 ry 180 }
+  FACE_36 { x 0.44 ry 90 }
+  FACE_36 { x -0.44 ry -90 }
+  FACE_37 { y 0.17 rx -90 }
+  FACE_37 { y -0.17 rx 90 }
+}
+
+rule BOX_17 {
+  FACE_38 { z 3.08 }
+  FACE_38 { z -3.08 ry 180 }
+  FACE_39 { x 0.46 ry 90 }
+  FACE_39 { x -0.46 ry -90 }
+  FACE_40 { y 0.22 rx -90 }
+  FACE_40 { y -0.22 rx 90 }
+}
+
+rule BOX_18 {
+  FACE_41 { z 2.5 }
+  FACE_41 { z -2.5 ry 180 }
+  FACE_34 { x 1.825 ry 90 }
+  FACE_34 { x -1.825 ry -90 }
+  FACE_42 { y 0.33 rx -90 }
+  FACE_42 { y -0.33 rx 90 }
+}
+
+rule BOX_19 {
+  FACE_43 { z 2.5 }
+  FACE_43 { z -2.5 ry 180 }
+  FACE_34 { x 1.15 ry 90 }
+  FACE_34 { x -1.15 ry -90 }
+  FACE_44 { y 0.33 rx -90 }
+  FACE_44 { y -0.33 rx 90 }
+}
+
+rule BOX_20 {
+  FACE_45 { z 2.5 }
+  FACE_45 { z -2.5 ry 180 }
+  FACE_34 { x 0.475 ry 90 }
+  FACE_34 { x -0.475 ry -90 }
+  FACE_46 { y 0.33 rx -90 }
+  FACE_46 { y -0.33 rx 90 }
+}
+
+rule BOX_21 {
+  FACE_47 { z 3.13 }
+  FACE_47 { z -3.13 ry 180 }
+  FACE_48 { x 0.435 ry 90 }
+  FACE_48 { x -0.435 ry -90 }
+  FACE_49 { y 0.31 rx -90 }
+  FACE_49 { y -0.31 rx 90 }
+}
+
+rule BOX_22 {
+  FACE_50 { z 0.41 }
+  FACE_50 { z -0.41 ry 180 }
+  FACE_51 { x 0.4 ry 90 }
+  FACE_51 { x -0.4 ry -90 }
+  FACE_52 { y 1.33 rx -90 }
+  FACE_52 { y -1.33 rx 90 }
+}
+
+rule BOX_23 {
+  FACE_53 { z 0.5 }
+  FACE_53 { z -0.5 ry 180 }
+  FACE_53 { x 0.5 ry 90 }
+  FACE_53 { x -0.5 ry -90 }
+  FACE_0 { y 0.12 rx -90 }
+  FACE_0 { y -0.12 rx 90 }
+}
+
+rule BOX_24 {
+  FACE_54 { z 0.32 }
+  FACE_54 { z -0.32 ry 180 }
+  FACE_55 { x 0.31 ry 90 }
+  FACE_55 { x -0.31 ry -90 }
+  FACE_56 { y 0.03 rx -90 }
+  FACE_56 { y -0.03 rx 90 }
+}
+
+rule BOX_25 {
+  FACE_57 { z 0.5 }
+  FACE_57 { z -0.5 ry 180 }
+  FACE_58 { x 1.495 ry 90 }
+  FACE_58 { x -1.495 ry -90 }
+  FACE_59 { y 1.03 rx -90 }
+  FACE_59 { y -1.03 rx 90 }
+}
+
+rule BOX_26 {
+  FACE_60 { z 0.625 }
+  FACE_60 { z -0.625 ry 180 }
+  FACE_61 { x 0.21 ry 90 }
+  FACE_61 { x -0.21 ry -90 }
+  FACE_62 { y 0.21 rx -90 }
+  FACE_62 { y -0.21 rx 90 }
+}
+
+rule BOX_27 {
+  FACE_63 { z 0.075 }
+  FACE_63 { z -0.075 ry 180 }
+  FACE_64 { x 0.595 ry 90 }
+  FACE_64 { x -0.595 ry -90 }
+  FACE_65 { y 0.7 rx -90 }
+  FACE_65 { y -0.7 rx 90 }
+}
+
+rule BOX_28 {
+  FACE_66 { z 0.03 }
+  FACE_66 { z -0.03 ry 180 }
+  FACE_67 { x 0.5 ry 90 }
+  FACE_67 { x -0.5 ry -90 }
+  FACE_68 { y 0.6 rx -90 }
+  FACE_68 { y -0.6 rx 90 }
+}
+
+rule BOX_29 {
+  FACE_69 { z 0.04 }
+  FACE_69 { z -0.04 ry 180 }
+  FACE_70 { x 0.0475 ry 90 }
+  FACE_70 { x -0.0475 ry -90 }
+  FACE_71 { y 0.63 rx -90 }
+  FACE_71 { y -0.63 rx 90 }
+}
+
+rule BOX_30 {
+  FACE_72 { z 0.04 }
+  FACE_72 { z -0.04 ry 180 }
+  FACE_73 { x 0.53 ry 90 }
+  FACE_73 { x -0.53 ry -90 }
+  FACE_74 { y 0.05 rx -90 }
+  FACE_74 { y -0.05 rx 90 }
+}
+
+rule BOX_31 {
+  FACE_75 { z 0.205 }
+  FACE_75 { z -0.205 ry 180 }
+  FACE_76 { x 0.71 ry 90 }
+  FACE_76 { x -0.71 ry -90 }
+  FACE_77 { y 0.08 rx -90 }
+  FACE_77 { y -0.08 rx 90 }
+}
+
+rule BOX_32 {
+  FACE_78 { z 0.57 }
+  FACE_78 { z -0.57 ry 180 }
+  FACE_79 { x 0.29 ry 90 }
+  FACE_79 { x -0.29 ry -90 }
+  FACE_80 { y 0.29 rx -90 }
+  FACE_80 { y -0.29 rx 90 }
+}
+
+rule BOX_33 {
+  FACE_8 { z 0.085 }
+  FACE_8 { z -0.085 ry 180 }
+  FACE_81 { x 0.16 ry 90 }
+  FACE_81 { x -0.16 ry -90 }
+  FACE_82 { y 0.16 rx -90 }
+  FACE_82 { y -0.16 rx 90 }
+}
+
+rule BOX_34 {
+  FACE_83 { z 0.165 }
+  FACE_83 { z -0.165 ry 180 }
+  FACE_84 { x 0.08 ry 90 }
+  FACE_84 { x -0.08 ry -90 }
+  FACE_85 { y 0.74 rx -90 }
+  FACE_85 { y -0.74 rx 90 }
+}
+
+rule BOX_35 {
+  FACE_86 { z 0.07 }
+  FACE_86 { z -0.07 ry 180 }
+  FACE_87 { x 0.402 ry 90 }
+  FACE_87 { x -0.402 ry -90 }
+  FACE_88 { y 0.095 rx -90 }
+  FACE_88 { y -0.095 rx 90 }
+}
+
+rule BOX_36 {
+  FACE_89 { z 0.04 }
+  FACE_89 { z -0.04 ry 180 }
+  FACE_90 { x 0.06 ry 90 }
+  FACE_90 { x -0.06 ry -90 }
+  FACE_91 { y 0.06 rx -90 }
+  FACE_91 { y -0.06 rx 90 }
+}
+
+rule BOX_37 {
+  FACE_92 { z 0.41 }
+  FACE_92 { z -0.41 ry 180 }
+  FACE_93 { x 0.07 ry 90 }
+  FACE_93 { x -0.07 ry -90 }
+  FACE_94 { y 0.225 rx -90 }
+  FACE_94 { y -0.225 rx 90 }
+}
+
+rule BOX_38 {
+  FACE_95 { z 0.125 }
+  FACE_95 { z -0.125 ry 180 }
+  FACE_96 { x 2.63 ry 90 }
+  FACE_96 { x -2.63 ry -90 }
+  FACE_97 { y 0.135 rx -90 }
+  FACE_97 { y -0.135 rx 90 }
+}
+
+rule BOX_39 {
+  FACE_98 { z 0.145 }
+  FACE_98 { z -0.145 ry 180 }
+  FACE_98 { x 0.145 ry 90 }
+  FACE_98 { x -0.145 ry -90 }
+  FACE_99 { y 0.53 rx -90 }
+  FACE_99 { y -0.53 rx 90 }
+}
+
+rule BOX_40 {
+  FACE_100 { z 0.17 }
+  FACE_100 { z -0.17 ry 180 }
+  FACE_100 { x 0.17 ry 90 }
+  FACE_100 { x -0.17 ry -90 }
+  FACE_101 { y 0.06 rx -90 }
+  FACE_101 { y -0.06 rx 90 }
+}
+
+rule BOX_41 {
+  FACE_102 { z 0.71 }
+  FACE_102 { z -0.71 ry 180 }
+  FACE_103 { x 0.205 ry 90 }
+  FACE_103 { x -0.205 ry -90 }
+  FACE_104 { y 0.105 rx -90 }
+  FACE_104 { y -0.105 rx 90 }
+}
+
+rule BOX_42 {
+  FACE_105 { z 0.285 }
+  FACE_105 { z -0.285 ry 180 }
+  FACE_105 { x 0.285 ry 90 }
+  FACE_105 { x -0.285 ry -90 }
+  FACE_106 { y 1.57 rx -90 }
+  FACE_106 { y -1.57 rx 90 }
+}
+
+rule BOX_43 {
+  FACE_107 { z 1.345 }
+  FACE_107 { z -1.345 ry 180 }
+  FACE_107 { x 1.345 ry 90 }
+  FACE_107 { x -1.345 ry -90 }
+  FACE_108 { y 0.51 rx -90 }
+  FACE_108 { y -0.51 rx 90 }
+}
+
+rule BOX_44 {
+  FACE_109 { z 0.6994 }
+  FACE_109 { z -0.6994 ry 180 }
+  FACE_110 { x 0.18 ry 90 }
+  FACE_110 { x -0.18 ry -90 }
+  FACE_111 { y 0.29 rx -90 }
+  FACE_111 { y -0.29 rx 90 }
+}
+
+rule BOX_45 {
+  FACE_110 { z 0.18 }
+  FACE_110 { z -0.18 ry 180 }
+  FACE_109 { x 0.6994 ry 90 }
+  FACE_109 { x -0.6994 ry -90 }
+  FACE_112 { y 0.29 rx -90 }
+  FACE_112 { y -0.29 rx 90 }
+}
+
+rule BOX_46 {
+  FACE_113 { z 1.05 }
+  FACE_113 { z -1.05 ry 180 }
+  FACE_113 { x 1.05 ry 90 }
+  FACE_113 { x -1.05 ry -90 }
+  FACE_114 { y 0.51 rx -90 }
+  FACE_114 { y -0.51 rx 90 }
+}
+
+rule BOX_47 {
+  FACE_109 { z 0.546 }
+  FACE_109 { z -0.546 ry 180 }
+  FACE_115 { x 0.18 ry 90 }
+  FACE_115 { x -0.18 ry -90 }
+  FACE_116 { y 0.29 rx -90 }
+  FACE_116 { y -0.29 rx 90 }
+}
+
+rule BOX_48 {
+  FACE_115 { z 0.18 }
+  FACE_115 { z -0.18 ry 180 }
+  FACE_109 { x 0.546 ry 90 }
+  FACE_109 { x -0.546 ry -90 }
+  FACE_117 { y 0.29 rx -90 }
+  FACE_117 { y -0.29 rx 90 }
+}
+
+rule BOX_49 {
+  FACE_118 { z 0.755 }
+  FACE_118 { z -0.755 ry 180 }
+  FACE_118 { x 0.755 ry 90 }
+  FACE_118 { x -0.755 ry -90 }
+  FACE_119 { y 0.51 rx -90 }
+  FACE_119 { y -0.51 rx 90 }
+}
+
+rule BOX_50 {
+  FACE_109 { z 0.3926 }
+  FACE_109 { z -0.3926 ry 180 }
+  FACE_120 { x 0.18 ry 90 }
+  FACE_120 { x -0.18 ry -90 }
+  FACE_121 { y 0.29 rx -90 }
+  FACE_121 { y -0.29 rx 90 }
+}
+
+rule BOX_51 {
+  FACE_120 { z 0.18 }
+  FACE_120 { z -0.18 ry 180 }
+  FACE_109 { x 0.3926 ry 90 }
+  FACE_109 { x -0.3926 ry -90 }
+  FACE_122 { y 0.29 rx -90 }
+  FACE_122 { y -0.29 rx 90 }
+}
+
+rule BOX_52 {
+  FACE_123 { z 0.46 }
+  FACE_123 { z -0.46 ry 180 }
+  FACE_123 { x 0.46 ry 90 }
+  FACE_123 { x -0.46 ry -90 }
+  FACE_124 { y 0.51 rx -90 }
+  FACE_124 { y -0.51 rx 90 }
+}
+
+rule BOX_53 {
+  FACE_109 { z 0.2392 }
+  FACE_109 { z -0.2392 ry 180 }
+  FACE_125 { x 0.18 ry 90 }
+  FACE_125 { x -0.18 ry -90 }
+  FACE_126 { y 0.29 rx -90 }
+  FACE_126 { y -0.29 rx 90 }
+}
+
+rule BOX_54 {
+  FACE_125 { z 0.18 }
+  FACE_125 { z -0.18 ry 180 }
+  FACE_109 { x 0.2392 ry 90 }
+  FACE_109 { x -0.2392 ry -90 }
+  FACE_127 { y 0.29 rx -90 }
+  FACE_127 { y -0.29 rx 90 }
+}
+
+rule BOX_55 {
+  FACE_128 { z 0.3 }
+  FACE_128 { z -0.3 ry 180 }
+  FACE_128 { x 0.3 ry 90 }
+  FACE_128 { x -0.3 ry -90 }
+  FACE_129 { y 1.35 rx -90 }
+  FACE_129 { y -1.35 rx 90 }
+}
+
+rule BOX_56 {
+  FACE_130 { z 0.795 }
+  FACE_130 { z -0.795 ry 180 }
+  FACE_130 { x 0.795 ry 90 }
+  FACE_130 { x -0.795 ry -90 }
+  FACE_131 { y 0.655 rx -90 }
+  FACE_131 { y -0.655 rx 90 }
+}
+
+rule BOX_57 {
+  FACE_99 { z 0.145 }
+  FACE_99 { z -0.145 ry 180 }
+  FACE_99 { x 0.145 ry 90 }
+  FACE_99 { x -0.145 ry -90 }
+  FACE_99 { y 0.145 rx -90 }
+  FACE_99 { y -0.145 rx 90 }
+}
+
+rule BOX_58 {
+  FACE_132 { z 0.04 }
+  FACE_132 { z -0.04 ry 180 }
+  FACE_132 { x 0.04 ry 90 }
+  FACE_132 { x -0.04 ry -90 }
+  FACE_133 { y 0.24 rx -90 }
+  FACE_133 { y -0.24 rx 90 }
+}
+
+rule BOX_59 {
+  FACE_134 { z 0.055 }
+  FACE_134 { z -0.055 ry 180 }
+  FACE_135 { x 0.105 ry 90 }
+  FACE_135 { x -0.105 ry -90 }
+  FACE_136 { y 0.0575 rx -90 }
+  FACE_136 { y -0.0575 rx 90 }
+}
+
+rule BOX_60 {
+  FACE_137 { z 0.14 }
+  FACE_137 { z -0.14 ry 180 }
+  FACE_137 { x 0.14 ry 90 }
+  FACE_137 { x -0.14 ry -90 }
+  FACE_138 { y 0.11 rx -90 }
+  FACE_138 { y -0.11 rx 90 }
+}
+
+rule BOX_61 {
+  FACE_139 { z 0.075 }
+  FACE_139 { z -0.075 ry 180 }
+  FACE_139 { x 0.075 ry 90 }
+  FACE_139 { x -0.075 ry -90 }
+  FACE_140 { y 0.03 rx -90 }
+  FACE_140 { y -0.03 rx 90 }
+}
+
+rule GRASS {
+  FACE_0 { }
+}
+
+rule FACE_0 {
+  VERTEX { x -0.5 y -0.5 u 0 v 0 }
+  VERTEX { x 0.5 y -0.5 u 1 v 0 }
+  VERTEX { x 0.5 y 0.5 u 1 v 1 }
+  VERTEX { x -0.5 y -0.5 u 0 v 0 }
+  VERTEX { x 0.5 y 0.5 u 1 v 1 }
+  VERTEX { x -0.5 y 0.5 u 0 v 1 }
+}
+
+rule FACE_1 {
+  VERTEX { x -0.5 y -0.085 u 0 v 0 }
+  VERTEX { x 0.5 y -0.085 u 1 v 0 }
+  VERTEX { x 0.5 y 0.085 u 1 v 1 }
+  VERTEX { x -0.5 y -0.085 u 0 v 0 }
+  VERTEX { x 0.5 y 0.085 u 1 v 1 }
+  VERTEX { x -0.5 y 0.085 u 0 v 1 }
+}
+
+rule FACE_2 {
+  VERTEX { x -0.13 y -0.009 u 0 v 0 }
+  VERTEX { x 0.13 y -0.009 u 1 v 0 }
+  VERTEX { x 0.13 y 0.009 u 1 v 1 }
+  VERTEX { x -0.13 y -0.009 u 0 v 0 }
+  VERTEX { x 0.13 y 0.009 u 1 v 1 }
+  VERTEX { x -0.13 y 0.009 u 0 v 1 }
+}
+
+rule FACE_3 {
+  VERTEX { x -0.03 y -0.009 u 0 v 0 }
+  VERTEX { x 0.03 y -0.009 u 1 v 0 }
+  VERTEX { x 0.03 y 0.009 u 1 v 1 }
+  VERTEX { x -0.03 y -0.009 u 0 v 0 }
+  VERTEX { x 0.03 y 0.009 u 1 v 1 }
+  VERTEX { x -0.03 y 0.009 u 0 v 1 }
+}
+
+rule FACE_4 {
+  VERTEX { x -0.13 y -0.03 u 0 v 0 }
+  VERTEX { x 0.13 y -0.03 u 1 v 0 }
+  VERTEX { x 0.13 y 0.03 u 1 v 1 }
+  VERTEX { x -0.13 y -0.03 u 0 v 0 }
+  VERTEX { x 0.13 y 0.03 u 1 v 1 }
+  VERTEX { x -0.13 y 0.03 u 0 v 1 }
+}
+
+rule FACE_5 {
+  VERTEX { x -0.215 y -0.14 u 0 v 0 }
+  VERTEX { x 0.215 y -0.14 u 1 v 0 }
+  VERTEX { x 0.215 y 0.14 u 1 v 1 }
+  VERTEX { x -0.215 y -0.14 u 0 v 0 }
+  VERTEX { x 0.215 y 0.14 u 1 v 1 }
+  VERTEX { x -0.215 y 0.14 u 0 v 1 }
+}
+
+rule FACE_6 {
+  VERTEX { x -0.305 y -0.14 u 0 v 0 }
+  VERTEX { x 0.305 y -0.14 u 1 v 0 }
+  VERTEX { x 0.305 y 0.14 u 1 v 1 }
+  VERTEX { x -0.305 y -0.14 u 0 v 0 }
+  VERTEX { x 0.305 y 0.14 u 1 v 1 }
+  VERTEX { x -0.305 y 0.14 u 0 v 1 }
+}
+
+rule FACE_7 {
+  VERTEX { x -0.215 y -0.305 u 0 v 0 }
+  VERTEX { x 0.215 y -0.305 u 1 v 0 }
+  VERTEX { x 0.215 y 0.305 u 1 v 1 }
+  VERTEX { x -0.215 y -0.305 u 0 v 0 }
+  VERTEX { x 0.215 y 0.305 u 1 v 1 }
+  VERTEX { x -0.215 y 0.305 u 0 v 1 }
+}
+
+rule FACE_8 {
+  VERTEX { x -0.16 y -0.16 u 0 v 0 }
+  VERTEX { x 0.16 y -0.16 u 1 v 0 }
+  VERTEX { x 0.16 y 0.16 u 1 v 1 }
+  VERTEX { x -0.16 y -0.16 u 0 v 0 }
+  VERTEX { x 0.16 y 0.16 u 1 v 1 }
+  VERTEX { x -0.16 y 0.16 u 0 v 1 }
+}
+
+rule FACE_9 {
+  VERTEX { x -0.13 y -0.05 u 0 v 0 }
+  VERTEX { x 0.13 y -0.05 u 1 v 0 }
+  VERTEX { x 0.13 y 0.05 u 1 v 1 }
+  VERTEX { x -0.13 y -0.05 u 0 v 0 }
+  VERTEX { x 0.13 y 0.05 u 1 v 1 }
+  VERTEX { x -0.13 y 0.05 u 0 v 1 }
+}
+
+rule FACE_10 {
+  VERTEX { x -0.09 y -0.05 u 0 v 0 }
+  VERTEX { x 0.09 y -0.05 u 1 v 0 }
+  VERTEX { x 0.09 y 0.05 u 1 v 1 }
+  VERTEX { x -0.09 y -0.05 u 0 v 0 }
+  VERTEX { x 0.09 y 0.05 u 1 v 1 }
+  VERTEX { x -0.09 y 0.05 u 0 v 1 }
+}
+
+rule FACE_11 {
+  VERTEX { x -0.13 y -0.09 u 0 v 0 }
+  VERTEX { x 0.13 y -0.09 u 1 v 0 }
+  VERTEX { x 0.13 y 0.09 u 1 v 1 }
+  VERTEX { x -0.13 y -0.09 u 0 v 0 }
+  VERTEX { x 0.13 y 0.09 u 1 v 1 }
+  VERTEX { x -0.13 y 0.09 u 0 v 1 }
+}
+
+rule FACE_12 {
+  VERTEX { x -0.02 y -0.0275 u 0 v 0 }
+  VERTEX { x 0.02 y -0.0275 u 1 v 0 }
+  VERTEX { x 0.02 y 0.0275 u 1 v 1 }
+  VERTEX { x -0.02 y -0.0275 u 0 v 0 }
+  VERTEX { x 0.02 y 0.0275 u 1 v 1 }
+  VERTEX { x -0.02 y 0.0275 u 0 v 1 }
+}
+
+rule FACE_13 {
+  VERTEX { x -0.0275 y -0.0275 u 0 v 0 }
+  VERTEX { x 0.0275 y -0.0275 u 1 v 0 }
+  VERTEX { x 0.0275 y 0.0275 u 1 v 1 }
+  VERTEX { x -0.0275 y -0.0275 u 0 v 0 }
+  VERTEX { x 0.0275 y 0.0275 u 1 v 1 }
+  VERTEX { x -0.0275 y 0.0275 u 0 v 1 }
+}
+
+rule FACE_14 {
+  VERTEX { x -2.5 y -1.5 u 0 v 0 }
+  VERTEX { x 2.5 y -1.5 u 5 v 0 }
+  VERTEX { x 2.5 y 1.5 u 5 v 3 }
+  VERTEX { x -2.5 y -1.5 u 0 v 0 }
+  VERTEX { x 2.5 y 1.5 u 5 v 3 }
+  VERTEX { x -2.5 y 1.5 u 0 v 3 }
+}
+
+rule FACE_15 {
+  VERTEX { x -2.5 y -2.5 u 0 v 0 }
+  VERTEX { x 2.5 y -2.5 u 5 v 0 }
+  VERTEX { x 2.5 y 2.5 u 5 v 5 }
+  VERTEX { x -2.5 y -2.5 u 0 v 0 }
+  VERTEX { x 2.5 y 2.5 u 5 v 5 }
+  VERTEX { x -2.5 y 2.5 u 0 v 5 }
+}
+
+rule FACE_16 {
+  VERTEX { x -0.12 y -1.53 u 0 v 0 }
+  VERTEX { x 0.12 y -1.53 u 1 v 0 }
+  VERTEX { x 0.12 y 1.53 u 1 v 3 }
+  VERTEX { x -0.12 y -1.53 u 0 v 0 }
+  VERTEX { x 0.12 y 1.53 u 1 v 3 }
+  VERTEX { x -0.12 y 1.53 u 0 v 3 }
+}
+
+rule FACE_17 {
+  VERTEX { x -0.12 y -0.12 u 0 v 0 }
+  VERTEX { x 0.12 y -0.12 u 1 v 0 }
+  VERTEX { x 0.12 y 0.12 u 1 v 1 }
+  VERTEX { x -0.12 y -0.12 u 0 v 0 }
+  VERTEX { x 0.12 y 0.12 u 1 v 1 }
+  VERTEX { x -0.12 y 0.12 u 0 v 1 }
+}
+
+rule FACE_18 {
+  VERTEX { x -2.575 y -0.14 u 0 v 0 }
+  VERTEX { x 2.575 y -0.14 u 5 v 0 }
+  VERTEX { x 2.575 y 0.14 u 5 v 1 }
+  VERTEX { x -2.575 y -0.14 u 0 v 0 }
+  VERTEX { x 2.575 y 0.14 u 5 v 1 }
+  VERTEX { x -2.575 y 0.14 u 0 v 1 }
+}
+
+rule FACE_19 {
+  VERTEX { x -2.59 y -0.14 u 0 v 0 }
+  VERTEX { x 2.59 y -0.14 u 5 v 0 }
+  VERTEX { x 2.59 y 0.14 u 5 v 1 }
+  VERTEX { x -2.59 y -0.14 u 0 v 0 }
+  VERTEX { x 2.59 y 0.14 u 5 v 1 }
+  VERTEX { x -2.59 y 0.14 u 0 v 1 }
+}
+
+rule FACE_20 {
+  VERTEX { x -2.575 y -2.59 u 0 v 0 }
+  VERTEX { x 2.575 y -2.59 u 5 v 0 }
+  VERTEX { x 2.575 y 2.59 u 5 v 5 }
+  VERTEX { x -2.575 y -2.59 u 0 v 0 }
+  VERTEX { x 2.575 y 2.59 u 5 v 5 }
+  VERTEX { x -2.575 y 2.59 u 0 v 5 }
+}
+
+rule FACE_21 {
+  VERTEX { x -0.52 y -1.15 u 0 v 0 }
+  VERTEX { x 0.52 y -1.15 u 1 v 0 }
+  VERTEX { x 0.52 y 1.15 u 1 v 2 }
+  VERTEX { x -0.52 y -1.15 u 0 v 0 }
+  VERTEX { x 0.52 y 1.15 u 1 v 2 }
+  VERTEX { x -0.52 y 1.15 u 0 v 2 }
+}
+
+rule FACE_22 {
+  VERTEX { x -0.11 y -1.15 u 0 v 0 }
+  VERTEX { x 0.11 y -1.15 u 1 v 0 }
+  VERTEX { x 0.11 y 1.15 u 1 v 2 }
+  VERTEX { x -0.11 y -1.15 u 0 v 0 }
+  VERTEX { x 0.11 y 1.15 u 1 v 2 }
+  VERTEX { x -0.11 y 1.15 u 0 v 2 }
+}
+
+rule FACE_23 {
+  VERTEX { x -0.52 y -0.11 u 0 v 0 }
+  VERTEX { x 0.52 y -0.11 u 1 v 0 }
+  VERTEX { x 0.52 y 0.11 u 1 v 1 }
+  VERTEX { x -0.52 y -0.11 u 0 v 0 }
+  VERTEX { x 0.52 y 0.11 u 1 v 1 }
+  VERTEX { x -0.52 y 0.11 u 0 v 1 }
+}
+
+rule FACE_24 {
+  VERTEX { x -0.785 y -0.125 u 0 v 0 }
+  VERTEX { x 0.785 y -0.125 u 2 v 0 }
+  VERTEX { x 0.785 y 0.125 u 2 v 1 }
+  VERTEX { x -0.785 y -0.125 u 0 v 0 }
+  VERTEX { x 0.785 y 0.125 u 2 v 1 }
+  VERTEX { x -0.785 y 0.125 u 0 v 1 }
+}
+
+rule FACE_25 {
+  VERTEX { x -0.38 y -0.125 u 0 v 0 }
+  VERTEX { x 0.38 y -0.125 u 1 v 0 }
+  VERTEX { x 0.38 y 0.125 u 1 v 1 }
+  VERTEX { x -0.38 y -0.125 u 0 v 0 }
+  VERTEX { x 0.38 y 0.125 u 1 v 1 }
+  VERTEX { x -0.38 y 0.125 u 0 v 1 }
+}
+
+rule FACE_26 {
+  VERTEX { x -0.785 y -0.38 u 0 v 0 }
+  VERTEX { x 0.785 y -0.38 u 2 v 0 }
+  VERTEX { x 0.785 y 0.38 u 2 v 1 }
+  VERTEX { x -0.785 y -0.38 u 0 v 0 }
+  VERTEX { x 0.785 y 0.38 u 2 v 1 }
+  VERTEX { x -0.785 y 0.38 u 0 v 1 }
+}
+
+rule FACE_27 {
+  VERTEX { x -0.07 y -0.07 u 0 v 0 }
+  VERTEX { x 0.07 y -0.07 u 1 v 0 }
+  VERTEX { x 0.07 y 0.07 u 1 v 1 }
+  VERTEX { x -0.07 y -0.07 u 0 v 0 }
+  VERTEX { x 0.07 y 0.07 u 1 v 1 }
+  VERTEX { x -0.07 y 0.07 u 0 v 1 }
+}
+
+rule FACE_28 {
+  VERTEX { x -0.29 y -0.26 u 0 v 0 }
+  VERTEX { x 0.29 y -0.26 u 1 v 0 }
+  VERTEX { x 0.29 y 0.26 u 1 v 1 }
+  VERTEX { x -0.29 y -0.26 u 0 v 0 }
+  VERTEX { x 0.29 y 0.26 u 1 v 1 }
+  VERTEX { x -0.29 y 0.26 u 0 v 1 }
+}
+
+rule FACE_29 {
+  VERTEX { x -0.03 y -0.26 u 0 v 0 }
+  VERTEX { x 0.03 y -0.26 u 1 v 0 }
+  VERTEX { x 0.03 y 0.26 u 1 v 1 }
+  VERTEX { x -0.03 y -0.26 u 0 v 0 }
+  VERTEX { x 0.03 y 0.26 u 1 v 1 }
+  VERTEX { x -0.03 y 0.26 u 0 v 1 }
+}
+
+rule FACE_30 {
+  VERTEX { x -0.29 y -0.03 u 0 v 0 }
+  VERTEX { x 0.29 y -0.03 u 1 v 0 }
+  VERTEX { x 0.29 y 0.03 u 1 v 1 }
+  VERTEX { x -0.29 y -0.03 u 0 v 0 }
+  VERTEX { x 0.29 y 0.03 u 1 v 1 }
+  VERTEX { x -0.29 y 0.03 u 0 v 1 }
+}
+
+rule FACE_31 {
+  VERTEX { x -0.88 y -0.09 u 0 v 0 }
+  VERTEX { x 0.88 y -0.09 u 2 v 0 }
+  VERTEX { x 0.88 y 0.09 u 2 v 1 }
+  VERTEX { x -0.88 y -0.09 u 0 v 0 }
+  VERTEX { x 0.88 y 0.09 u 2 v 1 }
+  VERTEX { x -0.88 y 0.09 u 0 v 1 }
+}
+
+rule FACE_32 {
+  VERTEX { x -0.44 y -0.09 u 0 v 0 }
+  VERTEX { x 0.44 y -0.09 u 1 v 0 }
+  VERTEX { x 0.44 y 0.09 u 1 v 1 }
+  VERTEX { x -0.44 y -0.09 u 0 v 0 }
+  VERTEX { x 0.44 y 0.09 u 1 v 1 }
+  VERTEX { x -0.44 y 0.09 u 0 v 1 }
+}
+
+rule FACE_33 {
+  VERTEX { x -0.88 y -0.44 u 0 v 0 }
+  VERTEX { x 0.88 y -0.44 u 2 v 0 }
+  VERTEX { x 0.88 y 0.44 u 2 v 1 }
+  VERTEX { x -0.88 y -0.44 u 0 v 0 }
+  VERTEX { x 0.88 y 0.44 u 2 v 1 }
+  VERTEX { x -0.88 y 0.44 u 0 v 1 }
+}
+
+rule FACE_34 {
+  VERTEX { x -2.5 y -0.33 u 0 v 0 }
+  VERTEX { x 2.5 y -0.33 u 5 v 0 }
+  VERTEX { x 2.5 y 0.33 u 5 v 1 }
+  VERTEX { x -2.5 y -0.33 u 0 v 0 }
+  VERTEX { x 2.5 y 0.33 u 5 v 1 }
+  VERTEX { x -2.5 y 0.33 u 0 v 1 }
+}
+
+rule FACE_35 {
+  VERTEX { x -0.44 y -0.17 u 0 v 0 }
+  VERTEX { x 0.44 y -0.17 u 1 v 0 }
+  VERTEX { x 0.44 y 0.17 u 1 v 1 }
+  VERTEX { x -0.44 y -0.17 u 0 v 0 }
+  VERTEX { x 0.44 y 0.17 u 1 v 1 }
+  VERTEX { x -0.44 y 0.17 u 0 v 1 }
+}
+
+rule FACE_36 {
+  VERTEX { x -3.05 y -0.17 u 0 v 0 }
+  VERTEX { x 3.05 y -0.17 u 6 v 0 }
+  VERTEX { x 3.05 y 0.17 u 6 v 1 }
+  VERTEX { x -3.05 y -0.17 u 0 v 0 }
+  VERTEX { x 3.05 y 0.17 u 6 v 1 }
+  VERTEX { x -3.05 y 0.17 u 0 v 1 }
+}
+
+rule FACE_37 {
+  VERTEX { x -0.44 y -3.05 u 0 v 0 }
+  VERTEX { x 0.44 y -3.05 u 1 v 0 }
+  VERTEX { x 0.44 y 3.05 u 1 v 6 }
+  VERTEX { x -0.44 y -3.05 u 0 v 0 }
+  VERTEX { x 0.44 y 3.05 u 1 v 6 }
+  VERTEX { x -0.44 y 3.05 u 0 v 6 }
+}
+
+rule FACE_38 {
+  VERTEX { x -0.46 y -0.22 u 0 v 0 }
+  VERTEX { x 0.46 y -0.22 u 1 v 0 }
+  VERTEX { x 0.46 y 0.22 u 1 v 1 }
+  VERTEX { x -0.46 y -0.22 u 0 v 0 }
+  VERTEX { x 0.46 y 0.22 u 1 v 1 }
+  VERTEX { x -0.46 y 0.22 u 0 v 1 }
+}
+
+rule FACE_39 {
+  VERTEX { x -3.08 y -0.22 u 0 v 0 }
+  VERTEX { x 3.08 y -0.22 u 6 v 0 }
+  VERTEX { x 3.08 y 0.22 u 6 v 1 }
+  VERTEX { x -3.08 y -0.22 u 0 v 0 }
+  VERTEX { x 3.08 y 0.22 u 6 v 1 }
+  VERTEX { x -3.08 y 0.22 u 0 v 1 }
+}
+
+rule FACE_40 {
+  VERTEX { x -0.46 y -3.08 u 0 v 0 }
+  VERTEX { x 0.46 y -3.08 u 1 v 0 }
+  VERTEX { x 0.46 y 3.08 u 1 v 6 }
+  VERTEX { x -0.46 y -3.08 u 0 v 0 }
+  VERTEX { x 0.46 y 3.08 u 1 v 6 }
+  VERTEX { x -0.46 y 3.08 u 0 v 6 }
+}
+
+rule FACE_41 {
+  VERTEX { x -1.825 y -0.33 u 0 v 0 }
+  VERTEX { x 1.825 y -0.33 u 4 v 0 }
+  VERTEX { x 1.825 y 0.33 u 4 v 1 }
+  VERTEX { x -1.825 y -0.33 u 0 v 0 }
+  VERTEX { x 1.825 y 0.33 u 4 v 1 }
+  VERTEX { x -1.825 y 0.33 u 0 v 1 }
+}
+
+rule FACE_42 {
+  VERTEX { x -1.825 y -2.5 u 0 v 0 }
+  VERTEX { x 1.825 y -2.5 u 4 v 0 }
+  VERTEX { x 1.825 y 2.5 u 4 v 5 }
+  VERTEX { x -1.825 y -2.5 u 0 v 0 }
+  VERTEX { x 1.825 y 2.5 u 4 v 5 }
+  VERTEX { x -1.825 y 2.5 u 0 v 5 }
+}
+
+rule FACE_43 {
+  VERTEX { x -1.15 y -0.33 u 0 v 0 }
+  VERTEX { x 1.15 y -0.33 u 2 v 0 }
+  VERTEX { x 1.15 y 0.33 u 2 v 1 }
+  VERTEX { x -1.15 y -0.33 u 0 v 0 }
+  VERTEX { x 1.15 y 0.33 u 2 v 1 }
+  VERTEX { x -1.15 y 0.33 u 0 v 1 }
+}
+
+rule FACE_44 {
+  VERTEX { x -1.15 y -2.5 u 0 v 0 }
+  VERTEX { x 1.15 y -2.5 u 2 v 0 }
+  VERTEX { x 1.15 y 2.5 u 2 v 5 }
+  VERTEX { x -1.15 y -2.5 u 0 v 0 }
+  VERTEX { x 1.15 y 2.5 u 2 v 5 }
+  VERTEX { x -1.15 y 2.5 u 0 v 5 }
+}
+
+rule FACE_45 {
+  VERTEX { x -0.475 y -0.33 u 0 v 0 }
+  VERTEX { x 0.475 y -0.33 u 1 v 0 }
+  VERTEX { x 0.475 y 0.33 u 1 v 1 }
+  VERTEX { x -0.475 y -0.33 u 0 v 0 }
+  VERTEX { x 0.475 y 0.33 u 1 v 1 }
+  VERTEX { x -0.475 y 0.33 u 0 v 1 }
+}
+
+rule FACE_46 {
+  VERTEX { x -0.475 y -2.5 u 0 v 0 }
+  VERTEX { x 0.475 y -2.5 u 1 v 0 }
+  VERTEX { x 0.475 y 2.5 u 1 v 5 }
+  VERTEX { x -0.475 y -2.5 u 0 v 0 }
+  VERTEX { x 0.475 y 2.5 u 1 v 5 }
+  VERTEX { x -0.475 y 2.5 u 0 v 5 }
+}
+
+rule FACE_47 {
+  VERTEX { x -0.435 y -0.31 u 0 v 0 }
+  VERTEX { x 0.435 y -0.31 u 1 v 0 }
+  VERTEX { x 0.435 y 0.31 u 1 v 1 }
+  VERTEX { x -0.435 y -0.31 u 0 v 0 }
+  VERTEX { x 0.435 y 0.31 u 1 v 1 }
+  VERTEX { x -0.435 y 0.31 u 0 v 1 }
+}
+
+rule FACE_48 {
+  VERTEX { x -3.13 y -0.31 u 0 v 0 }
+  VERTEX { x 3.13 y -0.31 u 6 v 0 }
+  VERTEX { x 3.13 y 0.31 u 6 v 1 }
+  VERTEX { x -3.13 y -0.31 u 0 v 0 }
+  VERTEX { x 3.13 y 0.31 u 6 v 1 }
+  VERTEX { x -3.13 y 0.31 u 0 v 1 }
+}
+
+rule FACE_49 {
+  VERTEX { x -0.435 y -3.13 u 0 v 0 }
+  VERTEX { x 0.435 y -3.13 u 1 v 0 }
+  VERTEX { x 0.435 y 3.13 u 1 v 6 }
+  VERTEX { x -0.435 y -3.13 u 0 v 0 }
+  VERTEX { x 0.435 y 3.13 u 1 v 6 }
+  VERTEX { x -0.435 y 3.13 u 0 v 6 }
+}
+
+rule FACE_50 {
+  VERTEX { x -0.4 y -1.33 u 0 v 0 }
+  VERTEX { x 0.4 y -1.33 u 1 v 0 }
+  VERTEX { x 0.4 y 1.33 u 1 v 3 }
+  VERTEX { x -0.4 y -1.33 u 0 v 0 }
+  VERTEX { x 0.4 y 1.33 u 1 v 3 }
+  VERTEX { x -0.4 y 1.33 u 0 v 3 }
+}
+
+rule FACE_51 {
+  VERTEX { x -0.41 y -1.33 u 0 v 0 }
+  VERTEX { x 0.41 y -1.33 u 1 v 0 }
+  VERTEX { x 0.41 y 1.33 u 1 v 3 }
+  VERTEX { x -0.41 y -1.33 u 0 v 0 }
+  VERTEX { x 0.41 y 1.33 u 1 v 3 }
+  VERTEX { x -0.41 y 1.33 u 0 v 3 }
+}
+
+rule FACE_52 {
+  VERTEX { x -0.4 y -0.41 u 0 v 0 }
+  VERTEX { x 0.4 y -0.41 u 1 v 0 }
+  VERTEX { x 0.4 y 0.41 u 1 v 1 }
+  VERTEX { x -0.4 y -0.41 u 0 v 0 }
+  VERTEX { x 0.4 y 0.41 u 1 v 1 }
+  VERTEX { x -0.4 y 0.41 u 0 v 1 }
+}
+
+rule FACE_53 {
+  VERTEX { x -0.5 y -0.12 u 0 v 0 }
+  VERTEX { x 0.5 y -0.12 u 1 v 0 }
+  VERTEX { x 0.5 y 0.12 u 1 v 1 }
+  VERTEX { x -0.5 y -0.12 u 0 v 0 }
+  VERTEX { x 0.5 y 0.12 u 1 v 1 }
+  VERTEX { x -0.5 y 0.12 u 0 v 1 }
+}
+
+rule FACE_54 {
+  VERTEX { x -0.31 y -0.03 u 0 v 0 }
+  VERTEX { x 0.31 y -0.03 u 1 v 0 }
+  VERTEX { x 0.31 y 0.03 u 1 v 1 }
+  VERTEX { x -0.31 y -0.03 u 0 v 0 }
+  VERTEX { x 0.31 y 0.03 u 1 v 1 }
+  VERTEX { x -0.31 y 0.03 u 0 v 1 }
+}
+
+rule FACE_55 {
+  VERTEX { x -0.32 y -0.03 u 0 v 0 }
+  VERTEX { x 0.32 y -0.03 u 1 v 0 }
+  VERTEX { x 0.32 y 0.03 u 1 v 1 }
+  VERTEX { x -0.32 y -0.03 u 0 v 0 }
+  VERTEX { x 0.32 y 0.03 u 1 v 1 }
+  VERTEX { x -0.32 y 0.03 u 0 v 1 }
+}
+
+rule FACE_56 {
+  VERTEX { x -0.31 y -0.32 u 0 v 0 }
+  VERTEX { x 0.31 y -0.32 u 1 v 0 }
+  VERTEX { x 0.31 y 0.32 u 1 v 1 }
+  VERTEX { x -0.31 y -0.32 u 0 v 0 }
+  VERTEX { x 0.31 y 0.32 u 1 v 1 }
+  VERTEX { x -0.31 y 0.32 u 0 v 1 }
+}
+
+rule FACE_57 {
+  VERTEX { x -1.495 y -1.03 u 0 v 0 }
+  VERTEX { x 1.495 y -1.03 u 3 v 0 }
+  VERTEX { x 1.495 y 1.03 u 3 v 2 }
+  VERTEX { x -1.495 y -1.03 u 0 v 0 }
+  VERTEX { x 1.495 y 1.03 u 3 v 2 }
+  VERTEX { x -1.495 y 1.03 u 0 v 2 }
+}
+
+rule FACE_58 {
+  VERTEX { x -0.5 y -1.03 u 0 v 0 }
+  VERTEX { x 0.5 y -1.03 u 1 v 0 }
+  VERTEX { x 0.5 y 1.03 u 1 v 2 }
+  VERTEX { x -0.5 y -1.03 u 0 v 0 }
+  VERTEX { x 0.5 y 1.03 u 1 v 2 }
+  VERTEX { x -0.5 y 1.03 u 0 v 2 }
+}
+
+rule FACE_59 {
+  VERTEX { x -1.495 y -0.5 u 0 v 0 }
+  VERTEX { x 1.495 y -0.5 u 3 v 0 }
+  VERTEX { x 1.495 y 0.5 u 3 v 1 }
+  VERTEX { x -1.495 y -0.5 u 0 v 0 }
+  VERTEX { x 1.495 y 0.5 u 3 v 1 }
+  VERTEX { x -1.495 y 0.5 u 0 v 1 }
+}
+
+rule FACE_60 {
+  VERTEX { x -0.21 y -0.21 u 0 v 0 }
+  VERTEX { x 0.21 y -0.21 u 1 v 0 }
+  VERTEX { x 0.21 y 0.21 u 1 v 1 }
+  VERTEX { x -0.21 y -0.21 u 0 v 0 }
+  VERTEX { x 0.21 y 0.21 u 1 v 1 }
+  VERTEX { x -0.21 y 0.21 u 0 v 1 }
+}
+
+rule FACE_61 {
+  VERTEX { x -0.625 y -0.21 u 0 v 0 }
+  VERTEX { x 0.625 y -0.21 u 1 v 0 }
+  VERTEX { x 0.625 y 0.21 u 1 v 1 }
+  VERTEX { x -0.625 y -0.21 u 0 v 0 }
+  VERTEX { x 0.625 y 0.21 u 1 v 1 }
+  VERTEX { x -0.625 y 0.21 u 0 v 1 }
+}
+
+rule FACE_62 {
+  VERTEX { x -0.21 y -0.625 u 0 v 0 }
+  VERTEX { x 0.21 y -0.625 u 1 v 0 }
+  VERTEX { x 0.21 y 0.625 u 1 v 1 }
+  VERTEX { x -0.21 y -0.625 u 0 v 0 }
+  VERTEX { x 0.21 y 0.625 u 1 v 1 }
+  VERTEX { x -0.21 y 0.625 u 0 v 1 }
+}
+
+rule FACE_63 {
+  VERTEX { x -0.595 y -0.7 u 0 v 0 }
+  VERTEX { x 0.595 y -0.7 u 1 v 0 }
+  VERTEX { x 0.595 y 0.7 u 1 v 1 }
+  VERTEX { x -0.595 y -0.7 u 0 v 0 }
+  VERTEX { x 0.595 y 0.7 u 1 v 1 }
+  VERTEX { x -0.595 y 0.7 u 0 v 1 }
+}
+
+rule FACE_64 {
+  VERTEX { x -0.075 y -0.7 u 0 v 0 }
+  VERTEX { x 0.075 y -0.7 u 1 v 0 }
+  VERTEX { x 0.075 y 0.7 u 1 v 1 }
+  VERTEX { x -0.075 y -0.7 u 0 v 0 }
+  VERTEX { x 0.075 y 0.7 u 1 v 1 }
+  VERTEX { x -0.075 y 0.7 u 0 v 1 }
+}
+
+rule FACE_65 {
+  VERTEX { x -0.595 y -0.075 u 0 v 0 }
+  VERTEX { x 0.595 y -0.075 u 1 v 0 }
+  VERTEX { x 0.595 y 0.075 u 1 v 1 }
+  VERTEX { x -0.595 y -0.075 u 0 v 0 }
+  VERTEX { x 0.595 y 0.075 u 1 v 1 }
+  VERTEX { x -0.595 y 0.075 u 0 v 1 }
+}
+
+rule FACE_66 {
+  VERTEX { x -0.5 y -0.6 u 0 v 0 }
+  VERTEX { x 0.5 y -0.6 u 1 v 0 }
+  VERTEX { x 0.5 y 0.6 u 1 v 1 }
+  VERTEX { x -0.5 y -0.6 u 0 v 0 }
+  VERTEX { x 0.5 y 0.6 u 1 v 1 }
+  VERTEX { x -0.5 y 0.6 u 0 v 1 }
+}
+
+rule FACE_67 {
+  VERTEX { x -0.03 y -0.6 u 0 v 0 }
+  VERTEX { x 0.03 y -0.6 u 1 v 0 }
+  VERTEX { x 0.03 y 0.6 u 1 v 1 }
+  VERTEX { x -0.03 y -0.6 u 0 v 0 }
+  VERTEX { x 0.03 y 0.6 u 1 v 1 }
+  VERTEX { x -0.03 y 0.6 u 0 v 1 }
+}
+
+rule FACE_68 {
+  VERTEX { x -0.5 y -0.03 u 0 v 0 }
+  VERTEX { x 0.5 y -0.03 u 1 v 0 }
+  VERTEX { x 0.5 y 0.03 u 1 v 1 }
+  VERTEX { x -0.5 y -0.03 u 0 v 0 }
+  VERTEX { x 0.5 y 0.03 u 1 v 1 }
+  VERTEX { x -0.5 y 0.03 u 0 v 1 }
+}
+
+rule FACE_69 {
+  VERTEX { x -0.0475 y -0.63 u 0 v 0 }
+  VERTEX { x 0.0475 y -0.63 u 1 v 0 }
+  VERTEX { x 0.0475 y 0.63 u 1 v 1 }
+  VERTEX { x -0.0475 y -0.63 u 0 v 0 }
+  VERTEX { x 0.0475 y 0.63 u 1 v 1 }
+  VERTEX { x -0.0475 y 0.63 u 0 v 1 }
+}
+
+rule FACE_70 {
+  VERTEX { x -0.04 y -0.63 u 0 v 0 }
+  VERTEX { x 0.04 y -0.63 u 1 v 0 }
+  VERTEX { x 0.04 y 0.63 u 1 v 1 }
+  VERTEX { x -0.04 y -0.63 u 0 v 0 }
+  VERTEX { x 0.04 y 0.63 u 1 v 1 }
+  VERTEX { x -0.04 y 0.63 u 0 v 1 }
+}
+
+rule FACE_71 {
+  VERTEX { x -0.0475 y -0.04 u 0 v 0 }
+  VERTEX { x 0.0475 y -0.04 u 1 v 0 }
+  VERTEX { x 0.0475 y 0.04 u 1 v 1 }
+  VERTEX { x -0.0475 y -0.04 u 0 v 0 }
+  VERTEX { x 0.0475 y 0.04 u 1 v 1 }
+  VERTEX { x -0.0475 y 0.04 u 0 v 1 }
+}
+
+rule FACE_72 {
+  VERTEX { x -0.53 y -0.05 u 0 v 0 }
+  VERTEX { x 0.53 y -0.05 u 1 v 0 }
+  VERTEX { x 0.53 y 0.05 u 1 v 1 }
+  VERTEX { x -0.53 y -0.05 u 0 v 0 }
+  VERTEX { x 0.53 y 0.05 u 1 v 1 }
+  VERTEX { x -0.53 y 0.05 u 0 v 1 }
+}
+
+rule FACE_73 {
+  VERTEX { x -0.04 y -0.05 u 0 v 0 }
+  VERTEX { x 0.04 y -0.05 u 1 v 0 }
+  VERTEX { x 0.04 y 0.05 u 1 v 1 }
+  VERTEX { x -0.04 y -0.05 u 0 v 0 }
+  VERTEX { x 0.04 y 0.05 u 1 v 1 }
+  VERTEX { x -0.04 y 0.05 u 0 v 1 }
+}
+
+rule FACE_74 {
+  VERTEX { x -0.53 y -0.04 u 0 v 0 }
+  VERTEX { x 0.53 y -0.04 u 1 v 0 }
+  VERTEX { x 0.53 y 0.04 u 1 v 1 }
+  VERTEX { x -0.53 y -0.04 u 0 v 0 }
+  VERTEX { x 0.53 y 0.04 u 1 v 1 }
+  VERTEX { x -0.53 y 0.04 u 0 v 1 }
+}
+
+rule FACE_75 {
+  VERTEX { x -0.71 y -0.08 u 0 v 0 }
+  VERTEX { x 0.71 y -0.08 u 1 v 0 }
+  VERTEX { x 0.71 y 0.08 u 1 v 1 }
+  VERTEX { x -0.71 y -0.08 u 0 v 0 }
+  VERTEX { x 0.71 y 0.08 u 1 v 1 }
+  VERTEX { x -0.71 y 0.08 u 0 v 1 }
+}
+
+rule FACE_76 {
+  VERTEX { x -0.205 y -0.08 u 0 v 0 }
+  VERTEX { x 0.205 y -0.08 u 1 v 0 }
+  VERTEX { x 0.205 y 0.08 u 1 v 1 }
+  VERTEX { x -0.205 y -0.08 u 0 v 0 }
+  VERTEX { x 0.205 y 0.08 u 1 v 1 }
+  VERTEX { x -0.205 y 0.08 u 0 v 1 }
+}
+
+rule FACE_77 {
+  VERTEX { x -0.71 y -0.205 u 0 v 0 }
+  VERTEX { x 0.71 y -0.205 u 1 v 0 }
+  VERTEX { x 0.71 y 0.205 u 1 v 1 }
+  VERTEX { x -0.71 y -0.205 u 0 v 0 }
+  VERTEX { x 0.71 y 0.205 u 1 v 1 }
+  VERTEX { x -0.71 y 0.205 u 0 v 1 }
+}
+
+rule FACE_78 {
+  VERTEX { x -0.29 y -0.29 u 0 v 0 }
+  VERTEX { x 0.29 y -0.29 u 1 v 0 }
+  VERTEX { x 0.29 y 0.29 u 1 v 1 }
+  VERTEX { x -0.29 y -0.29 u 0 v 0 }
+  VERTEX { x 0.29 y 0.29 u 1 v 1 }
+  VERTEX { x -0.29 y 0.29 u 0 v 1 }
+}
+
+rule FACE_79 {
+  VERTEX { x -0.57 y -0.29 u 0 v 0 }
+  VERTEX { x 0.57 y -0.29 u 1 v 0 }
+  VERTEX { x 0.57 y 0.29 u 1 v 1 }
+  VERTEX { x -0.57 y -0.29 u 0 v 0 }
+  VERTEX { x 0.57 y 0.29 u 1 v 1 }
+  VERTEX { x -0.57 y 0.29 u 0 v 1 }
+}
+
+rule FACE_80 {
+  VERTEX { x -0.29 y -0.57 u 0 v 0 }
+  VERTEX { x 0.29 y -0.57 u 1 v 0 }
+  VERTEX { x 0.29 y 0.57 u 1 v 1 }
+  VERTEX { x -0.29 y -0.57 u 0 v 0 }
+  VERTEX { x 0.29 y 0.57 u 1 v 1 }
+  VERTEX { x -0.29 y 0.57 u 0 v 1 }
+}
+
+rule FACE_81 {
+  VERTEX { x -0.085 y -0.16 u 0 v 0 }
+  VERTEX { x 0.085 y -0.16 u 1 v 0 }
+  VERTEX { x 0.085 y 0.16 u 1 v 1 }
+  VERTEX { x -0.085 y -0.16 u 0 v 0 }
+  VERTEX { x 0.085 y 0.16 u 1 v 1 }
+  VERTEX { x -0.085 y 0.16 u 0 v 1 }
+}
+
+rule FACE_82 {
+  VERTEX { x -0.16 y -0.085 u 0 v 0 }
+  VERTEX { x 0.16 y -0.085 u 1 v 0 }
+  VERTEX { x 0.16 y 0.085 u 1 v 1 }
+  VERTEX { x -0.16 y -0.085 u 0 v 0 }
+  VERTEX { x 0.16 y 0.085 u 1 v 1 }
+  VERTEX { x -0.16 y 0.085 u 0 v 1 }
+}
+
+rule FACE_83 {
+  VERTEX { x -0.08 y -0.74 u 0 v 0 }
+  VERTEX { x 0.08 y -0.74 u 1 v 0 }
+  VERTEX { x 0.08 y 0.74 u 1 v 1 }
+  VERTEX { x -0.08 y -0.74 u 0 v 0 }
+  VERTEX { x 0.08 y 0.74 u 1 v 1 }
+  VERTEX { x -0.08 y 0.74 u 0 v 1 }
+}
+
+rule FACE_84 {
+  VERTEX { x -0.165 y -0.74 u 0 v 0 }
+  VERTEX { x 0.165 y -0.74 u 1 v 0 }
+  VERTEX { x 0.165 y 0.74 u 1 v 1 }
+  VERTEX { x -0.165 y -0.74 u 0 v 0 }
+  VERTEX { x 0.165 y 0.74 u 1 v 1 }
+  VERTEX { x -0.165 y 0.74 u 0 v 1 }
+}
+
+rule FACE_85 {
+  VERTEX { x -0.08 y -0.165 u 0 v 0 }
+  VERTEX { x 0.08 y -0.165 u 1 v 0 }
+  VERTEX { x 0.08 y 0.165 u 1 v 1 }
+  VERTEX { x -0.08 y -0.165 u 0 v 0 }
+  VERTEX { x 0.08 y 0.165 u 1 v 1 }
+  VERTEX { x -0.08 y 0.165 u 0 v 1 }
+}
+
+rule FACE_86 {
+  VERTEX { x -0.402 y -0.095 u 0 v 0 }
+  VERTEX { x 0.402 y -0.095 u 1 v 0 }
+  VERTEX { x 0.402 y 0.095 u 1 v 1 }
+  VERTEX { x -0.402 y -0.095 u 0 v 0 }
+  VERTEX { x 0.402 y 0.095 u 1 v 1 }
+  VERTEX { x -0.402 y 0.095 u 0 v 1 }
+}
+
+rule FACE_87 {
+  VERTEX { x -0.07 y -0.095 u 0 v 0 }
+  VERTEX { x 0.07 y -0.095 u 1 v 0 }
+  VERTEX { x 0.07 y 0.095 u 1 v 1 }
+  VERTEX { x -0.07 y -0.095 u 0 v 0 }
+  VERTEX { x 0.07 y 0.095 u 1 v 1 }
+  VERTEX { x -0.07 y 0.095 u 0 v 1 }
+}
+
+rule FACE_88 {
+  VERTEX { x -0.402 y -0.07 u 0 v 0 }
+  VERTEX { x 0.402 y -0.07 u 1 v 0 }
+  VERTEX { x 0.402 y 0.07 u 1 v 1 }
+  VERTEX { x -0.402 y -0.07 u 0 v 0 }
+  VERTEX { x 0.402 y 0.07 u 1 v 1 }
+  VERTEX { x -0.402 y 0.07 u 0 v 1 }
+}
+
+rule FACE_89 {
+  VERTEX { x -0.06 y -0.06 u 0 v 0 }
+  VERTEX { x 0.06 y -0.06 u 1 v 0 }
+  VERTEX { x 0.06 y 0.06 u 1 v 1 }
+  VERTEX { x -0.06 y -0.06 u 0 v 0 }
+  VERTEX { x 0.06 y 0.06 u 1 v 1 }
+  VERTEX { x -0.06 y 0.06 u 0 v 1 }
+}
+
+rule FACE_90 {
+  VERTEX { x -0.04 y -0.06 u 0 v 0 }
+  VERTEX { x 0.04 y -0.06 u 1 v 0 }
+  VERTEX { x 0.04 y 0.06 u 1 v 1 }
+  VERTEX { x -0.04 y -0.06 u 0 v 0 }
+  VERTEX { x 0.04 y 0.06 u 1 v 1 }
+  VERTEX { x -0.04 y 0.06 u 0 v 1 }
+}
+
+rule FACE_91 {
+  VERTEX { x -0.06 y -0.04 u 0 v 0 }
+  VERTEX { x 0.06 y -0.04 u 1 v 0 }
+  VERTEX { x 0.06 y 0.04 u 1 v 1 }
+  VERTEX { x -0.06 y -0.04 u 0 v 0 }
+  VERTEX { x 0.06 y 0.04 u 1 v 1 }
+  VERTEX { x -0.06 y 0.04 u 0 v 1 }
+}
+
+rule FACE_92 {
+  VERTEX { x -0.07 y -0.225 u 0 v 0 }
+  VERTEX { x 0.07 y -0.225 u 1 v 0 }
+  VERTEX { x 0.07 y 0.225 u 1 v 1 }
+  VERTEX { x -0.07 y -0.225 u 0 v 0 }
+  VERTEX { x 0.07 y 0.225 u 1 v 1 }
+  VERTEX { x -0.07 y 0.225 u 0 v 1 }
+}
+
+rule FACE_93 {
+  VERTEX { x -0.41 y -0.225 u 0 v 0 }
+  VERTEX { x 0.41 y -0.225 u 1 v 0 }
+  VERTEX { x 0.41 y 0.225 u 1 v 1 }
+  VERTEX { x -0.41 y -0.225 u 0 v 0 }
+  VERTEX { x 0.41 y 0.225 u 1 v 1 }
+  VERTEX { x -0.41 y 0.225 u 0 v 1 }
+}
+
+rule FACE_94 {
+  VERTEX { x -0.07 y -0.41 u 0 v 0 }
+  VERTEX { x 0.07 y -0.41 u 1 v 0 }
+  VERTEX { x 0.07 y 0.41 u 1 v 1 }
+  VERTEX { x -0.07 y -0.41 u 0 v 0 }
+  VERTEX { x 0.07 y 0.41 u 1 v 1 }
+  VERTEX { x -0.07 y 0.41 u 0 v 1 }
+}
+
+rule FACE_95 {
+  VERTEX { x -2.63 y -0.135 u 0 v 0 }
+  VERTEX { x 2.63 y -0.135 u 5 v 0 }
+  VERTEX { x 2.63 y 0.135 u 5 v 1 }
+  VERTEX { x -2.63 y -0.135 u 0 v 0 }
+  VERTEX { x 2.63 y 0.135 u 5 v 1 }
+  VERTEX { x -2.63 y 0.135 u 0 v 1 }
+}
+
+rule FACE_96 {
+  VERTEX { x -0.125 y -0.135 u 0 v 0 }
+  VERTEX { x 0.125 y -0.135 u 1 v 0 }
+  VERTEX { x 0.125 y 0.135 u 1 v 1 }
+  VERTEX { x -0.125 y -0.135 u 0 v 0 }
+  VERTEX { x 0.125 y 0.135 u 1 v 1 }
+  VERTEX { x -0.125 y 0.135 u 0 v 1 }
+}
+
+rule FACE_97 {
+  VERTEX { x -2.63 y -0.125 u 0 v 0 }
+  VERTEX { x 2.63 y -0.125 u 5 v 0 }
+  VERTEX { x 2.63 y 0.125 u 5 v 1 }
+  VERTEX { x -2.63 y -0.125 u 0 v 0 }
+  VERTEX { x 2.63 y 0.125 u 5 v 1 }
+  VERTEX { x -2.63 y 0.125 u 0 v 1 }
+}
+
+rule FACE_98 {
+  VERTEX { x -0.145 y -0.53 u 0 v 0 }
+  VERTEX { x 0.145 y -0.53 u 1 v 0 }
+  VERTEX { x 0.145 y 0.53 u 1 v 1 }
+  VERTEX { x -0.145 y -0.53 u 0 v 0 }
+  VERTEX { x 0.145 y 0.53 u 1 v 1 }
+  VERTEX { x -0.145 y 0.53 u 0 v 1 }
+}
+
+rule FACE_99 {
+  VERTEX { x -0.145 y -0.145 u 0 v 0 }
+  VERTEX { x 0.145 y -0.145 u 1 v 0 }
+  VERTEX { x 0.145 y 0.145 u 1 v 1 }
+  VERTEX { x -0.145 y -0.145 u 0 v 0 }
+  VERTEX { x 0.145 y 0.145 u 1 v 1 }
+  VERTEX { x -0.145 y 0.145 u 0 v 1 }
+}
+
+rule FACE_100 {
+  VERTEX { x -0.17 y -0.06 u 0 v 0 }
+  VERTEX { x 0.17 y -0.06 u 1 v 0 }
+  VERTEX { x 0.17 y 0.06 u 1 v 1 }
+  VERTEX { x -0.17 y -0.06 u 0 v 0 }
+  VERTEX { x 0.17 y 0.06 u 1 v 1 }
+  VERTEX { x -0.17 y 0.06 u 0 v 1 }
+}
+
+rule FACE_101 {
+  VERTEX { x -0.17 y -0.17 u 0 v 0 }
+  VERTEX { x 0.17 y -0.17 u 1 v 0 }
+  VERTEX { x 0.17 y 0.17 u 1 v 1 }
+  VERTEX { x -0.17 y -0.17 u 0 v 0 }
+  VERTEX { x 0.17 y 0.17 u 1 v 1 }
+  VERTEX { x -0.17 y 0.17 u 0 v 1 }
+}
+
+rule FACE_102 {
+  VERTEX { x -0.205 y -0.105 u 0 v 0 }
+  VERTEX { x 0.205 y -0.105 u 1 v 0 }
+  VERTEX { x 0.205 y 0.105 u 1 v 1 }
+  VERTEX { x -0.205 y -0.105 u 0 v 0 }
+  VERTEX { x 0.205 y 0.105 u 1 v 1 }
+  VERTEX { x -0.205 y 0.105 u 0 v 1 }
+}
+
+rule FACE_103 {
+  VERTEX { x -0.71 y -0.105 u 0 v 0 }
+  VERTEX { x 0.71 y -0.105 u 1 v 0 }
+  VERTEX { x 0.71 y 0.105 u 1 v 1 }
+  VERTEX { x -0.71 y -0.105 u 0 v 0 }
+  VERTEX { x 0.71 y 0.105 u 1 v 1 }
+  VERTEX { x -0.71 y 0.105 u 0 v 1 }
+}
+
+rule FACE_104 {
+  VERTEX { x -0.205 y -0.71 u 0 v 0 }
+  VERTEX { x 0.205 y -0.71 u 1 v 0 }
+  VERTEX { x 0.205 y 0.71 u 1 v 1 }
+  VERTEX { x -0.205 y -0.71 u 0 v 0 }
+  VERTEX { x 0.205 y 0.71 u 1 v 1 }
+  VERTEX { x -0.205 y 0.71 u 0 v 1 }
+}
+
+rule FACE_105 {
+  VERTEX { x -0.285 y -1.57 u 0 v 0 }
+  VERTEX { x 0.285 y -1.57 u 1 v 0 }
+  VERTEX { x 0.285 y 1.57 u 1 v 3 }
+  VERTEX { x -0.285 y -1.57 u 0 v 0 }
+  VERTEX { x 0.285 y 1.57 u 1 v 3 }
+  VERTEX { x -0.285 y 1.57 u 0 v 3 }
+}
+
+rule FACE_106 {
+  VERTEX { x -0.285 y -0.285 u 0 v 0 }
+  VERTEX { x 0.285 y -0.285 u 1 v 0 }
+  VERTEX { x 0.285 y 0.285 u 1 v 1 }
+  VERTEX { x -0.285 y -0.285 u 0 v 0 }
+  VERTEX { x 0.285 y 0.285 u 1 v 1 }
+  VERTEX { x -0.285 y 0.285 u 0 v 1 }
+}
+
+rule FACE_107 {
+  VERTEX { x -1.345 y -0.51 u 0 v 0 }
+  VERTEX { x 1.345 y -0.51 u 3 v 0 }
+  VERTEX { x 1.345 y 0.51 u 3 v 1 }
+  VERTEX { x -1.345 y -0.51 u 0 v 0 }
+  VERTEX { x 1.345 y 0.51 u 3 v 1 }
+  VERTEX { x -1.345 y 0.51 u 0 v 1 }
+}
+
+rule FACE_108 {
+  VERTEX { x -1.345 y -1.345 u 0 v 0 }
+  VERTEX { x 1.345 y -1.345 u 3 v 0 }
+  VERTEX { x 1.345 y 1.345 u 3 v 3 }
+  VERTEX { x -1.345 y -1.345 u 0 v 0 }
+  VERTEX { x 1.345 y 1.345 u 3 v 3 }
+  VERTEX { x -1.345 y 1.345 u 0 v 3 }
+}
+
+rule FACE_109 {
+  VERTEX { x -0.18 y -0.29 u 0 v 0 }
+  VERTEX { x 0.18 y -0.29 u 1 v 0 }
+  VERTEX { x 0.18 y 0.29 u 1 v 1 }
+  VERTEX { x -0.18 y -0.29 u 0 v 0 }
+  VERTEX { x 0.18 y 0.29 u 1 v 1 }
+  VERTEX { x -0.18 y 0.29 u 0 v 1 }
+}
+
+rule FACE_110 {
+  VERTEX { x -0.6994 y -0.29 u 0 v 0 }
+  VERTEX { x 0.6994 y -0.29 u 1 v 0 }
+  VERTEX { x 0.6994 y 0.29 u 1 v 1 }
+  VERTEX { x -0.6994 y -0.29 u 0 v 0 }
+  VERTEX { x 0.6994 y 0.29 u 1 v 1 }
+  VERTEX { x -0.6994 y 0.29 u 0 v 1 }
+}
+
+rule FACE_111 {
+  VERTEX { x -0.18 y -0.6994 u 0 v 0 }
+  VERTEX { x 0.18 y -0.6994 u 1 v 0 }
+  VERTEX { x 0.18 y 0.6994 u 1 v 1 }
+  VERTEX { x -0.18 y -0.6994 u 0 v 0 }
+  VERTEX { x 0.18 y 0.6994 u 1 v 1 }
+  VERTEX { x -0.18 y 0.6994 u 0 v 1 }
+}
+
+rule FACE_112 {
+  VERTEX { x -0.6994 y -0.18 u 0 v 0 }
+  VERTEX { x 0.6994 y -0.18 u 1 v 0 }
+  VERTEX { x 0.6994 y 0.18 u 1 v 1 }
+  VERTEX { x -0.6994 y -0.18 u 0 v 0 }
+  VERTEX { x 0.6994 y 0.18 u 1 v 1 }
+  VERTEX { x -0.6994 y 0.18 u 0 v 1 }
+}
+
+rule FACE_113 {
+  VERTEX { x -1.05 y -0.51 u 0 v 0 }
+  VERTEX { x 1.05 y -0.51 u 2 v 0 }
+  VERTEX { x 1.05 y 0.51 u 2 v 1 }
+  VERTEX { x -1.05 y -0.51 u 0 v 0 }
+  VERTEX { x 1.05 y 0.51 u 2 v 1 }
+  VERTEX { x -1.05 y 0.51 u 0 v 1 }
+}
+
+rule FACE_114 {
+  VERTEX { x -1.05 y -1.05 u 0 v 0 }
+  VERTEX { x 1.05 y -1.05 u 2 v 0 }
+  VERTEX { x 1.05 y 1.05 u 2 v 2 }
+  VERTEX { x -1.05 y -1.05 u 0 v 0 }
+  VERTEX { x 1.05 y 1.05 u 2 v 2 }
+  VERTEX { x -1.05 y 1.05 u 0 v 2 }
+}
+
+rule FACE_115 {
+  VERTEX { x -0.546 y -0.29 u 0 v 0 }
+  VERTEX { x 0.546 y -0.29 u 1 v 0 }
+  VERTEX { x 0.546 y 0.29 u 1 v 1 }
+  VERTEX { x -0.546 y -0.29 u 0 v 0 }
+  VERTEX { x 0.546 y 0.29 u 1 v 1 }
+  VERTEX { x -0.546 y 0.29 u 0 v 1 }
+}
+
+rule FACE_116 {
+  VERTEX { x -0.18 y -0.546 u 0 v 0 }
+  VERTEX { x 0.18 y -0.546 u 1 v 0 }
+  VERTEX { x 0.18 y 0.546 u 1 v 1 }
+  VERTEX { x -0.18 y -0.546 u 0 v 0 }
+  VERTEX { x 0.18 y 0.546 u 1 v 1 }
+  VERTEX { x -0.18 y 0.546 u 0 v 1 }
+}
+
+rule FACE_117 {
+  VERTEX { x -0.546 y -0.18 u 0 v 0 }
+  VERTEX { x 0.546 y -0.18 u 1 v 0 }
+  VERTEX { x 0.546 y 0.18 u 1 v 1 }
+  VERTEX { x -0.546 y -0.18 u 0 v 0 }
+  VERTEX { x 0.546 y 0.18 u 1 v 1 }
+  VERTEX { x -0.546 y 0.18 u 0 v 1 }
+}
+
+rule FACE_118 {
+  VERTEX { x -0.755 y -0.51 u 0 v 0 }
+  VERTEX { x 0.755 y -0.51 u 2 v 0 }
+  VERTEX { x 0.755 y 0.51 u 2 v 1 }
+  VERTEX { x -0.755 y -0.51 u 0 v 0 }
+  VERTEX { x 0.755 y 0.51 u 2 v 1 }
+  VERTEX { x -0.755 y 0.51 u 0 v 1 }
+}
+
+rule FACE_119 {
+  VERTEX { x -0.755 y -0.755 u 0 v 0 }
+  VERTEX { x 0.755 y -0.755 u 2 v 0 }
+  VERTEX { x 0.755 y 0.755 u 2 v 2 }
+  VERTEX { x -0.755 y -0.755 u 0 v 0 }
+  VERTEX { x 0.755 y 0.755 u 2 v 2 }
+  VERTEX { x -0.755 y 0.755 u 0 v 2 }
+}
+
+rule FACE_120 {
+  VERTEX { x -0.3926 y -0.29 u 0 v 0 }
+  VERTEX { x 0.3926 y -0.29 u 1 v 0 }
+  VERTEX { x 0.3926 y 0.29 u 1 v 1 }
+  VERTEX { x -0.3926 y -0.29 u 0 v 0 }
+  VERTEX { x 0.3926 y 0.29 u 1 v 1 }
+  VERTEX { x -0.3926 y 0.29 u 0 v 1 }
+}
+
+rule FACE_121 {
+  VERTEX { x -0.18 y -0.3926 u 0 v 0 }
+  VERTEX { x 0.18 y -0.3926 u 1 v 0 }
+  VERTEX { x 0.18 y 0.3926 u 1 v 1 }
+  VERTEX { x -0.18 y -0.3926 u 0 v 0 }
+  VERTEX { x 0.18 y 0.3926 u 1 v 1 }
+  VERTEX { x -0.18 y 0.3926 u 0 v 1 }
+}
+
+rule FACE_122 {
+  VERTEX { x -0.3926 y -0.18 u 0 v 0 }
+  VERTEX { x 0.3926 y -0.18 u 1 v 0 }
+  VERTEX { x 0.3926 y 0.18 u 1 v 1 }
+  VERTEX { x -0.3926 y -0.18 u 0 v 0 }
+  VERTEX { x 0.3926 y 0.18 u 1 v 1 }
+  VERTEX { x -0.3926 y 0.18 u 0 v 1 }
+}
+
+rule FACE_123 {
+  VERTEX { x -0.46 y -0.51 u 0 v 0 }
+  VERTEX { x 0.46 y -0.51 u 1 v 0 }
+  VERTEX { x 0.46 y 0.51 u 1 v 1 }
+  VERTEX { x -0.46 y -0.51 u 0 v 0 }
+  VERTEX { x 0.46 y 0.51 u 1 v 1 }
+  VERTEX { x -0.46 y 0.51 u 0 v 1 }
+}
+
+rule FACE_124 {
+  VERTEX { x -0.46 y -0.46 u 0 v 0 }
+  VERTEX { x 0.46 y -0.46 u 1 v 0 }
+  VERTEX { x 0.46 y 0.46 u 1 v 1 }
+  VERTEX { x -0.46 y -0.46 u 0 v 0 }
+  VERTEX { x 0.46 y 0.46 u 1 v 1 }
+  VERTEX { x -0.46 y 0.46 u 0 v 1 }
+}
+
+rule FACE_125 {
+  VERTEX { x -0.2392 y -0.29 u 0 v 0 }
+  VERTEX { x 0.2392 y -0.29 u 1 v 0 }
+  VERTEX { x 0.2392 y 0.29 u 1 v 1 }
+  VERTEX { x -0.2392 y -0.29 u 0 v 0 }
+  VERTEX { x 0.2392 y 0.29 u 1 v 1 }
+  VERTEX { x -0.2392 y 0.29 u 0 v 1 }
+}
+
+rule FACE_126 {
+  VERTEX { x -0.18 y -0.2392 u 0 v 0 }
+  VERTEX { x 0.18 y -0.2392 u 1 v 0 }
+  VERTEX { x 0.18 y 0.2392 u 1 v 1 }
+  VERTEX { x -0.18 y -0.2392 u 0 v 0 }
+  VERTEX { x 0.18 y 0.2392 u 1 v 1 }
+  VERTEX { x -0.18 y 0.2392 u 0 v 1 }
+}
+
+rule FACE_127 {
+  VERTEX { x -0.2392 y -0.18 u 0 v 0 }
+  VERTEX { x 0.2392 y -0.18 u 1 v 0 }
+  VERTEX { x 0.2392 y 0.18 u 1 v 1 }
+  VERTEX { x -0.2392 y -0.18 u 0 v 0 }
+  VERTEX { x 0.2392 y 0.18 u 1 v 1 }
+  VERTEX { x -0.2392 y 0.18 u 0 v 1 }
+}
+
+rule FACE_128 {
+  VERTEX { x -0.3 y -1.35 u 0 v 0 }
+  VERTEX { x 0.3 y -1.35 u 1 v 0 }
+  VERTEX { x 0.3 y 1.35 u 1 v 3 }
+  VERTEX { x -0.3 y -1.35 u 0 v 0 }
+  VERTEX { x 0.3 y 1.35 u 1 v 3 }
+  VERTEX { x -0.3 y 1.35 u 0 v 3 }
+}
+
+rule FACE_129 {
+  VERTEX { x -0.3 y -0.3 u 0 v 0 }
+  VERTEX { x 0.3 y -0.3 u 1 v 0 }
+  VERTEX { x 0.3 y 0.3 u 1 v 1 }
+  VERTEX { x -0.3 y -0.3 u 0 v 0 }
+  VERTEX { x 0.3 y 0.3 u 1 v 1 }
+  VERTEX { x -0.3 y 0.3 u 0 v 1 }
+}
+
+rule FACE_130 {
+  VERTEX { x -0.795 y -0.655 u 0 v 0 }
+  VERTEX { x 0.795 y -0.655 u 2 v 0 }
+  VERTEX { x 0.795 y 0.655 u 2 v 1 }
+  VERTEX { x -0.795 y -0.655 u 0 v 0 }
+  VERTEX { x 0.795 y 0.655 u 2 v 1 }
+  VERTEX { x -0.795 y 0.655 u 0 v 1 }
+}
+
+rule FACE_131 {
+  VERTEX { x -0.795 y -0.795 u 0 v 0 }
+  VERTEX { x 0.795 y -0.795 u 2 v 0 }
+  VERTEX { x 0.795 y 0.795 u 2 v 2 }
+  VERTEX { x -0.795 y -0.795 u 0 v 0 }
+  VERTEX { x 0.795 y 0.795 u 2 v 2 }
+  VERTEX { x -0.795 y 0.795 u 0 v 2 }
+}
+
+rule FACE_132 {
+  VERTEX { x -0.04 y -0.24 u 0 v 0 }
+  VERTEX { x 0.04 y -0.24 u 1 v 0 }
+  VERTEX { x 0.04 y 0.24 u 1 v 1 }
+  VERTEX { x -0.04 y -0.24 u 0 v 0 }
+  VERTEX { x 0.04 y 0.24 u 1 v 1 }
+  VERTEX { x -0.04 y 0.24 u 0 v 1 }
+}
+
+rule FACE_133 {
+  VERTEX { x -0.04 y -0.04 u 0 v 0 }
+  VERTEX { x 0.04 y -0.04 u 1 v 0 }
+  VERTEX { x 0.04 y 0.04 u 1 v 1 }
+  VERTEX { x -0.04 y -0.04 u 0 v 0 }
+  VERTEX { x 0.04 y 0.04 u 1 v 1 }
+  VERTEX { x -0.04 y 0.04 u 0 v 1 }
+}
+
+rule FACE_134 {
+  VERTEX { x -0.105 y -0.0575 u 0 v 0 }
+  VERTEX { x 0.105 y -0.0575 u 1 v 0 }
+  VERTEX { x 0.105 y 0.0575 u 1 v 1 }
+  VERTEX { x -0.105 y -0.0575 u 0 v 0 }
+  VERTEX { x 0.105 y 0.0575 u 1 v 1 }
+  VERTEX { x -0.105 y 0.0575 u 0 v 1 }
+}
+
+rule FACE_135 {
+  VERTEX { x -0.055 y -0.0575 u 0 v 0 }
+  VERTEX { x 0.055 y -0.0575 u 1 v 0 }
+  VERTEX { x 0.055 y 0.0575 u 1 v 1 }
+  VERTEX { x -0.055 y -0.0575 u 0 v 0 }
+  VERTEX { x 0.055 y 0.0575 u 1 v 1 }
+  VERTEX { x -0.055 y 0.0575 u 0 v 1 }
+}
+
+rule FACE_136 {
+  VERTEX { x -0.105 y -0.055 u 0 v 0 }
+  VERTEX { x 0.105 y -0.055 u 1 v 0 }
+  VERTEX { x 0.105 y 0.055 u 1 v 1 }
+  VERTEX { x -0.105 y -0.055 u 0 v 0 }
+  VERTEX { x 0.105 y 0.055 u 1 v 1 }
+  VERTEX { x -0.105 y 0.055 u 0 v 1 }
+}
+
+rule FACE_137 {
+  VERTEX { x -0.14 y -0.11 u 0 v 0 }
+  VERTEX { x 0.14 y -0.11 u 1 v 0 }
+  VERTEX { x 0.14 y 0.11 u 1 v 1 }
+  VERTEX { x -0.14 y -0.11 u 0 v 0 }
+  VERTEX { x 0.14 y 0.11 u 1 v 1 }
+  VERTEX { x -0.14 y 0.11 u 0 v 1 }
+}
+
+rule FACE_138 {
+  VERTEX { x -0.14 y -0.14 u 0 v 0 }
+  VERTEX { x 0.14 y -0.14 u 1 v 0 }
+  VERTEX { x 0.14 y 0.14 u 1 v 1 }
+  VERTEX { x -0.14 y -0.14 u 0 v 0 }
+  VERTEX { x 0.14 y 0.14 u 1 v 1 }
+  VERTEX { x -0.14 y 0.14 u 0 v 1 }
+}
+
+rule FACE_139 {
+  VERTEX { x -0.075 y -0.03 u 0 v 0 }
+  VERTEX { x 0.075 y -0.03 u 1 v 0 }
+  VERTEX { x 0.075 y 0.03 u 1 v 1 }
+  VERTEX { x -0.075 y -0.03 u 0 v 0 }
+  VERTEX { x 0.075 y 0.03 u 1 v 1 }
+  VERTEX { x -0.075 y 0.03 u 0 v 1 }
+}
+
+rule FACE_140 {
+  VERTEX { x -0.075 y -0.075 u 0 v 0 }
+  VERTEX { x 0.075 y -0.075 u 1 v 0 }
+  VERTEX { x 0.075 y 0.075 u 1 v 1 }
+  VERTEX { x -0.075 y -0.075 u 0 v 0 }
+  VERTEX { x 0.075 y 0.075 u 1 v 1 }
+  VERTEX { x -0.075 y 0.075 u 0 v 1 }
+}

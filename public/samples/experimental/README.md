@@ -26,17 +26,16 @@ physically simulated plants, shells, mechanisms, or buildings.
 
 ## Lathe vase on a disc
 
-[lathe-vase.mdg](lathe-vase.mdg) revolves a closed line profile around world Y in
-96 steps of 3.75 degrees. In MERIDIAN each comment gives radius/height; edit
-`x = radius - 1` and `y = height`. The unit-radius circular frame path supplies
-the missing radial offset. The symmetric half-turn/chord/half-turn construction
-keeps the axis fixed and closes the seam. Outer wall, lip, inner wall and floor
-form the profile; the mouth stays open. No angular CAP is needed.
+[lathe-vase.mdg](lathe-vase.mdg) revolves a Bézier profile around world Y in
+96 steps of 3.75 degrees. Try a wide `Belly` with a narrow `Neck`, then reverse
+the sliders. Orbit above the rolled lip to see how the inner wall follows.
 
-The supporting disc is a separate capped circular extrusion, radius 1.2 and
-thickness .12, with top at y=0 matching the vase bottom. Orbit above the rim to
-inspect the hollow interior. This is a polygonal lathe study, not a welded
-manufacturing mesh.
+In `MERIDIAN`, `x -1` moves the origin from the unit circle to its axis. Each
+`BEZIERTO` takes two control points and an endpoint in (radius, height) pairs.
+`RIM` measures its offsets from the neck. `INSIDE` reverses the body curves
+with a radial inset of .08, then rounds into the floor. Both ends of the
+profile lie on the axis, so the sweep needs neither `CLOSE` nor `CAP` on the
+vase. The supporting disc is a separate capped extrusion.
 
 ## Rule-built maple leaf
 

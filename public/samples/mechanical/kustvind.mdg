@@ -22,10 +22,10 @@ rule SUN {
  LIGHT {x -8 y 18 z -5 R .78 G .77 B .67}
 }
 rule KEY { FRAME {} }
-// One shaft, eight turns in sixteen seconds. 72 samples per turn.
-rule MOTOR { 577*[rz 5] KEY {} }
-rule RUN { x 5.616 577*[x -.0195] KEY {} }
-rule ORIGIN { 577*{} KEY {x 0.38 y 0.078} }
+// At 36 fps the shaft turns once every two seconds. The bracketed
+// repeat includes the starting pose, so 72 steps give 73 keys.
+rule MOTOR cyclic { 72*[rz 5] KEY {} }
+rule RUN { x 5.616 576*[x -.0195] KEY {} }
 
 // Circle guides. Start at the outside and sweep toward the centre.
 // Upper / lower rocker, then their two matching connecting rods.
@@ -37,124 +37,21 @@ rule LONG { rz 80 /140*[rz -70] KEY {x 0.619} }
 rule ANKLE { rz 225 /180*[rz -90] KEY {x .367} }
 rule TIE { rz -150 /220*[rz 110] KEY {x .394} }
 
-// The mirrored bank reverses local Z, hence the inverse shaft rotation.
+// One leg. Offset the crank from the hip before tracing the pin's orbit.
+// The connecting rods inherit the cycle from DRIVE and GAP.
+rule DRIVE cyclic { PIN_PATH {x .38 y .078} }
+rule PIN_PATH * MOTOR { FRAME {x $Throw} }
+rule UP * DRIVE : connect(CROWN, .5) { FRAME {} }
+rule DOWN * DRIVE : connect(HEEL, .619) { FRAME {} }
+rule TOPROD * DRIVE : connect(SHORT, .415) { FRAME {} }
+rule LOWROD * DRIVE : connect(LONG, .393) { FRAME {} }
+
 // Each rigid triangle needs only its first edge solved. GAP translates the
 // upper outer pivot into the lower pivot's frame before the second closure.
-// Six distinct bindings, shared by the two halves of the chassis.
-
-rule DRIVE_A * position(ORIGIN) : rotation(MOTOR) { FRAME {rz 0 x $Throw} }
-rule UP_A * DRIVE_A : connect(CROWN, 0.5) { FRAME {} }
-rule DOWN_A * DRIVE_A : connect(HEEL, 0.619) { FRAME {} }
-rule TOPROD_A * DRIVE_A : connect(SHORT, 0.415) { FRAME {} }
-rule LOWROD_A * DRIVE_A : connect(LONG, .393) { FRAME {} }
-rule OUT_A * rotation(UP_A) { FRAME {rz 86.268308 x 0.401} }
-rule GAP_A * position(OUT_A) : ~position(DOWN_A) { FRAME {} }
-rule CALF_A * GAP_A : connect(ANKLE, .394) { FRAME {} }
-rule STRUT_A * ~position(GAP_A) : connect(TIE, .367) { FRAME {} }
-rule HIP_A : rotation(UP_A) { HIP {} }
-rule KNEE_A : rotation(DOWN_A) { KNEE {} }
-rule TOP_A : position(UP_A) : rotation(TOPROD_A) { TOP {} }
-rule LOW_A : position(DOWN_A) : rotation(LOWROD_A) { LOW {} }
-rule SHIN_A : position(DOWN_A) : rotation(CALF_A) { SHIN {} }
-rule BRACE_A : position(OUT_A) : rotation(STRUT_A) { BRACE {} }
-rule LEG_A {
- HIP_A {} KNEE_A {} TOP_A {} LOW_A {} SHIN_A {} BRACE_A {}
-}
-
-rule DRIVE_B * position(ORIGIN) : rotation(MOTOR) { FRAME {rz 120 x $Throw} }
-rule UP_B * DRIVE_B : connect(CROWN, 0.5) { FRAME {} }
-rule DOWN_B * DRIVE_B : connect(HEEL, 0.619) { FRAME {} }
-rule TOPROD_B * DRIVE_B : connect(SHORT, 0.415) { FRAME {} }
-rule LOWROD_B * DRIVE_B : connect(LONG, .393) { FRAME {} }
-rule OUT_B * rotation(UP_B) { FRAME {rz 86.268308 x 0.401} }
-rule GAP_B * position(OUT_B) : ~position(DOWN_B) { FRAME {} }
-rule CALF_B * GAP_B : connect(ANKLE, .394) { FRAME {} }
-rule STRUT_B * ~position(GAP_B) : connect(TIE, .367) { FRAME {} }
-rule HIP_B : rotation(UP_B) { HIP {} }
-rule KNEE_B : rotation(DOWN_B) { KNEE {} }
-rule TOP_B : position(UP_B) : rotation(TOPROD_B) { TOP {} }
-rule LOW_B : position(DOWN_B) : rotation(LOWROD_B) { LOW {} }
-rule SHIN_B : position(DOWN_B) : rotation(CALF_B) { SHIN {} }
-rule BRACE_B : position(OUT_B) : rotation(STRUT_B) { BRACE {} }
-rule LEG_B {
- HIP_B {} KNEE_B {} TOP_B {} LOW_B {} SHIN_B {} BRACE_B {}
-}
-
-rule DRIVE_C * position(ORIGIN) : rotation(MOTOR) { FRAME {rz 240 x $Throw} }
-rule UP_C * DRIVE_C : connect(CROWN, 0.5) { FRAME {} }
-rule DOWN_C * DRIVE_C : connect(HEEL, 0.619) { FRAME {} }
-rule TOPROD_C * DRIVE_C : connect(SHORT, 0.415) { FRAME {} }
-rule LOWROD_C * DRIVE_C : connect(LONG, .393) { FRAME {} }
-rule OUT_C * rotation(UP_C) { FRAME {rz 86.268308 x 0.401} }
-rule GAP_C * position(OUT_C) : ~position(DOWN_C) { FRAME {} }
-rule CALF_C * GAP_C : connect(ANKLE, .394) { FRAME {} }
-rule STRUT_C * ~position(GAP_C) : connect(TIE, .367) { FRAME {} }
-rule HIP_C : rotation(UP_C) { HIP {} }
-rule KNEE_C : rotation(DOWN_C) { KNEE {} }
-rule TOP_C : position(UP_C) : rotation(TOPROD_C) { TOP {} }
-rule LOW_C : position(DOWN_C) : rotation(LOWROD_C) { LOW {} }
-rule SHIN_C : position(DOWN_C) : rotation(CALF_C) { SHIN {} }
-rule BRACE_C : position(OUT_C) : rotation(STRUT_C) { BRACE {} }
-rule LEG_C {
- HIP_C {} KNEE_C {} TOP_C {} LOW_C {} SHIN_C {} BRACE_C {}
-}
-
-rule DRIVE_D * position(ORIGIN) : ~rotation(MOTOR) { FRAME {rz 180 x $Throw} }
-rule UP_D * DRIVE_D : connect(CROWN, 0.5) { FRAME {} }
-rule DOWN_D * DRIVE_D : connect(HEEL, 0.619) { FRAME {} }
-rule TOPROD_D * DRIVE_D : connect(SHORT, 0.415) { FRAME {} }
-rule LOWROD_D * DRIVE_D : connect(LONG, .393) { FRAME {} }
-rule OUT_D * rotation(UP_D) { FRAME {rz 86.268308 x 0.401} }
-rule GAP_D * position(OUT_D) : ~position(DOWN_D) { FRAME {} }
-rule CALF_D * GAP_D : connect(ANKLE, .394) { FRAME {} }
-rule STRUT_D * ~position(GAP_D) : connect(TIE, .367) { FRAME {} }
-rule HIP_D : rotation(UP_D) { HIP {} }
-rule KNEE_D : rotation(DOWN_D) { KNEE {} }
-rule TOP_D : position(UP_D) : rotation(TOPROD_D) { TOP {} }
-rule LOW_D : position(DOWN_D) : rotation(LOWROD_D) { LOW {} }
-rule SHIN_D : position(DOWN_D) : rotation(CALF_D) { SHIN {} }
-rule BRACE_D : position(OUT_D) : rotation(STRUT_D) { BRACE {} }
-rule LEG_D {
- HIP_D {} KNEE_D {} TOP_D {} LOW_D {} SHIN_D {} BRACE_D {}
-}
-
-rule DRIVE_E * position(ORIGIN) : ~rotation(MOTOR) { FRAME {rz 60 x $Throw} }
-rule UP_E * DRIVE_E : connect(CROWN, 0.5) { FRAME {} }
-rule DOWN_E * DRIVE_E : connect(HEEL, 0.619) { FRAME {} }
-rule TOPROD_E * DRIVE_E : connect(SHORT, 0.415) { FRAME {} }
-rule LOWROD_E * DRIVE_E : connect(LONG, .393) { FRAME {} }
-rule OUT_E * rotation(UP_E) { FRAME {rz 86.268308 x 0.401} }
-rule GAP_E * position(OUT_E) : ~position(DOWN_E) { FRAME {} }
-rule CALF_E * GAP_E : connect(ANKLE, .394) { FRAME {} }
-rule STRUT_E * ~position(GAP_E) : connect(TIE, .367) { FRAME {} }
-rule HIP_E : rotation(UP_E) { HIP {} }
-rule KNEE_E : rotation(DOWN_E) { KNEE {} }
-rule TOP_E : position(UP_E) : rotation(TOPROD_E) { TOP {} }
-rule LOW_E : position(DOWN_E) : rotation(LOWROD_E) { LOW {} }
-rule SHIN_E : position(DOWN_E) : rotation(CALF_E) { SHIN {} }
-rule BRACE_E : position(OUT_E) : rotation(STRUT_E) { BRACE {} }
-rule LEG_E {
- HIP_E {} KNEE_E {} TOP_E {} LOW_E {} SHIN_E {} BRACE_E {}
-}
-
-rule DRIVE_F * position(ORIGIN) : ~rotation(MOTOR) { FRAME {rz -60 x $Throw} }
-rule UP_F * DRIVE_F : connect(CROWN, 0.5) { FRAME {} }
-rule DOWN_F * DRIVE_F : connect(HEEL, 0.619) { FRAME {} }
-rule TOPROD_F * DRIVE_F : connect(SHORT, 0.415) { FRAME {} }
-rule LOWROD_F * DRIVE_F : connect(LONG, .393) { FRAME {} }
-rule OUT_F * rotation(UP_F) { FRAME {rz 86.268308 x 0.401} }
-rule GAP_F * position(OUT_F) : ~position(DOWN_F) { FRAME {} }
-rule CALF_F * GAP_F : connect(ANKLE, .394) { FRAME {} }
-rule STRUT_F * ~position(GAP_F) : connect(TIE, .367) { FRAME {} }
-rule HIP_F : rotation(UP_F) { HIP {} }
-rule KNEE_F : rotation(DOWN_F) { KNEE {} }
-rule TOP_F : position(UP_F) : rotation(TOPROD_F) { TOP {} }
-rule LOW_F : position(DOWN_F) : rotation(LOWROD_F) { LOW {} }
-rule SHIN_F : position(DOWN_F) : rotation(CALF_F) { SHIN {} }
-rule BRACE_F : position(OUT_F) : rotation(STRUT_F) { BRACE {} }
-rule LEG_F {
- HIP_F {} KNEE_F {} TOP_F {} LOW_F {} SHIN_F {} BRACE_F {}
-}
+rule OUT * rotation(UP) cyclic { FRAME {rz 86.268308 x .401} }
+rule GAP * position(OUT) : ~position(DOWN) cyclic { FRAME {} }
+rule CALF * GAP : connect(ANKLE, .394) { FRAME {} }
+rule STRUT * ~position(GAP) : connect(TIE, .367) { FRAME {} }
 
 rule COAST {
   WALK {}
@@ -164,43 +61,45 @@ rule WALK : RUN {
   BODY {y .876}
   $Complete*{} SHADE {}
 }
+// A third of a turn is 24 frames. Shift the entire pair, crank included.
 rule BODY {
-  PAIR_A {z .75} $Complete*{} REST {}
+  PAIR {z .75}
+  $Complete*{} REST {}
 }
 rule REST {
-  PAIR_B {z .45} PAIR_C {z .15}
-  PAIR_C {z -.15} PAIR_B {z -.45} PAIR_A {z -.75}
+  sample(PAIR, 24) {z .45}
+  sample(PAIR, 48) {z .15}
+  sample(PAIR, 48) {z -.15}
+  sample(PAIR, 24) {z -.45}
+  PAIR {z -.75}
   FRAMEWORK {}
   WIND {}
 }
-rule PAIR_A {
-  LEG_A {x -.38 z -.066}
-  LEG_D {x .38 z .066 ry 180}
-  THROW {y .078 rz 0}
+
+// Mirroring around Y maps the crank angle to 180 degrees minus that
+// angle. Read the same leg backward from frame 36 in the pair's clock.
+rule PAIR {
+  LEG {x -.38 z -.066}
+  sample(LEG, reverse 36) {x .38 z .066 ry 180}
+  THROW {y .078}
 }
-rule PAIR_B {
-  LEG_B {x -.38 z -.066}
-  LEG_E {x .38 z .066 ry 180}
-  THROW {y .078 rz 120}
+rule LEG {
+  HIP {} KNEE {} TOP {} LOW {} SHIN {} BRACE {}
 }
-rule PAIR_C {
-  LEG_C {x -.38 z -.066}
-  LEG_F {x .38 z .066 ry 180}
-  THROW {y .078 rz 240}
-}
+
 // Laminated ash triangles, bronze rods, enamelled steel journals.
-rule HIP {
+rule HIP : rotation(UP) {
   TIMBER {s .415}
   TIMBER {rz 86.268308 s .401}
   TIMBER {x .415 rz 134.183256 s .558}
   RIVET {x .415}
   RIVET {rz 86.268308 x .401}
 }
-rule KNEE { BLUEBAR {z -.028 s .393} }
-rule TOP { BRASSBAR {z .029 s .5} }
-rule LOW { BRASSBAR {z .056 s .619} }
-rule BRACE { BLUEBAR {z -.028 s .394} }
-rule SHIN {
+rule KNEE : rotation(DOWN) { BLUEBAR {z -.028 s .393} }
+rule TOP : position(UP) : rotation(TOPROD) { BRASSBAR {z .029 s .5} }
+rule LOW : position(DOWN) : rotation(LOWROD) { BRASSBAR {z .056 s .619} }
+rule BRACE : position(OUT) : rotation(STRUT) { BLUEBAR {z -.028 s .394} }
+rule SHIN : position(DOWN) : rotation(CALF) {
   TIMBER {s .367}
   TIMBER {rz 99.096268 s .49}
   TIMBER {x .367 rz 132.571387 s .657}

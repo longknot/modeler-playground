@@ -261,15 +261,15 @@
       }
     },
     "experimental/lathe-vase.mdg": {
-      "sourceSHA256": "228b569ac894cb6a78e953bf9c03a530e0734e69e86944989fdbd87acb9fe862",
+      "sourceSHA256": "48356ecb010af5d45c1cb48dac6bc4edbb22cb2b3ac088c249ef8635cd7335c3",
       "dependencies": {},
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
       "height": 192,
       "thumbnail": {
-        "pngSHA256": "6e7ccae1696d70c0dabd69c511fa087f6a77b5b508f49926be9d53a71a138b89",
-        "webp": "./thumbnails/c2f2263d2d114c3b2733220f9414cf17f30e8ddf7e47a8cd3d07afc40b398432.webp"
+        "pngSHA256": "11289604c97356d00119c7e938bd1a2f3e71d77ae48bce493a9fb2dad6c476eb",
+        "webp": "./thumbnails/01fa18a161bfb404987f7792de2629f1e03527c0cc6c97df60e759a072c170a7.webp"
       }
     },
     "experimental/maple-leaf.mdg": {
@@ -1801,15 +1801,15 @@
       }
     },
     "mechanical/kustvind.mdg": {
-      "sourceSHA256": "f68f0d1497d379201d4a6b82e420536c5736a2ee533dd9b95359ddd0417ae01e",
+      "sourceSHA256": "c76328952045122ae20be61f19623853b2635a4d7a6fc30d78b27772ee6db621",
       "dependencies": {},
       "renderer": "webgl2",
       "time": 0,
       "width": 192,
       "height": 192,
       "thumbnail": {
-        "pngSHA256": "e59cdbb28cf4269e7d88372450e442ce5cc4007e2f9215e15f0c2e873282a6dc",
-        "webp": "./thumbnails/612c59be8f80c274f8d31a7114f9d717aef31c319b9e677202cc99b28512905b.webp"
+        "pngSHA256": "e01867a0833423925da2163cbb1f2757308784968f4aec1aa75019e705fd7106",
+        "webp": "./thumbnails/ec48274fe3d03bdb5df8c8b54c1b36fde32f965a28fbcbb33444de0df0a868c3.webp"
       }
     },
     "nature/hidden-tide-pool.mdg": {
@@ -1910,6 +1910,34 @@
       "thumbnail": {
         "pngSHA256": "a57a1490f1934289f85e47c188f248c2b9689881584486954f3a63262325e438",
         "webp": "./thumbnails/2cd12c1e060cf9b1ff73b3ec9071255e15be939d22e2aba8394e3524d3c6ba29.webp"
+      }
+    },
+    "nature/bramble-brook.scene.json": {
+      "sourceSHA256": "7b66eb2ae2e8b6bd95ac369d58d425a9ae62a23c06f8ee2ba95da9fe454480fc",
+      "dependencies": {
+        "nature/bramble-brook/Meadow.png": "6da896ff673f905061f8582850f23119d4efa7d0e5f46f19baed1cf4607882c7",
+        "nature/bramble-brook/Sod.png": "ce2270d527bb5e50193710f7e82f72cb462070ce10e85145799f4ea9ce36d398",
+        "nature/bramble-brook/Granite.png": "8c817d87d2797e633b2edba4fae74c11a70498835f155c56cdb4f3ff2f2d2ec8",
+        "nature/bramble-brook/Slate.png": "5b56b3f84988dc114af7be763f62bae52c415d48be70a847721253eec3fd7d24",
+        "nature/bramble-brook/River.png": "5172d86cf04c36bb7ab05cf7a7da0dde4fa3dea3316bc9d79bacdacf8e748606",
+        "nature/bramble-brook/Cedar.png": "fe968e88e8ce6f707951f93d86da4506b295b163a0bede0964d5bec245bccced",
+        "nature/bramble-brook/Pine.png": "f487158d466cabb5ef2542d9cb263d61906f5e8f518c38ca9916663a1c42bcdb",
+        "nature/bramble-brook/Lime.png": "3fea4ce55aea31eec221b5577e06d9981681d311aaa31c853cdb251ff79f7a9e",
+        "nature/bramble-brook/Clay.png": "f6018b41441e51f5593895d19816fad87cfe5078cf131a4e4330b19b1edbb35f",
+        "nature/bramble-brook/Honey.png": "76325ef0b8eda553c789c152c7136a8f53ef539e028b94ff2ccf21b00bfaf75a",
+        "nature/bramble-brook/Limewash.png": "52fb168b4fa632d6bf758ed94b693d9b7fb731af11ede669cb935cf5f8681425",
+        "nature/bramble-brook/Glass.png": "ea6d595c3e9892491fa5adb8bf9e39d397c98f645110755c27612a8dbac2eba9",
+        "nature/bramble-brook/Trail.png": "1a601b82e5ce9078b01f077611fddefa7a13f67bb058b74907df15a320afd29a",
+        "nature/bramble-brook.mp3": "2ab690e6a7f3253fe0e6767b002fddcf80d893397214ca7fd2ef5d66bed246c3",
+        "nature/bramble-brook/Sky.hdr": "1784bc22c22be45c7a10f412208f01808b459cff984fc0cddb91fcd7bb7ba617"
+      },
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "9287b436a5c9098f522353f6cc4cb1188625c02015b8e02ddd13e6fb2a32a691",
+        "webp": "./thumbnails/ad980bb6dc2b66d18bf7b15e6fe28b2ca3db93adb57cf2512adf6ec1803bd1ce.webp"
       }
     }
   }
