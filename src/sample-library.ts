@@ -19,6 +19,7 @@ export const SAMPLES = [
   'mechanical/great-chord.scene.json',
   'mechanical/mechanical-weaver.mdg',
   'mechanical/vingslag.scene.json',
+  'mechanical/vingslag-flight.scene.json',
   'motion/pendulum.mdg',
   'motion/projected-pendulum.mdg',
   'motion/cosine-slider.mdg',

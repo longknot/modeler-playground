@@ -1967,6 +1967,21 @@
         "pngSHA256": "75e50fa5980ce73511336e7d7b5b9f15cf45ab196d713f508497e5b2b3926d4c",
         "webp": "./thumbnails/03bc971d4a1ad433c8ba848e4ff7eabd3dfd3602ae07ce56a1b4000fa988300f.webp"
       }
+    },
+    "mechanical/vingslag-flight.scene.json": {
+      "sourceSHA256": "57509d0aada866bc15ed9d2e727c3ce0b8d2366b55c22363ea424208e803252b",
+      "dependencies": {
+        "mechanical/reed-bed.hdr": "a4711790923893fe619cb66ff91634c6aba3100cae6c3bea1cf41597bf92742c",
+        "mechanical/vingslag-flight.mp3": "d7bacc89eeb4b5b61d104a9d74c6f2da57bd2fb370f452fc6b2cdb93ed7c2f50"
+      },
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "763b5c0763bc6b58ee44385792591ff09bf60ea8afe69c1889559c0556c062c7",
+        "webp": "./thumbnails/99b225f12fa1d57a0a2db2f4c0d3b68b23099a7941e1cdcda046a96ed34c2024.webp"
+      }
     }
   }
 }

@@ -230,6 +230,25 @@
       "thumbnail": "./thumbnails/03bc971d4a1ad433c8ba848e4ff7eabd3dfd3602ae07ce56a1b4000fa988300f.webp"
     },
     {
+      "sample": "mechanical/vingslag-flight.scene.json",
+      "manifest": "./mechanical/vingslag-flight.scene.json",
+      "title": "Vingslag — Flight by the Field Oak",
+      "description": "Follow a clockwork dragonfly from one daisy to another across a lily pond. Four camera shots trace the 32-second flight. Try Chase or Macro to follow the wingbeats.",
+      "tags": [
+        "mechanical",
+        "nature",
+        "dragonfly",
+        "field oak",
+        "pond",
+        "animation",
+        "camera",
+        "HDR",
+        "audio"
+      ],
+      "alt": "Vingslag — Flight by the Field Oak rendered at the start of the scene",
+      "thumbnail": "./thumbnails/99b225f12fa1d57a0a2db2f4c0d3b68b23099a7941e1cdcda046a96ed34c2024.webp"
+    },
+    {
       "sample": "motion/pendulum.mdg",
       "manifest": "./motion/pendulum.scene.json",
       "title": "Pendulum",
