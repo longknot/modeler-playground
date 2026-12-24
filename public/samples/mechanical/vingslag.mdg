@@ -1,0 +1,1469 @@
+// V I N G S L A G    /    A brass and enamel dragonfly
+// +Z points from tail to head. +Y is dorsal. One model unit is about 1 cm.
+// Slow motion: one crank turn per second. A half-beat is 24 scene frames.
+// The clockwork is an interpretation, not a reconstruction of insect muscles.
+param float Phase = 24 [0,48]
+param float Throw = .096 [.008,.112]
+param float Pitch = 18 [0,30]
+param int Wings = 1 [0,1]
+param int Body = 1 [0,1]
+param float Distance = 14.15 [2.4,19]
+param float Azimuth = 28 [-88,88]
+param float Elevation = -47 [-84,-4]
+preset Hover {Phase=24, Throw=.096, Pitch=18, Wings=1, Body=1, Distance=14.15, Azimuth=28, Elevation=-47}
+preset Takeoff {Phase=0, Throw=.11, Pitch=25, Wings=1, Body=1, Distance=15.3, Azimuth=19, Elevation=-42}
+preset Quarter {Phase=12, Throw=.085, Pitch=16, Wings=1, Body=1, Distance=14.15, Azimuth=28, Elevation=-47}
+preset Glide {Phase=24, Throw=.008, Pitch=2, Wings=1, Body=1, Distance=14.1, Azimuth=7, Elevation=-67}
+preset Thorax {Phase=24, Throw=.096, Pitch=16, Wings=0, Body=1, Distance=4.92, Azimuth=48, Elevation=-27}
+preset Linkage {Phase=24, Throw=.096, Pitch=18, Wings=0, Body=0, Distance=2.95, Azimuth=13, Elevation=-17}
+startshape VINGSLAG
+duration 24
+fps 48
+maxiter 350000
+camerarule CAMERA
+cameratarget FOCUS
+lightrule LIGHTS
+rule CAMERA { FRAME {z -.18 ry $Azimuth rx $Elevation z $Distance} }
+rule FOCUS { FRAME {z -.18} }
+rule LIGHTS {
+  LIGHT {x -3 y 6 z 5 R 1 G .89 B .72}
+  LIGHT {x 5 y 2 z 2 R .47 G .71 B 1}
+  LIGHT {x 1 y 5 z -5 R .85 G .99 B 1}
+}
+
+material STEEL {basecolor .042 .068 .085 metallicity .72 glossiness .69}
+material BRASS {basecolor 1 .562 .134 metallicity .72 glossiness .74}
+material PALE {basecolor 1 .79 .405 metallicity .7 glossiness .71}
+material COPPER {basecolor .74 .28 .072 metallicity .81 glossiness .52}
+material BLACK {basecolor .007 .016 .023 glossiness .59 reflectivity .054}
+material AZURE {basecolor .012 .358 .84 metallicity .31 glossiness .65}
+material SKY {basecolor .042 .69 .99 metallicity .32 glossiness .64}
+material JADE {basecolor .105 .52 .139 metallicity .28 glossiness .65}
+material LIME {basecolor .56 .78 .098 metallicity .23 glossiness .73}
+material DEEP {basecolor .004 .137 .115 metallicity .6 glossiness .68}
+material EYE {basecolor .007 .365 .30 metallicity .57 glossiness .9}
+material IRIS {basecolor .022 .64 .52 metallicity .53 glossiness .78}
+material SPAR {basecolor .103 .065 .025 metallicity .61 glossiness .62}
+material VEIN {basecolor .068 .14 .132 metallicity .52 glossiness .55}
+material STIGMA {basecolor .242 .072 .011 metallicity .3 glossiness .62}
+material FILM {basecolor .83 .962 .99 transmission .86 ior 1.045 glossiness .92 reflectivity .05}
+material PEARL : FILM {basecolor .56 .871 1 transmission .84 ior 1.093}
+material MIST : FILM {basecolor .94 .757 1 transmission .89 ior 1.067}
+material OPAL : FILM {basecolor .63 1 .849 transmission .91 ior 1.055}
+material HONEY : FILM {basecolor 1 .76 .38 transmission .64 ior 1.16}
+
+// Each wing has its own crank-rocker. The .165 rocker is pinned at the
+// local origin. The eccentric turns below the hinge. Follow the outer
+// intersection of the rocker's arc with the .300 connecting rod.
+rule K { FRAME {} }
+rule TURN cyclic { 48*[rz 7.5] K {} }
+rule ORBIT * TURN { FRAME {x $Throw} }
+rule PIN cyclic { ORBIT {x .165 y -.300} }
+rule ROCKER { rz -55 /240*[rz 115] K {x .165} }
+rule ELBOW * PIN : connect(ROCKER,.3) { FRAME {} }
+rule DIFFERENCE * position(ELBOW) : ~position(PIN) cyclic { FRAME {} }
+rule DIRECTION { rz 45 /180*[rz 90] K {x .3} }
+rule AIM * DIFFERENCE : connect(DIRECTION) { FRAME {} }
+rule ROD : position(PIN) : rotation(AIM) { ARM {z .046 s .30} }
+rule LEVER : rotation(ELBOW) { ARM {s .165} }
+
+// Pitch turns over near each stroke reversal. A projection of the pin
+// onto this horizontal guide lets it change sign twice per revolution.
+rule HIGH { K {x .277 rx $Pitch} }
+rule LOW * ~rotation(HIGH) { FRAME {x .053} }
+rule GUIDE { LOW {} HIGH {} }
+rule TILT * PIN : connect(GUIDE) { FRAME {} }
+rule DRIVE {
+  HOUSING {}
+  ROTOR {x .165 y -.3}
+  CRANK {}
+  CAPSTAN {x .165 y -.3 z -.058}
+  ROD {}
+  LEVER {}
+  JOURNAL {}
+}
+rule ROTOR : TURN {
+  WASHER {s .118 material COPPER}
+  WASHER {z .016 s .105 material STEEL}
+  6*{rz 60} SPOKE {s .095 material BRASS}
+  WASHER {z .035 s .034 material BRASS}
+  BOLT {x $Throw z .035 s .029}
+}
+rule CRANK : position(PIN) { AXLE {z .024 s .024 material PALE} }
+rule JOURNAL : position(ELBOW) { BOLT {z .019 s .032} }
+rule HOUSING {
+  WASHER {z -.029 s .087 material STEEL}
+  WASHER {z .019 s .065 material BRASS}
+  BOLT {z .033 s .031}
+  SPINE {x .165 y -.3 z -.07 material STEEL}
+}
+rule CAPSTAN { WASHER {s .137 material STEEL} WASHER {z .008 s .131 material COPPER} }
+rule FRAMESET {
+  2*{ry 180} SIDE {}
+  2*{ry 180} TRANSOM {z .228}
+}
+rule SIDE {
+  RAIL {x .451 y -.041 z -.292 material BRASS}
+  RAIL {x .286 y .26 z -.295 material COPPER}
+  2*{z .46} SUPPORT {x .286 y .26 z -.683 rz -61.2}
+}
+rule RAIL { MOVETO {s .035} LINETO(ROUND) {z 16.8} }
+rule SUPPORT { PLATE {s .342 material STEEL} THREAD {s .342 z .021 material PALE} }
+rule TRANSOM {
+  RAIL {x -.294 y .26 ry 90 material BRASS}
+  CROSS {x -.448 y -.041 ry 90 material STEEL}
+}
+rule CROSS { MOVETO {s .04} LINETO(ROUND) {z 22.4} }
+rule BOLT {
+  AXLE {s .78 material COPPER}
+  WASHER {z 1.54 material PALE}
+  WASHER {z 1.71 s .50 material STEEL}
+}
+rule AXLE { MOVETO {} LINETO(ROUND) {z 2} }
+rule WASHER { MOVETO {} LINETO(ROUND) {z .18} }
+rule ROUND { 16*{rz 22.5} VERTEX {x 1 ry 90} CLOSE CAP }
+rule OCT { 8*{rz 45} VERTEX {x 1 ry 90} CLOSE CAP }
+rule ARM {
+  PLATE {material BRASS}
+  THREAD {z .057 material STEEL}
+}
+rule PLATE { MOVETO {z -.055} LINETO(LINK) {z .11} }
+rule LINK {
+  VERTEX {x -.05 y -.112} VERTEX {x 1.05 y -.112}
+  VERTEX {x 1.05 y .112} VERTEX {x -.05 y .112} CLOSE CAP
+}
+rule THREAD { MOVETO {} LINETO(RULED) {z .012} }
+rule RULED {
+  VERTEX {x .15 y -.029} VERTEX {x .85 y -.029}
+  VERTEX {x .85 y .029} VERTEX {x .15 y .029} CLOSE CAP
+}
+rule SPOKE { MOVETO {z .38} LINETO(RULED) {z .05} }
+rule SPINE { MOVETO {s .079} LINETO(ROUND) {z .95} }
+
+// The rear pair inherits one shared time offset. Both sides use exactly
+// the same solution, with the feathering rotation reflected on the left.
+rule VINGSLAG { HOVER {} }
+rule HOVER : DRIFT { INSECT {} }
+rule INSECT {
+  FRAMESET {}
+  $Body*{} ORGANISM {}
+  FOREPAIR {y .26 z .295}
+  sample(HINDPAIR,$Phase) {y .255 z -.264}
+}
+rule FOREPAIR {
+  RIGHTFORE {x .286}
+  LEFTFORE {x -.286 ry 180}
+}
+rule HINDPAIR {
+  RIGHTHIND {x .286}
+  LEFTHIND {x -.286 ry 180}
+}
+rule RIGHTFORE { DRIVE {} $Wings*{} RF {} }
+rule LEFTFORE { DRIVE {} $Wings*{} LF {} }
+rule RIGHTHIND { DRIVE {} $Wings*{} RH {} }
+rule LEFTHIND { DRIVE {} $Wings*{} LH {} }
+rule RF : rotation(ELBOW) { FEATHERF {rz 9} }
+rule LF : rotation(ELBOW) { MIRRORF {rz 9 rx 180} }
+rule RH : rotation(ELBOW) { FEATHERH {rz 6} }
+rule LH : rotation(ELBOW) { MIRRORH {rz 6 rx 180} }
+rule FEATHERF : rotation(TILT) { FOREWING {rx 90} }
+rule FEATHERH : rotation(TILT) { HINDWING {rx 90} }
+rule MIRRORF : ~rotation(TILT) { FOREWING {rx 90} }
+rule MIRRORH : ~rotation(TILT) { HINDWING {rx 90} }
+rule DRIFT cyclic spline {
+  FRAME(0) {}
+  FRAME(1) {x .075 y .06 z .044 ry 3 rz -2}
+  FRAME(2) {x .04 y -.023 z .085 rx 2 ry 1}
+  FRAME(3) {x -.08 y .025 z .02 ry -3 rz 1}
+  FRAME(4) {}
+}
+
+// Tapered and cylindrical stock, in radius-to-length increments.
+rule WIRE0 { MOVETO {s .009} LINETO(SIX) {z 111.11111} }
+rule WIRE1 { MOVETO {s .013} LINETO(SIX) {z 76.92308} }
+rule WIRE2 { MOVETO {s .018} LINETO(SIX) {z 55.55556} }
+rule WIRE3 { MOVETO {s .024} LINETO(SIX) {z 41.66667} }
+rule WIRE4 { MOVETO {s .033} LINETO(SIX) {z 30.30303} }
+rule WIRE5 { MOVETO {s .046} LINETO(OCT) {z 21.73913} }
+rule WIRE6 { MOVETO {s .062} LINETO(OCT) {z 16.12903} }
+rule WIRE7 { MOVETO {s .085} LINETO(OCT) {z 11.76471} }
+rule WIRE8 { MOVETO {s .118} LINETO(OCT) {z 8.47458} }
+rule WIRE9 { MOVETO {s .165} LINETO(OCT) {z 6.06061} }
+rule WIRE10 { MOVETO {s .225} LINETO(OCT) {z 4.44444} }
+rule SIX { 6*{rz 60} VERTEX {x 1 ry 90} CLOSE CAP }
+rule ROOT { MOVETO {z -.0245} LINETO(ROOTP) {z .049} }
+rule ROOTP {
+  VERTEX {x .02 y -.082 } VERTEX {x .18 y -.069 } VERTEX {x .345 y -.033 }
+  VERTEX {x .37 y .042 } VERTEX {x .14 y .071 } VERTEX {x .024 y .068 }
+  CLOSE CAP
+}
+
+// Forewing. Leading edge, radial veins and staggered cross-veins.
+rule FOREWING {
+  FORESKIN {material FILM}
+  FOREFACET0 {material PEARL}
+  FOREFACET2 {material OPAL}
+  FOREFACET4 {material MIST}
+  FOREFACET6 {material PEARL}
+  FOREGUSSET {material HONEY}
+  FORECOSTA {material BRASS}
+  FORERADIAL {material SPAR}
+  FORECELLS {material VEIN}
+  FOREMARK {material STIGMA}
+  ROOT {material PALE}
+}
+rule FORESKIN { MOVETO {z -.002} LINETO(FORESKINP) {z .004} }
+rule FORESKINP {
+  VERTEX {x .04 y -.06 } VERTEX {x .2066 y -.09631 } VERTEX {x .4222 y -.1267 }
+  VERTEX {x .6672 y -.14582 } VERTEX {x .922 y -.17096 } VERTEX {x 1.1915 y -.19709 }
+  VERTEX {x 1.4757 y -.198 } VERTEX {x 1.755 y -.198 } VERTEX {x 2.0196 y -.19597 }
+  VERTEX {x 2.294 y -.1582 } VERTEX {x 2.539 y -.10705 } VERTEX {x 2.8183 y -.0573 }
+  VERTEX {x 3.0878 y -.0094 } VERTEX {x 3.3818 y .05191 } VERTEX {x 3.6562 y .12006 }
+  VERTEX {x 3.911 y .19956 } VERTEX {x 4.1658 y .31144 } VERTEX {x 4.401 y .44899 }
+  VERTEX {x 4.5725 y .57289 } VERTEX {x 4.7146 y .69664 } VERTEX {x 4.8224 y .81103 }
+  VERTEX {x 4.891 y .89746 } VERTEX {x 4.94 y .963 } VERTEX {x 4.94 y 1.066 }
+  VERTEX {x 4.891 y 1.10964 } VERTEX {x 4.8224 y 1.16481 } VERTEX {x 4.7146 y 1.21552 }
+  VERTEX {x 4.5725 y 1.25136 } VERTEX {x 4.401 y 1.27402 } VERTEX {x 4.1658 y 1.27035 }
+  VERTEX {x 3.911 y 1.2546 } VERTEX {x 3.6562 y 1.20685 } VERTEX {x 3.3818 y 1.13177 }
+  VERTEX {x 3.0878 y 1.05745 } VERTEX {x 2.8183 y .98555 } VERTEX {x 2.539 y .90741 }
+  VERTEX {x 2.294 y .83479 } VERTEX {x 2.0196 y .75183 } VERTEX {x 1.755 y .67415 }
+  VERTEX {x 1.4757 y .59294 } VERTEX {x 1.1915 y .50266 } VERTEX {x .922 y .40484 }
+  VERTEX {x .6672 y .30429 } VERTEX {x .4222 y .20002 } VERTEX {x .2066 y .11199 }
+  VERTEX {x .04 y .046 }
+  CLOSE CAP
+}
+rule FOREFACET0 { MOVETO {z -.0027} LINETO(FOREFACET0P) {z .0054} }
+rule FOREFACET0P {
+  VERTEX {x .4222 y .17226 } VERTEX {x .6672 y .26519 } VERTEX {x .922 y .35368 }
+  VERTEX {x 1.1915 y .43903 } VERTEX {x 1.4757 y .51927 } VERTEX {x 1.755 y .59103 }
+  VERTEX {x 2.0196 y .65956 } VERTEX {x 2.294 y .73601 } VERTEX {x 2.539 y .80456 }
+  VERTEX {x 2.8183 y .87756 } VERTEX {x 3.0878 y .94475 } VERTEX {x 3.3818 y 1.01524 }
+  VERTEX {x 3.6562 y 1.08726 } VERTEX {x 3.911 y 1.13641 } VERTEX {x 4.1658 y 1.16104 }
+  VERTEX {x 4.401 y 1.17846 } VERTEX {x 4.5725 y 1.17187 } VERTEX {x 4.7146 y 1.15416 }
+  VERTEX {x 4.8224 y 1.12268 } VERTEX {x 4.8224 y 1.16481 } VERTEX {x 4.7146 y 1.21552 }
+  VERTEX {x 4.5725 y 1.25136 } VERTEX {x 4.401 y 1.27402 } VERTEX {x 4.1658 y 1.27035 }
+  VERTEX {x 3.911 y 1.2546 } VERTEX {x 3.6562 y 1.20685 } VERTEX {x 3.3818 y 1.13177 }
+  VERTEX {x 3.0878 y 1.05745 } VERTEX {x 2.8183 y .98555 } VERTEX {x 2.539 y .90741 }
+  VERTEX {x 2.294 y .83479 } VERTEX {x 2.0196 y .75183 } VERTEX {x 1.755 y .67415 }
+  VERTEX {x 1.4757 y .59294 } VERTEX {x 1.1915 y .50266 } VERTEX {x .922 y .40484 }
+  VERTEX {x .6672 y .30429 } VERTEX {x .4222 y .20002 }
+  CLOSE CAP
+}
+rule FOREFACET2 { MOVETO {z -.0027} LINETO(FOREFACET2P) {z .0054} }
+rule FOREFACET2P {
+  VERTEX {x .6672 y .16304 } VERTEX {x .922 y .22091 } VERTEX {x 1.1915 y .27498 }
+  VERTEX {x 1.4757 y .33063 } VERTEX {x 1.755 y .37954 } VERTEX {x 2.0196 y .42614 }
+  VERTEX {x 2.294 y .48756 } VERTEX {x 2.539 y .54719 } VERTEX {x 2.8183 y .60883 }
+  VERTEX {x 3.0878 y .66573 } VERTEX {x 3.3818 y .72828 } VERTEX {x 3.6562 y .79419 }
+  VERTEX {x 3.911 y .84807 } VERTEX {x 4.1658 y .89548 } VERTEX {x 4.401 y .94721 }
+  VERTEX {x 4.5725 y .98004 } VERTEX {x 4.7146 y 1.0064 } VERTEX {x 4.8224 y 1.02139 }
+  VERTEX {x 4.8224 y 1.09423 } VERTEX {x 4.7146 y 1.10986 } VERTEX {x 4.5725 y 1.10955 }
+  VERTEX {x 4.401 y 1.09637 } VERTEX {x 4.1658 y 1.05596 } VERTEX {x 3.911 y 1.01007 }
+  VERTEX {x 3.6562 y .94711 } VERTEX {x 3.3818 y .86671 } VERTEX {x 3.0878 y .79005 }
+  VERTEX {x 2.8183 y .721 } VERTEX {x 2.539 y .64875 } VERTEX {x 2.294 y .58205 }
+  VERTEX {x 2.0196 y .51271 } VERTEX {x 1.755 y .45745 } VERTEX {x 1.4757 y .40093 }
+  VERTEX {x 1.1915 y .33795 } VERTEX {x .922 y .27405 } VERTEX {x .6672 y .20595 }
+  CLOSE CAP
+}
+rule FOREFACET4 { MOVETO {z -.0027} LINETO(FOREFACET4P) {z .0054} }
+rule FOREFACET4P {
+  VERTEX {x .922 y .04599 } VERTEX {x 1.1915 y .0616 } VERTEX {x 1.4757 y .08848 }
+  VERTEX {x 1.755 y .11148 } VERTEX {x 2.0196 y .13376 } VERTEX {x 2.294 y .18007 }
+  VERTEX {x 2.539 y .23199 } VERTEX {x 2.8183 y .28356 } VERTEX {x 3.0878 y .33174 }
+  VERTEX {x 3.3818 y .38885 } VERTEX {x 3.6562 y .45131 } VERTEX {x 3.911 y .51406 }
+  VERTEX {x 4.1658 y .59085 } VERTEX {x 4.401 y .68428 } VERTEX {x 4.5725 y .76332 }
+  VERTEX {x 4.7146 y .84034 } VERTEX {x 4.8224 y .908 } VERTEX {x 4.8224 y .96205 }
+  VERTEX {x 4.7146 y .91997 } VERTEX {x 4.5725 y .86808 } VERTEX {x 4.401 y .81259 }
+  VERTEX {x 4.1658 y .74145 } VERTEX {x 3.911 y .68151 } VERTEX {x 3.6562 y .62561 }
+  VERTEX {x 3.3818 y .56398 } VERTEX {x 3.0878 y .5068 } VERTEX {x 2.8183 y .45652 }
+  VERTEX {x 2.539 y .4021 } VERTEX {x 2.294 y .34816 } VERTEX {x 2.0196 y .2959 }
+  VERTEX {x 1.755 y .26219 } VERTEX {x 1.4757 y .2266 } VERTEX {x 1.1915 y .18509 }
+  VERTEX {x .922 y .14862 }
+  CLOSE CAP
+}
+rule FOREFACET6 { MOVETO {z -.0027} LINETO(FOREFACET6P) {z .0054} }
+rule FOREFACET6P {
+  VERTEX {x 1.1915 y -.19709 } VERTEX {x 1.4757 y -.198 } VERTEX {x 1.755 y -.198 }
+  VERTEX {x 2.0196 y -.19597 } VERTEX {x 2.294 y -.1582 } VERTEX {x 2.539 y -.10705 }
+  VERTEX {x 2.8183 y -.0573 } VERTEX {x 3.0878 y -.0094 } VERTEX {x 3.3818 y .05191 }
+  VERTEX {x 3.6562 y .12006 } VERTEX {x 3.911 y .19956 } VERTEX {x 4.1658 y .31144 }
+  VERTEX {x 4.401 y .44899 } VERTEX {x 4.5725 y .57289 } VERTEX {x 4.7146 y .69664 }
+  VERTEX {x 4.8224 y .81103 } VERTEX {x 4.8224 y .85917 } VERTEX {x 4.7146 y .76776 }
+  VERTEX {x 4.5725 y .66678 } VERTEX {x 4.401 y .56445 } VERTEX {x 4.1658 y .44771 }
+  VERTEX {x 3.911 y .35196 } VERTEX {x 3.6562 y .27959 } VERTEX {x 3.3818 y .21314 }
+  VERTEX {x 3.0878 y .15277 } VERTEX {x 2.8183 y .1038 } VERTEX {x 2.539 y .05227 }
+  VERTEX {x 2.294 y -.00002 } VERTEX {x 2.0196 y -.0426 } VERTEX {x 1.755 y -.05475 }
+  VERTEX {x 1.4757 y -.06606 } VERTEX {x 1.1915 y -.07853 }
+  CLOSE CAP
+}
+rule FOREMARK { MOVETO {z -.011} LINETO(FOREMARKP) {z .022} }
+rule FOREMARKP {
+  VERTEX {x 3.911 y 1.12905 } VERTEX {x 4.303 y 1.1567 } VERTEX {x 4.3814 y 1.26467 }
+  VERTEX {x 3.9747 y 1.25108 }
+  CLOSE CAP
+}
+rule FOREGUSSET { MOVETO {z -.0035} LINETO(FOREGUSSETP) {z .007} }
+rule FOREGUSSETP {
+  VERTEX {x .089 y -.05088 } VERTEX {x .3928 y -.11908 } VERTEX {x .7995 y -.13621 }
+  VERTEX {x 1.0592 y -.03288 } VERTEX {x .775 y .07164 } VERTEX {x .3928 y .11917 }
+  VERTEX {x .1135 y .06431 }
+  CLOSE CAP
+}
+rule FORECOSTA0 {
+  WIRE7 {x .04 y .046 rz 21.6073 ry 90 s .17919}
+  WIRE6 {x .2066 y .11199 rz 22.21189 ry 90 s .23288}
+  WIRE6 {x .4222 y .20002 rz 23.05372 ry 90 s .26626}
+  WIRE6 {x .6672 y .30429 rz 21.53492 ry 90 s .27392}
+  WIRE6 {x .922 y .40484 rz 19.94999 ry 90 s .2867}
+  WIRE5 {x 1.1915 y .50266 rz 17.62218 ry 90 s .29819}
+  WIRE5 {x 1.4757 y .59294 rz 16.213 ry 90 s .29087}
+  WIRE5 {x 1.755 y .67415 rz 16.36128 ry 90 s .27577}
+  WIRE5 {x 2.0196 y .75183 rz 16.82186 ry 90 s .28667}
+  WIRE5 {x 2.294 y .83479 rz 16.50956 ry 90 s .25554}
+  WIRE5 {x 2.539 y .90741 rz 15.62974 ry 90 s .29002}
+  WIRE5 {x 2.8183 y .98555 rz 14.93845 ry 90 s .27893}
+  WIRE5 {x 3.0878 y 1.05745 rz 14.18722 ry 90 s .30325}
+  WIRE5 {x 3.3818 y 1.13177 rz 15.30225 ry 90 s .28449}
+  WIRE5 {x 3.6562 y 1.20685 rz 10.61354 ry 90 s .25924}
+  WIRE5 {x 3.911 y 1.2546 rz 3.53739 ry 90 s .25529}
+  WIRE5 {x 4.1658 y 1.27035 rz .8934 ry 90 s .23523}
+  WIRE6 {x 4.401 y 1.27402 rz -7.52705 ry 90 s .17299}
+  WIRE6 {x 4.5725 y 1.25136 rz -14.15401 ry 90 s .14655}
+  WIRE7 {x 4.7146 y 1.21552 rz -25.19107 ry 90 s .11913}
+  WIRE8 {x 4.8224 y 1.16481 rz -38.81209 ry 90 s .08804}
+  WIRE9 {x 4.891 y 1.10964 rz -41.68539 ry 90 s .06561}
+  WIRE4 {x 2.441 y .87874 rz -102.16826 ry 90 s .27896}
+  WIRE4 {x 2.5145 y .9003 rz -102.10566 ry 90 s .28038}
+  WIRE3 {x 2.5635 y .91447 rz -102.07009 ry 90 s .28119}
+  WIRE7 {x 4.94 y 1.066 rz -90 ry 90 s .103}
+}
+rule FORECOSTA { FORECOSTA0 {} }
+rule FORERADIAL0 {
+  WIRE6 {x .04 y .03731 rz 18.98878 ry 90 s .17619}
+  WIRE5 {x .2066 y .09464 rz 19.80152 ry 90 s .22915}
+  WIRE5 {x .4222 y .17226 rz 20.77176 ry 90 s .26203}
+  WIRE4 {x .6672 y .26519 rz 19.15216 ry 90 s .26973}
+  WIRE4 {x .922 y .35368 rz 17.57274 ry 90 s .28269}
+  WIRE4 {x 1.1915 y .43903 rz 15.76625 ry 90 s .29531}
+  WIRE4 {x 1.4757 y .51927 rz 14.40925 ry 90 s .28837}
+  WIRE4 {x 1.755 y .59103 rz 14.51972 ry 90 s .27333}
+  WIRE4 {x 2.0196 y .65956 rz 15.56778 ry 90 s .28485}
+  WIRE4 {x 2.294 y .73601 rz 15.63228 ry 90 s .25441}
+  WIRE4 {x 2.539 y .80456 rz 14.64788 ry 90 s .28868}
+  WIRE4 {x 2.8183 y .87756 rz 13.9987 ry 90 s .27775}
+  WIRE3 {x 3.0878 y .94475 rz 13.4822 ry 90 s .30233}
+  WIRE3 {x 3.3818 y 1.01524 rz 14.70596 ry 90 s .28369}
+  WIRE4 {x 3.6562 y 1.08726 rz 10.91959 ry 90 s .2595}
+  WIRE3 {x 3.911 y 1.13641 rz 5.52014 ry 90 s .25599}
+  WIRE4 {x 4.1658 y 1.16104 rz 4.23691 ry 90 s .23584}
+  WIRE5 {x 4.401 y 1.17846 rz -2.19989 ry 90 s .17163}
+  WIRE5 {x 4.5725 y 1.17187 rz -7.10508 ry 90 s .1432}
+  WIRE6 {x 4.7146 y 1.15416 rz -16.27877 ry 90 s .1123}
+  WIRE7 {x 4.8224 y 1.12268 rz -29.25626 ry 90 s .07863}
+  WIRE8 {x 4.891 y 1.08425 rz -31.99688 ry 90 s .05778}
+  WIRE3 {x .6672 y .20595 rz 14.96291 ry 90 s .26374}
+  WIRE3 {x .922 y .27405 rz 13.34051 ry 90 s .27697}
+  WIRE3 {x 1.1915 y .33795 rz 12.4949 ry 90 s .29109}
+  WIRE3 {x 1.4757 y .40093 rz 11.44028 ry 90 s .28496}
+  WIRE3 {x 1.755 y .45745 rz 11.79509 ry 90 s .27031}
+  WIRE3 {x 2.0196 y .51271 rz 14.18134 ry 90 s .28303}
+  WIRE3 {x 2.294 y .58205 rz 15.23019 ry 90 s .25392}
+  WIRE3 {x 2.539 y .64875 rz 14.50353 ry 90 s .28849}
+  WIRE3 {x 2.8183 y .721 rz 14.37005 ry 90 s .2782}
+  WIRE2 {x 3.0878 y .79005 rz 14.6154 ry 90 s .30383}
+  WIRE2 {x 3.3818 y .86671 rz 16.33061 ry 90 s .28594}
+  WIRE2 {x 3.6562 y .94711 rz 13.8786 ry 90 s .26246}
+  WIRE2 {x 3.911 y 1.01007 rz 10.21067 ry 90 s .2589}
+  WIRE2 {x 4.1658 y 1.05596 rz 9.74787 ry 90 s .23865}
+  WIRE3 {x 4.401 y 1.09637 rz 4.39607 ry 90 s .17201}
+  WIRE4 {x 4.5725 y 1.10955 rz .122 ry 90 s .1421}
+  WIRE5 {x 4.7146 y 1.10986 rz -8.24925 ry 90 s .10893}
+  WIRE6 {x 4.8224 y 1.09423 rz -21.02345 ry 90 s .07349}
+  WIRE7 {x 4.891 y 1.06786 rz -24.12696 ry 90 s .05369}
+  WIRE6 {x .04 y .0142 rz 11.71 ry 90 s .17014}
+  WIRE5 {x .2066 y .04873 rz 13.18868 ry 90 s .22144}
+  WIRE5 {x .4222 y .09926 rz 14.59186 ry 90 s .25317}
+  WIRE5 {x .6672 y .16304 rz 12.79597 ry 90 s .26129}
+  WIRE4 {x .922 y .22091 rz 11.34509 ry 90 s .27487}
+  WIRE4 {x 1.1915 y .27498 rz 11.07895 ry 90 s .2896}
+  WIRE4 {x 1.4757 y .33063 rz 9.93274 ry 90 s .28355}
+  WIRE4 {x 1.755 y .37954 rz 9.9881 ry 90 s .26867}
+  WIRE4 {x 2.0196 y .42614 rz 12.61764 ry 90 s .28119}
+  WIRE4 {x 2.294 y .48756 rz 13.67982 ry 90 s .25215}
+  WIRE4 {x 2.539 y .54719 rz 12.44507 ry 90 s .28602}
+  WIRE4 {x 2.8183 y .60883 rz 11.921 ry 90 s .27544}
+  WIRE3 {x 3.0878 y .66573 rz 12.01029 ry 90 s .30058}
+  WIRE3 {x 3.3818 y .72828 rz 13.50746 ry 90 s .28221}
+  WIRE4 {x 3.6562 y .79419 rz 11.94013 ry 90 s .26043}
+  WIRE3 {x 3.911 y .84807 rz 10.53963 ry 90 s .25917}
+  WIRE4 {x 4.1658 y .89548 rz 12.40376 ry 90 s .24082}
+  WIRE4 {x 4.401 y .94721 rz 10.83752 ry 90 s .17461}
+  WIRE5 {x 4.5725 y .98004 rz 10.50761 ry 90 s .14452}
+}
+rule FORERADIAL1 {
+  WIRE6 {x 4.7146 y 1.0064 rz 7.91674 ry 90 s .10884}
+  WIRE7 {x 4.8224 y 1.02139 rz 1.59656 ry 90 s .06863}
+  WIRE8 {x 4.891 y 1.0233 rz .79314 ry 90 s .049}
+  WIRE3 {x .922 y .14862 rz 7.70699 ry 90 s .27196}
+  WIRE3 {x 1.1915 y .18509 rz 8.30872 ry 90 s .28721}
+  WIRE3 {x 1.4757 y .2266 rz 7.26253 ry 90 s .28156}
+  WIRE3 {x 1.755 y .26219 rz 7.25996 ry 90 s .26674}
+  WIRE3 {x 2.0196 y .2959 rz 10.78433 ry 90 s .27933}
+  WIRE3 {x 2.294 y .34816 rz 12.41449 ry 90 s .25087}
+  WIRE3 {x 2.539 y .4021 rz 11.02712 ry 90 s .28455}
+  WIRE3 {x 2.8183 y .45652 rz 10.56821 ry 90 s .27415}
+  WIRE2 {x 3.0878 y .5068 rz 11.00489 ry 90 s .29951}
+  WIRE2 {x 3.3818 y .56398 rz 12.6595 ry 90 s .28124}
+  WIRE2 {x 3.6562 y .62561 rz 12.37394 ry 90 s .26086}
+  WIRE2 {x 3.911 y .68151 rz 13.23776 ry 90 s .26176}
+  WIRE2 {x 4.1658 y .74145 rz 16.82735 ry 90 s .24572}
+  WIRE3 {x 4.401 y .81259 rz 17.92879 ry 90 s .18025}
+  WIRE4 {x 4.5725 y .86808 rz 20.06175 ry 90 s .15128}
+  WIRE5 {x 4.7146 y .91997 rz 21.32156 ry 90 s .11572}
+  WIRE6 {x 4.8224 y .96205 rz 20.39676 ry 90 s .07319}
+  WIRE7 {x 4.891 y .98755 rz 21.21042 ry 90 s .05256}
+  WIRE5 {x .04 y -.0176 rz 1.26987 ry 90 s .16664}
+  WIRE4 {x .2066 y -.01391 rz 3.877 ry 90 s .21609}
+  WIRE4 {x .4222 y .0007 rz 6.07825 ry 90 s .24639}
+  WIRE4 {x .6672 y .02679 rz 4.30868 ry 90 s .25552}
+  WIRE3 {x .922 y .04599 rz 3.31492 ry 90 s .26995}
+  WIRE3 {x 1.1915 y .0616 rz 5.40295 ry 90 s .28547}
+  WIRE3 {x 1.4757 y .08848 rz 4.70815 ry 90 s .28025}
+  WIRE3 {x 1.755 y .11148 rz 4.8117 ry 90 s .26554}
+  WIRE3 {x 2.0196 y .13376 rz 9.58039 ry 90 s .27828}
+  WIRE3 {x 2.294 y .18007 rz 11.96532 ry 90 s .25044}
+  WIRE3 {x 2.539 y .23199 rz 10.46121 ry 90 s .28402}
+  WIRE3 {x 2.8183 y .28356 rz 10.13561 ry 90 s .27377}
+  WIRE2 {x 3.0878 y .33174 rz 10.99314 ry 90 s .2995}
+  WIRE2 {x 3.3818 y .38885 rz 12.82302 ry 90 s .28142}
+  WIRE2 {x 3.6562 y .45131 rz 13.83487 ry 90 s .26241}
+  WIRE2 {x 3.911 y .51406 rz 16.77212 ry 90 s .26612}
+  WIRE2 {x 4.1658 y .59085 rz 21.66416 ry 90 s .25308}
+  WIRE3 {x 4.401 y .68428 rz 24.74426 ry 90 s .18884}
+  WIRE4 {x 4.5725 y .76332 rz 28.45659 ry 90 s .16163}
+  WIRE4 {x 4.7146 y .84034 rz 32.11507 ry 90 s .12728}
+  WIRE6 {x 4.8224 y .908 rz 34.55089 ry 90 s .08329}
+  WIRE7 {x 4.891 y .95523 rz 36.0594 ry 90 s .06061}
+  WIRE3 {x 1.1915 y -.07853 rz 2.51272 ry 90 s .28447}
+  WIRE3 {x 1.4757 y -.06606 rz 2.31897 ry 90 s .27953}
+  WIRE3 {x 1.755 y -.05475 rz 2.6299 ry 90 s .26488}
+  WIRE3 {x 2.0196 y -.0426 rz 8.81982 ry 90 s .27768}
+  WIRE3 {x 2.294 y -.00002 rz 12.04766 ry 90 s .25052}
+  WIRE3 {x 2.539 y .05227 rz 10.45405 ry 90 s .28401}
+  WIRE3 {x 2.8183 y .1038 rz 10.2987 ry 90 s .27391}
+  WIRE2 {x 3.0878 y .15277 rz 11.60388 ry 90 s .30013}
+  WIRE2 {x 3.3818 y .21314 rz 13.61143 ry 90 s .28233}
+  WIRE2 {x 3.6562 y .27959 rz 15.85723 ry 90 s .26488}
+  WIRE2 {x 3.911 y .35196 rz 20.59571 ry 90 s .2722}
+  WIRE2 {x 4.1658 y .44771 rz 26.39677 ry 90 s .26258}
+  WIRE3 {x 4.401 y .56445 rz 30.82193 ry 90 s .19971}
+  WIRE3 {x 4.5725 y .66678 rz 35.40052 ry 90 s .17433}
+  WIRE4 {x 4.7146 y .76776 rz 40.29554 ry 90 s .14134}
+  WIRE5 {x 4.8224 y .85917 rz 44.3377 ry 90 s .09591}
+  WIRE6 {x 4.891 y .9262 rz 45.97911 ry 90 s .07051}
+}
+rule FORERADIAL2 {
+  WIRE6 {x .04 y -.06 rz -12.29618 ry 90 s .17051}
+  WIRE5 {x .2066 y -.09631 rz -8.02144 ry 90 s .21773}
+  WIRE5 {x .4222 y -.1267 rz -4.46291 ry 90 s .24575}
+  WIRE5 {x .6672 y -.14582 rz -5.63488 ry 90 s .25604}
+  WIRE4 {x .922 y -.17096 rz -5.53756 ry 90 s .27076}
+  WIRE4 {x 1.1915 y -.19709 rz -.18418 ry 90 s .2842}
+  WIRE4 {x 1.4757 y -.198 rz 0 ry 90 s .2793}
+  WIRE4 {x 1.755 y -.198 rz .43986 ry 90 s .26461}
+  WIRE4 {x 2.0196 y -.19597 rz 7.83634 ry 90 s .27699}
+  WIRE4 {x 2.294 y -.1582 rz 11.79318 ry 90 s .25028}
+  WIRE4 {x 2.539 y -.10705 rz 10.09984 ry 90 s .2837}
+  WIRE4 {x 2.8183 y -.0573 rz 10.07895 ry 90 s .27372}
+  WIRE3 {x 3.0878 y -.0094 rz 11.77898 ry 90 s .30032}
+  WIRE3 {x 3.3818 y .05191 rz 13.94696 ry 90 s .28274}
+  WIRE3 {x 3.6562 y .12006 rz 17.32984 ry 90 s .26692}
+  WIRE3 {x 3.911 y .19956 rz 23.70598 ry 90 s .27828}
+  WIRE3 {x 4.1658 y .31144 rz 30.31912 ry 90 s .27247}
+  WIRE4 {x 4.401 y .44899 rz 35.84702 ry 90 s .21158}
+  WIRE4 {x 4.5725 y .57289 rz 41.05067 ry 90 s .18843}
+  WIRE5 {x 4.7146 y .69664 rz 46.69787 ry 90 s .15718}
+  WIRE6 {x 4.8224 y .81103 rz 51.56301 ry 90 s .11035}
+  WIRE7 {x 4.891 y .89746 rz 53.21599 ry 90 s .08183}
+  WIRE3 {x .2213 y .09978 rz -44.86256 ry 90 s .32491}
+  WIRE3 {x .432 y .10176 rz -47.02913 ry 90 s .33787}
+  WIRE3 {x .6329 y .10123 rz -49.00916 ry 90 s .3511}
+  WIRE3 {x .8583 y .04253 rz -45.29494 ry 90 s .32738}
+}
+rule FORERADIAL { FORERADIAL0 {} FORERADIAL1 {} FORERADIAL2 {} }
+rule FORECELLS0 {
+  WIRE10 {x .39557 y .18884 rz -74.77924 ry 90 s .02496}
+  WIRE7 {x .57651 y .26593 rz -7.53361 ry 90 s .06898}
+  WIRE7 {x .7263 y .32858 rz -16.2942 ry 90 s .06781}
+  WIRE6 {x .8658 y .3833 rz -6.56606 ry 90 s .10909}
+  WIRE7 {x 1.01842 y .44101 rz -20.56382 ry 90 s .08628}
+  WIRE7 {x 1.15785 y .49107 rz -25.45357 ry 90 s .08873}
+  WIRE6 {x 1.32659 y .5471 rz -19.07904 ry 90 s .11676}
+  WIRE5 {x 1.53738 y .61121 rz -17.04833 ry 90 s .1407}
+  WIRE7 {x 1.63906 y .64079 rz -59.06868 ry 90 s .0801}
+  WIRE5 {x 1.79939 y .68694 rz -25.14833 ry 90 s .12881}
+  WIRE6 {x 1.96106 y .7343 rz -46.31727 ry 90 s .09953}
+  WIRE6 {x 2.09868 y .77568 rz -34.83715 ry 90 s .11812}
+  WIRE5 {x 2.2993 y .83639 rz -25.87879 ry 90 s .14322}
+  WIRE5 {x 2.45265 y .88218 rz -28.67912 ry 90 s .14076}
+  WIRE6 {x 2.60085 y .92514 rz -49.80628 ry 90 s .11132}
+  WIRE6 {x 2.78973 y .97772 rz -47.93675 ry 90 s .11773}
+  WIRE6 {x 2.96521 y 1.0252 rz -76.74043 ry 90 s .1074}
+  WIRE6 {x 3.06946 y 1.05268 rz -80.39815 ry 90 s .10948}
+  WIRE5 {x 3.25023 y 1.09879 rz -32.96845 ry 90 s .15445}
+  WIRE5 {x 3.44603 y 1.14923 rz -39.20298 ry 90 s .13982}
+  WIRE5 {x 3.52685 y 1.17186 rz -46.80819 ry 90 s .13007}
+  WIRE5 {x 3.76681 y 1.23244 rz -60.32629 ry 90 s .1244}
+  WIRE6 {x 3.90863 y 1.25437 rz -77.80613 ry 90 s .11818}
+  WIRE5 {x 4.02576 y 1.2627 rz -43.29025 ry 90 s .15221}
+  WIRE6 {x 4.22802 y 1.27275 rz -70.0722 ry 90 s .10965}
+  WIRE5 {x 4.40521 y 1.27381 rz -42.89857 ry 90 s .14276}
+  WIRE6 {x 4.52203 y 1.26078 rz -63.20886 ry 90 s .09899}
+  WIRE5 {x 4.64584 y 1.23435 rz -41.90719 ry 90 s .12567}
+  WIRE7 {x .56706 y .22741 rz -26.66908 ry 90 s .07168}
+  WIRE6 {x .72636 y .28678 rz -19.68988 ry 90 s .1082}
+  WIRE6 {x .87888 y .33931 rz -33.29677 ry 90 s .1006}
+  WIRE6 {x 1.08179 y .40525 rz -39.04282 ry 90 s .11451}
+  WIRE6 {x 1.21302 y .4455 rz -41.99719 ry 90 s .12203}
+  WIRE6 {x 1.37316 y .49157 rz -66.72999 ry 90 s .11199}
+  WIRE6 {x 1.55041 y .53884 rz -78.35474 ry 90 s .12009}
+  WIRE5 {x 1.75374 y .59072 rz -67.31883 ry 90 s .13346}
+  WIRE5 {x 1.90427 y .62916 rz -81.19521 ry 90 s .13853}
+  WIRE4 {x 2.08702 y .67794 rz -39.04077 ry 90 s .18053}
+  WIRE4 {x 2.26777 y .72858 rz -44.89262 ry 90 s .17101}
+  WIRE5 {x 2.41243 y .76947 rz -77.9841 ry 90 s .14989}
+  WIRE5 {x 2.59431 y .8195 rz -50.46585 ry 90 s .16678}
+  WIRE5 {x 2.77445 y .86636 rz -72.44646 ry 90 s .15193}
+  WIRE5 {x 2.91302 y .90151 rz -77.75398 ry 90 s .1515}
+  WIRE5 {x 3.10077 y .94791 rz -62.81788 ry 90 s .15342}
+  WIRE5 {x 3.3084 y .99747 rz -46.91887 ry 90 s .16406}
+  WIRE5 {x 3.47194 y 1.03877 rz -81.66639 ry 90 s .14158}
+  WIRE5 {x 3.66139 y 1.08854 rz -62.9679 ry 90 s .13746}
+  WIRE5 {x 3.84876 y 1.12774 rz -46.14215 ry 90 s .15257}
+  WIRE5 {x 4.00863 y 1.14605 rz -35.88115 ry 90 s .16188}
+  WIRE6 {x 4.18835 y 1.16308 rz -47.73047 ry 90 s .11952}
+  WIRE6 {x 4.29184 y 1.17175 rz -54.95173 ry 90 s .1015}
+  WIRE7 {x 4.54033 y 1.17461 rz -56.39426 ry 90 s .07776}
+  WIRE5 {x 4.66665 y 1.16097 rz -24.87861 ry 90 s .13974}
+  WIRE7 {x .70356 y .2165 rz -16.08567 ry 90 s .08808}
+  WIRE6 {x .91707 y .27283 rz -17.84556 ry 90 s .106}
+  WIRE5 {x 1.12382 y .32221 rz -15.41765 ry 90 s .13175}
+  WIRE6 {x 1.31095 y .36548 rz -22.09748 ry 90 s .11926}
+  WIRE6 {x 1.4519 y .39596 rz -33.92437 ry 90 s .09839}
+  WIRE7 {x 1.65285 y .43697 rz -66.15056 ry 90 s .07618}
+  WIRE6 {x 1.83338 y .47329 rz -32.82112 ry 90 s .11684}
+}
+rule FORECELLS1 {
+  WIRE5 {x 2.00493 y .50939 rz -22.45442 ry 90 s .1497}
+  WIRE6 {x 2.19896 y .55681 rz -46.83624 ry 90 s .10307}
+  WIRE5 {x 2.39179 y .60867 rz -24.36831 ry 90 s .15332}
+  WIRE6 {x 2.554 y .65277 rz -60.97772 ry 90 s .10344}
+  WIRE5 {x 2.73305 y .6992 rz -32.20929 ry 90 s .15218}
+  WIRE5 {x 2.95377 y .75566 rz -45.17185 ry 90 s .13774}
+  WIRE5 {x 3.17296 y .81198 rz -53.23154 ry 90 s .13844}
+  WIRE5 {x 3.33182 y .85315 rz -44.03867 ry 90 s .15827}
+  WIRE5 {x 3.53031 y .90995 rz -65.89307 ry 90 s .14451}
+  WIRE5 {x 3.72545 y .96653 rz -85.4454 ry 90 s .15388}
+  WIRE4 {x 3.90234 y 1.00842 rz -55.73047 ry 90 s .17564}
+  WIRE5 {x 4.11945 y 1.04742 rz -81.19778 ry 90 s .15843}
+  WIRE4 {x 4.25032 y 1.07135 rz -45.82297 ry 90 s .18055}
+  WIRE5 {x 4.50933 y 1.10672 rz -84.23459 ry 90 s .13638}
+  WIRE5 {x 4.66533 y 1.1105 rz -33.59696 ry 90 s .16364}
+  WIRE4 {x .82691 y .20071 rz -150.06191 ry 90 s .18717}
+  WIRE6 {x 1.01734 y .24022 rz -118.32262 ry 90 s .09647}
+  WIRE4 {x 1.19998 y .2767 rz -146.90656 ry 90 s .2096}
+  WIRE4 {x 1.42995 y .3222 rz -143.69273 ry 90 s .21464}
+  WIRE4 {x 1.64457 y .36055 rz -142.217 ry 90 s .21967}
+  WIRE4 {x 1.88978 y .4027 rz -130.62849 ry 90 s .18256}
+  WIRE3 {x 1.65948 y .36312 rz -41.61317 ry 90 s .14904}
+  WIRE5 {x 2.16404 y .45689 rz -116.53073 ry 90 s .16714}
+  WIRE4 {x 2.30029 y .48909 rz -118.98707 ry 90 s .18078}
+  WIRE3 {x 2.06999 y .43634 rz -36.44578 ry 90 s .17739}
+  WIRE4 {x 2.61411 y .56457 rz -118.77739 ry 90 s .18928}
+  WIRE4 {x 2.79076 y .60295 rz -113.78462 ry 90 s .18066}
+  WIRE2 {x 2.56046 y .55224 rz -36.05162 ry 90 s .19474}
+  WIRE4 {x 3.0788 y .66384 rz -105.94208 ry 90 s .1744}
+  WIRE4 {x 3.21187 y .69181 rz -118.22446 ry 90 s .20408}
+  WIRE3 {x 2.98157 y .6434 rz -44.48723 ry 90 s .18753}
+  WIRE3 {x 3.52967 y .76345 rz -124.99317 ry 90 s .24101}
+  WIRE3 {x 3.72767 y .81087 rz -126.98541 ry 90 s .25566}
+  WIRE3 {x 3.49737 y .75558 rz -62.81516 ry 90 s .16743}
+  WIRE4 {x 3.90253 y .8466 rz -117.16273 ry 90 s .21028}
+  WIRE4 {x 4.17547 y .89752 rz -115.99741 ry 90 s .19625}
+  WIRE2 {x 3.94517 y .85373 rz -42.58675 ry 90 s .19596}
+  WIRE4 {x 4.4226 y .95168 rz -129.27748 ry 90 s .22965}
+  WIRE5 {x 4.63191 y .99082 rz -123.06837 ry 90 s .157}
+  WIRE5 {x .70277 y .11434 rz -144.21676 ry 90 s .16828}
+  WIRE5 {x .94731 y .15205 rz -135.59936 ry 90 s .15869}
+  WIRE4 {x 1.11709 y .1746 rz -142.49857 ry 90 s .20886}
+  WIRE5 {x 1.36329 y .21098 rz -121.85556 ry 90 s .16625}
+  WIRE4 {x 1.58739 y .24123 rz -135.96875 ry 90 s .22628}
+  WIRE5 {x 1.85855 y .27492 rz -104.6826 ry 90 s .16389}
+  WIRE2 {x 1.62825 y .24642 rz -34.56485 ry 90 s .22922}
+  WIRE4 {x 2.05271 y .30113 rz -121.41467 ry 90 s .20454}
+  WIRE3 {x 2.28238 y .34565 rz -127.78544 ry 90 s .24833}
+  WIRE3 {x 2.05208 y .30103 rz -62.73385 ry 90 s .17059}
+  WIRE3 {x 2.47401 y .38799 rz -124.95184 ry 90 s .24335}
+  WIRE4 {x 2.80852 y .45469 rz -108.41128 ry 90 s .19361}
+  WIRE2 {x 2.57822 y .41035 rz -39.4837 ry 90 s .21916}
+  WIRE3 {x 3.01316 y .49284 rz -128.23191 ry 90 s .25857}
+  WIRE3 {x 3.2389 y .53554 rz -128.17646 ry 90 s .26174}
+  WIRE3 {x 3.0086 y .49199 rz -67.09797 ry 90 s .17608}
+  WIRE3 {x 3.50976 y .59202 rz -125.9054 ry 90 s .25666}
+  WIRE3 {x 3.67203 y .62925 rz -124.29606 ry 90 s .25122}
+  WIRE3 {x 3.44173 y .57685 rz -60.23063 ry 90 s .17873}
+  WIRE4 {x 3.93818 y .68693 rz -115.97019 ry 90 s .21028}
+  WIRE4 {x 4.10388 y .72483 rz -113.01917 ry 90 s .19505}
+}
+rule FORECELLS2 {
+  WIRE2 {x 3.87358 y .67383 rz -39.84177 ry 90 s .20061}
+  WIRE4 {x 4.42142 y .81903 rz -122.72698 ry 90 s .20512}
+  WIRE5 {x 4.58529 y .87245 rz -119.25861 ry 90 s .16176}
+  WIRE4 {x 1.17765 y .06046 rz -134.0479 ry 90 s .19128}
+  WIRE5 {x 1.35953 y .07794 rz -107.37741 ry 90 s .15854}
+  WIRE4 {x 1.54755 y .09464 rz -115.80605 ry 90 s .17879}
+  WIRE4 {x 1.73993 y .11029 rz -110.11937 ry 90 s .17898}
+  WIRE2 {x 1.50963 y .09142 rz -41.48197 ry 90 s .22523}
+  WIRE4 {x 1.91786 y .12433 rz -111.52428 ry 90 s .18856}
+  WIRE3 {x 2.10313 y .1451 rz -130.74725 ry 90 s .25434}
+  WIRE3 {x 1.87283 y .12077 rz -69.10113 ry 90 s .18022}
+  WIRE3 {x 2.28529 y .17829 rz -122.89272 ry 90 s .2431}
+  WIRE4 {x 2.44224 y .21156 rz -111.46853 ry 90 s .2114}
+  WIRE2 {x 2.21194 y .16384 rz -44.25775 ry 90 s .21353}
+  WIRE3 {x 2.64699 y .25303 rz -124.75805 ry 90 s .25377}
+  WIRE4 {x 2.7954 y .27951 rz -120.73619 ry 90 s .23379}
+  WIRE2 {x 2.5651 y .2373 rz -55.08149 ry 90 s .19359}
+  WIRE3 {x 2.99889 y .31563 rz -121.39889 ry 90 s .2362}
+  WIRE4 {x 3.15741 y .34463 rz -112.70872 ry 90 s .21035}
+  WIRE2 {x 2.92711 y .30283 rz -45.59886 ry 90 s .21309}
+  WIRE3 {x 3.41901 y .3968 rz -127.6691 ry 90 s .26618}
+  WIRE3 {x 3.61079 y .44046 rz -123.79831 ry 90 s .24851}
+  WIRE3 {x 3.38049 y .38857 rz -59.22929 ry 90 s .17995}
+  WIRE3 {x 3.79085 y .48418 rz -121.73453 ry 90 s .23756}
+  WIRE4 {x 3.93185 y .51926 rz -117.19647 ry 90 s .21406}
+  WIRE3 {x 3.70155 y .46228 rz -45.20377 ry 90 s .188}
+  WIRE4 {x 4.09422 y .56619 rz -116.3028 ry 90 s .20533}
+  WIRE4 {x 4.29374 y .63969 rz -119.6427 ry 90 s .20775}
+  WIRE3 {x 4.06344 y .55628 rz -37.29566 ry 90 s .16034}
+  WIRE3 {x 4.49693 y .72699 rz -129.42983 ry 90 s .25607}
+  WIRE3 {x 4.61369 y .78436 rz -130.60154 ry 90 s .2556}
+  WIRE5 {x 1.225 y -.07751 rz -134.07422 ry 90 s .15987}
+  WIRE4 {x 1.38789 y -.06989 rz -141.16512 ry 90 s .20422}
+  WIRE4 {x 1.56822 y -.0622 rz -132.81082 ry 90 s .18511}
+  WIRE5 {x 1.70259 y -.05681 rz -116.98401 ry 90 s .15844}
+  WIRE2 {x 1.47229 y -.06621 rz -39.7598 ry 90 s .20607}
+  WIRE5 {x 1.85586 y -.0508 rz -119.72926 ry 90 s .16952}
+  WIRE4 {x 1.98578 y -.04519 rz -129.01715 ry 90 s .19668}
+  WIRE3 {x 1.75548 y -.05473 rz -53.37987 ry 90 s .1785}
+  WIRE4 {x 2.12447 y -.03022 rz -122.93288 ry 90 s .19765}
+  WIRE4 {x 2.29596 y .00038 rz -111.31855 ry 90 s .18314}
+  WIRE2 {x 2.06566 y -.03791 rz -38.94346 ry 90 s .2105}
+  WIRE4 {x 2.4252 y .02788 rz -116.54652 ry 90 s .19849}
+  WIRE4 {x 2.60717 y .06596 rz -118.03528 ry 90 s .2023}
+  WIRE3 {x 2.37687 y .0174 rz -43.87351 ry 90 s .18757}
+  WIRE4 {x 2.71778 y .08601 rz -104.88746 ry 90 s .17389}
+  WIRE4 {x 2.89504 y .11745 rz -122.90171 ry 90 s .21642}
+  WIRE3 {x 2.66474 y .07657 rz -51.32044 ry 90 s .1804}
+  WIRE4 {x 3.07841 y .151 rz -110.2424 ry 90 s .18544}
+  WIRE4 {x 3.16625 y .16792 rz -115.28348 ry 90 s .19731}
+  WIRE2 {x 2.93595 y .12478 rz -42.81118 ry 90 s .19906}
+  WIRE4 {x 3.34183 y .20431 rz -120.34728 ry 90 s .21425}
+  WIRE3 {x 3.50865 y .24254 rz -126.35623 ry 90 s .24127}
+  WIRE3 {x 3.27835 y .1907 rz -58.50696 ry 90 s .16707}
+  WIRE4 {x 3.60736 y .26696 rz -116.91792 ry 90 s .20617}
+  WIRE3 {x 3.80086 y .31926 rz -126.34959 ry 90 s .24816}
+  WIRE3 {x 3.57056 y .25769 rz -58.96631 ry 90 s .16141}
+  WIRE4 {x 3.97287 y .37163 rz -116.29751 ry 90 s .20283}
+  WIRE5 {x 4.10369 y .42091 rz -104.37232 ry 90 s .16542}
+  WIRE2 {x 3.87339 y .34054 rz -22.88292 ry 90 s .2054}
+}
+rule FORECELLS3 {
+  WIRE4 {x 4.20687 y .46648 rz -118.90623 ry 90 s .21277}
+  WIRE4 {x 4.42397 y .57711 rz -118.16726 ry 90 s .194}
+  WIRE3 {x 4.19367 y .46036 rz -21.36865 ry 90 s .14896}
+  WIRE4 {x 4.53004 y .63964 rz -124.53742 ry 90 s .23454}
+  WIRE3 {x 4.7303 y .77998 rz -127.03678 ry 90 s .25551}
+}
+rule FORECELLS { FORECELLS0 {} FORECELLS1 {} FORECELLS2 {} FORECELLS3 {} }
+
+// Hindwing. Leading edge, radial veins and staggered cross-veins.
+rule HINDWING {
+  HINDSKIN {material FILM}
+  HINDFACET0 {material PEARL}
+  HINDFACET2 {material OPAL}
+  HINDFACET4 {material MIST}
+  HINDFACET6 {material PEARL}
+  HINDGUSSET {material HONEY}
+  HINDCOSTA {material BRASS}
+  HINDRADIAL {material SPAR}
+  HINDCELLS {material VEIN}
+  HINDMARK {material STIGMA}
+  ROOT {material PALE}
+}
+rule HINDSKIN { MOVETO {z -.002} LINETO(HINDSKINP) {z .004} }
+rule HINDSKINP {
+  VERTEX {x .042 y -.082 } VERTEX {x .20292 y -.25177 } VERTEX {x .41117 y -.44769 }
+  VERTEX {x .64782 y -.63929 } VERTEX {x .89394 y -.81441 } VERTEX {x 1.15426 y -.98402 }
+  VERTEX {x 1.42877 y -1.0965 } VERTEX {x 1.69855 y -1.17395 } VERTEX {x 1.95413 y -1.22454 }
+  VERTEX {x 2.21918 y -1.2595 } VERTEX {x 2.45583 y -1.28433 } VERTEX {x 2.72561 y -1.31159 }
+  VERTEX {x 2.98593 y -1.3355 } VERTEX {x 3.26991 y -1.36079 } VERTEX {x 3.53495 y -1.3884 }
+  VERTEX {x 3.78107 y -1.4157 } VERTEX {x 4.02719 y -1.4232 } VERTEX {x 4.25437 y -1.41027 }
+  VERTEX {x 4.42003 y -1.38994 } VERTEX {x 4.55728 y -1.34192 } VERTEX {x 4.66141 y -1.28535 }
+  VERTEX {x 4.72767 y -1.22326 } VERTEX {x 4.775 y -1.161 } VERTEX {x 4.775 y -1.061 }
+  VERTEX {x 4.72767 y -.96287 } VERTEX {x 4.66141 y -.86448 } VERTEX {x 4.55728 y -.77997 }
+  VERTEX {x 4.42003 y -.7054 } VERTEX {x 4.25437 y -.63715 } VERTEX {x 4.02719 y -.56714 }
+  VERTEX {x 3.78107 y -.50876 } VERTEX {x 3.53495 y -.46111 } VERTEX {x 3.26991 y -.4204 }
+  VERTEX {x 2.98593 y -.38754 } VERTEX {x 2.72561 y -.36008 } VERTEX {x 2.45583 y -.32608 }
+  VERTEX {x 2.21918 y -.29014 } VERTEX {x 1.95413 y -.24511 } VERTEX {x 1.69855 y -.19532 }
+  VERTEX {x 1.42877 y -.13745 } VERTEX {x 1.15426 y -.08251 } VERTEX {x .89394 y -.03526 }
+  VERTEX {x .64782 y .00492 } VERTEX {x .41117 y .03413 } VERTEX {x .20292 y .0482 }
+  VERTEX {x .042 y .054 }
+  CLOSE CAP
+}
+rule HINDFACET0 { MOVETO {z -.0027} LINETO(HINDFACET0P) {z .0054} }
+rule HINDFACET0P {
+  VERTEX {x .41117 y -.00681 } VERTEX {x .64782 y -.05104 } VERTEX {x .89394 y -.10448 }
+  VERTEX {x 1.15426 y -.16449 } VERTEX {x 1.42877 y -.22677 } VERTEX {x 1.69855 y -.28858 }
+  VERTEX {x 1.95413 y -.34046 } VERTEX {x 2.21918 y -.38657 } VERTEX {x 2.45583 y -.42322 }
+  VERTEX {x 2.72561 y -.4586 } VERTEX {x 2.98593 y -.48768 } VERTEX {x 3.26991 y -.52189 }
+  VERTEX {x 3.53495 y -.56315 } VERTEX {x 3.78107 y -.61035 } VERTEX {x 4.02719 y -.66473 }
+  VERTEX {x 4.25437 y -.72669 } VERTEX {x 4.42003 y -.7856 } VERTEX {x 4.55728 y -.84642 }
+  VERTEX {x 4.66141 y -.9146 } VERTEX {x 4.66141 y -.86448 } VERTEX {x 4.55728 y -.77997 }
+  VERTEX {x 4.42003 y -.7054 } VERTEX {x 4.25437 y -.63715 } VERTEX {x 4.02719 y -.56714 }
+  VERTEX {x 3.78107 y -.50876 } VERTEX {x 3.53495 y -.46111 } VERTEX {x 3.26991 y -.4204 }
+  VERTEX {x 2.98593 y -.38754 } VERTEX {x 2.72561 y -.36008 } VERTEX {x 2.45583 y -.32608 }
+  VERTEX {x 2.21918 y -.29014 } VERTEX {x 1.95413 y -.24511 } VERTEX {x 1.69855 y -.19532 }
+  VERTEX {x 1.42877 y -.13745 } VERTEX {x 1.15426 y -.08251 } VERTEX {x .89394 y -.03526 }
+  VERTEX {x .64782 y .00492 } VERTEX {x .41117 y .03413 }
+  CLOSE CAP
+}
+rule HINDFACET2 { MOVETO {z -.0027} LINETO(HINDFACET2P) {z .0054} }
+rule HINDFACET2P {
+  VERTEX {x .64782 y -.19725 } VERTEX {x .89394 y -.28415 } VERTEX {x 1.15426 y -.37584 }
+  VERTEX {x 1.42877 y -.45551 } VERTEX {x 1.69855 y -.5259 } VERTEX {x 1.95413 y -.58167 }
+  VERTEX {x 2.21918 y -.62911 } VERTEX {x 2.45583 y -.66633 } VERTEX {x 2.72561 y -.7038 }
+  VERTEX {x 2.98593 y -.73561 } VERTEX {x 3.26991 y -.77178 } VERTEX {x 3.53495 y -.81321 }
+  VERTEX {x 3.78107 y -.85822 } VERTEX {x 4.02719 y -.9018 } VERTEX {x 4.25437 y -.9434 }
+  VERTEX {x 4.42003 y -.97915 } VERTEX {x 4.55728 y -1.00646 } VERTEX {x 4.66141 y -1.0351 }
+  VERTEX {x 4.66141 y -.94845 } VERTEX {x 4.55728 y -.89441 } VERTEX {x 4.42003 y -.84848 }
+  VERTEX {x 4.25437 y -.80362 } VERTEX {x 4.02719 y -.75853 } VERTEX {x 3.78107 y -.71896 }
+  VERTEX {x 3.53495 y -.68273 } VERTEX {x 3.26991 y -.65123 } VERTEX {x 2.98593 y -.62515 }
+  VERTEX {x 2.72561 y -.60145 } VERTEX {x 2.45583 y -.5704 } VERTEX {x 2.21918 y -.53687 }
+  VERTEX {x 1.95413 y -.49221 } VERTEX {x 1.69855 y -.43847 } VERTEX {x 1.42877 y -.37026 }
+  VERTEX {x 1.15426 y -.29471 } VERTEX {x .89394 y -.21225 } VERTEX {x .64782 y -.13583 }
+  CLOSE CAP
+}
+rule HINDFACET4 { MOVETO {z -.0027} LINETO(HINDFACET4P) {z .0054} }
+rule HINDFACET4P {
+  VERTEX {x .89394 y -.52084 } VERTEX {x 1.15426 y -.65075 } VERTEX {x 1.42877 y -.74913 }
+  VERTEX {x 1.69855 y -.82668 } VERTEX {x 1.95413 y -.88381 } VERTEX {x 2.21918 y -.92928 }
+  VERTEX {x 2.45583 y -.96407 } VERTEX {x 2.72561 y -1.00058 } VERTEX {x 2.98593 y -1.03238 }
+  VERTEX {x 3.26991 y -1.06737 } VERTEX {x 3.53495 y -1.10576 } VERTEX {x 3.78107 y -1.14535 }
+  VERTEX {x 4.02719 y -1.17376 } VERTEX {x 4.25437 y -1.18978 } VERTEX {x 4.42003 y -1.19781 }
+  VERTEX {x 4.55728 y -1.1863 } VERTEX {x 4.66141 y -1.16999 } VERTEX {x 4.66141 y -1.10569 }
+  VERTEX {x 4.55728 y -1.10006 } VERTEX {x 4.42003 y -1.09212 } VERTEX {x 4.25437 y -1.06955 }
+  VERTEX {x 4.02719 y -1.03931 } VERTEX {x 3.78107 y -1.0014 } VERTEX {x 3.53495 y -.95704 }
+  VERTEX {x 3.26991 y -.91486 } VERTEX {x 2.98593 y -.87682 } VERTEX {x 2.72561 y -.84277 }
+  VERTEX {x 2.45583 y -.80339 } VERTEX {x 2.21918 y -.76519 } VERTEX {x 1.95413 y -.71626 }
+  VERTEX {x 1.69855 y -.65758 } VERTEX {x 1.42877 y -.58166 } VERTEX {x 1.15426 y -.49165 }
+  VERTEX {x .89394 y -.38197 }
+  CLOSE CAP
+}
+rule HINDFACET6 { MOVETO {z -.0027} LINETO(HINDFACET6P) {z .0054} }
+rule HINDFACET6P {
+  VERTEX {x 1.15426 y -.98402 } VERTEX {x 1.42877 y -1.0965 } VERTEX {x 1.69855 y -1.17395 }
+  VERTEX {x 1.95413 y -1.22454 } VERTEX {x 2.21918 y -1.2595 } VERTEX {x 2.45583 y -1.28433 }
+  VERTEX {x 2.72561 y -1.31159 } VERTEX {x 2.98593 y -1.3355 } VERTEX {x 3.26991 y -1.36079 }
+  VERTEX {x 3.53495 y -1.3884 } VERTEX {x 3.78107 y -1.4157 } VERTEX {x 4.02719 y -1.4232 }
+  VERTEX {x 4.25437 y -1.41027 } VERTEX {x 4.42003 y -1.38994 } VERTEX {x 4.55728 y -1.34192 }
+  VERTEX {x 4.66141 y -1.28535 } VERTEX {x 4.66141 y -1.22807 } VERTEX {x 4.55728 y -1.2649 }
+  VERTEX {x 4.42003 y -1.29522 } VERTEX {x 4.25437 y -1.30207 } VERTEX {x 4.02719 y -1.30155 }
+  VERTEX {x 3.78107 y -1.28469 } VERTEX {x 3.53495 y -1.25228 } VERTEX {x 3.26991 y -1.22038 }
+  VERTEX {x 2.98593 y -1.1914 } VERTEX {x 2.72561 y -1.1646 } VERTEX {x 2.45583 y -1.13384 }
+  VERTEX {x 2.21918 y -1.10508 } VERTEX {x 1.95413 y -1.06605 } VERTEX {x 1.69855 y -1.01321 }
+  VERTEX {x 1.42877 y -.93652 } VERTEX {x 1.15426 y -.83128 }
+  CLOSE CAP
+}
+rule HINDMARK { MOVETO {z -.011} LINETO(HINDMARKP) {z .022} }
+rule HINDMARKP {
+  VERTEX {x 3.78107 y -.61668 } VERTEX {x 4.15971 y -.71321 } VERTEX {x 4.23544 y -.63976 }
+  VERTEX {x 3.8426 y -.52947 }
+  CLOSE CAP
+}
+rule HINDGUSSET { MOVETO {z -.0035} LINETO(HINDGUSSETP) {z .007} }
+rule HINDGUSSETP {
+  VERTEX {x .08933 y -.10531 } VERTEX {x .38278 y -.416 } VERTEX {x .77562 y -.70425 }
+  VERTEX {x 1.02646 y -.70156 } VERTEX {x .75195 y -.39918 } VERTEX {x .38278 y -.06473 }
+  VERTEX {x .113 y .03746 }
+  CLOSE CAP
+}
+rule HINDCOSTA0 {
+  WIRE8 {x .042 y .054 rz -2.0641 ry 90 s .16103}
+  WIRE7 {x .20292 y .0482 rz -3.86612 ry 90 s .20873}
+  WIRE6 {x .41117 y .03413 rz -7.03565 ry 90 s .23845}
+  WIRE6 {x .64782 y .00492 rz -9.27279 ry 90 s .24937}
+  WIRE6 {x .89394 y -.03526 rz -10.2878 ry 90 s .26457}
+  WIRE6 {x 1.15426 y -.08251 rz -11.31715 ry 90 s .27996}
+  WIRE5 {x 1.42877 y -.13745 rz -12.10669 ry 90 s .27592}
+  WIRE6 {x 1.69855 y -.19532 rz -11.02258 ry 90 s .26039}
+  WIRE5 {x 1.95413 y -.24511 rz -9.64349 ry 90 s .26885}
+  WIRE6 {x 2.21918 y -.29014 rz -8.63416 ry 90 s .23936}
+  WIRE5 {x 2.45583 y -.32608 rz -7.18318 ry 90 s .27192}
+  WIRE5 {x 2.72561 y -.36008 rz -6.02316 ry 90 s .26176}
+  WIRE5 {x 2.98593 y -.38754 rz -6.60041 ry 90 s .28587}
+  WIRE5 {x 3.26991 y -.4204 rz -8.73178 ry 90 s .26816}
+  WIRE5 {x 3.53495 y -.46111 rz -10.95687 ry 90 s .25069}
+  WIRE5 {x 3.78107 y -.50876 rz -13.34379 ry 90 s .25294}
+  WIRE5 {x 4.02719 y -.56714 rz -17.12852 ry 90 s .23773}
+  WIRE6 {x 4.25437 y -.63715 rz -22.39198 ry 90 s .17916}
+  WIRE6 {x 4.42003 y -.7054 rz -28.51424 ry 90 s .1562}
+  WIRE7 {x 4.55728 y -.77997 rz -39.06222 ry 90 s .1341}
+  WIRE7 {x 4.66141 y -.86448 rz -56.04256 ry 90 s .11863}
+  WIRE7 {x 4.72767 y -.96287 rz -64.25025 ry 90 s .10894}
+  WIRE4 {x 2.36117 y -.31225 rz -103.45915 ry 90 s .24402}
+  WIRE4 {x 2.43216 y -.32269 rz -103.48174 ry 90 s .24362}
+  WIRE4 {x 2.4795 y -.32941 rz -103.49783 ry 90 s .24333}
+  WIRE7 {x 4.775 y -1.061 rz -90 ry 90 s .1}
+}
+rule HINDCOSTA { HINDCOSTA0 {} }
+rule HINDRADIAL0 {
+  WIRE6 {x .042 y .04285 rz -6.95572 ry 90 s .16212}
+  WIRE5 {x .20292 y .02322 rz -8.2044 ry 90 s .21041}
+  WIRE5 {x .41117 y -.00681 rz -10.58591 ry 90 s .24075}
+  WIRE5 {x .64782 y -.05104 rz -12.25164 ry 90 s .25185}
+  WIRE4 {x .89394 y -.10448 rz -12.9803 ry 90 s .26714}
+  WIRE4 {x 1.15426 y -.16449 rz -12.78348 ry 90 s .28149}
+  WIRE4 {x 1.42877 y -.22677 rz -12.90488 ry 90 s .27677}
+  WIRE4 {x 1.69855 y -.28858 rz -11.4726 ry 90 s .26079}
+  WIRE4 {x 1.95413 y -.34046 rz -9.8707 ry 90 s .26903}
+  WIRE4 {x 2.21918 y -.38657 rz -8.80346 ry 90 s .23947}
+  WIRE4 {x 2.45583 y -.42322 rz -7.47103 ry 90 s .27209}
+  WIRE4 {x 2.72561 y -.4586 rz -6.37398 ry 90 s .26193}
+  WIRE3 {x 2.98593 y -.48768 rz -6.86789 ry 90 s .28603}
+  WIRE4 {x 3.26991 y -.52189 rz -8.84998 ry 90 s .26824}
+  WIRE4 {x 3.53495 y -.56315 rz -10.85647 ry 90 s .2506}
+  WIRE4 {x 3.78107 y -.61035 rz -12.45745 ry 90 s .25205}
+  WIRE4 {x 4.02719 y -.66473 rz -15.25746 ry 90 s .23548}
+  WIRE4 {x 4.25437 y -.72669 rz -19.57401 ry 90 s .17582}
+  WIRE5 {x 4.42003 y -.7856 rz -23.90085 ry 90 s .15013}
+  WIRE5 {x 4.55728 y -.84642 rz -33.21436 ry 90 s .12446}
+  WIRE6 {x 4.66141 y -.9146 rz -50.16173 ry 90 s .10343}
+  WIRE6 {x 4.72767 y -.99402 rz -59.06686 ry 90 s .09207}
+  WIRE4 {x .64782 y -.13583 rz -17.24954 ry 90 s .25771}
+  WIRE3 {x .89394 y -.21225 rz -17.57733 ry 90 s .27306}
+  WIRE3 {x 1.15426 y -.29471 rz -15.38845 ry 90 s .28472}
+  WIRE3 {x 1.42877 y -.37026 rz -14.18837 ry 90 s .27827}
+  WIRE3 {x 1.69855 y -.43847 rz -11.87393 ry 90 s .26117}
+  WIRE3 {x 1.95413 y -.49221 rz -9.56471 ry 90 s .26878}
+  WIRE3 {x 2.21918 y -.53687 rz -8.06482 ry 90 s .23901}
+  WIRE3 {x 2.45583 y -.5704 rz -6.56562 ry 90 s .27156}
+  WIRE3 {x 2.72561 y -.60145 rz -5.20041 ry 90 s .26139}
+  WIRE2 {x 2.98593 y -.62515 rz -5.24741 ry 90 s .28518}
+  WIRE2 {x 3.26991 y -.65123 rz -6.77806 ry 90 s .26691}
+  WIRE3 {x 3.53495 y -.68273 rz -8.37542 ry 90 s .24877}
+  WIRE2 {x 3.78107 y -.71896 rz -9.13311 ry 90 s .24928}
+  WIRE3 {x 4.02719 y -.75853 rz -11.2262 ry 90 s .23162}
+  WIRE3 {x 4.25437 y -.80362 rz -15.15044 ry 90 s .17162}
+  WIRE4 {x 4.42003 y -.84848 rz -18.50197 ry 90 s .14474}
+  WIRE4 {x 4.55728 y -.89441 rz -27.42969 ry 90 s .11731}
+  WIRE5 {x 4.66141 y -.94845 rz -44.75153 ry 90 s .0933}
+  WIRE6 {x 4.72767 y -1.01414 rz -54.50249 ry 90 s .08151}
+  WIRE6 {x .042 y .0132 rz -19.2165 ry 90 s .17042}
+  WIRE5 {x .20292 y -.04289 rz -18.97034 ry 90 s .22021}
+  WIRE5 {x .41117 y -.11448 rz -19.27758 ry 90 s .25071}
+  WIRE5 {x .64782 y -.19725 rz -19.44891 ry 90 s .26101}
+  WIRE4 {x .89394 y -.28415 rz -19.40369 ry 90 s .27599}
+  WIRE4 {x 1.15426 y -.37584 rz -16.18377 ry 90 s .28584}
+  WIRE4 {x 1.42877 y -.45551 rz -14.62275 ry 90 s .27881}
+  WIRE4 {x 1.69855 y -.5259 rz -12.30938 ry 90 s .2616}
+  WIRE4 {x 1.95413 y -.58167 rz -10.14723 ry 90 s .26926}
+  WIRE4 {x 2.21918 y -.62911 rz -8.9393 ry 90 s .23956}
+  WIRE4 {x 2.45583 y -.66633 rz -7.9063 ry 90 s .27237}
+  WIRE4 {x 2.72561 y -.7038 rz -6.9673 ry 90 s .26225}
+  WIRE3 {x 2.98593 y -.73561 rz -7.25919 ry 90 s .28627}
+  WIRE4 {x 3.26991 y -.77178 rz -8.88258 ry 90 s .26827}
+  WIRE4 {x 3.53495 y -.81321 rz -10.36474 ry 90 s .2502}
+  WIRE4 {x 3.78107 y -.85822 rz -10.04215 ry 90 s .24995}
+  WIRE4 {x 4.02719 y -.9018 rz -10.37546 ry 90 s .23096}
+  WIRE5 {x 4.25437 y -.9434 rz -12.17875 ry 90 s .16947}
+  WIRE5 {x 4.42003 y -.97915 rz -11.25095 ry 90 s .13995}
+}
+rule HINDRADIAL1 {
+  WIRE6 {x 4.55728 y -1.00646 rz -15.382 ry 90 s .10799}
+  WIRE7 {x 4.66141 y -1.0351 rz -26.97679 ry 90 s .07435}
+  WIRE8 {x 4.72767 y -1.06883 rz -34.86101 ry 90 s .05768}
+  WIRE3 {x .89394 y -.38197 rz -22.84717 ry 90 s .28248}
+  WIRE3 {x 1.15426 y -.49165 rz -18.15355 ry 90 s .28889}
+  WIRE3 {x 1.42877 y -.58166 rz -15.7171 ry 90 s .28026}
+  WIRE3 {x 1.69855 y -.65758 rz -12.93099 ry 90 s .26223}
+  WIRE3 {x 1.95413 y -.71626 rz -10.45963 ry 90 s .26953}
+  WIRE3 {x 2.21918 y -.76519 rz -9.17071 ry 90 s .23971}
+  WIRE3 {x 2.45583 y -.80339 rz -8.30401 ry 90 s .27264}
+  WIRE3 {x 2.72561 y -.84277 rz -7.45332 ry 90 s .26253}
+  WIRE2 {x 2.98593 y -.87682 rz -7.62865 ry 90 s .28652}
+  WIRE2 {x 3.26991 y -.91486 rz -9.04277 ry 90 s .26838}
+  WIRE3 {x 3.53495 y -.95704 rz -10.21665 ry 90 s .25008}
+  WIRE2 {x 3.78107 y -1.0014 rz -8.75702 ry 90 s .24902}
+  WIRE3 {x 4.02719 y -1.03931 rz -7.58166 ry 90 s .22919}
+  WIRE4 {x 4.25437 y -1.06955 rz -7.75805 ry 90 s .16719}
+  WIRE4 {x 4.42003 y -1.09212 rz -3.30975 ry 90 s .13749}
+  WIRE5 {x 4.55728 y -1.10006 rz -3.09905 ry 90 s .10428}
+  WIRE6 {x 4.66141 y -1.10569 rz -6.03418 ry 90 s .06663}
+  WIRE7 {x 4.72767 y -1.1127 rz -7.2281 ry 90 s .04771}
+  WIRE5 {x .042 y -.0276 rz -33.24743 ry 90 s .19242}
+  WIRE4 {x .20292 y -.13309 rz -31.31962 ry 90 s .24377}
+  WIRE3 {x .41117 y -.25981 rz -29.23126 ry 90 s .27118}
+  WIRE3 {x .64782 y -.39224 rz -27.58861 ry 90 s .27769}
+  WIRE3 {x .89394 y -.52084 rz -26.5198 ry 90 s .29093}
+  WIRE3 {x 1.15426 y -.65075 rz -19.71736 ry 90 s .29161}
+  WIRE3 {x 1.42877 y -.74913 rz -16.03818 ry 90 s .28071}
+  WIRE3 {x 1.69855 y -.82668 rz -12.59988 ry 90 s .26189}
+  WIRE3 {x 1.95413 y -.88381 rz -9.7346 ry 90 s .26892}
+  WIRE3 {x 2.21918 y -.92928 rz -8.36346 ry 90 s .23919}
+  WIRE3 {x 2.45583 y -.96407 rz -7.70724 ry 90 s .27224}
+  WIRE3 {x 2.72561 y -1.00058 rz -6.96402 ry 90 s .26225}
+  WIRE2 {x 2.98593 y -1.03238 rz -7.02368 ry 90 s .28613}
+  WIRE2 {x 3.26991 y -1.06737 rz -8.24289 ry 90 s .26781}
+  WIRE3 {x 3.53495 y -1.10576 rz -9.13693 ry 90 s .24928}
+  WIRE2 {x 3.78107 y -1.14535 rz -6.58535 ry 90 s .24775}
+  WIRE3 {x 4.02719 y -1.17376 rz -4.03456 ry 90 s .22775}
+  WIRE4 {x 4.25437 y -1.18978 rz -2.77391 ry 90 s .16585}
+  WIRE4 {x 4.42003 y -1.19781 rz 4.79426 ry 90 s .13774}
+  WIRE5 {x 4.55728 y -1.1863 rz 8.90289 ry 90 s .1054}
+  WIRE6 {x 4.66141 y -1.16999 rz 14.89815 ry 90 s .06857}
+  WIRE7 {x 4.72767 y -1.15236 rz 21.30638 ry 90 s .0508}
+  WIRE3 {x 1.15426 y -.83128 rz -20.97434 ry 90 s .29399}
+  WIRE3 {x 1.42877 y -.93652 rz -15.86934 ry 90 s .28047}
+  WIRE3 {x 1.69855 y -1.01321 rz -11.681 ry 90 s .26099}
+  WIRE3 {x 1.95413 y -1.06605 rz -8.37825 ry 90 s .26791}
+  WIRE3 {x 2.21918 y -1.10508 rz -6.92727 ry 90 s .23839}
+  WIRE3 {x 2.45583 y -1.13384 rz -6.50485 ry 90 s .27153}
+  WIRE3 {x 2.72561 y -1.1646 rz -5.87883 ry 90 s .26169}
+  WIRE2 {x 2.98593 y -1.1914 rz -5.82638 ry 90 s .28545}
+  WIRE2 {x 3.26991 y -1.22038 rz -6.8636 ry 90 s .26696}
+  WIRE3 {x 3.53495 y -1.25228 rz -7.50122 ry 90 s .24824}
+  WIRE2 {x 3.78107 y -1.28469 rz -3.91832 ry 90 s .24669}
+  WIRE3 {x 4.02719 y -1.30155 rz -.13241 ry 90 s .22718}
+  WIRE4 {x 4.25437 y -1.30207 rz 2.36828 ry 90 s .1658}
+  WIRE4 {x 4.42003 y -1.29522 rz 12.45878 ry 90 s .14057}
+  WIRE5 {x 4.55728 y -1.2649 rz 19.47475 ry 90 s .11044}
+  WIRE6 {x 4.66141 y -1.22807 rz 31.17099 ry 90 s .07744}
+  WIRE6 {x 4.72767 y -1.18799 rz 40.54678 ry 90 s .06229}
+}
+rule HINDRADIAL2 {
+  WIRE5 {x .042 y -.082 rz -46.53186 ry 90 s .23391}
+  WIRE4 {x .20292 y -.25177 rz -43.2531 ry 90 s .28593}
+  WIRE4 {x .41117 y -.44769 rz -38.99411 ry 90 s .30449}
+  WIRE4 {x .64782 y -.63929 rz -35.43421 ry 90 s .30206}
+  WIRE4 {x .89394 y -.81441 rz -33.08585 ry 90 s .31069}
+  WIRE4 {x 1.15426 y -.98402 rz -22.28117 ry 90 s .29666}
+  WIRE4 {x 1.42877 y -1.0965 rz -16.0178 ry 90 s .28068}
+  WIRE4 {x 1.69855 y -1.17395 rz -11.19703 ry 90 s .26054}
+  WIRE4 {x 1.95413 y -1.22454 rz -7.51466 ry 90 s .26734}
+  WIRE4 {x 2.21918 y -1.2595 rz -5.9889 ry 90 s .23795}
+  WIRE4 {x 2.45583 y -1.28433 rz -5.77024 ry 90 s .27115}
+  WIRE4 {x 2.72561 y -1.31159 rz -5.24741 ry 90 s .26141}
+  WIRE3 {x 2.98593 y -1.3355 rz -5.08862 ry 90 s .2851}
+  WIRE4 {x 3.26991 y -1.36079 rz -5.94729 ry 90 s .26648}
+  WIRE4 {x 3.53495 y -1.3884 rz -6.32903 ry 90 s .24763}
+  WIRE4 {x 3.78107 y -1.4157 rz -1.74683 ry 90 s .24623}
+  WIRE4 {x 4.02719 y -1.4232 rz 3.25807 ry 90 s .22755}
+  WIRE5 {x 4.25437 y -1.41027 rz 6.99513 ry 90 s .1669}
+  WIRE5 {x 4.42003 y -1.38994 rz 19.28354 ry 90 s .14542}
+  WIRE6 {x 4.55728 y -1.34192 rz 28.51718 ry 90 s .1185}
+  WIRE6 {x 4.66141 y -1.28535 rz 43.13654 ry 90 s .0908}
+  WIRE7 {x 4.72767 y -1.22326 rz 52.75785 ry 90 s .07821}
+  WIRE1 {x .21712 y .02127 rz -65.72793 ry 90 s .54115}
+  WIRE1 {x .42064 y -.11764 rz -66.76131 ry 90 s .56379}
+  WIRE1 {x .61469 y -.26175 rz -66.60278 ry 90 s .56018}
+  WIRE2 {x .83241 y -.48976 rz -62.84335 ry 90 s .48738}
+}
+rule HINDRADIAL { HINDRADIAL0 {} HINDRADIAL1 {} HINDRADIAL2 {} }
+rule HINDCELLS0 {
+  WIRE7 {x .40897 y .0343 rz -37.17274 ry 90 s .08596}
+  WIRE6 {x .53763 y .02068 rz -41.48754 ry 90 s .09619}
+  WIRE7 {x .7125 y -.00538 rz -62.15494 ry 90 s .07623}
+  WIRE6 {x .84864 y -.0279 rz -52.86848 ry 90 s .10019}
+  WIRE7 {x 1.02777 y -.05861 rz -68.33219 ry 90 s .09037}
+  WIRE5 {x 1.1724 y -.08602 rz -46.1865 ry 90 s .14624}
+  WIRE6 {x 1.28237 y -.10737 rz -73.90281 ry 90 s .09579}
+  WIRE6 {x 1.4224 y -.1361 rz -65.28064 ry 90 s .10991}
+  WIRE5 {x 1.56784 y -.16735 rz -55.85198 ry 90 s .13103}
+  WIRE4 {x 1.77602 y -.21134 rz -42.02189 ry 90 s .18072}
+  WIRE4 {x 1.87714 y -.23112 rz -43.19516 ry 90 s .17275}
+  WIRE6 {x 2.03666 y -.2596 rz -72.95986 ry 90 s .10591}
+  WIRE5 {x 2.21834 y -.29001 rz -57.0286 ry 90 s .12838}
+  WIRE6 {x 2.36312 y -.31254 rz -67.3538 ry 90 s .112}
+  WIRE6 {x 2.55237 y -.33932 rz -59.25353 ry 90 s .12316}
+  WIRE4 {x 2.69924 y -.35712 rz -40.25083 ry 90 s .17605}
+  WIRE5 {x 2.79806 y -.36793 rz -57.77397 ry 90 s .12583}
+  WIRE5 {x 2.9888 y -.38785 rz -45.82179 ry 90 s .15697}
+  WIRE5 {x 3.1734 y -.40831 rz -51.38568 ry 90 s .14423}
+  WIRE6 {x 3.32708 y -.42823 rz -66.01281 ry 90 s .11907}
+  WIRE5 {x 3.41735 y -.44172 rz -49.51301 ry 90 s .15591}
+  WIRE4 {x 3.63297 y -.4789 rz -44.79421 ry 90 s .1808}
+  WIRE5 {x 3.73777 y -.49964 rz -62.64892 ry 90 s .12831}
+  WIRE5 {x 3.90889 y -.53762 rz -56.26671 ry 90 s .14169}
+  WIRE6 {x 4.07702 y -.58068 rz -81.26969 ry 90 s .10126}
+  WIRE5 {x 4.19916 y -.61795 rz -61.82895 ry 90 s .12468}
+  WIRE5 {x 4.39525 y -.69432 rz -54.53568 ry 90 s .13955}
+  WIRE5 {x 4.53106 y -.76323 rz -54.42142 ry 90 s .14517}
+  WIRE5 {x .49572 y -.02087 rz -42.02816 ry 90 s .1545}
+  WIRE5 {x .70172 y -.06264 rz -58.30016 ry 90 s .13115}
+  WIRE6 {x .83729 y -.09232 rz -71.60009 ry 90 s .12041}
+  WIRE4 {x .99626 y -.12743 rz -53.41503 ry 90 s .19132}
+  WIRE4 {x 1.20136 y -.17538 rz -56.84098 ry 90 s .19414}
+  WIRE5 {x 1.34911 y -.20848 rz -87.96723 ry 90 s .14199}
+  WIRE5 {x 1.5041 y -.24424 rz -81.74607 ry 90 s .15309}
+  WIRE5 {x 1.67193 y -.28266 rz -79.57023 ry 90 s .15894}
+  WIRE4 {x 1.87172 y -.3249 rz -66.35824 ry 90 s .18062}
+  WIRE4 {x 2.05618 y -.35884 rz -64.12798 ry 90 s .18329}
+  WIRE5 {x 2.14493 y -.37419 rz -82.99234 ry 90 s .15519}
+  WIRE5 {x 2.36044 y -.40897 rz -71.15884 ry 90 s .16466}
+  WIRE4 {x 2.54521 y -.43591 rz -51.83334 ry 90 s .20348}
+  WIRE4 {x 2.64036 y -.44832 rz -54.82016 ry 90 s .19027}
+  WIRE4 {x 2.85585 y -.47334 rz -59.84032 ry 90 s .17113}
+  WIRE4 {x 3.05545 y -.49549 rz -55.72485 ry 90 s .17493}
+  WIRE4 {x 3.21552 y -.51473 rz -48.8813 ry 90 s .19119}
+  WIRE5 {x 3.38073 y -.53782 rz -61.73192 ry 90 s .15229}
+  WIRE5 {x 3.53084 y -.56243 rz -53.28967 ry 90 s .16689}
+  WIRE5 {x 3.64805 y -.58387 rz -61.40837 ry 90 s .14248}
+  WIRE5 {x 3.80942 y -.61627 rz -65.76495 ry 90 s .12648}
+  WIRE4 {x 4.00109 y -.65858 rz -43.12303 ry 90 s .17247}
+  WIRE6 {x 4.19439 y -.70848 rz -58.21693 ry 90 s .11159}
+  WIRE6 {x 4.35697 y -.76199 rz -56.58767 ry 90 s .10109}
+  WIRE6 {x 4.53144 y -.8331 rz -49.06973 ry 90 s .10837}
+  WIRE7 {x .66029 y -.1397 rz -61.07959 ry 90 s .08837}
+  WIRE5 {x .8316 y -.19318 rz -44.09508 ry 90 s .15568}
+  WIRE7 {x 1.02614 y -.25417 rz -80.98331 ry 90 s .08266}
+  WIRE6 {x 1.26507 y -.32654 rz -62.194 ry 90 s .11064}
+  WIRE6 {x 1.42441 y -.36911 rz -68.03715 ry 90 s .10326}
+  WIRE6 {x 1.61818 y -.41904 rz -70.4465 ry 90 s .10123}
+  WIRE5 {x 1.81171 y -.46397 rz -52.69657 ry 90 s .13251}
+}
+rule HINDCELLS1 {
+  WIRE4 {x 2.00054 y -.50064 rz -41.24744 ry 90 s .17178}
+  WIRE5 {x 2.09126 y -.51634 rz -42.36018 ry 90 s .16608}
+  WIRE5 {x 2.33139 y -.55344 rz -46.77649 ry 90 s .15052}
+  WIRE6 {x 2.4741 y -.57278 rz -68.36138 ry 90 s .11005}
+  WIRE5 {x 2.71592 y -.60049 rz -48.05207 ry 90 s .15458}
+  WIRE5 {x 2.8304 y -.61139 rz -51.1966 ry 90 s .14986}
+  WIRE6 {x 3.05347 y -.63104 rz -74.41016 ry 90 s .12127}
+  WIRE5 {x 3.19443 y -.64383 rz -69.84009 ry 90 s .13195}
+  WIRE4 {x 3.4094 y -.66659 rz -50.7435 ry 90 s .18783}
+  WIRE5 {x 3.59771 y -.69148 rz -68.01009 ry 90 s .15475}
+  WIRE4 {x 3.80029 y -.72197 rz -52.13134 ry 90 s .206}
+  WIRE4 {x 3.92511 y -.74181 rz -60.88632 ry 90 s .18032}
+  WIRE5 {x 4.11615 y -.77442 rz -76.0557 ry 90 s .1541}
+  WIRE5 {x 4.28319 y -.81065 rz -66.31035 ry 90 s .16762}
+  WIRE5 {x 4.45406 y -.85843 rz -77.1185 ry 90 s .13658}
+  WIRE5 {x .7346 y -.22835 rz -166.46503 ry 90 s .13017}
+  WIRE5 {x .93815 y -.29965 rz -165.88493 ry 90 s .15473}
+  WIRE5 {x 1.15135 y -.37488 rz -152.70895 ry 90 s .13989}
+  WIRE5 {x 1.41028 y -.45043 rz -122.73664 ry 90 s .12473}
+  WIRE5 {x 1.67997 y -.52136 rz -138.85752 ry 90 s .15227}
+  WIRE5 {x 1.80406 y -.55054 rz -141.83815 ry 90 s .16352}
+  WIRE3 {x 1.58161 y -.49646 rz -58.81655 ry 90 s .18131}
+  WIRE4 {x 2.01879 y -.59393 rz -144.81848 ry 90 s .18178}
+  WIRE5 {x 2.31012 y -.64387 rz -135.78625 ry 90 s .16692}
+  WIRE3 {x 2.08766 y -.60648 rz -56.23565 ry 90 s .18499}
+  WIRE5 {x 2.52802 y -.67703 rz -120.7023 ry 90 s .14649}
+  WIRE5 {x 2.72359 y -.70354 rz -121.96485 ry 90 s .15078}
+  WIRE2 {x 2.50114 y -.67308 rz -47.9962 ry 90 s .21314}
+  WIRE4 {x 2.91049 y -.72652 rz -136.44689 ry 90 s .17939}
+  WIRE5 {x 3.18778 y -.76077 rz -113.47013 ry 90 s .14694}
+  WIRE2 {x 2.96533 y -.73312 rz -44.73811 ry 90 s .23078}
+  WIRE4 {x 3.31737 y -.77845 rz -142.01423 ry 90 s .19736}
+  WIRE5 {x 3.62689 y -.82969 rz -133.3228 ry 90 s .16919}
+  WIRE2 {x 3.40443 y -.79145 rz -56.60313 ry 90 s .19324}
+  WIRE5 {x 3.8588 y -.87248 rz -129.412 ry 90 s .16125}
+  WIRE4 {x 4.00101 y -.89733 rz -145.32181 ry 90 s .19968}
+  WIRE3 {x 3.77856 y -.85776 rz -69.18158 ry 90 s .16389}
+  WIRE4 {x 4.18715 y -.93027 rz -143.65876 ry 90 s .18626}
+  WIRE6 {x 4.4763 y -.98999 rz -114.49964 ry 90 s .11315}
+  WIRE6 {x .62136 y -.26469 rz -114.89493 ry 90 s .09929}
+  WIRE6 {x .87776 y -.37523 rz -120.19501 ry 90 s .12278}
+  WIRE5 {x 1.09765 y -.46888 rz -109.89789 ry 90 s .14024}
+  WIRE4 {x 1.28026 y -.53574 rz -140.80118 ry 90 s .17506}
+  WIRE5 {x 1.49648 y -.60177 rz -124.33016 ry 90 s .16801}
+  WIRE4 {x 1.79038 y -.68038 rz -137.06032 ry 90 s .19509}
+  WIRE2 {x 1.56793 y -.62228 rz -67.36887 ry 90 s .20693}
+  WIRE5 {x 1.98382 y -.72218 rz -108.70091 ry 90 s .16583}
+  WIRE4 {x 2.2622 y -.77242 rz -128.50954 ry 90 s .18571}
+  WIRE2 {x 2.03975 y -.73301 rz -59.96263 ry 90 s .21339}
+  WIRE4 {x 2.42576 y -.79871 rz -140.81156 ry 90 s .21612}
+  WIRE4 {x 2.68953 y -.83784 rz -126.98928 ry 90 s .18006}
+  WIRE2 {x 2.46708 y -.80513 rz -57.12085 ry 90 s .2102}
+  WIRE5 {x 2.92195 y -.86857 rz -114.38428 ry 90 s .1625}
+  WIRE4 {x 3.13458 y -.89627 rz -127.52216 ry 90 s .17774}
+  WIRE2 {x 2.91213 y -.8673 rz -56.09921 ry 90 s .20474}
+  WIRE4 {x 3.35063 y -.92661 rz -141.95701 ry 90 s .21086}
+  WIRE4 {x 3.60611 y -.96985 rz -138.91288 ry 90 s .18943}
+  WIRE3 {x 3.38366 y -.93164 rz -63.90811 ry 90 s .18116}
+  WIRE4 {x 3.82661 y -1.00923 rz -139.94821 ry 90 s .18777}
+  WIRE5 {x 4.0342 y -1.04025 rz -122.90646 ry 90 s .15093}
+}
+rule HINDCELLS2 {
+  WIRE2 {x 3.81175 y -1.0067 rz -48.7692 ry 90 s .2131}
+  WIRE4 {x 4.28193 y -1.07339 rz -141.22104 ry 90 s .17454}
+  WIRE6 {x 4.47235 y -1.09606 rz -121.50918 ry 90 s .11947}
+  WIRE5 {x 1.15284 y -.65011 rz -112.45289 ry 90 s .15996}
+  WIRE4 {x 1.36549 y -.72874 rz -130.80416 ry 90 s .18833}
+  WIRE4 {x 1.54523 y -.78457 rz -140.08627 ry 90 s .21279}
+  WIRE4 {x 1.70707 y -.82886 rz -117.60822 ry 90 s .18562}
+  WIRE1 {x 1.48462 y -.76648 rz -58.97811 ry 90 s .26473}
+  WIRE4 {x 1.90436 y -.87403 rz -133.86279 ry 90 s .21227}
+  WIRE4 {x 2.05939 y -.90305 rz -124.20444 ry 90 s .19606}
+  WIRE2 {x 1.83694 y -.85976 rz -61.35162 ry 90 s .2341}
+  WIRE4 {x 2.26412 y -.93616 rz -104.07886 ry 90 s .17448}
+  WIRE4 {x 2.38806 y -.9544 rz -131.30951 ry 90 s .20618}
+  WIRE2 {x 2.16561 y -.92082 rz -65.38133 ry 90 s .20728}
+  WIRE4 {x 2.60073 y -.98431 rz -109.8318 ry 90 s .16994}
+  WIRE5 {x 2.72338 y -1.0003 rz -108.21794 ry 90 s .16677}
+  WIRE2 {x 2.50092 y -.97046 rz -47.86323 ry 90 s .25386}
+  WIRE5 {x 2.88979 y -1.02081 rz -112.63745 ry 90 s .16715}
+  WIRE4 {x 3.06607 y -1.04203 rz -124.22085 ry 90 s .1782}
+  WIRE2 {x 2.84362 y -1.01521 rz -54.93807 ry 90 s .21278}
+  WIRE5 {x 3.29698 y -1.07088 rz -104.79341 ry 90 s .15331}
+  WIRE4 {x 3.46724 y -1.09495 rz -135.90603 ry 90 s .18963}
+  WIRE3 {x 3.24479 y -1.06415 rz -62.07733 ry 90 s .1842}
+  WIRE4 {x 3.63032 y -1.12146 rz -144.51233 ry 90 s .2081}
+  WIRE4 {x 3.81332 y -1.15002 rz -144.87519 ry 90 s .20449}
+  WIRE3 {x 3.59087 y -1.11495 rz -70.12843 ry 90 s .16239}
+  WIRE5 {x 3.95547 y -1.16729 rz -126.59438 ry 90 s .15632}
+  WIRE4 {x 4.14711 y -1.1828 rz -144.14609 ry 90 s .20048}
+  WIRE3 {x 3.92466 y -1.16409 rz -66.22954 ry 90 s .14875}
+  WIRE4 {x 4.29136 y -1.19211 rz -144.22136 ry 90 s .18966}
+  WIRE5 {x 4.48564 y -1.19437 rz -138.95929 ry 90 s .16038}
+  WIRE5 {x 1.17221 y -.84018 rz -159.42746 ry 90 s .16569}
+  WIRE5 {x 1.33095 y -.90358 rz -130.60048 ry 90 s .15606}
+  WIRE5 {x 1.47755 y -.95193 rz -118.26447 ry 90 s .15472}
+  WIRE5 {x 1.6242 y -.99418 rz -114.36474 ry 90 s .15697}
+  WIRE1 {x 1.40175 y -.92768 rz -53.02814 ry 90 s .2622}
+  WIRE4 {x 1.78575 y -1.03344 rz -141.3104 ry 90 s .19772}
+  WIRE4 {x 1.91043 y -1.05838 rz -134.66821 ry 90 s .18797}
+  WIRE2 {x 1.68798 y -1.0106 rz -63.5403 ry 90 s .20269}
+  WIRE5 {x 2.08608 y -1.08686 rz -118.50997 ry 90 s .16581}
+  WIRE5 {x 2.1828 y -1.10032 rz -116.9029 ry 90 s .16378}
+  WIRE2 {x 1.96035 y -1.06711 rz -50.39344 ry 90 s .23269}
+  WIRE5 {x 2.32833 y -1.11868 rz -112.2868 ry 90 s .15803}
+  WIRE4 {x 2.47511 y -1.13611 rz -137.44117 ry 90 s .19973}
+  WIRE3 {x 2.25265 y -1.10935 rz -65.04105 ry 90 s .17852}
+  WIRE4 {x 2.64465 y -1.15578 rz -139.74051 ry 90 s .20419}
+  WIRE5 {x 2.81209 y -1.1737 rz -111.23818 ry 90 s .15117}
+  WIRE2 {x 2.58963 y -1.14958 rz -44.54165 ry 90 s .23527}
+  WIRE4 {x 2.93666 y -1.18643 rz -138.73083 ry 90 s .1986}
+  WIRE5 {x 3.09244 y -1.20213 rz -109.2217 ry 90 s .14673}
+  WIRE2 {x 2.86999 y -1.17966 rz -42.7576 ry 90 s .23718}
+  WIRE4 {x 3.25046 y -1.21834 rz -129.52776 ry 90 s .16991}
+  WIRE4 {x 3.38267 y -1.2326 rz -134.85259 ry 90 s .1791}
+  WIRE3 {x 3.16022 y -1.20901 rz -57.44105 ry 90 s .17863}
+  WIRE5 {x 3.5217 y -1.25046 rz -115.3723 ry 90 s .14286}
+  WIRE4 {x 3.65454 y -1.26882 rz -144.08398 ry 90 s .19582}
+  WIRE3 {x 3.43209 y -1.23857 rz -66.24804 ry 90 s .15855}
+  WIRE4 {x 3.81348 y -1.28817 rz -139.416 ry 90 s .18005}
+  WIRE5 {x 3.96806 y -1.29958 rz -123.82917 ry 90 s .14788}
+  WIRE2 {x 3.74561 y -1.28056 rz -45.35376 ry 90 s .1994}
+}
+rule HINDCELLS3 {
+  WIRE4 {x 4.13073 y -1.30297 rz -136.18605 ry 90 s .17429}
+  WIRE4 {x 4.23818 y -1.30232 rz -137.00459 ry 90 s .17269}
+  WIRE3 {x 4.01573 y -1.30124 rz -51.02815 ry 90 s .15286}
+  WIRE5 {x 4.39378 y -1.29797 rz -126.76954 ry 90 s .13329}
+  WIRE5 {x 4.53078 y -1.2726 rz -133.65733 ry 90 s .16268}
+}
+rule HINDCELLS { HINDCELLS0 {} HINDCELLS1 {} HINDCELLS2 {} HINDCELLS3 {} }
+
+// Thorax. Two vented shell halves straddle the central driveshaft.
+// The thoracic collars carry the shoulder bearings on each side.
+rule ORGANISM {
+  THORAX {}
+  HEAD {z 1.114 y .046}
+  ABDOMEN {z -.595 ry 180 rx 1.4}
+  FEET {}
+}
+rule THORAX {
+  KEEL {z -.696 material STEEL}
+  CUIRASS {z -.578 material JADE}
+  CAPE {z .315 material LIME}
+  GORGET {z .625 material BRASS}
+  NECK {z .69 material BLACK}
+  2*{ry 180} BEARERS {}
+  RIDGE {y .382 z -.43 material DEEP}
+  4*{z .18} VENT {z -.285 y .396}
+}
+rule KEEL {
+  MOVETO {s .204} LINETO(ROUND) {z .62 s 1.37}
+  LINETO(ROUND) {z .7 s 1.165}
+  LINETO(ROUND) {z 2.45}
+  LINETO(ROUND) {z .96 s .74}
+  LINETO(ROUND) {z .58 s .81}
+}
+rule CUIRASS {
+  MOVETO {s .215} LINETO(CURVE) {z .52 s 1.375}
+  LINETO(CURVE) {z .576 s 1.225} LINETO(CURVE) {z .49 s 1.101}
+  LINETO(CURVE) {z .827 s .987} LINETO(CURVE) {z .438 s .939}
+}
+rule CAPE {
+  MOVETO {s .374} LINETO(CURVE) {z .3 s 1.027}
+  LINETO(CURVE) {z .266 s .918} LINETO(CURVE) {z .224 s .789}
+  LINETO(CURVE) {z .169 s .773}
+}
+rule CURVE { 32*{rz 11.25} VERTEX {x 1 ry 90} CLOSE CAP }
+rule GORGET { MOVETO {s .288} LINETO(CURVE) {z .126 s 1.04} LINETO(CURVE) {z .075 s .79} }
+rule NECK { MOVETO {s .226} LINETO(ROUND) {z .804} }
+rule BEARERS {
+  BALL {x .258 y .214 z .296 s .111 material STEEL}
+  BALL {x .258 y .214 z -.264 s .111 material STEEL}
+  BRIDGE {x .328 y .03 z -.423 material COPPER}
+
+}
+rule SOCKET {
+  WASHER {z -.063 s .139 material BRASS}
+  WASHER {z -.046 s .126 material BLACK}
+}
+rule BRIDGE { MOVETO {s .072} LINETO(ROUND) {z 11.65} }
+rule RIDGE { MOVETO {s .045} LINETO(ROUND) {z 19.6} }
+rule VENT {
+  LOUVRE {s .158 rx -10 material STEEL}
+  LOUVRE {y .009 z .02 s .134 rx -10 material BRASS}
+}
+rule LOUVRE { MOVETO {} LINETO(LOUVRE_P) {z .24} }
+rule LOUVRE_P {
+  VERTEX {x -.98 y -.34} VERTEX {x .98 y -.34}
+  VERTEX {x .88 y -.08} VERTEX {y .105}
+  VERTEX {x -.88 y -.08} CLOSE CAP
+}
+
+// Short antennae and palps below the paired compound eyes.
+rule HEAD {
+  BALL {y -.043 s .406 material BLACK}
+  BALL {y -.134 z .14 s .309 material JADE}
+  BALL {y -.124 z .297 s .188 material LIME}
+  BALL {y .028 z .374 s .085 material STEEL}
+  OCELLI {y .109 z .331}
+  LENS {x .241 y .119 z .10}
+  LENS {x -.241 y .119 z .10 ry -52}
+  CHEEKS {}
+}
+rule OCELLI {
+  BALL {s .032 material PALE}
+  BALL {x -.064 y .044 s .029 material PALE}
+  BALL {x .064 y .044 s .029 material PALE}
+}
+rule LENS {
+  BALL {s .338 material EYE}
+  FACETS {}
+}
+rule FACET {
+  6*{rz 60} {
+    VERTEX {z .0061} VERTEX {x .018 z .0036} VERTEX {rz 60 x .018 z .0036}
+  }
+}
+
+
+// An articulated tail. Each sleeve has a dark dorsal stripe, a brass
+// retaining ring and a narrow, exposed joint before the next sleeve.
+rule ABDOMEN {
+  BASE {material DEEP}
+  ROOTBAND {z .324 s .226 material BRASS}
+  FIRST {z .353}
+  6*{z .602 rx 1.23 s .974} SLEEVE {z .414}
+  TIP {z 1.01}
+}
+rule BASE {
+  MOVETO {s .197}
+  LINETO(CURVE) {z .70 s 1.18}
+  LINETO(CURVE) {z .80 s .971}
+  LINETO(CURVE) {z .469 s .78}
+}
+rule ROOTBAND { MOVETO {} LINETO(CURVE) {z .196 s .965} }
+rule FIRST {
+  SHELL {s 1.10 material SKY}
+  CONNECTOR {z .48 s 1.11}
+  FLASH {z .08 s 1.09 material BLACK}
+}
+rule SLEEVE {
+  SHELL {material AZURE}
+  FLASH {z .08 material BLACK}
+  CONNECTOR {z .472}
+}
+rule SHELL {
+  MOVETO {s .154} LINETO(CURVE) {z .319 s 1.063}
+  LINETO(CURVE) {z .456 s .987}
+  LINETO(CURVE) {z 2.08 s .955}
+  LINETO(CURVE) {z .406 s .934}
+}
+rule CONNECTOR {
+  WASHER {s .152 material PALE}
+  JOINT {z .026 material STEEL}
+  WASHER {z .093 s .138 material COPPER}
+}
+rule JOINT {
+  MOVETO {s .144} LINETO(CURVE) {z .263 s .88}
+  LINETO(CURVE) {z .601 s 1.005}
+}
+rule FLASH {
+  DORSAL {y .154 rx -1.46}
+  DORSAL {y -.154 rz 180 rx -1.46 s .83}
+}
+rule DORSAL { MOVETO {rx -90} LINETO(MARKING) {z .012} }
+rule MARKING {
+  VERTEX {x -.046} VERTEX {x .046} VERTEX {x .028 y -.154}
+  VERTEX {x .041 y -.332} VERTEX {x .078 y -.405}
+  VERTEX {x -.078 y -.405} VERTEX {x -.041 y -.332} VERTEX {x -.028 y -.154} CLOSE CAP
+}
+rule TIP {
+  SHELL {s .96 material SKY}
+  FLASH {z .052 s .92 material BLACK}
+  END {z .48 material STEEL}
+  FORK {z .735}
+}
+rule END {
+  MOVETO {s .155}
+  LINETO(CURVE) {z .58 s 1.024}
+  LINETO(CURVE) {z .903 s .71}
+  LINETO(CURVE) {z .366 s .70}
+}
+rule CHEEKS {
+  WIRE10 {x .106 y .028 z .372 rz 61.87626 ry 44.8977 s .09317 material STEEL}
+  WIRE7 {x .137 y .086 z .438 rz 46.54816 ry 51.92965 s .13298 material BLACK}
+  WIRE7 {x .209 y .162 z .52 rz 46.54816 ry 53.3118 s .06528 material PALE}
+  WIRE10 {x -.106 y .028 z .372 rz 118.12374 ry 44.8977 s .09317 material STEEL}
+  WIRE7 {x -.137 y .086 z .438 rz 133.45184 ry 51.92965 s .13298 material BLACK}
+  WIRE7 {x -.209 y .162 z .52 rz 133.45184 ry 53.3118 s .06528 material PALE}
+  WIRE10 {x .062 y -.229 z .381 rz -49.35108 ry 94.81874 s .13095 material BRASS}
+  WIRE10 {x .147 y -.328 z .37 rz -158.45902 ry 91.40219 s .1226 material BLACK}
+  WIRE10 {x -.062 y -.229 z .381 rz -130.64892 ry 94.81874 s .13095 material BRASS}
+  WIRE10 {x -.147 y -.328 z .37 rz -21.54098 ry 91.40219 s .1226 material BLACK}
+}
+rule FORK {
+  WIRE10 {x .054 rz 22.30621 ry 15.89841 s .15389 material BLACK}
+  WIRE9 {x .093 y .016 z .148 rz 173.45371 ry 25.28184 s .14377 material STEEL}
+  WIRE10 {x -.054 rz 157.69379 ry 15.89841 s .15389 material BLACK}
+  WIRE9 {x -.093 y .016 z .148 rz 6.54629 ry 25.28184 s .14377 material STEEL}
+}
+
+// Latitude bands of hexagonal lenslets, staggered by half a cell.
+rule BAND0 { 51/51*{ry 360} FACET {rx 22 z .335} }
+rule BAND1 { 53/53*{ry 360} FACET {rx 16 z .335} }
+rule BAND2 { 54/54*{ry 360} FACET {rx 10 z .335} }
+rule BAND3 { 55/55*{ry 360} FACET {rx 4 z .335} }
+rule BAND4 { 55/55*{ry 360} FACET {rx -2 z .335} }
+rule BAND5 { 54/54*{ry 360} FACET {rx -8 z .335} }
+rule BAND6 { 53/53*{ry 360} FACET {rx -14 z .335} }
+rule BAND7 { 52/52*{ry 360} FACET {rx -20 z .335} }
+rule BAND8 { 49/49*{ry 360} FACET {rx -26 z .335} }
+rule BAND9 { 47/47*{ry 360} FACET {rx -32 z .335} }
+rule BAND10 { 43/43*{ry 360} FACET {rx -38 z .335} }
+rule BAND11 { 40/40*{ry 360} FACET {rx -44 z .335} }
+rule BAND12 { 35/35*{ry 360} FACET {rx -50 z .335} }
+rule BAND13 { 31/31*{ry 360} FACET {rx -56 z .335} }
+rule BAND14 { 26/26*{ry 360} FACET {rx -62 z .335} }
+rule BAND15 { 21/21*{ry 360} FACET {rx -68 z .335} }
+rule BAND16 { 15/15*{ry 360} FACET {rx -74 z .335} }
+rule BAND17 { 10/10*{ry 360} FACET {rx -80 z .335} }
+rule BAND18 { 4/4*{ry 360} FACET {rx -86 z .335} }
+rule FACETS {
+  BAND0 {ry 0 material DEEP}
+  BAND1 {ry 3.39623 material DEEP}
+  BAND2 {ry 0 material DEEP}
+  BAND3 {ry 3.27273 material EYE}
+  BAND4 {ry 0 material EYE}
+  BAND5 {ry 3.33333 material EYE}
+  BAND6 {ry 0 material EYE}
+  BAND7 {ry 3.46154 material EYE}
+  BAND8 {ry 0 material IRIS}
+  BAND9 {ry 3.82979 material IRIS}
+  BAND10 {ry 0 material IRIS}
+  BAND11 {ry 4.5 material IRIS}
+  BAND12 {ry 0 material IRIS}
+  BAND13 {ry 5.80645 material DEEP}
+  BAND14 {ry 0 material DEEP}
+  BAND15 {ry 8.57143 material DEEP}
+  BAND16 {ry 0 material DEEP}
+  BAND17 {ry 18 material DEEP}
+  BAND18 {ry 0 material DEEP}
+}
+
+// Tucked catching legs. Coxa, femur, spined tibia and tarsus.
+rule FEET {
+  WIRE10 {x .161 y -.24 z .47 rz -53.25253 ry 62.85037 s .21038 material COPPER}
+  WIRE7 {x .273 y -.39 z .566 rz -26.98789 ry 31.407 s .46515 material STEEL}
+  WIRE6 {x .489 y -.5 z .963 rz -138.26644 ry 145.35133 s .50203 material BLACK}
+  WIRE8 {x .276 y -.69 z .55 rz 149.47029 ry 144.72243 s .15679 material STEEL}
+  WIRE10 {x .198 y -.644 z .422 rz 137.23117 ry 106.36434 s .05679 material PALE}
+  WIRE10 {x -.161 y -.24 z .47 rz -126.74747 ry 62.85037 s .21038 material COPPER}
+  WIRE7 {x -.273 y -.39 z .566 rz -153.01211 ry 31.407 s .46515 material STEEL}
+  WIRE6 {x -.489 y -.5 z .963 rz -41.73356 ry 145.35133 s .50203 material BLACK}
+  WIRE8 {x -.276 y -.69 z .55 rz 30.52971 ry 144.72243 s .15679 material STEEL}
+  WIRE10 {x -.198 y -.644 z .422 rz 42.76883 ry 106.36434 s .05679 material PALE}
+  BALL {x .273 y -.39 z .566 s .063 material BRASS}
+  BALL {x .489 y -.5 z .963 s .055 material BRASS}
+  BALL {x .276 y -.69 z .55 s .034 material BRASS}
+  WIRE6 {x .44427 y -.5399 z .87627 rz 100.15427 ry 130.43473 s .08943 material STEEL}
+  WIRE6 {x .41445 y -.5665 z .81845 rz 100.15427 ry 130.43473 s .08943 material STEEL}
+  WIRE6 {x .38463 y -.5931 z .76063 rz 100.15427 ry 130.43473 s .08943 material STEEL}
+  WIRE6 {x .35481 y -.6197 z .70281 rz 100.15427 ry 130.43473 s .08943 material STEEL}
+  WIRE6 {x .32499 y -.6463 z .64499 rz 100.15427 ry 130.43473 s .08943 material STEEL}
+  BALL {x -.273 y -.39 z .566 s .063 material BRASS}
+  BALL {x -.489 y -.5 z .963 s .055 material BRASS}
+  BALL {x -.276 y -.69 z .55 s .034 material BRASS}
+  WIRE6 {x -.44427 y -.5399 z .87627 rz 100.15427 ry 130.43473 s .08943 material STEEL}
+  WIRE6 {x -.41445 y -.5665 z .81845 rz 100.15427 ry 130.43473 s .08943 material STEEL}
+  WIRE6 {x -.38463 y -.5931 z .76063 rz 100.15427 ry 130.43473 s .08943 material STEEL}
+  WIRE6 {x -.35481 y -.6197 z .70281 rz 100.15427 ry 130.43473 s .08943 material STEEL}
+  WIRE6 {x -.32499 y -.6463 z .64499 rz 100.15427 ry 130.43473 s .08943 material STEEL}
+  WIRE10 {x .177 y -.264 z .09 rz -49.55028 ry 90 s .205 material COPPER}
+  WIRE6 {x .31 y -.42 z .09 rz -11.92932 ry 34.19486 s .64561 material STEEL}
+  WIRE5 {x .665 y -.495 z .624 rz -122.20153 ry 155.48679 s .74626 material BLACK}
+  WIRE6 {x .5 y -.757 z -.055 rz 156.48204 ry 153.47697 s .26376 material STEEL}
+  WIRE10 {x .392 y -.71 z -.291 rz 148.52316 ry 94.97367 s .05767 material PALE}
+  WIRE10 {x -.177 y -.264 z .09 rz -130.44972 ry 90 s .205 material COPPER}
+  WIRE6 {x -.31 y -.42 z .09 rz -168.07068 ry 34.19486 s .64561 material STEEL}
+  WIRE5 {x -.665 y -.495 z .624 rz -57.79847 ry 155.48679 s .74626 material BLACK}
+  WIRE6 {x -.5 y -.757 z -.055 rz 23.51796 ry 153.47697 s .26376 material STEEL}
+  WIRE10 {x -.392 y -.71 z -.291 rz 31.47684 ry 94.97367 s .05767 material PALE}
+  BALL {x .31 y -.42 z .09 s .063 material BRASS}
+  BALL {x .665 y -.495 z .624 s .055 material BRASS}
+  BALL {x .5 y -.757 z -.055 s .034 material BRASS}
+  WIRE6 {x .63035 y -.55002 z .48141 rz 100.15427 ry 130.43473 s .08943 material STEEL}
+  WIRE6 {x .60725 y -.5867 z .38635 rz 100.15427 ry 130.43473 s .08943 material STEEL}
+  WIRE6 {x .58415 y -.62338 z .29129 rz 100.15427 ry 130.43473 s .08943 material STEEL}
+  WIRE6 {x .56105 y -.66006 z .19623 rz 100.15427 ry 130.43473 s .08943 material STEEL}
+  WIRE6 {x .53795 y -.69674 z .10117 rz 100.15427 ry 130.43473 s .08943 material STEEL}
+  BALL {x -.31 y -.42 z .09 s .063 material BRASS}
+  BALL {x -.665 y -.495 z .624 s .055 material BRASS}
+  BALL {x -.5 y -.757 z -.055 s .034 material BRASS}
+  WIRE6 {x -.63035 y -.55002 z .48141 rz 100.15427 ry 130.43473 s .08943 material STEEL}
+  WIRE6 {x -.60725 y -.5867 z .38635 rz 100.15427 ry 130.43473 s .08943 material STEEL}
+  WIRE6 {x -.58415 y -.62338 z .29129 rz 100.15427 ry 130.43473 s .08943 material STEEL}
+  WIRE6 {x -.56105 y -.66006 z .19623 rz 100.15427 ry 130.43473 s .08943 material STEEL}
+  WIRE6 {x -.53795 y -.69674 z .10117 rz 100.15427 ry 130.43473 s .08943 material STEEL}
+  WIRE10 {x .135 y -.238 z -.269 rz -47.77428 ry 116.74992 s .17996 material COPPER}
+  WIRE6 {x .243 y -.357 z -.35 rz -10.29456 ry 60.39244 s .57281 material STEEL}
+  WIRE4 {x .733 y -.446 z -.067 rz -155.86055 ry 162.20837 s .96831 material BLACK}
+  WIRE5 {x .463 y -.567 z -.989 rz 143.03571 ry 158.73883 s .33479 material STEEL}
+  WIRE9 {x .366 y -.494 z -1.301 rz 146.30993 ry 112.18897 s .0662 material PALE}
+  WIRE10 {x -.135 y -.238 z -.269 rz -132.22572 ry 116.74992 s .17996 material COPPER}
+  WIRE6 {x -.243 y -.357 z -.35 rz -169.70544 ry 60.39244 s .57281 material STEEL}
+  WIRE4 {x -.733 y -.446 z -.067 rz -24.13945 ry 162.20837 s .96831 material BLACK}
+  WIRE5 {x -.463 y -.567 z -.989 rz 36.96429 ry 158.73883 s .33479 material STEEL}
+  WIRE9 {x -.366 y -.494 z -1.301 rz 33.69007 ry 112.18897 s .0662 material PALE}
+  BALL {x .243 y -.357 z -.35 s .063 material BRASS}
+  BALL {x .733 y -.446 z -.067 s .055 material BRASS}
+  BALL {x .463 y -.567 z -.989 s .034 material BRASS}
+  WIRE6 {x .6763 y -.47141 z -.26062 rz 100.15427 ry 130.43473 s .08943 material STEEL}
+  WIRE6 {x .6385 y -.48835 z -.3897 rz 100.15427 ry 130.43473 s .08943 material STEEL}
+  WIRE6 {x .6007 y -.50529 z -.51878 rz 100.15427 ry 130.43473 s .08943 material STEEL}
+  WIRE6 {x .5629 y -.52223 z -.64786 rz 100.15427 ry 130.43473 s .08943 material STEEL}
+  WIRE6 {x .5251 y -.53917 z -.77694 rz 100.15427 ry 130.43473 s .08943 material STEEL}
+  BALL {x -.243 y -.357 z -.35 s .063 material BRASS}
+  BALL {x -.733 y -.446 z -.067 s .055 material BRASS}
+  BALL {x -.463 y -.567 z -.989 s .034 material BRASS}
+  WIRE6 {x -.6763 y -.47141 z -.26062 rz 100.15427 ry 130.43473 s .08943 material STEEL}
+  WIRE6 {x -.6385 y -.48835 z -.3897 rz 100.15427 ry 130.43473 s .08943 material STEEL}
+  WIRE6 {x -.6007 y -.50529 z -.51878 rz 100.15427 ry 130.43473 s .08943 material STEEL}
+  WIRE6 {x -.5629 y -.52223 z -.64786 rz 100.15427 ry 130.43473 s .08943 material STEEL}
+  WIRE6 {x -.5251 y -.53917 z -.77694 rz 100.15427 ry 130.43473 s .08943 material STEEL}
+}

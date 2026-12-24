@@ -214,6 +214,22 @@
       "thumbnail": "./thumbnails/eb5e4c51b021af5ca39b03748bbe498b3d5f97c8313658657871930033fd0bc1.webp"
     },
     {
+      "sample": "mechanical/vingslag.scene.json",
+      "manifest": "./mechanical/vingslag.scene.json",
+      "title": "Vingslag",
+      "description": "A brass and enamel dragonfly hovering above reeds. Switch between Hover and Takeoff to compare wing timing, or select Linkage to see the cranks in isolation.",
+      "tags": [
+        "mechanical",
+        "dragonfly",
+        "animation",
+        "connect",
+        "sample",
+        "HDR"
+      ],
+      "alt": "Vingslag rendered at the start of the scene",
+      "thumbnail": "./thumbnails/03bc971d4a1ad433c8ba848e4ff7eabd3dfd3602ae07ce56a1b4000fa988300f.webp"
+    },
+    {
       "sample": "motion/pendulum.mdg",
       "manifest": "./motion/pendulum.scene.json",
       "title": "Pendulum",

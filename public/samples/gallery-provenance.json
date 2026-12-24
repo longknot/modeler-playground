@@ -1953,6 +1953,20 @@
         "pngSHA256": "0d1e7af999d4b14fe0ebd018157f990fb398af0689a198d3902faad9d2df906c",
         "webp": "./thumbnails/7d319c2822fd4c2cb9928e88de247916853fbccc718318936f83700ce81c7c85.webp"
       }
+    },
+    "mechanical/vingslag.scene.json": {
+      "sourceSHA256": "6de31fadc7e8f613c391c164dfc51721d7fa5d57319b01e3c78e44b78832f478",
+      "dependencies": {
+        "mechanical/reed-bed.hdr": "a4711790923893fe619cb66ff91634c6aba3100cae6c3bea1cf41597bf92742c"
+      },
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "75e50fa5980ce73511336e7d7b5b9f15cf45ab196d713f508497e5b2b3926d4c",
+        "webp": "./thumbnails/03bc971d4a1ad433c8ba848e4ff7eabd3dfd3602ae07ce56a1b4000fa988300f.webp"
+      }
     }
   }
 }
