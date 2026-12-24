@@ -179,6 +179,24 @@
       "thumbnail": "./thumbnails/ec48274fe3d03bdb5df8c8b54c1b36fde32f965a28fbcbb33444de0df0a868c3.webp"
     },
     {
+      "sample": "mechanical/great-chord.scene.json",
+      "manifest": "./mechanical/great-chord.scene.json",
+      "title": "The Great Chord",
+      "description": "Five nested brass wheels carry a luminous stylus through loops within loops. Enable sound to hear the wheel ratios as a chord.",
+      "tags": [
+        "mechanical",
+        "orrery",
+        "epicycles",
+        "animation",
+        "harmonics",
+        "music",
+        "audio",
+        "Dion Fortune"
+      ],
+      "alt": "The Great Chord rendered at the start of the scene",
+      "thumbnail": "./thumbnails/7d319c2822fd4c2cb9928e88de247916853fbccc718318936f83700ce81c7c85.webp"
+    },
+    {
       "sample": "mechanical/mechanical-weaver.mdg",
       "manifest": "./mechanical/mechanical-weaver.scene.json",
       "title": "The Mechanical Weaver",

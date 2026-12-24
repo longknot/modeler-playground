@@ -16,6 +16,7 @@ export const SAMPLES = [
   'mechanical/marble-run.mdg',
   'mechanical/infinite-clockwork.mdg',
   'mechanical/kustvind.mdg',
+  'mechanical/great-chord.scene.json',
   'mechanical/mechanical-weaver.mdg',
   'motion/pendulum.mdg',
   'motion/projected-pendulum.mdg',

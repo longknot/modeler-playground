@@ -1,0 +1,246 @@
+// THE GREAT CHORD    /    Rhythms within rhythms
+// An orrery in five orders. One revolution of the carrier takes 20 s.
+// In the plane the absolute turns are 1, -3, 9, -27, 81.
+// Turn off the brass with Mechanism = 0 to inspect the stylus path.
+// For a true plan view set Incline and Elevation to 0.
+param float Incline = 6 [0, 17]
+param float Elevation = 14 [0, 65]
+param int Mechanism = 1 [0, 1]
+param int Trace = 1 [0, 1]
+// Relative turns about each spindle. The Snowflake preset uses a factor of -4.
+param int TurnB = -4 [-6, 4]
+param int TurnC = 12 [-20, 20]
+param int TurnD = -36 [-80, 80]
+param int TurnE = 108 [-320, 320]
+param int Phase = 0 [-180, 180]
+preset Chord { Incline=6, Elevation=14, Mechanism=1, Trace=1, Phase=0, TurnB=-4, TurnC=12, TurnD=-36, TurnE=108 }
+preset Plan { Incline=0, Elevation=0, Mechanism=1, Trace=1, Phase=0, TurnB=-4, TurnC=12, TurnD=-36, TurnE=108 }
+preset Instrument { Incline=17, Elevation=38, Mechanism=1, Trace=0, Phase=0, TurnB=-4, TurnC=12, TurnD=-36, TurnE=108 }
+preset Filigree { Incline=8, Elevation=12, Mechanism=0, Trace=1, Phase=45, TurnB=-4, TurnC=12, TurnD=-36, TurnE=108 }
+preset Snowflake { Incline=0, Elevation=0, Mechanism=0, Trace=1, Phase=0, TurnB=-5, TurnC=20, TurnD=-80, TurnE=320 }
+
+startshape ATLAS
+duration 20
+fps 180
+maxiter 300000
+background .012 .035 .062 1
+camerarule EYE
+cameratarget FOCUS
+lightrule STUDIO
+
+material BRASS { basecolor .96 .52 .155 metallicity .85 reflectivity .55 glossiness .72 }
+material GOLD : BRASS { basecolor 1 .745 .34 glossiness .86 }
+material BRONZE : BRASS { basecolor .44 .165 .058 glossiness .44 }
+material STEEL : BRASS { basecolor .52 .66 .72 }
+material NIGHT { basecolor .008 .042 .064 reflectivity .12 glossiness .75 }
+material ENAMEL : NIGHT { basecolor .008 .24 .235 }
+material OPAL { basecolor .3 .9 .91 emission .08 .84 1.4 }
+material STAR { basecolor 1 .83 .55 emission 3.8 1.84 .64 }
+material INK { basecolor .02 .14 .19 emission .048 .61 .82 }
+
+// The moving wheel and its contribution to the drawing share one track.
+// Each secondary bearing rides on the previous wheel at x=1.
+// The lift clears the rim even with an inclined axle.
+rule KEY { FRAME {} }
+rule A cyclic { 3600/10*[rz 1] KEY {} }
+rule B cyclic { x 1 z .223 rx $Incline s .4 3600/10*[rz $TurnB] KEY {} }
+rule C cyclic { x 1 z .223 rx $Incline s .4 3600/10*[rz $TurnC] KEY {} }
+rule D cyclic { x 1 z .223 rx $Incline s .4 3600/10*[rz $TurnD] KEY {} }
+rule E cyclic { x 1 z .223 rx $Incline s .4 rz $Phase 3600/10*[rz $TurnE] KEY {} }
+
+rule ATLAS {
+  rz 28
+  $Mechanism*{} MOVEMENT {}
+  $Trace*{} DRAWING { material INK }
+  PEN {}
+}
+rule MOVEMENT {
+  SPINDLE {}
+  FIRST {}
+}
+rule FIRST : A { CARRIER {} SECOND {} }
+rule SECOND : B { CARRIER {} THIRD {} }
+rule THIRD : C { CARRIER {} FOURTH {} }
+rule FOURTH : D { WATCH {} PIN {x 1} FIFTH {} }
+rule FIFTH : E { WATCH {} }
+rule PEN : A : B : C : D : E { BALL {x 1 z .113 s .26 material STAR} }
+
+rule LOCUS * A : B : C : D : E { FRAME {x 1 z .113} }
+rule DRAWING * position(resample(LOCUS, 2400)) { BEAD {s .0052} }
+rule BEAD { 4*{rz 90} FACET {} }
+rule FACET {
+  VERTEX {z 1} VERTEX {x 1} VERTEX {y 1}
+  VERTEX {z -1} VERTEX {y 1} VERTEX {x 1}
+}
+
+// Turned brass, midnight enamel and a double gold lip.
+rule CARRIER {
+  WHEEL {}
+  SOCKET {x 1}
+  PIN {x 1}
+}
+// Reduce the engraving on the two miniature wheels.
+rule WATCH {
+  BAND {material BRONZE}
+  FACE {z .027 material BRASS}
+  12*{rz 30} LONGMARK {x .966 z .037 material NIGHT}
+  6*{rz 60} BRIDGE {}
+  BOSS {}
+  SOCKET {x 1}
+}
+rule WHEEL {
+  BAND {material BRONZE}
+  FACE {z .027 material NIGHT}
+  LIP {s 1.039 z .03 material GOLD}
+  LIP {s .96 z .03 material BRASS}
+  LIP {s 1.039 z -.028 material BRASS}
+  60*{rz 6} DIVISION {}
+  12*{rz 30} INDEX {}
+  6*{rz 60} BRIDGE {}
+  BOSS {}
+  WEIGHT {x -.78}
+  STRAP {x -.936 z -.006 ry 90 material BRONZE}
+}
+rule BAND { MOVETO {z -.029} LINETO(ANNULUS) {z .058} }
+rule FACE { MOVETO {} LINETO(ANNULUS) {z .009} }
+rule ANNULUS {
+  CONTOUR {144*{rz 2.5} VERTEX {x 1.039 ry 90} CLOSE}
+  CONTOUR {144*{rz -2.5} VERTEX {x .96 ry -90} CLOSE}
+  CAP
+}
+rule LIP {
+  MOVETO {x 1 rx -90}
+  96*{} LINETO(BEVEL) {ry -1.875 z .0654381656 ry -1.875}
+}
+rule BEVEL { 8*{rz 45} VERTEX {x .01 ry 90} CLOSE }
+rule DIVISION {
+  4*{rz 1.2} TICK {x .966 z .037 material STEEL}
+}
+rule TICK { MOVETO {ry 90} LINETO(SLIT) {z .022} }
+rule SLIT { 4*{rz 90} VERTEX {x .0019 y .0019} CLOSE CAP }
+rule INDEX {
+  LONGMARK {x .968 z .037 ry 90 material GOLD}
+  RIVET {x 1.018 z .039 s .009 material GOLD}
+}
+rule LONGMARK { MOVETO {} LINETO(MARK) {z .044} }
+rule MARK { 4*{rz 90} VERTEX {x .002 y .005} CLOSE CAP }
+
+// Forked bridges. Each fork carries a raised rib and a silver screw.
+rule BRIDGE {
+  FORK {rz 9 material BRASS}
+  FORK {rz -9 material BRASS}
+  INLAY {rz 9}
+  INLAY {rz -9}
+  SHOE {x .94}
+  SCREW {x .908 z .026 s .021}
+}
+rule FORK {
+  MOVETO {x .112 ry 90}
+  LINETO(RAIL) {z .15 s .74}
+  LINETO(RAIL) {z .7 s .7}
+  LINETO(RAIL) {z .357 s 1.45}
+}
+rule RAIL {
+  VERTEX {x -.024 y -.03 ry -90}
+  VERTEX {x .024 y -.03 ry 90}
+  VERTEX {x .032 y -.02 ry 90}
+  VERTEX {x .032 y .02 ry 90}
+  VERTEX {x .024 y .03 ry 90}
+  VERTEX {x -.024 y .03 ry -90}
+  VERTEX {x -.032 y .02 ry -90}
+  VERTEX {x -.032 y -.02 ry -90}
+  CLOSE CAP
+}
+rule INLAY {
+  MOVETO {x .18 z .029 ry 90 material BRONZE}
+  LINETO(FLUTE) {z .082 x .006 s .83}
+  LINETO(FLUTE) {z .6241 x .0067 s .7}
+  LINETO(FLUTE) {z .315 x -.003 s .4}
+}
+rule FLUTE {
+  VERTEX {x .006 y -.01 ry 90}
+  VERTEX {x -.004 y -.009 ry -90}
+  VERTEX {x -.007 ry -90}
+  VERTEX {x -.004 y .009 ry -90}
+  VERTEX {x .006 y .01 ry 90}
+  CLOSE CAP
+}
+rule SHOE {
+  MOVETO {z -.018 material BRASS}
+  LINETO(FOOT) {z .04}
+}
+rule FOOT {
+  VERTEX {x -.087 y -.025}
+  VERTEX {x -.015 y -.16}
+  VERTEX {x .03 y -.16}
+  VERTEX {x .03 y .16}
+  VERTEX {x -.015 y .16}
+  VERTEX {x -.087 y .025}
+  CLOSE CAP
+}
+
+rule SPINDLE {
+  BARREL {z -.185 s .069 material BRONZE}
+  DISC {z -.18 s .23 material BRASS}
+  DISC {z -.201 s .19 material NIGHT}
+  DISC {z -.223 s .108 material STEEL}
+}
+rule BOSS {
+  DISC {z -.049 s .201 material BRONZE}
+  DISC {z -.017 s .201 material BRONZE}
+  DISC {z .012 s .195 material GOLD}
+  DISC {z .047 s .178 material NIGHT}
+  DISC {z .072 s .125 material BRASS}
+  DISC {z .092 s .103 material GOLD}
+  DISC {z .112 s .084 material ENAMEL}
+  12*{rz 30} RIVET {x .166 z .082 s .007 material GOLD}
+  6*{rz 60} SCREW {x .15 z .08 s .015}
+  BALL {z .116 s .057 material OPAL}
+}
+rule SCREW {
+  DISC {material STEEL}
+  MOVETO {x -.79 z .21 ry 90 material NIGHT}
+  LINETO(SLOT) {z 1.58}
+}
+rule SLOT { 4*{rz 90} VERTEX {x .028 y .11} CLOSE CAP }
+rule STRAP { MOVETO {} LINETO(RAIL) {z .21} }
+rule WEIGHT {
+  DISC {z -.063 s .154 material BRONZE}
+  DISC {z -.035 s .152 material BRONZE}
+  DISC {z -.018 s .15 material BRASS}
+  DISC {z .01 s .138 material GOLD}
+  DISC {z .03 s .118 material NIGHT}
+  DISC {z .047 s .087 material ENAMEL}
+  SCREW {z .065 s .039}
+  8*{rz 45} RIVET {x .105 z .05 s .006 material GOLD}
+}
+rule SOCKET {
+  DISC {z -.044 s .103 material BRONZE}
+  DISC {z -.027 s .103 material BRONZE}
+  DISC {z .002 s .096 material BRASS}
+  DISC {z .022 s .088 material GOLD}
+  DISC {z -.012 s .102 material BRASS}
+  DISC {z .015 s .093 material GOLD}
+  DISC {z .034 s .082 material NIGHT}
+  DISC {z .049 s .067 material BRASS}
+}
+rule PIN {
+  BARREL {z .056 s .055 material STEEL}
+  DISC {z .072 s .067 material ENAMEL}
+  DISC {z .09 s .067 material GOLD}
+  DISC {z .157 s .06 material BRASS}
+  BALL {z .203 s .044 material BRONZE}
+}
+rule RIVET { MOVETO {} LINETO(SMALL) {z .35} }
+rule SMALL { 8*{rz 45} VERTEX {x 1 ry 90} CLOSE CAP }
+rule DISC { MOVETO {} LINETO(ROUND) {z .2} }
+rule BARREL { MOVETO {} LINETO(ROUND) {z 2.42} }
+rule ROUND { 40*{rz 9} VERTEX {x 1 ry 90} CLOSE CAP }
+
+rule EYE { FRAME {z .19 rx $Elevation z 5.12} }
+rule FOCUS { FRAME {z .19} }
+rule STUDIO {
+  LIGHT {x -3 y 4 z 3 R 1 G .88 B .68}
+  LIGHT {x 2 y -3 z 1 R .48 G .81 B 1}
+  LIGHT {x 4 y 2 z -2 R 1 G .52 B .21}
+}

@@ -1939,6 +1939,20 @@
         "pngSHA256": "9287b436a5c9098f522353f6cc4cb1188625c02015b8e02ddd13e6fb2a32a691",
         "webp": "./thumbnails/ad980bb6dc2b66d18bf7b15e6fe28b2ca3db93adb57cf2512adf6ec1803bd1ce.webp"
       }
+    },
+    "mechanical/great-chord.scene.json": {
+      "sourceSHA256": "ec5d50ac9e2fdb14fb96704f5275865705b63b55fe287336c8b0b0010297bb24",
+      "dependencies": {
+        "mechanical/great-chord.mp3": "882a051b92afca307b1493dd4ea3aae0a3c8fc583c07540637452b8bae2a5a10"
+      },
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "0d1e7af999d4b14fe0ebd018157f990fb398af0689a198d3902faad9d2df906c",
+        "webp": "./thumbnails/7d319c2822fd4c2cb9928e88de247916853fbccc718318936f83700ce81c7c85.webp"
+      }
     }
   }
 }
