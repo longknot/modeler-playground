@@ -1,3 +1,4 @@
+import { studioRaster, withFloorShadows } from './studio';
 import { bundledURL } from './bundled-url';
 import type {MeshResources} from '../../modeler-v2/src/meshes/index.js';
 import { cameraNeedsReset } from './reset-view';
@@ -62,6 +63,8 @@ const showEditorEl = el<HTMLButtonElement>('show-editor');
 const showGalleryEl = el<HTMLButtonElement>('show-gallery');
 let workspacePane: 'editor' | 'gallery' | 'assets' | null = 'gallery';
 let acceptedSample = '';
+const studioSample = 'mechanical/vesper-soft.scene.json';
+let studioSelected = false;
 const gallery = createGallery((sample) => { sampleEl.value = sample; void loadSample(sample); });
 function showWorkspacePane(pane: 'editor' | 'gallery' | 'assets' | null): void {
   workspacePane = pane;
@@ -594,6 +597,9 @@ async function initializeRenderer(): Promise<void> {
               ...(environment ? { environmentMap: environment } : {}),
               ...(variant.shaders ? { shaders: variant.shaders } : {}),
             });
+    if (technology === 'webgl2' && studioSelected && environment) {
+      backend = withFloorShadows(surface, backend);
+    }
     if (generation !== rendererGeneration) {
       backend.dispose();
       return;
@@ -742,6 +748,12 @@ function showDiagnostics(result: CompileResult): void {
 
 function compile(reason: 'source' | 'parameters' = 'source'): void {
   if (compileEl.disabled) return;
+  if (studioSelected && acceptedSample !== studioSample) {
+    studioSelected = false;
+    backendEl.value = studioRaster(automaticRaster, true, false, backendEl.value);
+    switchBackend();
+    return;
+  }
   const preserveParameterControls = compiledSource === editor.value;
   const restore = reason === 'parameters' && preserveParameterControls
     ? parameterPlayback()
@@ -1106,6 +1118,10 @@ function openSource(source: string, name: string, bundledSample = false, environ
   else url.searchParams.delete('sample');
   history.replaceState(null, '', url);
   acceptedSample = bundledSample ? name : '';
+  const nextStudio = acceptedSample === studioSample;
+  backendEl.value = studioRaster(automaticRaster, studioSelected, nextStudio, backendEl.value);
+  const studioChanged = studioSelected !== nextStudio;
+  studioSelected = nextStudio;
   sampleEl.value = acceptedSample;
   gallery.select(acceptedSample);
   documentNameEl.textContent = name;
@@ -1121,7 +1137,7 @@ function openSource(source: string, name: string, bundledSample = false, environ
     backendEl.value = 'pathtracer';
   }
   refreshAssets();
-  if (resetShader || selectTracer || environmentChanged || textureSwitch) {
+  if (studioChanged || resetShader || selectTracer || environmentChanged || textureSwitch) {
     switchBackend();
   } else compile();
 }

@@ -33,6 +33,11 @@ give Preview the whole workspace. Both buttons are unselected in this state;
 click either to show its pane. Every reload returns to Gallery, including direct
 sample links.
 
+**Vesper IX — Soft Shadows** selects WebGL2 in automatic mode. The gallery
+adds a floor shadow to the HDR preview and PNG export. Choose WebGL2 if you
+previously selected WebGPU. The shadow pass belongs to the bundled preview.
+Recompiling edited source or opening a saved scene uses the standard renderer.
+
 The gallery reads titles, descriptions, tags and preview URLs from
 `public/samples/gallery.json`. All cards are searchable immediately. The grid
 loads 192×192 WebP previews within 200 pixels of its visible area. The startup

@@ -1,0 +1,1090 @@
+// VESPER IX    /    Alloy Soft Shadows   /   Circuit livery under the Hangar HDR panorama
+// +X is the nose. All distances on the linkage drawings use the rear axle as origin.
+// Hero follows the deployment. Profile fixes the viewing direction. Rig removes the skin.
+startshape BAY
+duration 16
+fps 24
+minsize .00001
+maxiter 600000
+background .006 .012 .028 1
+camerarule CAMERA
+cameratarget FOCUS
+lightrule SOFTBOX
+param int Side = 0 [0,1]
+param int Inspection = 0 [0,1]
+param int Skin = 1 [0,1]
+preset Hero { Side=0, Skin=1, Inspection=0 }
+preset Profile { Side=1, Skin=1, Inspection=0 }
+preset Rig { Side=0, Skin=0, Inspection=1 }
+
+rule SOFTBOX { s .08
+ LIGHT {x 6 y 9 z 4 R 0.287 G 0.2526 B 0.2239}
+ LIGHT {x -5 y 6 z -4 R 0.2382 G 0.2698 B 0.287}
+ LIGHT {x 3 y 1 z -6 R 0.1521 G 0.2038 B 0.287}
+ LIGHT {x -2 y 3 z 7 R 0.1119 G 0.1492 B 0.198}
+}
+material VERMILION {basecolor .988 .018 .006 metallicity 0.61 glossiness 0.899 reflectivity 0.062}
+material FLARE {basecolor 1 .073 .019 metallicity 0.53 glossiness 0.83 reflectivity 0.063}
+material OXBLOOD {basecolor .276 .006 .012 metallicity .53 glossiness .82}
+material CARBON {basecolor .016 .023 .038 metallicity 0.53 glossiness 0.718 reflectivity 0.034}
+material IRON {basecolor .076 .111 .157 metallicity 0.84 glossiness 0.745 reflectivity 0.053}
+material TITANIUM {basecolor .33 .409 .5 metallicity 0.896 glossiness 0.785 reflectivity 0.088}
+material SILVER {basecolor .76 .845 .874 metallicity 0.962 glossiness 0.874 reflectivity 0.157}
+material GLASS {basecolor .012 .066 .115 metallicity .42 glossiness .86}
+material INK {basecolor .003 .006 .012 metallicity 0.008 glossiness 0.19 reflectivity 0.012}
+material RUBBER {basecolor .014 .016 .022 metallicity 0 glossiness 0.16 reflectivity 0.012}
+material COPPER {basecolor .99 .325 .032 metallicity 0.925 glossiness 0.842 reflectivity 0.11}
+material ICE {basecolor .22 .92 1 emission .19 1.48 2}
+material BEAM {basecolor .91 1 1 emission 1.8 2.4 3}
+material BRAKE {basecolor 1 .033 .004 emission 1.9 .023 .009}
+material BLUE {basecolor .012 .228 .371 emission .014 .333 .586}
+
+// Local UV coordinates stay with the moving panels. The scene file holds the image resources.
+material RACE {basecolor 1 1 1 texture "Livery" wrap "clamp" metallicity 0.58 glossiness 0.922 reflectivity 0.057}
+material STRIPE_PAINT {basecolor 1 1 1 texture "Spine" wrap "clamp" metallicity 0.43 glossiness 0.862 reflectivity 0.047}
+material SIDE_PAINT {basecolor 1 1 1 texture "Side" wrap "clamp" metallicity 0.59 glossiness 0.873 reflectivity 0.054}
+material CHEVRON {basecolor 1 1 1 texture "Armor" wrap "clamp" metallicity 0.6 glossiness 0.873 reflectivity 0.049}
+material EDGE_TAPE {basecolor 1 1 1 texture "RimBand" wrap "clamp" metallicity 0.59 glossiness 0.901 reflectivity 0.068}
+material SMOKE {basecolor 1 1 1 texture "Windscreen" wrap "clamp" metallicity 0.21 glossiness 0.955 reflectivity 0.097}
+material WEAVE {basecolor 1 1 1 texture "Twill" wrap "repeat" uvscale 3 2 metallicity 0.38 glossiness 0.67 reflectivity 0.025}
+material HONEYCOMB {basecolor 1 1 1 texture "Mesh" wrap "repeat" metallicity 0.52 glossiness 0.645 reflectivity 0.019}
+material MACHINED {basecolor 1 1 1 texture "Brush" wrap "repeat" metallicity 0.913 glossiness 0.793 reflectivity 0.078}
+material SLICK {basecolor 1 1 1 texture "Tyre" wrap "repeat" metallicity 0.01 glossiness 0.22 reflectivity 0.01}
+
+rule K { FRAME {} }
+rule BAY { s .08
+ STUDIO {}
+ LOWER {y .56}
+}
+rule LOWER {
+ RIGHT_LEG {}
+ LEFT_LEG {}
+ PELVIS {}
+}
+rule PELVIS : position(LIFT) {
+ WAIST {}
+ BACK {}
+ BRIDGE {}
+ NECK {}
+ COLLAR {}
+}
+rule BRIDGE : position(RISE) {
+ BONNET {}
+ RIGHT_ARM {}
+ LEFT_ARM {}
+ RIGHT_POD {}
+ LEFT_POD {}
+}
+rule CAMERA {s .08 $Inspection*{} WORKBENCH {} $Side*{} SIDEVIEW {} ORBIT {}}
+rule FOCUS {s .08 $Inspection*{} DATUM {} $Side*{} SIDEFOCUS {} TARGET {}}
+
+rule ORBIT spline {
+ FRAME(0) {x 9.16 y 3.27 z 6.94}
+ FRAME(2.75) {x 5.41 y 2.01 z 10.78}
+ FRAME(4.4) {x 2.86 y 2.44 z 11.59}
+ FRAME(6) {x 3.17 y 3.21 z 10.28}
+ FRAME(8) {x 6.48 y 3.12 z 8.95}
+ FRAME(10) {x 9.02 y 2.3 z 6.13}
+ FRAME(11.8) {x 10.46 y 3.32 z 2.35}
+ FRAME(13) {x 10.7 y 3.55 z -0.77}
+ FRAME(14.6) {x 10.51 y 2.42 z -3.93}
+ FRAME(16) {x 9.94 y 2.15 z -4.88}
+}
+rule TARGET spline {
+ FRAME(0) {x 2.24 y 0.78 z -0.35}
+ FRAME(2.75) {x 2.08 y 0.84 z -0.1}
+ FRAME(4.4) {x 1.96 y 0.89}
+ FRAME(6) {x 1.61 y 1.59}
+ FRAME(8) {x 0.7 y 2.45}
+ FRAME(10) {x 0.03 y 2.79}
+ FRAME(11.8) {y 2.83}
+ FRAME(13) {y 2.81}
+ FRAME(14.6) {y 2.82}
+ FRAME(16) {y 2.82}
+}
+// Offset the inspection camera to separate the two sets of linkages.
+rule WORKBENCH spline {
+ FRAME(0) {x 6.98 y 3.54 z 8.76}
+ FRAME(4) {x 6.98 y 3.54 z 8.76}
+ FRAME(9) {x 6.61 y 3.76 z 9.69}
+ FRAME(16) {x 6.61 y 3.76 z 9.69}
+}
+rule DATUM spline {
+ FRAME(0) {x 2.21 y .83}
+ FRAME(4) {x 2.21 y .83}
+ FRAME(9) {y 2.78}
+ FRAME(16) {y 2.78}
+}
+rule SIDEVIEW spline {
+ FRAME(0) {x 2 y 1.8 z 10.9}
+ FRAME(4) {x 2 y 1.8 z 10.9}
+ FRAME(9) {x 0.1 y 2.6 z 11.94}
+ FRAME(16) {x 0.1 y 2.6 z 11.94}
+}
+rule SIDEFOCUS spline {
+ FRAME(0) {x 1.88 y 0.96}
+ FRAME(4) {x 1.88 y 0.96}
+ FRAME(9) {y 2.79}
+ FRAME(16) {y 2.79}
+}
+
+// Two equal links on each side form a parallelogram. The first intersection
+// on each arc picks opposite corners. Both rotations are solved live even
+// between spline keys. Each second link starts at the end of the first.
+// The lift vector goes from ankle to hip. Point the knee toward +X.
+rule SHIN_ARC { rz -38 /400*[rz 147] K {x 1.235} }
+rule THIGH_ARC { rz 151 /400*[rz -155] K {x 1.235} }
+rule KNEE * LIFT : connect(SHIN_ARC,1.235) { FRAME {} }
+rule FEMUR * LIFT : connect(THIGH_ARC,1.235) { FRAME {} }
+rule RIGHT_LEG : position(STANCE) { LEG {} BOOT {} STARBOARD_REAR {} }
+rule LEFT_LEG : ~position(STANCE) { LEG {} BOOT {} PORT_REAR {} }
+rule LEG {
+ SHIN {}
+ THIGH {}
+ KNEECAP {}
+}
+rule SHIN : rotation(KNEE) { LOWER_LINK {} }
+rule THIGH : position(KNEE) : rotation(FEMUR) { UPPER_LINK {} }
+rule KNEECAP : position(KNEE) { JOINT {s .31} CAP_PLATE {x .25 rz -9 material TITANIUM} LED {x .309 ry 90 s .73 material BLUE} }
+rule STARBOARD_REAR { REAR_WHEEL {z .56} }
+rule PORT_REAR { REAR_WHEEL {z -.56 ry 180} }
+rule REAR_WHEEL { WHEEL {} $Skin*{} REAR_PANEL {} }
+
+rule LIFT spline {
+ FRAME(0) {x 2.46}
+ FRAME(4.45) {x 2.46}
+ FRAME(4.55) {x 2.46}
+ FRAME(5.4) {x 2.335 y 0.438}
+ FRAME(6.48) {x 1.739 y 1.16}
+ FRAME(7.35) {x 0.83 y 1.88}
+ FRAME(8.35) {x 0.09 y 2.393}
+ FRAME(8.84) {x -0.04 y 2.215}
+ FRAME(9.48) {x 0.02 y 2.368}
+ FRAME(10.05) {x 0.035 y 2.34}
+ FRAME(11.92) {x 0.035 y 2.34}
+ FRAME(12.48) {x 0.095 y 2.24}
+ FRAME(13.33) {x -0.03 y 2.393}
+ FRAME(14) {x 0.04 y 2.324}
+ FRAME(15) {x 0.045 y 2.34}
+ FRAME(16) {x 0.045 y 2.34}
+}
+rule STANCE spline {
+ FRAME(0) {z .65}
+ FRAME(3.22) {z .65}
+ FRAME(3.3) {z .65}
+ FRAME(5.6) {z .84}
+ FRAME(5.68) {z .84}
+}
+rule TOE spline {
+ FRAME(0) {x -.684}
+ FRAME(3.72) {x -.684}
+ FRAME(3.8) {x -.684}
+ FRAME(6.92) {x .58}
+ FRAME(7) {x .58}
+}
+rule RISE spline {
+ FRAME(0) {x .45 y .04}
+ FRAME(4.64) {x .45 y .04}
+ FRAME(4.72) {x .45 y .04}
+ FRAME(8.58) {x .04 y 1.461}
+ FRAME(8.66) {x .04 y 1.461}
+}
+rule ROLL spline {
+ FRAME(0) {}
+ FRAME(3.26) {}
+ FRAME(3.34) {}
+ FRAME(6.59) {rz -159}
+ FRAME(6.67) {rz -159}
+}
+
+// Shoulder to wrist vectors are independent of both the lift and the
+// lateral slide. Trace the elbow arc from behind, then the return arc
+// from the front so the linkage cannot flip when the wrist passes vertical.
+rule ARM_ARC { rz 110 /520*[rz 224] K {x .985} }
+rule HAND_ARC { rz 398 /560*[rz -218] K {x .985} }
+rule RIGHT_ARM : position(SPAN) { RIGHT_BICEPS {} RIGHT_CUFF {} RIGHT_ELBOW {} RIGHT_HAND {} }
+rule LEFT_ARM : ~position(SPAN) { LEFT_BICEPS {} LEFT_CUFF {} LEFT_ELBOW {} LEFT_HAND {} }
+
+rule EXTEND spline {
+ FRAME(0) {z -.49}
+ FRAME(2.37) {z -.49}
+ FRAME(2.45) {z -.49}
+ FRAME(4.65) {z .04}
+ FRAME(4.73) {z .04}
+}
+rule SPAN spline {
+ FRAME(0) {z 1.169}
+ FRAME(2.37) {z 1.169}
+ FRAME(2.45) {z 1.169}
+ FRAME(4.65) {z 1.788}
+ FRAME(4.73) {z 1.788}
+}
+rule RIGHT_REACH spline {
+ FRAME(0) {x -1.96}
+ FRAME(4.62) {x -1.96}
+ FRAME(4.72) {x -1.96}
+ FRAME(5.58) {x -1.58 y -0.54}
+ FRAME(6.77) {x -0.7 y -1.27}
+ FRAME(7.75) {x 0.28 y -1.47}
+ FRAME(8.5) {x 0.87 y -1.32}
+ FRAME(9.1) {x 0.42 y -1.71}
+ FRAME(9.83) {x 0.56 y -1.61}
+ FRAME(10.4) {x 0.56 y -1.61}
+ FRAME(11.85) {x 0.56 y -1.61}
+ FRAME(12.87) {x 0.05 y -1.64}
+ FRAME(13.6) {x 0.24 y -1.71}
+ FRAME(15.37) {x 0.55 y -1.63}
+ FRAME(16) {x 0.52 y -1.62}
+}
+rule RIGHT_HINGE * RIGHT_REACH : connect(ARM_ARC,.985) { FRAME {} }
+rule RIGHT_FOLD * RIGHT_REACH : connect(HAND_ARC,.985) { FRAME {} }
+rule RIGHT_BICEPS : rotation(RIGHT_HINGE) { BICEPS {} }
+rule RIGHT_ELBOW : position(RIGHT_HINGE) { JOINT {s .239} }
+rule RIGHT_CUFF : position(RIGHT_HINGE) : rotation(RIGHT_FOLD) { CUFF {} }
+rule RIGHT_HAND : position(RIGHT_REACH) : rotation(RIGHT_FOLD) { HAND {} }
+rule LEFT_REACH spline {
+ FRAME(0) {x -1.96}
+ FRAME(4.62) {x -1.96}
+ FRAME(4.72) {x -1.96}
+ FRAME(5.58) {x -1.58 y -0.54}
+ FRAME(6.77) {x -0.7 y -1.27}
+ FRAME(7.75) {x 0.28 y -1.47}
+ FRAME(8.5) {x 0.87 y -1.32}
+ FRAME(9.1) {x 0.42 y -1.71}
+ FRAME(9.83) {x 0.56 y -1.61}
+ FRAME(10.4) {x 0.56 y -1.61}
+ FRAME(11.52) {x 0.62 y -1.5}
+ FRAME(12.35) {x 1.08 y -0.78}
+ FRAME(13.12) {x 1.73 y -0.42}
+ FRAME(13.9) {x 1.49 y -0.54}
+ FRAME(15.26) {x 0.62 y -1.61}
+ FRAME(16) {x 0.65 y -1.57}
+}
+rule LEFT_HINGE * LEFT_REACH : connect(ARM_ARC,.985) { FRAME {} }
+rule LEFT_FOLD * LEFT_REACH : connect(HAND_ARC,.985) { FRAME {} }
+rule LEFT_BICEPS : rotation(LEFT_HINGE) { BICEPS {} }
+rule LEFT_ELBOW : position(LEFT_HINGE) { JOINT {s .239} }
+rule LEFT_CUFF : position(LEFT_HINGE) : rotation(LEFT_FOLD) { CUFF {} }
+rule LEFT_HAND : position(LEFT_REACH) : rotation(LEFT_FOLD) { HAND {} }
+rule POD_SPAN spline {
+ FRAME(0) {z 1.21}
+ FRAME(2.72) {z 1.21}
+ FRAME(2.8) {z 1.21}
+ FRAME(5.53) {z 1.46}
+ FRAME(5.61) {z 1.46}
+}
+rule POD spline {
+ FRAME(0) {x 0.97 y -0.04}
+ FRAME(3.083333) {x 0.97 y -0.04}
+ FRAME(3.125) {x 0.97 y -0.04}
+ FRAME(4.42) {x 1.03 y 0.39 rz 14}
+ FRAME(6.74) {x -0.45 y 0.64 rz -12}
+ FRAME(8.42) {x -0.49 y 0.47 rz -19}
+ FRAME(8.92) {x -0.49 y 0.31 rz -13}
+ FRAME(9.66) {x -0.49 y 0.42 rz -17}
+}
+rule NOSE spline {
+ FRAME(0) {x .97 y -.04}
+ FRAME(4.12) {x .97 y -.04}
+ FRAME(4.2) {x .97 y -.04}
+ FRAME(8.13) {x -.186 y .048 rz -10}
+ FRAME(8.21) {x -.186 y .048 rz -10}
+}
+rule CANOPY spline {
+ FRAME(0) {}
+ FRAME(3.62) {}
+ FRAME(3.7) {}
+ FRAME(7.99) {x -1.02 y .04 rz -89}
+ FRAME(8.07) {x -1.02 y .04 rz -89}
+}
+rule RAISE spline {
+ FRAME(0) {x -.53 y .31}
+ FRAME(8.84) {x -.53 y .31}
+ FRAME(8.92) {x -.53 y .31}
+ FRAME(10.8) {x .22 y 2.35}
+ FRAME(10.88) {x .22 y 2.35}
+}
+rule LOOK spline {
+ FRAME(0) {rz -13}
+ FRAME(10.44) {rz -13}
+ FRAME(10.55) {rz -13}
+ FRAME(11.38) {rz 1 ry -17}
+ FRAME(12.25) {rz -3 ry 20}
+ FRAME(13.21) {rz -7 ry 31}
+ FRAME(15) {rz 2 ry 13}
+ FRAME(16) {ry 11}
+}
+rule GRIP spline {
+ FRAME(0) {x -.435}
+ FRAME(7.32) {x -.435}
+ FRAME(7.4) {x -.435}
+ FRAME(9.35) {x .035}
+ FRAME(9.43) {x .035}
+}
+rule CROWN spline {
+ FRAME(0) {rz 58}
+ FRAME(10.15) {rz 58}
+ FRAME(10.23) {rz 58}
+ FRAME(11.4) {rz 0}
+ FRAME(11.48) {rz 0}
+}
+// Folding two-bar yokes carry the front axles. Their pins follow the
+// wheel centres even while the entire shoulder moves away from the hull.
+rule YOKE_UP { rz 236 /560*[rz -269] K {x .596} }
+rule YOKE_DOWN { rz -73 /520*[rz 247] K {x .596} }
+rule PIVOT * position(POD) : connect(YOKE_UP,.596) { FRAME {} }
+rule RETURN * position(POD) : connect(YOKE_DOWN,.596) { FRAME {} }
+rule SWING : rotation(PIVOT) { YOKE {} }
+rule ROCKER : position(PIVOT) : rotation(RETURN) { YOKE {} }
+rule YOKE {
+ BONE {x .298 s .493 material IRON}
+ STRUT {y .082 s .57 material COPPER}
+ JOINT {s .128}
+}
+rule RIGHT_POD : position(POD_SPAN) { SHOULDER {} SWING {z -.161} ROCKER {z -.161} }
+rule LEFT_POD : ~position(POD_SPAN) { SHOULDER {} SWING {z .161} ROCKER {z .161} }
+rule SHOULDER : POD { FRONT_WHEEL {} $Skin*{} FENDER {} }
+rule FRONT_WHEEL : ROLL { WHEEL {} }
+rule BONNET : NOSE { $Skin*{} FRONT {} }
+rule BACK : CANOPY { $Skin*{} CABIN {} }
+rule NECK : RAISE : LOOK { HELMET {} }
+rule PAW : GRIP { FIST {} }
+rule BOOT { SOLE {} $Skin*{} HEEL {} }
+rule SOLE : position(TOE) { FOOT {} }
+rule COLLAR : position(RISE) { CORE {} }
+rule SLEEVE : position(EXTEND) { AXIS {} }
+
+
+// Shared machined parts. Axles run along Z, links along X.
+rule PIN { MOVETO {z -.5} LINETO(CIRCLE) {z 1} }
+rule DISC { MOVETO {} LINETO(CIRCLE) {z .123} }
+rule CIRCLE { 32*{rz 11.25} VERTEX {x 1 ry 90} CLOSE CAP }
+rule SCREW { MOVETO {} LINETO(HEX) {z .5} }
+rule HEX { 6*{rz 60} VERTEX {x 1} CLOSE CAP }
+rule RING { MOVETO {rx 90 x 1} 48*{} LINETO(BAND) {ry -3.75 z .13080626 ry -3.75} }
+rule BAND { 6*{rz 60} VERTEX {x .032 ry 90} CLOSE }
+rule STRUT { MOVETO {ry 90 s .056} LINETO(ROD) {z 17.85714} }
+rule ROD { 10*{rz 36} VERTEX {x 1 ry 90} CLOSE CAP }
+rule JOINT {
+ PIN {material IRON}
+ PIN {z -.44 s .79 material CARBON}
+ PIN {z .44 s .79 material CARBON}
+ 2*{ry 180} BEARING {z .79}
+}
+rule BEARING {
+ DISC {s .83 material TITANIUM}
+ DISC {z .09 s .66 material INK}
+ RING {z .18 s .484 material ICE}
+ SCREW {z .14 s .32 material COPPER}
+ 6*{rz 60} SCREW {x .721 z .102 s .063 material CARBON}
+}
+rule WHEEL {
+ TYRE {material SLICK}
+ PIN {s .398 material CARBON}
+ 2*{ry 180} RIM {}
+}
+rule TYRE {
+ MOVETO {rx 90 x .478}
+ 56*{} LINETO(TYRE_P) {ry -3.2142857 z .0536023 ry -3.2142857 v .25}
+}
+rule TYRE_P {
+ VERTEX {x -.06 y -.177 ry -90}
+ BEZIERTO(.057,-.192,.082,-.172,.082,-.125,4)
+ VERTEX {x .082 y .125 ry 90 u 1}
+ BEZIERTO(.082,.172,.057,.192,-.06,.177,4)
+ CLOSE
+}
+rule RIM {
+ DISC {z .164 s .414 material IRON}
+ DISC {z .201 s .369 material TITANIUM}
+ DISC {z .228 s .175 material CARBON}
+ RING {z .215 s .431 material SILVER}
+ RING {z .218 s .39 material BLUE}
+ 7*{rz 51.428571} SPOKES {}
+ DISC {z .245 s .129 material TITANIUM}
+ SCREW {z .25 s .086 material COPPER}
+ DISC {z .293 s .052 material INK}
+ DISC {z .298 s .028 material ICE}
+}
+rule SPOKES {
+ SPOKE {z .237 material WEAVE}
+ SPOKE {z .236 rz 9 material SILVER s .973}
+ SCREW {x .107 z .261 s .014 material INK}
+ 3*{rz 12} DISC {x .338 z .248 s .012 material INK}
+}
+
+rule SPOKE { MOVETO {z -0.021} LINETO(SPOKE_P) {z 0.042} }
+rule SPOKE_P {
+ VERTEX {x 0.06 y -0.045 u 0.12 v -0.18 rz -147.056 ry 90} VERTEX {x 0.302 y -0.058 u 0.604 v -0.232 rz -76.815 ry 90} VERTEX {x 0.426 y 0.012 u 0.852 v 0.048 rz -23.103 ry 90}
+ VERTEX {x 0.415 y 0.055 u 0.83 v 0.22 rz 60.873 ry 90} VERTEX {x 0.265 y 0.008 u 0.53 v 0.032 rz 94.634 ry 90} VERTEX {x 0.09 y 0.033 u 0.18 v 0.132 rz 120.416 ry 90}
+ CLOSE CAP
+}
+rule COWL { MOVETO {z -0.285} LINETO(COWL_P) {z 0.57 v 1} }
+rule COWL_P {
+ VERTEX {x 0.713001 y -0.125721 u 0.9924 rz -10 ry 90} VERTEX {x 0.721245 y -0.063101 u 0.9981 rz -5 ry 90} VERTEX {x 0.724 u 1 rz 0 ry 90}
+ VERTEX {x 0.721245 y 0.063101 u 0.9981 rz 5 ry 90} VERTEX {x 0.713001 y 0.125721 u 0.9924 rz 10 ry 90} VERTEX {x 0.69933 y 0.187385 u 0.98296 rz 15 ry 90}
+ VERTEX {x 0.680337 y 0.247623 u 0.96985 rz 20 ry 90} VERTEX {x 0.656167 y 0.305976 u 0.95315 rz 25 ry 90} VERTEX {x 0.627002 y 0.362 u 0.93301 rz 30 ry 90}
+ VERTEX {x 0.593066 y 0.415269 u 0.90958 rz 35 ry 90} VERTEX {x 0.554616 y 0.465378 u 0.88302 rz 40 ry 90} VERTEX {x 0.511945 y 0.511945 u 0.85355 rz 45 ry 90}
+ VERTEX {x 0.465378 y 0.554616 u 0.82139 rz 50 ry 90} VERTEX {x 0.415269 y 0.593066 u 0.78679 rz 55 ry 90} VERTEX {x 0.362 y 0.627002 u 0.75 rz 60 ry 90}
+ VERTEX {x 0.305976 y 0.656167 u 0.71131 rz 65 ry 90} VERTEX {x 0.247623 y 0.680337 u 0.67101 rz 70 ry 90} VERTEX {x 0.187385 y 0.69933 u 0.62941 rz 75 ry 90}
+ VERTEX {x 0.125721 y 0.713001 u 0.58682 rz 80 ry 90} VERTEX {x 0.063101 y 0.721245 u 0.54358 rz 85 ry 90} VERTEX {x 0 y 0.724 u 0.5 rz 90 ry 90}
+ VERTEX {x -0.063101 y 0.721245 u 0.45642 rz 95 ry 90} VERTEX {x -0.125721 y 0.713001 u 0.41318 rz 100 ry 90} VERTEX {x -0.187385 y 0.69933 u 0.37059 rz 105 ry 90}
+ VERTEX {x -0.247623 y 0.680337 u 0.32899 rz 110 ry 90} VERTEX {x -0.305976 y 0.656167 u 0.28869 rz 115 ry 90} VERTEX {x -0.362 y 0.627002 u 0.25 rz 120 ry 90}
+ VERTEX {x -0.415269 y 0.593066 u 0.21321 rz 125 ry 90} VERTEX {x -0.465378 y 0.554616 u 0.17861 rz 130 ry 90} VERTEX {x -0.511945 y 0.511945 u 0.14645 rz 135 ry 90}
+ VERTEX {x -0.554616 y 0.465378 u 0.11698 rz 140 ry 90} VERTEX {x -0.593066 y 0.415269 u 0.09042 rz 145 ry 90} VERTEX {x -0.627002 y 0.362 u 0.06699 rz 150 ry 90}
+ VERTEX {x -0.656167 y 0.305976 u 0.04685 rz 155 ry 90} VERTEX {x -0.680337 y 0.247623 u 0.03015 rz 160 ry 90} VERTEX {x -0.69933 y 0.187385 u 0.01704 rz 165 ry 90}
+ VERTEX {x -0.713001 y 0.125721 u 0.0076 rz 170 ry 90} VERTEX {x -0.721245 y 0.063101 u 0.0019 rz 175 ry 90} VERTEX {x -0.724 y 0 u 0 rz 180 ry 90}
+ VERTEX {x -0.721245 y -0.063101 u 0.0019 rz -175 ry 90} VERTEX {x -0.713001 y -0.125721 u 0.0076 rz -170 ry 90} VERTEX {x -0.597778 y -0.105404 u 0.08717 rz 10 ry 90}
+ VERTEX {x -0.60469 y -0.052904 u 0.0824 rz 5 ry 90} VERTEX {x -0.607 y 0 u 0.0808 rz 360 ry 90} VERTEX {x -0.60469 y 0.052904 u 0.0824 rz 355 ry 90}
+ VERTEX {x -0.597778 y 0.105404 u 0.08717 rz 350 ry 90} VERTEX {x -0.586317 y 0.157103 u 0.09508 rz 345 ry 90} VERTEX {x -0.570393 y 0.207606 u 0.10608 rz 340 ry 90}
+ VERTEX {x -0.550129 y 0.256529 u 0.12008 rz 335 ry 90} VERTEX {x -0.525677 y 0.3035 u 0.13696 rz 330 ry 90} VERTEX {x -0.497225 y 0.348161 u 0.15661 rz 325 ry 90}
+ VERTEX {x -0.464989 y 0.390172 u 0.17888 rz 320 ry 90} VERTEX {x -0.429214 y 0.429214 u 0.20358 rz 315 ry 90} VERTEX {x -0.390172 y 0.464989 u 0.23054 rz 310 ry 90}
+ VERTEX {x -0.348161 y 0.497225 u 0.25956 rz 305 ry 90} VERTEX {x -0.3035 y 0.525677 u 0.2904 rz 300 ry 90} VERTEX {x -0.256529 y 0.550129 u 0.32284 rz 295 ry 90}
+ VERTEX {x -0.207606 y 0.570393 u 0.35663 rz 290 ry 90} VERTEX {x -0.157103 y 0.586317 u 0.3915 rz 285 ry 90} VERTEX {x -0.105404 y 0.597778 u 0.42721 rz 280 ry 90}
+ VERTEX {x -0.052904 y 0.60469 u 0.46346 rz 275 ry 90} VERTEX {x 0 y 0.607 u 0.5 rz 270 ry 90} VERTEX {x 0.052904 y 0.60469 u 0.53654 rz 265 ry 90}
+ VERTEX {x 0.105404 y 0.597778 u 0.57279 rz 260 ry 90} VERTEX {x 0.157103 y 0.586317 u 0.6085 rz 255 ry 90} VERTEX {x 0.207606 y 0.570393 u 0.64337 rz 250 ry 90}
+ VERTEX {x 0.256529 y 0.550129 u 0.67716 rz 245 ry 90} VERTEX {x 0.3035 y 0.525677 u 0.7096 rz 240 ry 90} VERTEX {x 0.348161 y 0.497225 u 0.74044 rz 235 ry 90}
+ VERTEX {x 0.390172 y 0.464989 u 0.76946 rz 230 ry 90} VERTEX {x 0.429214 y 0.429214 u 0.79642 rz 225 ry 90} VERTEX {x 0.464989 y 0.390172 u 0.82112 rz 220 ry 90}
+ VERTEX {x 0.497225 y 0.348161 u 0.84339 rz 215 ry 90} VERTEX {x 0.525677 y 0.3035 u 0.86304 rz 210 ry 90} VERTEX {x 0.550129 y 0.256529 u 0.87992 rz 205 ry 90}
+ VERTEX {x 0.570393 y 0.207606 u 0.89392 rz 200 ry 90} VERTEX {x 0.586317 y 0.157103 u 0.90492 rz 195 ry 90} VERTEX {x 0.597778 y 0.105404 u 0.91283 rz 190 ry 90}
+ VERTEX {x 0.60469 y 0.052904 u 0.9176 rz 185 ry 90} VERTEX {x 0.607 u 0.9192 rz 180 ry 90} VERTEX {x 0.60469 y -0.052904 u 0.9176 rz 175 ry 90}
+ VERTEX {x 0.597778 y -0.105404 u 0.91283 rz 170 ry 90}
+ CLOSE CAP
+}
+rule ARC_LINE { MOVETO {z -0.0075} LINETO(ARC_LINE_P) {z 0.015} }
+rule ARC_LINE_P {
+ VERTEX {x 0.625 rz 0 ry 90} VERTEX {x 0.622622 y 0.054472 rz 5 ry 90} VERTEX {x 0.615505 y 0.10853 rz 10 ry 90}
+ VERTEX {x 0.603704 y 0.161762 rz 15 ry 90} VERTEX {x 0.587308 y 0.213763 rz 20 ry 90} VERTEX {x 0.566442 y 0.264136 rz 25 ry 90}
+ VERTEX {x 0.541266 y 0.3125 rz 30 ry 90} VERTEX {x 0.51197 y 0.358485 rz 35 ry 90} VERTEX {x 0.478778 y 0.401742 rz 40 ry 90}
+ VERTEX {x 0.441942 y 0.441942 rz 45 ry 90} VERTEX {x 0.401742 y 0.478778 rz 50 ry 90} VERTEX {x 0.358485 y 0.51197 rz 55 ry 90}
+ VERTEX {x 0.3125 y 0.541266 rz 60 ry 90} VERTEX {x 0.264136 y 0.566442 rz 65 ry 90} VERTEX {x 0.213763 y 0.587308 rz 70 ry 90}
+ VERTEX {x 0.161762 y 0.603704 rz 75 ry 90} VERTEX {x 0.10853 y 0.615505 rz 80 ry 90} VERTEX {x 0.054472 y 0.622622 rz 85 ry 90}
+ VERTEX {x 0 y 0.625 rz 90 ry 90} VERTEX {x -0.054472 y 0.622622 rz 95 ry 90} VERTEX {x -0.10853 y 0.615505 rz 100 ry 90}
+ VERTEX {x -0.161762 y 0.603704 rz 105 ry 90} VERTEX {x -0.213763 y 0.587308 rz 110 ry 90} VERTEX {x -0.264136 y 0.566442 rz 115 ry 90}
+ VERTEX {x -0.3125 y 0.541266 rz 120 ry 90} VERTEX {x -0.358485 y 0.51197 rz 125 ry 90} VERTEX {x -0.401742 y 0.478778 rz 130 ry 90}
+ VERTEX {x -0.441942 y 0.441942 rz 135 ry 90} VERTEX {x -0.478778 y 0.401742 rz 140 ry 90} VERTEX {x -0.51197 y 0.358485 rz 145 ry 90}
+ VERTEX {x -0.541266 y 0.3125 rz 150 ry 90} VERTEX {x -0.566442 y 0.264136 rz 155 ry 90} VERTEX {x -0.587308 y 0.213763 rz 160 ry 90}
+ VERTEX {x -0.603704 y 0.161762 rz 165 ry 90} VERTEX {x -0.615505 y 0.10853 rz 170 ry 90} VERTEX {x -0.622622 y 0.054472 rz 175 ry 90}
+ VERTEX {x -0.625 y 0 rz 180 ry 90} VERTEX {x -0.606 y 0 rz 360 ry 90} VERTEX {x -0.603694 y 0.052816 rz 355 ry 90}
+ VERTEX {x -0.596793 y 0.105231 rz 350 ry 90} VERTEX {x -0.585351 y 0.156844 rz 345 ry 90} VERTEX {x -0.569454 y 0.207264 rz 340 ry 90}
+ VERTEX {x -0.549223 y 0.256107 rz 335 ry 90} VERTEX {x -0.524811 y 0.303 rz 330 ry 90} VERTEX {x -0.496406 y 0.347587 rz 325 ry 90}
+ VERTEX {x -0.464223 y 0.389529 rz 320 ry 90} VERTEX {x -0.428507 y 0.428507 rz 315 ry 90} VERTEX {x -0.389529 y 0.464223 rz 310 ry 90}
+ VERTEX {x -0.347587 y 0.496406 rz 305 ry 90} VERTEX {x -0.303 y 0.524811 rz 300 ry 90} VERTEX {x -0.256107 y 0.549223 rz 295 ry 90}
+ VERTEX {x -0.207264 y 0.569454 rz 290 ry 90} VERTEX {x -0.156844 y 0.585351 rz 285 ry 90} VERTEX {x -0.105231 y 0.596793 rz 280 ry 90}
+ VERTEX {x -0.052816 y 0.603694 rz 275 ry 90} VERTEX {x 0 y 0.606 rz 270 ry 90} VERTEX {x 0.052816 y 0.603694 rz 265 ry 90}
+ VERTEX {x 0.105231 y 0.596793 rz 260 ry 90} VERTEX {x 0.156844 y 0.585351 rz 255 ry 90} VERTEX {x 0.207264 y 0.569454 rz 250 ry 90}
+ VERTEX {x 0.256107 y 0.549223 rz 245 ry 90} VERTEX {x 0.303 y 0.524811 rz 240 ry 90} VERTEX {x 0.347587 y 0.496406 rz 235 ry 90}
+ VERTEX {x 0.389529 y 0.464223 rz 230 ry 90} VERTEX {x 0.428507 y 0.428507 rz 225 ry 90} VERTEX {x 0.464223 y 0.389529 rz 220 ry 90}
+ VERTEX {x 0.496406 y 0.347587 rz 215 ry 90} VERTEX {x 0.524811 y 0.303 rz 210 ry 90} VERTEX {x 0.549223 y 0.256107 rz 205 ry 90}
+ VERTEX {x 0.569454 y 0.207264 rz 200 ry 90} VERTEX {x 0.585351 y 0.156844 rz 195 ry 90} VERTEX {x 0.596793 y 0.105231 rz 190 ry 90}
+ VERTEX {x 0.603694 y 0.052816 rz 185 ry 90} VERTEX {x 0.606 rz 180 ry 90}
+ CLOSE CAP
+}
+rule ARCH {
+ COWL {material EDGE_TAPE}
+ 2*{ry 180} ARC_LINE {z .287 material IRON}
+}
+rule FENDER { ARCH {} SNOUT {} HAUNCH {} }
+
+rule CHEEK { MOVETO {z -0.2825} LINETO(CHEEK_P) {z 0.565} }
+rule CHEEK_P {
+ VERTEX {x 0.578 y -0.348 rz -151.157 ry 90} VERTEX {x 0.71 y -0.405 rz -100.797 ry 90} VERTEX {x 1.198 y -0.39 rz -63.796 ry 90}
+ VERTEX {x 1.28 y -0.29 rz -16.596 ry 90} VERTEX {x 1.25 y -0.012 rz 28.42 ry 90} VERTEX {x 1.04 y 0.16 rz 54.416 ry 90}
+ VERTEX {x 0.38 y 0.57 rz 134.978 ry 90} VERTEX {x 0.54 y 0.312 rz -153.158 ry 90} VERTEX {x 0.642 y 0.058 rz -173.539 ry 90}
+ CLOSE CAP
+}
+rule LIP { MOVETO {z -0.345} LINETO(LIP_P) {z 0.69} }
+rule LIP_P {
+ VERTEX {x 0.598 y -0.436} VERTEX {x 1.31 y -0.436} VERTEX {x 1.34 y -0.4}
+ VERTEX {x 1.26 y -0.357} VERTEX {x 0.65 y -0.369}
+ CLOSE CAP BEVEL {width 0.008 depth 0.008 segments 2}
+}
+rule SCOOP { MOVETO {z -0.295} LINETO(SCOOP_P) {z 0.59} }
+rule SCOOP_P {
+ VERTEX {x 0.752 y -0.307 u 4.512 v -1.228} VERTEX {x 1.229 y -0.307 u 7.374 v -1.228} VERTEX {x 1.225 y -0.084 u 7.35 v -0.336}
+ VERTEX {x 0.966 y -0.052 u 5.796 v -0.208}
+ CLOSE CAP BEVEL {width 0.01 depth 0.01 segments 2}
+}
+rule SLASH { MOVETO {z -0.294} LINETO(SLASH_P) {z 0.588} }
+rule SLASH_P {
+ VERTEX {x 0.825 y 0.092 rz -124.361 ry 90} VERTEX {x 1.224 y -0.025 rz -40.184 ry 90} VERTEX {x 1.205 y 0.014 rz 45.422 ry 90}
+ VERTEX {x 0.704 y 0.249 rz 141.246 ry 90}
+ CLOSE CAP
+}
+rule LED { MOVETO {z -0.0175} LINETO(LED_P) {z 0.035} }
+rule LED_P {
+ VERTEX {x -0.256 y -0.0255} VERTEX {x 0.256 y -0.0255} VERTEX {x 0.256 y 0.0255}
+ VERTEX {x -0.256 y 0.0255}
+ CLOSE CAP BEVEL {width 0.005 depth 0.005 segments 2}
+}
+rule LOUVRE { MOVETO {z -0.303} LINETO(LOUVRE_P) {z 0.606} }
+rule LOUVRE_P {
+ VERTEX {x -0.194 y -0.013} VERTEX {x 0.194 y -0.013} VERTEX {x 0.194 y 0.013}
+ VERTEX {x -0.194 y 0.013}
+ CLOSE CAP BEVEL {width 0.006 depth 0.006 segments 2}
+}
+rule VENT { MOVETO {z -0.0225} LINETO(VENT_P) {z 0.045} }
+rule VENT_P {
+ VERTEX {x -0.16 y -0.014} VERTEX {x 0.16 y -0.014} VERTEX {x 0.16 y 0.014}
+ VERTEX {x -0.16 y 0.014}
+ CLOSE CAP BEVEL {width 0.004 depth 0.004 segments 2}
+}
+rule LOUVRES { 3*[y .067 x .019] LOUVRE {x 1.036 y -.259 material IRON} }
+rule SNOUT {
+ CHEEK {material VERMILION}
+ LIP {material CARBON}
+ SCOOP {material HONEYCOMB}
+ SLASH {material ICE}
+ LED {x 1.25 y -0.006 rz -36 ry 90 material BEAM}
+ LOUVRES {}
+ LED {x 1.268 y -0.33 ry 90 material FLARE}
+}
+// Vertex rotations aim the profile normals outwards, including across the crown of the bonnet.
+rule FAIRING { MOVETO {z -0.93} LINETO(FAIRING_P) {z 1.86 v 1} }
+rule FAIRING_P {
+ VERTEX {x -0.32 y -0.378 u 0.27372 rz -127 ry 90} VERTEX {x 0.967 y -0.397 u 0.86086 rz -87 ry 90} VERTEX {x 1.235 y -0.334 u 0.98312 rz -47 ry 90}
+ VERTEX {x 1.272 y -0.041 u 1 rz 33 ry 90} VERTEX {x 0.98 y 0.119 u 0.86679 rz 66 ry 90} VERTEX {x 0.18 y 0.361 u 0.50182 rz 79 ry 90}
+ VERTEX {x -0.46 y 0.433 u 0.20985 rz 94 ry 90} VERTEX {x -0.83 y 0.327 u 0.04106 rz 123 ry 90} VERTEX {x -0.92 y -0.285 u 0 rz 195 ry 90}
+ CLOSE CAP
+}
+rule SPLITTER { MOVETO {z -0.945} LINETO(SPLITTER_P) {z 1.89 v 1} }
+rule SPLITTER_P {
+ VERTEX {x -0.723 y -0.428 u 0.03276 rz -108.387 ry 90} VERTEX {x 0.306 y -0.46 u 0.51427 rz -90.891 ry 90} VERTEX {x 1.317 y -0.46 u 0.98737 rz -61.062 ry 90}
+ VERTEX {x 1.344 y -0.417 u 1 rz 12.935 ry 90} VERTEX {x 1.248 y -0.357 u 0.95508 rz 74.982 ry 90} VERTEX {x 0.87 y -0.37 u 0.77819 rz 91.14 ry 90}
+ VERTEX {x -0.793 y -0.379 u 0 rz 162.659 ry 90}
+ CLOSE CAP
+}
+rule CENTER_STRIPE { MOVETO {z -0.1705} LINETO(CENTER_STRIPE_P) {z 0.341 v 1} }
+rule CENTER_STRIPE_P {
+ VERTEX {x -0.828 y 0.316 u 0 rz -95 ry 90} VERTEX {x 0.046 y 0.245 u 0.41898 rz -103 ry 90} VERTEX {x 1.249 y -0.081 u 0.99569 rz -130 ry 90}
+ VERTEX {x 1.258 y -0.023 u 1 rz 33 ry 90} VERTEX {x 0.98 y 0.129 u 0.86673 rz 66 ry 90} VERTEX {x 0.202 y 0.37 u 0.49377 rz 79 ry 90}
+ VERTEX {x -0.467 y 0.443 u 0.17306 rz 94 ry 90} VERTEX {x -0.813 y 0.359 u 0.00719 rz 114 ry 90}
+ CLOSE CAP
+}
+rule MOUTH { MOVETO {z -0.0575} LINETO(MOUTH_P) {z 0.115} }
+rule MOUTH_P {
+ VERTEX {x -0.833 y -0.123 u -5.831 v -0.50676} VERTEX {x 0.833 y -0.123 u 5.831 v -0.50676} VERTEX {x 0.747 y 0.116 u 5.229 v 0.47792}
+ VERTEX {x -0.747 y 0.116 u -5.229 v 0.47792}
+ CLOSE CAP BEVEL {width 0.018 depth 0.018 segments 2}
+}
+rule GRILL { MOVETO {z -0.0175} LINETO(GRILL_P) {z 0.035} }
+rule GRILL_P {
+ VERTEX {x -0.762 y -0.011} VERTEX {x 0.762 y -0.011} VERTEX {x 0.762 y 0.011}
+ VERTEX {x -0.762 y 0.011}
+ CLOSE CAP BEVEL {width 0.004 depth 0.004 segments 2}
+}
+rule LASER { MOVETO {z -0.0185} LINETO(LASER_P) {z 0.037} }
+rule LASER_P {
+ VERTEX {x -0.3535 y -0.0195} VERTEX {x 0.3535 y -0.0195} VERTEX {x 0.3535 y 0.0195}
+ VERTEX {x -0.3535 y 0.0195}
+ CLOSE CAP BEVEL {width 0.006 depth 0.006 segments 2}
+}
+rule INTAKE { MOVETO {z -0.0105} LINETO(INTAKE_P) {z 0.021} }
+rule INTAKE_P {
+ VERTEX {x -0.219 y -0.19 u -0.219 v -0.19} VERTEX {x 0.204 y -0.146 u 0.204 v -0.146} VERTEX {x 0.312 y 0.21 u 0.312 v 0.21}
+ VERTEX {x -0.173 y 0.201 u -0.173 v 0.201}
+ CLOSE CAP BEVEL {width 0.006 depth 0.006 segments 2}
+}
+rule EMBLEM { MOVETO {z -0.0145} LINETO(EMBLEM_P) {z 0.029} }
+rule EMBLEM_P {
+ VERTEX {x -0.035 y -0.0775} VERTEX {x 0.035 y -0.0775} VERTEX {x 0.085 y -0.0275}
+ VERTEX {x 0.085 y 0.0275} VERTEX {x 0.035 y 0.0775} VERTEX {x -0.035 y 0.0775}
+ VERTEX {x -0.085 y 0.0275} VERTEX {x -0.085 y -0.0275}
+ CLOSE CAP BEVEL {width 0.009 depth 0.009 segments 2}
+}
+rule GRILL_BARS { 3*[y .065] GRILL {x 1.273 y -.278 ry 90 material IRON} }
+rule RIGHT_VENTS { 4*[x .083 y -.025] VENT {x .21 y .392 z 0.58 ry 90 material TITANIUM} }
+rule LEFT_VENTS { 4*[x .083 y -.025] VENT {x .21 y .392 z -0.58 ry 90 material TITANIUM} }
+rule FRONT {
+ FAIRING {material RACE}
+ SPLITTER {material WEAVE}
+ CENTER_STRIPE {material STRIPE_PAINT}
+ MOUTH {x 1.219 y -0.208 ry 90 material HONEYCOMB}
+ GRILL_BARS {}
+ EMBLEM {x 1.3 y -0.148 ry 90 rz 45 material COPPER}
+ EMBLEM {x 1.319 y -0.148 ry 90 rz 45 s 0.6 material ICE}
+ LASER {x 1.265 y -0.056 z 0.54 ry 90 rz -6 material BEAM}
+ LASER {x 1.265 y -0.056 z -0.54 ry 90 rz 6 material BEAM}
+ INTAKE {x 0.306 y 0.344 z 0.58 rz -16 rx -90 material WEAVE}
+ INTAKE {x 0.306 y 0.344 z -0.58 rz -16 rx -90 material WEAVE}
+ RIGHT_VENTS {}
+ LEFT_VENTS {}
+}
+rule WINDOW { MOVETO {z -0.925} LINETO(WINDOW_P) {z 1.85 v 1} }
+rule WINDOW_P {
+ VERTEX {x -1.65 y 0.187 u 2.20524 rz -100 ry 90} VERTEX {x 0.49 y 0.226 u 0.33624 rz -85 ry 90} VERTEX {x 0.875 y 0.361 u 0 rz 50 ry 90}
+ VERTEX {x -0.27 y 1.046 u 1 rz 68 ry 90} VERTEX {x -0.923 y 1.055 u 1.57031 rz 93 ry 90} VERTEX {x -1.322 y 0.982 u 1.91878 rz 105 ry 90}
+ VERTEX {x -2.18 y 0.56 u 2.66812 rz 124 ry 90} VERTEX {x -2.328 y 0.329 u 2.79738 rz 165 ry 90}
+ CLOSE CAP
+}
+rule ROOF { MOVETO {z -0.947} LINETO(ROOF_P) {z 1.894 v 1} }
+rule ROOF_P {
+ VERTEX {x -1.31 y 0.926 u 0.46774 rz -100 ry 90} VERTEX {x -0.32 y 0.971 u 1 rz -63 ry 90} VERTEX {x -0.431 y 1.052 u 0.94032 rz 68 ry 90}
+ VERTEX {x -0.925 y 1.093 u 0.67473 rz 93 ry 90} VERTEX {x -1.398 y 1.014 u 0.42043 rz 110 ry 90} VERTEX {x -2.18 y 0.576 u 0 rz 146 ry 90}
+ CLOSE CAP
+}
+rule FRAME_RAIL { MOVETO {z -0.029} LINETO(FRAME_RAIL_P) {z 0.058} }
+rule FRAME_RAIL_P {
+ VERTEX {x -2.315 y 0.338 rz -163.862 ry 90} VERTEX {x 0.521 y 0.285 rz -82.585 ry 90} VERTEX {x 0.865 y 0.383 rz -6.785 ry 90}
+ VERTEX {x -0.31 y 1.047 rz 84.182 ry 90} VERTEX {x -0.425 y 1.01 rz 173.562 ry 90} VERTEX {x 0.548 y 0.432 rz 165.099 ry 90}
+ VERTEX {x -1.654 y 0.397 rz 20.892 ry 90} VERTEX {x -1.015 y 0.95 rz 23.74 ry 90} VERTEX {x -1.464 y 0.898 rz 109.977 ry 90}
+ CLOSE CAP
+}
+rule SILL { MOVETO {z -0.914} LINETO(SILL_P) {z 1.828} }
+rule SILL_P {
+ VERTEX {x 0.425 y -0.323 rz -57.826 ry 90} VERTEX {x 0.626 y 0.104 rz -19.722 ry 90} VERTEX {x 0.694 y 0.372 rz 35.837 ry 90}
+ VERTEX {x -1.6 y 0.536 rz 93.44 ry 90} VERTEX {x -2.41 y 0.379 rz 134.822 ry 90} VERTEX {x -2.546 y -0.3 rz -140.885 ry 90}
+ CLOSE CAP
+}
+rule FIN { MOVETO {z -0.855} LINETO(FIN_P) {z 1.71} }
+rule FIN_P {
+ VERTEX {x -0.046 y -0.0285} VERTEX {x 0.046 y -0.0285} VERTEX {x 0.046 y 0.0285}
+ VERTEX {x -0.046 y 0.0285}
+ CLOSE CAP BEVEL {width 0.012 depth 0.012 segments 2}
+}
+rule ROOF_FINS { 5*[x .119 y .067] FIN {x -2.135 y .61 rz 29 material IRON} }
+rule CABIN {
+ SILL {material CARBON}
+ MIRROR {x 0.36 y 0.451 z 0.922}
+ MIRROR {x 0.36 y 0.451 z -0.922 ry 180}
+ WINDOW {material SMOKE}
+ ROOF {material RACE}
+ FRAME_RAIL {z 0.922 material FLARE}
+ FRAME_RAIL {z -0.922 material FLARE}
+ ROOF_FINS {}
+}
+rule TAIL { MOVETO {z -0.5715} LINETO(TAIL_P) {z 1.143 v 1} }
+rule TAIL_P {
+ VERTEX {x -0.688 y -0.356 u 0.542 rz -49.589 ry 90} VERTEX {x -0.657 y -0.061 u 0.573 rz -11.878 ry 90} VERTEX {x -0.543 y 0.295 u 0.687 rz -33.118 ry 90}
+ VERTEX {x -0.229 y 0.573 u 1.001 rz 19.777 ry 90} VERTEX {x -0.637 y 0.587 u 0.593 rz 98.046 ry 90} VERTEX {x -1.229 y 0.394 u 0.001 rz 145.495 ry 90}
+ VERTEX {x -1.192 y -0.328 u 0.038 rz -135.123 ry 90}
+ CLOSE CAP
+}
+rule WING { MOVETO {z -0.665} LINETO(WING_P) {z 1.33} }
+rule WING_P {
+ VERTEX {x -0.156 y -0.034} VERTEX {x 0.156 y -0.034} VERTEX {x 0.176 y -0.014}
+ VERTEX {x 0.176 y 0.014} VERTEX {x 0.156 y 0.034} VERTEX {x -0.156 y 0.034}
+ VERTEX {x -0.176 y 0.014} VERTEX {x -0.176 y -0.014}
+ CLOSE CAP BEVEL {width 0.012 depth 0.012 segments 2}
+}
+rule BEACON { MOVETO {z -0.0195} LINETO(BEACON_P) {z 0.039} }
+rule BEACON_P {
+ VERTEX {x -0.5355 y -0.029} VERTEX {x 0.5355 y -0.029} VERTEX {x 0.5355 y 0.029}
+ VERTEX {x -0.5355 y 0.029}
+ CLOSE CAP BEVEL {width 0.007 depth 0.007 segments 2}
+}
+rule TREAD { MOVETO {z -0.583} LINETO(TREAD_P) {z 1.166} }
+rule TREAD_P {
+ VERTEX {x -0.6035 y -0.085} VERTEX {x 0.6035 y -0.085} VERTEX {x 0.6495 y -0.039}
+ VERTEX {x 0.6495 y 0.039} VERTEX {x 0.6035 y 0.085} VERTEX {x -0.6035 y 0.085}
+ VERTEX {x -0.6495 y 0.039} VERTEX {x -0.6495 y -0.039}
+ CLOSE CAP BEVEL {width 0.021 depth 0.021 segments 2}
+}
+rule TOE_PLATE { MOVETO {z -0.5705} LINETO(TOE_PLATE_P) {z 1.141} }
+rule TOE_PLATE_P {
+ VERTEX {x -0.224 y -0.0625} VERTEX {x 0.224 y -0.0625} VERTEX {x 0.265 y -0.0215}
+ VERTEX {x 0.265 y 0.0215} VERTEX {x 0.224 y 0.0625} VERTEX {x -0.224 y 0.0625}
+ VERTEX {x -0.265 y 0.0215} VERTEX {x -0.265 y -0.0215}
+ CLOSE CAP BEVEL {width 0.017 depth 0.017 segments 2}
+}
+rule HEEL {
+ TAIL {material SIDE_PAINT}
+ STRUT {x -0.931 y 0.342 rz 106 s 0.405 material CARBON}
+ WING {x -1.057 y 0.687 rz -8 material IRON}
+ WING {x -1.056 y 0.724 rz -8 s 0.963 material FLARE}
+ BEACON {x -1.229 y 0.255 ry 90 material BRAKE}
+ BEACON {x -1.229 y 0.151 ry 90 material BRAKE}
+}
+rule FOOT {
+ TREAD {y -0.458 material INK}
+ TOE_PLATE {x 0.287 y -0.326 rz -9 material VERMILION}
+ TOE_PLATE {x 0.103 y -0.264 rz -13 s 0.722 material IRON}
+ BEACON {x 0.565 y -0.385 ry 90 s 0.91 material BLUE}
+ STRUT {x -0.546 y -0.271 s 0.97 material IRON}
+ BONE {x -0.19 y -0.272 s 0.773 material CARBON}
+ BEACON {x 0.12 y -0.124 ry 90 rz 4 s 0.705 material IRON}
+}
+rule BONE { MOVETO {z -0.2025} LINETO(BONE_P) {z 0.405} }
+rule BONE_P {
+ VERTEX {x -0.523 y -0.155 u -0.523 v -0.155} VERTEX {x 0.523 y -0.155 u 0.523 v -0.155} VERTEX {x 0.6 y -0.078 u 0.6 v -0.078}
+ VERTEX {x 0.6 y 0.078 u 0.6 v 0.078} VERTEX {x 0.523 y 0.155 u 0.523 v 0.155} VERTEX {x -0.523 y 0.155 u -0.523 v 0.155}
+ VERTEX {x -0.6 y 0.078 u -0.6 v 0.078} VERTEX {x -0.6 y -0.078 u -0.6 v -0.078}
+ CLOSE CAP BEVEL {width 0.027 depth 0.027 segments 2}
+}
+rule GUARD { MOVETO {z -0.3385} LINETO(GUARD_P) {z 0.677} }
+rule GUARD_P {
+ VERTEX {x -0.313 y -0.25 u -0.313 v -0.25} VERTEX {x 0.313 y -0.25 u 0.313 v -0.25} VERTEX {x 0.432 y -0.131 u 0.432 v -0.131}
+ VERTEX {x 0.432 y 0.131 u 0.432 v 0.131} VERTEX {x 0.313 y 0.25 u 0.313 v 0.25} VERTEX {x -0.313 y 0.25 u -0.313 v 0.25}
+ VERTEX {x -0.432 y 0.131 u -0.432 v 0.131} VERTEX {x -0.432 y -0.131 u -0.432 v -0.131}
+ CLOSE CAP BEVEL {width 0.04 depth 0.04 segments 2}
+}
+rule TAB { MOVETO {z -0.067} LINETO(TAB_P) {z 0.134} }
+rule TAB_P {
+ VERTEX {x -0.1965 y -0.0225} VERTEX {x 0.1965 y -0.0225} VERTEX {x 0.1965 y 0.0225}
+ VERTEX {x -0.1965 y 0.0225}
+ CLOSE CAP BEVEL {width 0.009 depth 0.009 segments 2}
+}
+rule SHIELD { MOVETO {z -0.3515} LINETO(SHIELD_P) {z 0.703} }
+rule SHIELD_P {
+ VERTEX {x 0.044 y -0.311 u 0.03793 v 0.35641} VERTEX {x 0.281 y -0.441 u 0.24224 v 0.02308} VERTEX {x 1.016 y -0.352 u 0.87586 v 0.25128}
+ VERTEX {x 1.158 y -0.245 u 0.99828 v 0.52564} VERTEX {x 0.912 y -0.102 u 0.78621 v 0.89231} VERTEX {x 0.463 y -0.072 u 0.39914 v 0.96923}
+ CLOSE CAP BEVEL {width 0.035 depth 0.035 segments 2}
+}
+rule SHIN_VENTS { 4*[x .124 y .014] TAB {x .43 y -.417 ry 90 material CARBON} }
+rule LOWER_LINK {
+ BONE {x 0.613 material MACHINED}
+ JOINT {s 0.31 material IRON}
+ GUARD {x 0.59 material IRON}
+ STRUT {x 0.073 y 0.261 material SILVER}
+ STRUT {x 0.144 y 0.27 z 0.15 material COPPER}
+ $Skin*{} SHIELD {material CHEVRON}
+ SHIN_VENTS {}
+}
+rule UPPER_LINK {
+ BONE {x 0.618 material CARBON}
+ GUARD {x 0.692 s 0.91 material MACHINED}
+ STRUT {x 0.108 y 0.247 material SILVER}
+ STRUT {x 0.141 y -0.244 material IRON}
+ JOINT {x 1.235 s 0.302}
+ $Skin*{} SHIELD {x .107 s .813 material WEAVE}
+ TAB {x 0.653 y -0.315 s 0.89 material ICE}
+ DIODE {x 0.377 y -0.272 s 0.854 material VERMILION}
+}
+rule MUSCLE { MOVETO {z -0.191} LINETO(MUSCLE_P) {z 0.382} }
+rule MUSCLE_P {
+ VERTEX {x -0.39 y -0.1925 u -0.39 v -0.1925} VERTEX {x 0.39 y -0.1925 u 0.39 v -0.1925} VERTEX {x 0.462 y -0.1205 u 0.462 v -0.1205}
+ VERTEX {x 0.462 y 0.1205 u 0.462 v 0.1205} VERTEX {x 0.39 y 0.1925 u 0.39 v 0.1925} VERTEX {x -0.39 y 0.1925 u -0.39 v 0.1925}
+ VERTEX {x -0.462 y 0.1205 u -0.462 v 0.1205} VERTEX {x -0.462 y -0.1205 u -0.462 v -0.1205}
+ CLOSE CAP BEVEL {width 0.031 depth 0.031 segments 2}
+}
+rule DOOR { MOVETO {z -0.246} LINETO(DOOR_P) {z 0.492} }
+rule DOOR_P {
+ VERTEX {x -0.012 y -0.367 u 0.992 v 0.04125} VERTEX {x 0.704 y -0.399 u 0.276 v 0.00125} VERTEX {x 0.982 y -0.378 u -0.002 v 0.0275}
+ VERTEX {x 0.912 y 0.358 u 0.068 v 0.9475} VERTEX {x 0.277 y 0.4 u 0.703 v 1} VERTEX {x -0.052 y 0.356 u 1.032 v 0.945}
+ CLOSE CAP BEVEL {width 0.02 depth 0.02 segments 2}
+}
+rule SILL_INSET { MOVETO {z -0.2575} LINETO(SILL_INSET_P) {z 0.515} }
+rule SILL_INSET_P {
+ VERTEX {x 0.09 y -0.283 u 0.63 v -1.132} VERTEX {x 0.731 y -0.302 u 5.117 v -1.208} VERTEX {x 0.898 y -0.141 u 6.286 v -0.564}
+ VERTEX {x 0.809 y 0.231 u 5.663 v 0.924} VERTEX {x 0.581 y 0.078 u 4.067 v 0.312}
+ CLOSE CAP BEVEL {width 0.009 depth 0.009 segments 2}
+}
+rule DOOR_EDGE { MOVETO {z -0.2655} LINETO(DOOR_EDGE_P) {z 0.531} }
+rule DOOR_EDGE_P {
+ VERTEX {x 0.081 y -0.323 rz 178.728 ry 90} VERTEX {x 0.782 y -0.39 rz -73.579 ry 90} VERTEX {x 0.958 y -0.251 rz 24.66 ry 90}
+ VERTEX {x 0.768 y -0.288 rz 96.968 ry 90}
+ CLOSE CAP
+}
+rule RIB { MOVETO {z -0.27} LINETO(RIB_P) {z 0.54} }
+rule RIB_P {
+ VERTEX {x -0.1005 y -0.018} VERTEX {x 0.1005 y -0.018} VERTEX {x 0.1005 y 0.018}
+ VERTEX {x -0.1005 y 0.018}
+ CLOSE CAP BEVEL {width 0.007 depth 0.007 segments 2}
+}
+rule DIODE { MOVETO {z -0.26} LINETO(DIODE_P) {z 0.52} }
+rule DIODE_P {
+ VERTEX {x -0.2295 y -0.018} VERTEX {x 0.2295 y -0.018} VERTEX {x 0.2295 y 0.018}
+ VERTEX {x -0.2295 y 0.018}
+ CLOSE CAP BEVEL {width 0.008 depth 0.008 segments 2}
+}
+rule BICEPS {
+ MUSCLE {x 0.492 material IRON}
+ JOINT {s 0.241}
+ STRUT {x 0.022 y 0.231 s 0.915 material COPPER}
+ $Skin*{} PAINT {s .956}
+}
+rule CUFF {
+ MUSCLE {x 0.493 material WEAVE}
+ STRUT {x 0.01 y -0.211 s 0.935 material TITANIUM}
+ $Skin*{} PAINT {s .979}
+}
+rule DOOR_RIBS { 3*[x .093 y .009] RIB {x .56 y -.111 rz 69 material IRON} }
+rule PAINT {
+ DOOR {material SIDE_PAINT}
+ SILL_INSET {material HONEYCOMB}
+ DOOR_EDGE {material FLARE}
+ DIODE {x 0.3 y 0.285 rz -7 material ICE}
+ DOOR_RIBS {}
+}
+rule PALM { MOVETO {z -0.2115} LINETO(PALM_P) {z 0.423} }
+rule PALM_P {
+ VERTEX {x -0.117 y -0.157 u -0.117 v -0.157} VERTEX {x 0.117 y -0.157 u 0.117 v -0.157} VERTEX {x 0.169 y -0.105 u 0.169 v -0.105}
+ VERTEX {x 0.169 y 0.105 u 0.169 v 0.105} VERTEX {x 0.117 y 0.157 u 0.117 v 0.157} VERTEX {x -0.117 y 0.157 u -0.117 v 0.157}
+ VERTEX {x -0.169 y 0.105 u -0.169 v 0.105} VERTEX {x -0.169 y -0.105 u -0.169 v -0.105}
+ CLOSE CAP BEVEL {width 0.034 depth 0.034 segments 2}
+}
+rule KNUCKLE { MOVETO {z -0.043} LINETO(KNUCKLE_P) {z 0.086} }
+rule KNUCKLE_P {
+ VERTEX {x -0.063 y -0.0515} VERTEX {x 0.063 y -0.0515} VERTEX {x 0.087 y -0.0275}
+ VERTEX {x 0.087 y 0.0275} VERTEX {x 0.063 y 0.0515} VERTEX {x -0.063 y 0.0515}
+ VERTEX {x -0.087 y 0.0275} VERTEX {x -0.087 y -0.0275}
+ CLOSE CAP BEVEL {width 0.013 depth 0.013 segments 2}
+}
+rule HAND {
+ JOINT {s 0.162}
+ STRUT {x -0.14 s 0.455 material TITANIUM}
+ PAW {}
+}
+rule FINGERS { 4*[z .101] DIGIT {x .36 z -.1515} }
+rule FIST {
+ PALM {x 0.146 material WEAVE}
+ PALM {x 0.151 y -0.064 s 0.769 material TITANIUM}
+ FINGERS {}
+ KNUCKLE {x 0.263 y 0.167 z 0.162 rz -22 s 1.46 material IRON}
+}
+rule DIGIT {
+ KNUCKLE {y -0.077 s 1.07 material IRON}
+ KNUCKLE {x 0.079 y 0.023 rz 70 material SILVER}
+ KNUCKLE {x 0.023 y 0.102 rz -25 s 0.89 material CARBON}
+}
+rule BASIN { MOVETO {z -0.76} LINETO(BASIN_P) {z 1.52} }
+rule BASIN_P {
+ VERTEX {x -0.207 y -0.307} VERTEX {x 0.207 y -0.307} VERTEX {x 0.33 y -0.184}
+ VERTEX {x 0.33 y 0.184} VERTEX {x 0.207 y 0.307} VERTEX {x -0.207 y 0.307}
+ VERTEX {x -0.33 y 0.184} VERTEX {x -0.33 y -0.184}
+ CLOSE CAP BEVEL {width 0.055 depth 0.055 segments 2}
+}
+rule BELT { MOVETO {z -0.765} LINETO(BELT_P) {z 1.53} }
+rule BELT_P {
+ VERTEX {x -0.194 y -0.0655} VERTEX {x 0.194 y -0.0655} VERTEX {x 0.24 y -0.0195}
+ VERTEX {x 0.24 y 0.0195} VERTEX {x 0.194 y 0.0655} VERTEX {x -0.194 y 0.0655}
+ VERTEX {x -0.24 y 0.0195} VERTEX {x -0.24 y -0.0195}
+ CLOSE CAP BEVEL {width 0.014 depth 0.014 segments 2}
+}
+rule PISTON { MOVETO {z -0.35} LINETO(PISTON_P) {z 0.7} }
+rule PISTON_P {
+ VERTEX {x -0.1705 y -0.521} VERTEX {x 0.1705 y -0.521} VERTEX {x 0.2445 y -0.447}
+ VERTEX {x 0.2445 y 0.447} VERTEX {x 0.1705 y 0.521} VERTEX {x -0.1705 y 0.521}
+ VERTEX {x -0.2445 y 0.447} VERTEX {x -0.2445 y -0.447}
+ CLOSE CAP BEVEL {width 0.038 depth 0.038 segments 2}
+}
+rule BLOCK { MOVETO {z -0.326} LINETO(BLOCK_P) {z 0.652} }
+rule BLOCK_P {
+ VERTEX {x -0.168 y -0.069} VERTEX {x 0.168 y -0.069} VERTEX {x 0.205 y -0.032}
+ VERTEX {x 0.205 y 0.032} VERTEX {x 0.168 y 0.069} VERTEX {x -0.168 y 0.069}
+ VERTEX {x -0.205 y 0.032} VERTEX {x -0.205 y -0.032}
+ CLOSE CAP BEVEL {width 0.023 depth 0.023 segments 2}
+}
+rule STERNUM { MOVETO {z -0.916} LINETO(STERNUM_P) {z 1.832} }
+rule STERNUM_P {
+ VERTEX {x -0.331 y -0.3385} VERTEX {x 0.331 y -0.3385} VERTEX {x 0.479 y -0.1905}
+ VERTEX {x 0.479 y 0.1905} VERTEX {x 0.331 y 0.3385} VERTEX {x -0.331 y 0.3385}
+ VERTEX {x -0.479 y 0.1905} VERTEX {x -0.479 y -0.1905}
+ CLOSE CAP BEVEL {width 0.05 depth 0.05 segments 2}
+}
+rule ABDOMEN { 3*[y .131] BLOCK {x -.025 y .281 material TITANIUM} }
+rule WAIST {
+ BASIN {material IRON}
+ BELT {x 0.141 y 0.186 s 0.936 material VERMILION}
+ BELT {x 0.151 y -0.023 material CARBON}
+ PISTON {x -0.264 y 0.263 s 0.83 material CARBON}
+ ABDOMEN {}
+ DISC {x 0.324 ry 90 s 0.212 material COPPER}
+ DISC {x 0.35 ry 90 s 0.147 material INK}
+ DISC {x 0.377 ry 90 s 0.088 material ICE}
+}
+rule CORE {
+ STERNUM {material IRON}
+ STRUT {x -0.14 y -0.024 z 0.366 rz -90 s 0.463 material COPPER}
+ STRUT {x -0.14 y -0.024 z -0.366 rz -90 s 0.463 material COPPER}
+ PISTON {x -0.147 y -0.147 s 0.714 material IRON}
+ PISTON {x -0.135 y 0.251 s 0.403 material TITANIUM}
+ PIN {x -0.134 y 0.018 s 0.477 material IRON}
+ 2*{ry 180} SLEEVE {}
+ JOINT {x 0.093 y -0.035 ry 90 s 0.152}
+}
+rule AXIS {
+ STRUT {z 0.752 ry -90 material TITANIUM}
+ STRUT {y 0.181 z 0.752 ry -90 s 0.86 material CARBON}
+ STRUT {y -0.116 z 0.76 ry -90 s 0.74 material COPPER}
+}
+rule MASK { MOVETO {z -0.3635} LINETO(MASK_P) {z 0.727} }
+rule MASK_P {
+ VERTEX {x -0.145 y -0.31 rz -118.84 ry 90} VERTEX {x 0.211 y -0.338 rz -61.757 ry 90} VERTEX {x 0.353 y -0.082 rz -18.649 ry 90}
+ VERTEX {x 0.399 y 0.234 rz 19.804 ry 90} VERTEX {x 0.243 y 0.375 rz 64.009 ry 90} VERTEX {x -0.073 y 0.43 rz 98.669 ry 90}
+ VERTEX {x -0.32 y 0.303 rz 139.453 ry 90} VERTEX {x -0.407 y 0.04 rz -170.743 ry 90}
+ CLOSE CAP
+}
+rule JAW { MOVETO {z -0.284} LINETO(JAW_P) {z 0.568} }
+rule JAW_P {
+ VERTEX {x -0.076 y -0.26 rz -143.865 ry 90} VERTEX {x 0.252 y -0.422 rz -79.51 ry 90} VERTEX {x 0.422 y -0.238 rz -16.78 ry 90}
+ VERTEX {x 0.38 y 0.022 rz 52.848 ry 90} VERTEX {x -0.11 y -0.034 rz 142.538 ry 90}
+ CLOSE CAP
+}
+rule BROW { MOVETO {z -0.3915} LINETO(BROW_P) {z 0.783 v 1} }
+rule BROW_P {
+ VERTEX {x 0.211 y 0.191 u 0.69811 rz -92.575 ry 90} VERTEX {x 0.467 y 0.164 u 1 rz -31.417 ry 90} VERTEX {x 0.346 y 0.349 u 0.85731 rz 49.833 ry 90}
+ VERTEX {x 0.068 y 0.47 u 0.52948 rz 85.55 ry 90} VERTEX {x -0.254 y 0.386 u 0.14976 rz 126.358 ry 90} VERTEX {x -0.381 y 0.182 u 0 rz -150.517 ry 90}
+ CLOSE CAP
+}
+rule BLADE { MOVETO {z -0.0435} LINETO(BLADE_P) {z 0.087} }
+rule BLADE_P {
+ VERTEX {x 0.1 y 0.049 rz -7.603 ry 90} VERTEX {x -0.156 y 0.507 rz 40.125 ry 90} VERTEX {x -0.37 y 0.68 rz 126.891 ry 90}
+ VERTEX {x -0.044 y -0.098 rz -100.837 ry 90}
+ CLOSE CAP
+}
+rule EYE { MOVETO {z -0.02} LINETO(EYE_P) {z 0.04} }
+rule EYE_P {
+ VERTEX {x -0.266 y -0.006 rz -126.605 ry 90} VERTEX {y -0.085 rz -90 ry 90} VERTEX {x 0.266 y -0.006 rz -53.395 ry 90}
+ VERTEX {x 0.339 y 0.105 rz 35.293 ry 90} VERTEX {y 0.021 rz 90 ry 90} VERTEX {x -0.339 y 0.105 rz 144.707 ry 90}
+ CLOSE CAP
+}
+rule CHIN { MOVETO {z -0.129} LINETO(CHIN_P) {z 0.258} }
+rule CHIN_P {
+ VERTEX {x -0.0785 y -0.0605} VERTEX {x 0.0785 y -0.0605} VERTEX {x 0.1185 y -0.0205}
+ VERTEX {x 0.1185 y 0.0205} VERTEX {x 0.0785 y 0.0605} VERTEX {x -0.0785 y 0.0605}
+ VERTEX {x -0.1185 y 0.0205} VERTEX {x -0.1185 y -0.0205}
+ CLOSE CAP BEVEL {width 0.015 depth 0.015 segments 2}
+}
+rule HELMET {
+ MASK {material INK}
+ JAW {material TITANIUM}
+ PIN {x -0.083 y -0.399 rx -90 s 0.335 material IRON}
+ RING {x -0.083 y -0.411 rx -90 s 0.171 material BLUE}
+ BROW {material RACE}
+ BROW {x 0.018 y 0.111 s 0.795 material FLARE}
+ EMBLEM {x 0.442 y 0.27 ry 90 rz 45 s 0.61 material COPPER}
+ EYE {x 0.413 y 0.054 ry 90 material ICE}
+ GRILL {x 0.432 y -0.136 ry 90 s 0.19 material CARBON}
+ GRILL {x 0.432 y -0.177 ry 90 s 0.16 material CARBON}
+ GRILL {x 0.425 y -0.217 ry 90 s 0.127 material CARBON}
+ CHIN {x 0.32 y -0.292 rz -16 material CARBON}
+ JOINT {x -0.108 y 0.017 s 0.208}
+ EAR {x -0.113 y 0.021 z 0.374}
+ EAR {x -0.113 y 0.021 z -0.374 ry 180}
+ ANTENNA {x -0.12 y 0.078 z 0.389}
+ ANTENNA {x -0.12 y 0.078 z -0.389}
+}
+rule EAR {
+ BEARING {s 0.231}
+}
+rule ANTENNA : CROWN { BLADE {material FLARE} }
+material FLOOR {basecolor .025 .042 .067 metallicity 0.03 glossiness 0.25 reflectivity 0.002}
+rule STUDIO {
+ DAIS {x 1.52}
+ 24*{ry 15} BULKHEAD {x 15}
+ DISC {y -3.621 rx -90 s 26 material DEEP}
+
+}
+
+rule HAUNCH_SKIN { MOVETO {z -0.2495} LINETO(HAUNCH_SKIN_P) {z 0.499} }
+rule HAUNCH_SKIN_P {
+ VERTEX {x -0.965 y -0.337 u 0.99254 v 0.053 rz -142.959 ry 90} VERTEX {x -0.697 y -0.38 u 0.59254 v 0.01 rz -52.969 ry 90} VERTEX {x -0.63 y 0.18 u 0.49254 v 0.57 rz -21.063 ry 90}
+ VERTEX {x -0.3 y 0.646 u 0 v 1.036 rz 40.552 ry 90} VERTEX {x -0.592 y 0.501 u 0.43582 v 0.891 rz 117.489 ry 90} VERTEX {x -0.884 y 0.342 u 0.87164 v 0.732 rz 145.883 ry 90}
+ CLOSE CAP
+}
+rule HAUNCH {
+ HAUNCH_SKIN {material SIDE_PAINT}
+}
+
+// Split side behind the passenger cell and the telescoping waist.
+rule REAR_PANEL { ARCH {} QUARTER {material SIDE_PAINT} }
+
+rule QUARTER { MOVETO {z -0.2355} LINETO(QUARTER_P) {z 0.471} }
+rule QUARTER_P {
+ VERTEX {x 0.681 y 0.167 u 0.38704 v 0.59886 rz -160.229 ry 90} VERTEX {x 0.7 y -0.35 u 0.42222 v 0.01136 rz -135.448 ry 90} VERTEX {x 0.967 y -0.364 u 0.91667 v -0.00455 rz -48.048 ry 90}
+ VERTEX {x 1.003 y 0.302 u 0.98333 v 0.75227 rz 15.9 ry 90} VERTEX {x 0.92 y 0.421 u 0.82963 v 0.8875 rz 55.84 ry 90} VERTEX {x 0.541 y 0.51 u 0.12778 v 0.98864 rz 106.098 ry 90}
+ VERTEX {x 0.472 y 0.44 u 0 v 0.90909 rz 176.424 ry 90}
+ CLOSE CAP
+}
+
+material DEEP {basecolor .005 .01 .023 metallicity 0.01 glossiness 0.26 reflectivity 0.002}
+material NAVY {basecolor .004 .01 .025 metallicity 0.01 glossiness 0.21 reflectivity 0.002}
+material TRUSS {basecolor .024 .043 .073 reflectivity .012}
+material SLATE {basecolor .051 .1 .165 reflectivity .032}
+material HAZE {basecolor .025 .142 .214 emission .014 .089 .152}
+material MIST {basecolor .221 .639 .748 emission .13 .594 .81}
+material SCALE {basecolor .261 .381 .462 reflectivity .04}
+rule DAIS {
+ PLINTH {rx -90 material FLOOR}
+ RAND {y -.005 rx -90 s 4.986 material MIST}
+ RAND {y -.013 rx -90 s 5.19 material INK}
+ RAND {y -.015 rx -90 s 5.69 material BLUE}
+ 12*{ry 30} QUADRANT {}
+}
+rule PLINTH { MOVETO {z -.469} LINETO(DIAL) {z .469} }
+rule DIAL { 120*{rz 3} VERTEX {x 5.78 ry 90} CLOSE CAP }
+rule RAND { MOVETO {rx 90 x 1} 120*{} LINETO(FILAMENT) {ry -1.5 z .052354 ry -1.5} }
+rule FILAMENT { 4*{rz 90} VERTEX {x .006 ry 90} CLOSE }
+rule QUADRANT {
+ TICK {x 5.43 y .002 material ICE}
+ 9*{ry 3} TICK {ry 3 x 5.465 y .002 s .392 material SCALE}
+ 3*{ry 2.2} WARNING {ry 12.8 x 4.71 y .003 rz 0 material HAZE}
+}
+rule BULKHEAD {
+ BAY_WALL {ry 90 material DEEP}
+ BAY_WALL {x -.208 ry 90 s .969 material NAVY}
+ CROSS {x -.367 y 1 material TRUSS}
+ CROSS {x -.378 y 1.3 material TRUSS}
+ STRIPE {x -.43 y 1.21 material HAZE}
+ STRIPE {x -.421 y 6.46 material TRUSS}
+ STRIPE {x -.421 y 6.61 material TRUSS}
+ COLUMN {x -.37 z -1.938 material TRUSS}
+ COLUMN {x -.5 z -1.833 s .91 material DEEP}
+ LUMEN {x -.78 y 4.6 z -1.584 material HAZE}
+ LUMEN {x -.811 y 4.6 z -1.606 s .936 material MIST}
+ LUMEN {x -.813 y 1.042 z -1.586 s .145 material ICE}
+ 3*[y .18] WARNING {x -.49 y 2 z 1.47 ry 90 material SLATE}
+}
+rule TICK { MOVETO {z -0.0175} LINETO(TICK_P) {z 0.035} }
+rule TICK_P {
+ VERTEX {x -0.1385 y -0.004} VERTEX {x 0.1385 y -0.004} VERTEX {x 0.1385 y 0.004}
+ VERTEX {x -0.1385 y 0.004}
+ CLOSE CAP
+}
+rule WARNING { MOVETO {z -0.0405} LINETO(WARNING_P) {z 0.081} }
+rule WARNING_P {
+ VERTEX {x -0.1315 y -0.008} VERTEX {x 0.1315 y -0.008} VERTEX {x 0.1315 y 0.008}
+ VERTEX {x -0.1315 y 0.008}
+ CLOSE CAP
+}
+rule BAY_WALL { MOVETO {z -0.152} LINETO(BAY_WALL_P) {z 0.304} }
+rule BAY_WALL_P {
+ VERTEX {x -1.99 y -18} VERTEX {x 1.99 y -18} VERTEX {x 1.99 y 18}
+ VERTEX {x -1.99 y 18}
+ CLOSE CAP
+}
+rule COLUMN { MOVETO {z -0.167} LINETO(COLUMN_P) {z 0.334} }
+rule COLUMN_P {
+ VERTEX {x -0.2095 y -17} VERTEX {x 0.2095 y -17} VERTEX {x 0.2095 y 17}
+ VERTEX {x -0.2095 y 17}
+ CLOSE CAP BEVEL {width 0.014 depth 0.014 segments 2}
+}
+rule CROSS { MOVETO {z -1.9865} LINETO(CROSS_P) {z 3.973} }
+rule CROSS_P {
+ VERTEX {x -0.038 y -0.082} VERTEX {x 0.038 y -0.082} VERTEX {x 0.038 y 0.082}
+ VERTEX {x -0.038 y 0.082}
+ CLOSE CAP
+}
+rule STRIPE { MOVETO {z -1.9915} LINETO(STRIPE_P) {z 3.983} }
+rule STRIPE_P {
+ VERTEX {x -0.031 y -0.0185} VERTEX {x 0.031 y -0.0185} VERTEX {x 0.031 y 0.0185}
+ VERTEX {x -0.031 y 0.0185}
+ CLOSE CAP
+}
+rule LUMEN { MOVETO {z -0.0395} LINETO(LUMEN_P) {z 0.079} }
+rule LUMEN_P {
+ VERTEX {x -0.025 y -2.135} VERTEX {x 0.025 y -2.135} VERTEX {x 0.025 y 2.135}
+ VERTEX {x -0.025 y 2.135}
+ CLOSE CAP
+}
+
+rule CAP_PLATE { MOVETO {z -0.241} LINETO(CAP_PLATE_P) {z 0.482} }
+rule CAP_PLATE_P {
+ VERTEX {x -0.0185 y -0.14} VERTEX {x 0.0185 y -0.14} VERTEX {x 0.0595 y -0.099}
+ VERTEX {x 0.0595 y 0.099} VERTEX {x 0.0185 y 0.14} VERTEX {x -0.0185 y 0.14}
+ VERTEX {x -0.0595 y 0.099} VERTEX {x -0.0595 y -0.099}
+ CLOSE CAP BEVEL {width 0.017 depth 0.017 segments 2}
+}
+rule MIRROR_CASE { MOVETO {z -0.146} LINETO(MIRROR_CASE_P) {z 0.292} }
+rule MIRROR_CASE_P {
+ VERTEX {x -0.0645 y -0.057} VERTEX {x 0.0645 y -0.057} VERTEX {x 0.1005 y -0.021}
+ VERTEX {x 0.1005 y 0.021} VERTEX {x 0.0645 y 0.057} VERTEX {x -0.0645 y 0.057}
+ VERTEX {x -0.1005 y 0.021} VERTEX {x -0.1005 y -0.021}
+ CLOSE CAP BEVEL {width 0.021 depth 0.021 segments 2}
+}
+rule MIRROR {
+ STRUT {y -0.051 rx -24 ry -90 s 0.371 material IRON}
+ MIRROR_CASE {y 0.104 z 0.354 material FLARE}
+ MIRROR_CASE {y 0.098 z 0.359 s 0.913 material GLASS}
+}

@@ -1,0 +1,1393 @@
+// THE SPRINGTAIL   /   Orchard Grand Prix • No. 7
+// X forward, Y up. Press Play for the wind-up, orchard run and broken bridge.
+// Try Trackside for a side elevation, or Chassis to remove the enamel shell.
+startshape ORCHARD
+duration 16
+fps 24
+minsize .00001
+maxiter 600000
+background .74 .884 .938 1
+camerarule CAMERA
+cameratarget FOCUS
+lightrule SUN
+param int Side = 0 [0,1]
+param int Shell = 1 [0,1]
+param int Garden = 1 [0,1]
+preset Run { Side=0, Shell=1, Garden=1 }
+preset Trackside { Side=1, Shell=1, Garden=1 }
+preset Chassis { Side=1, Shell=0, Garden=0 }
+
+rule SUN { s .08
+ LIGHT {x -23 y 65 z 46 R 1 G .867 B .68}
+ LIGHT {x 66 y 33 z -29 R .78 G .835 B .92}
+ LIGHT {x 19 y 15 z 52 R .25 G .28 B .31}
+}
+material JADE {basecolor .008 .178 .086 metallicity .33 glossiness .82}
+material PINE {basecolor .006 .052 .046 metallicity .32 glossiness .71}
+material BRASS {basecolor 1 .474 .071 metallicity .77 glossiness .77}
+material GOLD {basecolor 1 .686 .218 metallicity .68 glossiness .75}
+material COPPER {basecolor .70 .19 .056 metallicity .67 glossiness .72}
+material IVORY {basecolor 1 .88 .634 glossiness .55}
+material INK {basecolor .011 .022 .028 metallicity .24 glossiness .53}
+material BLACK {basecolor .003 .006 .008 reflectivity .008}
+material RUBBER {basecolor .022 .026 .032 glossiness .27 reflectivity .017}
+material TREAD {basecolor .038 .045 .049 glossiness .24 reflectivity .015}
+material STEEL {basecolor .31 .38 .41 metallicity .81 glossiness .67}
+material NICKEL {basecolor .76 .86 .895 metallicity .87 glossiness .78}
+material SADDLE {basecolor .37 .061 .018 reflectivity .025}
+material CHERRY {basecolor .85 .023 .018 glossiness .83}
+material LAMP {basecolor 1 .88 .51 emission .95 .62 .198 glossiness .82}
+material GLASS {basecolor .33 .646 .708 transmission .72 ior 1.15 glossiness .85}
+rule K { FRAME {} }
+rule ORCHARD { s .08
+ STAGE {}
+ $Garden*{} GARDEN {}
+ MACHINE {}
+ CONTACTS {}
+}
+rule MACHINE : position(DRIVE) {
+ COACH {}
+}
+rule COACH : SUPPORT : LEAP {
+ $Shell*{} SHELL {}
+ LADDER {}
+ ENGINE {}
+ BRACKET {x -.35 y -.309 z .58}
+ WINDING_KEY {x -1.54 y .395 rz 14 s 1.15}
+ NR {x -1.32 z 1.28}
+ NF {x 1.32 z 1.28}
+ FR {x -1.32 z -1.28}
+ FF {x 1.32 z -1.28}
+}
+
+// Unit stock. The rod runs along local X, the cylinders along Z.
+rule ROUND {24*{rz 15} VERTEX {x 1 ry 90} CLOSE CAP}
+rule WIRE {8*{rz 45} VERTEX {x 1 ry 90} CLOSE CAP}
+rule HEX {6*{rz 60} VERTEX {x 1 ry 90} CLOSE CAP}
+rule DRUM {MOVETO {} LINETO(ROUND) {z 1}}
+rule DISC {MOVETO {} LINETO(ROUND) {z .13}}
+rule NUT {MOVETO {} LINETO(HEX) {z .58}}
+rule ROD {MOVETO {ry 90 s .032} LINETO(WIRE) {z 31.25}}
+rule BAR {MOVETO {ry 90 s .0625} LINETO(WIRE) {z 16}}
+rule ROD_Z {MOVETO {s .04} LINETO(WIRE) {z 25}}
+rule BOLT {
+ DISC {material INK}
+ NUT {z .12 s .76 material GOLD}
+ DISC {z .55 s .33 material STEEL}
+}
+
+rule HOOP {MOVETO {rx 90 x 1} 48*{} LINETO(BAND) {ry -3.75 z .13080626 ry -3.75}}
+rule BAND {8*{rz 45} VERTEX {x .062 ry 90} CLOSE}
+rule RIM {MOVETO {rx 90 x 1} 48*{} LINETO(EDGE) {ry -3.75 z .13080626 ry -3.75}}
+rule EDGE {6*{rz 60} VERTEX {x .024 ry 90} CLOSE}
+rule LOOP {MOVETO {rx 90 x 1} 30*{} LINETO(BOW) {ry -6 z .20905693 ry -6}}
+rule BOW {10*{rz 36} VERTEX {x .188 ry 90} CLOSE}
+
+// Beaded tyres with two staggered banks of spokes and a knock-off hub.
+rule WHEEL {
+ CASING {}
+ TREAD_BLOCKS {}
+ HOOP {s .364 material INK}
+ HOOP {s .389 material BRASS}
+ RIMS {}
+ DRUM {z -.095 s .19 material PINE}
+}
+rule CASING {
+ MOVETO {rx 90 x .47 material RUBBER}
+ 56*{} LINETO(TYRE) {ry -3.2142857 z .05270622 ry -3.2142857}
+}
+rule TREAD_BLOCKS {
+ 52*{rz 6.92307692} GRIP {x .577 material TREAD}
+}
+rule RIMS {
+ 2*{ry 180} FACE {}
+}
+rule TYRE {
+ VERTEX {x -.1 y -.135 ry -90}
+ BEZIERTO(-.018,-.146,.089,-.146,.1,-.078,6)
+ BEZIERTO(.113,-.043,.113,.043,.1,.078,4)
+ BEZIERTO(.089,.146,-.018,.146,-.1,.135,6)
+ CLOSE
+}
+
+rule GRIP {MOVETO {z -.072 ry -2 s .011} LINETO(WIRE) {z 13}}
+rule FACE {
+ HOOP {z .095 s .369 material BRASS}
+ RIM {z .136 s .445 material IVORY}
+ RIM {z .13 s .492 material INK}
+ LACING {}
+ DISC {s .137 z .082 material BRASS}
+ HOOP {s .116 z .105 material GOLD}
+ DISC {s .095 z .108 material COPPER}
+ NUT {s .066 z .119 material NICKEL}
+}
+rule LACING {
+ 14*{rz 25.71428571} SPOKES {}
+}
+rule SPOKES {
+ ROD {x .076 z .081 rz 16 s .291 material NICKEL}
+ ROD {x .076 z .075 rz -16 s .291 material STEEL}
+}
+
+rule LADDER {
+ CROSSMEMBERS {}
+ 2*{ry 180} SILL {}
+}
+rule CROSSMEMBERS {
+ 2*{x 2.64} AXLETREE {x -3.96}
+}
+rule SILL {
+ ROD {x -1.77 y -.285 z .423 s 3.54 material PINE}
+ ROD {x -1.76 y -.22 z .49 s 3.52 material BRASS}
+ ROD {x -1.43 y .091 z .593 s 1.04 material GOLD}
+ 13*{x .25} NUT {x -1.75 y -.273 z .53 s .026 material GOLD}
+}
+
+rule AXLETREE {
+ ROD_Z {y -.16 z -1.06 s 2.12 material INK}
+ 2*{ry 180} TOWER {}
+}
+
+rule TOWER {
+ ROD_Z {y .555 z .375 s .932 material BRASS}
+ ROD_Z {y .568 z .38 s .91 material GOLD}
+ ROD_Z {z .505 y -.16 rx -46 s 1.005 material STEEL}
+ BAR {y -.165 z .73 rz 90 s .72 material JADE}
+ DRUM {y .492 z 1.28 rx -90 s .175 material PINE}
+ DISC {y .484 z 1.28 rx -90 s .193 material BRASS}
+ DISC {y .665 z 1.28 rx -90 s .18 material GOLD}
+ NUT {y .678 z 1.28 rx -90 s .078 material CHERRY}
+ MOVETO {y .51 z 1.28 rx 90 s .046 material INK}
+ LINETO(ROUND) {z 9.8}
+}
+
+rule UPRIGHT {
+ DRUM {y .02 rx -90 s .172 material JADE}
+ DISC {y .143 rx -90 s .181 material GOLD}
+ PLUNGER {}
+ BOLT {z .102 s .104}
+ DISC {z .167 s .07 material CHERRY}
+ MOVETO {z -.54 s .091 material STEEL}
+ LINETO(ROUND) {z 7}
+}
+rule PLUNGER {
+ MOVETO {y .11 rx -90 s .033 material NICKEL}
+ LINETO(ROUND) {z 14}
+}
+
+// The upper shell has a cockpit cut down behind the engine.
+rule SHELL {
+ FUSELAGE {}
+ HOOD {x .136 y .067 ry 90}
+ NOSE {x 2.01 y .075 ry 90}
+ COCKPIT {}
+ TAIL {x -1.274 y .055 ry -90}
+ ROUNDELS {}
+ LIGHTSET {x 1.912 y .208 z .62}
+ LIGHTSET {x 1.912 y .208 z -.62}
+}
+rule FUSELAGE {
+ MOVETO {x -2.215 y .07 ry 90 s .089 material JADE}
+ LINETO(HULL) {z .97 s 2.86}
+ LINETO(HULL) {z .88 s 1.7}
+ LINETO(HULL) {z .82 s 1.255}
+ LINETO(HULL) {z .67 s 1.079}
+ LINETO(HULL) {z 2.532}
+ LINETO(HULL) {z 1.73 s .966}
+ LINETO(HULL) {z .94 s .886}
+ LINETO(HULL) {z .227 s .893}
+}
+rule ROUNDELS {
+ BADGE {x -.45 z .59 y .056 s .278}
+ BADGE {x -.45 z -.59 y .056 ry 180 s .278}
+}
+rule HULL {
+ VERTEX {x -.97 y .27}
+ BEZIERTO(-.71,.358,.71,.358,.97,.27,10)
+ BEZIERTO(1.05,.14,1.04,-.343,.828,-.55,7)
+ BEZIERTO(.56,-.793,-.56,-.793,-.828,-.55,12)
+ BEZIERTO(-1.04,-.343,-1.05,.14,-.97,.27,7)
+ CLOSE CAP
+}
+
+rule HOOD {
+ COWL {}
+ STRAPS {}
+ ROD_Z {y .566 z .08 s 1.24 material GOLD}
+ VENTS {}
+ 9*{z .104} LOUVRE {x .58 y .145 z .275 ry 180}
+}
+rule COWL {
+ MOVETO {s .55 material JADE}
+ LINETO(BONNET) {z .08 s 1.07}
+ LINETO(BONNET) {z 1.95}
+ LINETO(BONNET) {z .88 s .905}
+ LINETO(BONNET) {z .33 s .91}
+}
+rule STRAPS {
+ 2*{z 1.13} BANDSTRAP {z -1.055}
+}
+rule VENTS {
+ 9*{z .104} LOUVRE {x -.58 y .145 z .275}
+}
+rule BONNET {
+ VERTEX {x -1 y 0}
+ BEZIERTO(-1,.74,-.69,.998,0,1,13)
+ BEZIERTO(.69,.998,1,.74,1,0,13)
+ VERTEX {x .98 y -.085}
+ VERTEX {x -.98 y -.085}
+ CLOSE CAP
+}
+
+rule BANDSTRAP {MOVETO {s .604 material BRASS} LINETO(BONNET) {z .065}}
+rule LOUVRE {MOVETO {x -.014 rx -75 s .019 material INK} LINETO(WIRE) {z 8.44}}
+rule TAIL {
+ FAIRING {}
+ MOVETO {z .46 x .31 s .078 material CHERRY}
+ LINETO(ROUND) {z 1.64}
+}
+rule FAIRING {
+ MOVETO {s .558 material JADE}
+ LINETO(BONNET) {z .57 s .87}
+ LINETO(BONNET) {z .83 s .65}
+ LINETO(BONNET) {z .65 s .51}
+}
+rule NOSE {
+ SURROUND {}
+ RADIATOR {}
+ GRILLE {}
+ RIM {z .121 s .39 material GOLD}
+ DISC {y .28 z .127 s .074 material CHERRY}
+ HOOP {y .28 z .14 s .074 material GOLD}
+ ROD {x -.704 y -.416 z .095 s 1.408 material BRASS}
+}
+rule SURROUND {
+ MOVETO {z -.123 s .47 material BRASS}
+ LINETO(OVAL) {z .38 s .965}
+ LINETO(OVAL) {z .042 s .91}
+}
+rule RADIATOR {
+ MOVETO {z .079 s .4 material BLACK}
+ LINETO(OVAL) {z .07}
+}
+rule GRILLE {
+ 11*{x .056} SLAT {x -.336 z .117 y .009 material NICKEL}
+}
+rule OVAL {32*{rz 11.25} VERTEX {x 1 ry 90} CLOSE CAP}
+rule SLAT {MOVETO {y -.29 rx -90 s .012} LINETO(WIRE) {z 48.33}}
+rule LIGHTSET {
+ BAR {x -.18 y -.204 rz 48 s .292 material BRASS}
+ HEADLAMP {}
+ HOOP {x .191 ry 90 s .171 material GOLD}
+ DISC {x .19 ry 90 s .153 material LAMP}
+}
+rule HEADLAMP {
+ MOVETO {ry 90 s .12 material BRASS}
+ LINETO(ROUND) {z .61 s 1.5}
+ LINETO(ROUND) {z .49}
+ LINETO(ROUND) {z .151 s .954}
+}
+rule BADGE {
+ DISC {material BRASS}
+ DISC {z .119 s .892 material IVORY}
+ RIM {z .234 s .832 material INK}
+ MOVETO {z .238 material PINE}
+ LINETO(SEVEN) {z .014}
+}
+
+rule SEVEN {
+ VERTEX {x -.4 y .56} VERTEX {x .435 y .56}
+ VERTEX {x .435 y .398} VERTEX {x -.075 y -.555}
+ VERTEX {x -.337 y -.555} VERTEX {x .167 y .344}
+ VERTEX {x -.4 y .344} CLOSE CAP
+}
+
+rule COCKPIT {
+ FOOTWELL {}
+ BACKREST {}
+ PIPING {}
+ COLUMN {}
+ HOOP {x -.257 y .57 rz -31 ry 90 s .229 material SADDLE}
+ WHEELCENTRE {x -.257 y .57 rz -31 ry 90}
+ WINDSHIELD {x .045 y .31 rz 12 ry 90}
+}
+rule FOOTWELL {
+ MOVETO {x -.657 y .201 rx -90 s .52 material SADDLE}
+ LINETO(WELL) {z .24}
+}
+rule BACKREST {
+ MOVETO {x -1.14 y .229 ry 90 s .374 material SADDLE}
+ LINETO(SEAT) {z .49}
+}
+rule PIPING {
+ 6*{z .115} PLEAT {x -.955 z -.4025 y .331 material SADDLE}
+}
+rule COLUMN {
+ MOVETO {x .135 y .33 rz -31 ry -90 s .039 material BRASS}
+ LINETO(WIRE) {z 12}
+}
+rule WELL {
+ VERTEX {x -.78 y -.94} VERTEX {x .78 y -.94}
+ VERTEX {x .78 y .94} VERTEX {x -.78 y .94} CLOSE CAP
+}
+
+rule SEAT {
+ VERTEX {x -1} VERTEX {x 1} VERTEX {x 1 y .966}
+ BEZIERTO(.95,1.53,-.95,1.53,-1,.966,12)
+ CLOSE CAP
+}
+
+rule PLEAT {MOVETO {rx -90 s .056} LINETO(ROUND) {z 5.9 s .94}}
+rule WHEELCENTRE {
+ CROSSPIECE {}
+ BOLT {s .057}
+}
+rule CROSSPIECE {
+ 3*{rz 120} BAR {s .23 material GOLD}
+}
+rule WINDSHIELD {
+ SCREEN {}
+ ROD {x -.465 s .93 material GOLD}
+ STANCHIONS {}
+ ROD {x -.46 y .447 s .92 material GOLD}
+}
+rule SCREEN {
+ MOVETO {s .466 material GLASS}
+ LINETO(PANE) {z .04}
+}
+rule STANCHIONS {
+ 2*{ry 180} ROD {x .46 rz 90 s .451 material GOLD}
+}
+rule PANE {VERTEX {x -1} VERTEX {x 1} VERTEX {x 1 y .97} VERTEX {x -1 y .97} CLOSE CAP}
+// Exposed, geared spring barrel. The ratchet winds before the wheels turn.
+rule BRACKET { BAR {s .966 material PINE} }
+rule ENGINE {
+ TRAIN {z .625}
+}
+
+rule TRAIN {
+ DISC {x .403 y .073 s .336 material BLACK}
+ HOOP {x .403 y .073 z .045 s .333 material BRASS}
+ BARREL {x .403 y .073 z .064}
+ MOVEMENT {x .014 y -.181 z .064 s .143}
+ BALANCE {x -.237 y -.305 z .062 s .129}
+ ESCAPE {x -.053 y -.008 z .107}
+ CRYSTAL {x .403 y .073 z .077 s .301 material GLASS}
+}
+
+rule CRYSTAL {RIM {}}
+rule BARREL : WIND {
+ MAINSPRING {material GOLD}
+ BOLT {z .021 s .075}
+ 32*{rz 11.25} TOOTH {x .302 s .044 material COPPER}
+}
+// Four turns of spring steel, each built from four rigid quarter arcs.
+// Winding increases the angle between sections. Retract the outer
+// seat to keep the tightening spiral centred on its arbor.
+rule SEAT_OFFSET spline {
+ FRAME(0) {x .278 rz 0}
+ FRAME(1) {x .262 rz 3.75}
+ FRAME(2) {x .248 rz 7.5}
+ FRAME(4) {x .251 rz 6.72}
+ FRAME(12) {x .272 rz 1.5}
+ FRAME(15) {x .278}
+ FRAME(16) {x .278}
+}
+rule FLEX * rotation(SEAT_OFFSET) : rotation(SEAT_OFFSET) { FRAME {} }
+rule MAINSPRING : SEAT_OFFSET { TURN_01 {s .278} }
+rule QUARTER {
+ MOVETO {rx -90}
+ 6*{} LINETO(RIBBON) {ry -7.5 z .259 ry -7.5 s .986}
+}
+rule TURN_01 { QUARTER {} TURN_02 {x -0.9472570 y 0.9688090 rz 90 s 0.9188857} }
+rule TURN_02 : FLEX { QUARTER {} TURN_03 {x -0.9472570 y 0.9688090 rz 90 s 0.9188857} }
+rule TURN_03 : FLEX { QUARTER {} TURN_04 {x -0.9472570 y 0.9688090 rz 90 s 0.9188857} }
+rule TURN_04 : FLEX { QUARTER {} TURN_05 {x -0.9472570 y 0.9688090 rz 90 s 0.9188857} }
+rule TURN_05 : FLEX { QUARTER {} TURN_06 {x -0.9472570 y 0.9688090 rz 90 s 0.9188857} }
+rule TURN_06 : FLEX { QUARTER {} TURN_07 {x -0.9472570 y 0.9688090 rz 90 s 0.9188857} }
+rule TURN_07 : FLEX { QUARTER {} TURN_08 {x -0.9472570 y 0.9688090 rz 90 s 0.9188857} }
+rule TURN_08 : FLEX { QUARTER {} TURN_09 {x -0.9472570 y 0.9688090 rz 90 s 0.9188857} }
+rule TURN_09 : FLEX { QUARTER {} TURN_10 {x -0.9472570 y 0.9688090 rz 90 s 0.9188857} }
+rule TURN_10 : FLEX { QUARTER {} TURN_11 {x -0.9472570 y 0.9688090 rz 90 s 0.9188857} }
+rule TURN_11 : FLEX { QUARTER {} TURN_12 {x -0.9472570 y 0.9688090 rz 90 s 0.9188857} }
+rule TURN_12 : FLEX { QUARTER {} TURN_13 {x -0.9472570 y 0.9688090 rz 90 s 0.9188857} }
+rule TURN_13 : FLEX { QUARTER {} TURN_14 {x -0.9472570 y 0.9688090 rz 90 s 0.9188857} }
+rule TURN_14 : FLEX { QUARTER {} TURN_15 {x -0.9472570 y 0.9688090 rz 90 s 0.9188857} }
+rule TURN_15 : FLEX { QUARTER {} TURN_16 {x -0.9472570 y 0.9688090 rz 90 s 0.9188857} }
+rule TURN_16 : FLEX { QUARTER {} }
+rule RIBBON {
+ VERTEX {x -.05 y -.046} VERTEX {x .05 y -.046}
+ VERTEX {x .05 y .046} VERTEX {x -.05 y .046} CLOSE CAP
+}
+
+rule TOOTH {MOVETO {z -.22} LINETO(LUG) {z .44}}
+rule LUG {
+ VERTEX {x -.66 y -.59} VERTEX {x .47 y -.31}
+ VERTEX {x .47 y .31} VERTEX {x -.66 y .59} CLOSE CAP
+}
+
+rule MOVEMENT : ROLL {
+ LOOP {s .85 material COPPER}
+ 5*{rz 72} BAR {s .8 material GOLD}
+ 15*{rz 24} TOOTH {x .957 s .27 material GOLD}
+ BOLT {s .25}
+}
+rule BALANCE : ~ROLL {
+ LOOP {s .88 material GOLD}
+ 3*{rz 120} BAR {s .91 material BRASS}
+ DISC {s .38 material CHERRY}
+ BOLT {s .18 z .08}
+}
+rule WINDING_KEY {
+ DRUM {y .07 rx -90 s .144 material PINE}
+ DISC {y .195 rx -90 s .168 material GOLD}
+ SPINDLE {y .22 rx -90 s .064 material BRASS}
+ HANDLE {y .617}
+}
+
+rule SPINDLE {MOVETO {} LINETO(ROUND) {z 6.4}}
+rule HANDLE : KEY_TURN {
+ LOOP {x .222 s .237 material BRASS}
+ LOOP {x -.222 s .237 material BRASS}
+ DRUM {y -.16 rx -90 s .085 material GOLD}
+ NUT {z .059 s .073 material CHERRY}
+}
+
+// Each coil is twelve hinged half turns. Opposing slopes give the
+// changing pitch while the circular wire keeps its cross section.
+rule BEND {
+ MOVETO {material GOLD}
+ 12*{} LINETO(SPRING_WIRE) {ry -7.5 z .04176838 ry -7.5}
+}
+
+rule SPRING_WIRE {8*{rz 45} VERTEX {x .027 ry 90} CLOSE CAP}
+// Guide positions are local hub heights. Angles make twelve .32 chords
+// span the tower-to-axle distance while keeping the wire thickness fixed.
+rule SLOPE {
+ K {y -.20 rz 7.786}
+ K {y -.54 rz 12.946}
+ K {y -.92 rz 18.858}
+}
+
+
+// A pallet rocks against the small gear. Its drive comes from the
+// horizontal projection of a pin on the reduction wheel.
+rule PHASE * EIGHT : EIGHT : EIGHT : EIGHT { FRAME {x 1} }
+rule PALLET_ARC { K {x -1 rz -12} K {x 1 rz 12} }
+rule TICK * PHASE : connect(PALLET_ARC) { FRAME {} }
+rule ESCAPE : rotation(TICK) {
+ BAR {x -.104 rz -26 s .208 material NICKEL}
+ BAR {x -.104 rz 72 s .079 material CHERRY}
+ ROD {x .082 y -.091 rz 76 s .059 material CHERRY}
+ BOLT {x -.022 y -.043 s .048}
+}
+
+// Translation and one sixteenth of the wheel angle share the same clock.
+rule DRIVE spline {
+ FRAME(0) {}
+ FRAME(1.25) {}
+ FRAME(2.16667) {x 0.00268 rz -0.01654}
+ FRAME(2.375) {x 0.02873 rz -0.17738}
+ FRAME(2.54167) {x 0.08376 rz -0.51713}
+ FRAME(2.70833) {x 0.18137 rz -1.1198}
+ FRAME(2.875) {x 0.33093 rz -2.0432}
+ FRAME(3) {x 0.48182 rz -2.97479}
+ FRAME(3.08333) {x 0.60231 rz -3.7187}
+ FRAME(3.20833) {x 0.81442 rz -5.02833}
+ FRAME(3.29167) {x 0.97744 rz -6.03485}
+ FRAME(3.41667) {x 1.25523 rz -7.74994}
+ FRAME(3.54167) {x 1.57347 rz -9.71476}
+ FRAME(3.625) {x 1.80816 rz -11.1638}
+ FRAME(3.70833) {x 2.06078 rz -12.72348}
+ FRAME(3.83333) {x 2.47278 rz -15.26723}
+ FRAME(3.91667) {x 2.76897 rz -17.09595}
+ FRAME(4.04167) {x 3.24429 rz -20.03064}
+ FRAME(4.20833) {x 3.93247 rz -24.27955}
+ FRAME(4.33333) {x 4.48577 rz -27.69563}
+ FRAME(4.5) {x 5.26641 rz -32.51543}
+ FRAME(4.625) {x 5.87873 rz -36.29594}
+ FRAME(4.75) {x 6.50877 rz -40.18587}
+ FRAME(5) {x 7.8 rz -48.15809}
+ FRAME(5.5) {x 10.4 rz -64.21079}
+ FRAME(6) {x 13 rz -80.26348}
+ FRAME(6.5) {x 15.6 rz -96.31618}
+ FRAME(7) {x 18.2 rz -112.36888}
+ FRAME(7.5) {x 20.8 rz -128.42157}
+ FRAME(8) {x 23.4 rz -144.47427}
+ FRAME(8.5) {x 26 rz -160.52697}
+ FRAME(9) {x 28.6 rz -176.57967}
+ FRAME(9.5) {x 31.2 rz -192.63236}
+ FRAME(10) {x 33.8 rz -208.68506}
+ FRAME(10.5) {x 36.4 rz -224.73776}
+ FRAME(11) {x 39 rz -240.79045}
+ FRAME(11.5) {x 41.6 rz -256.84315}
+ FRAME(12) {x 44.2 rz -272.89585}
+ FRAME(12.25) {x 45.49123 rz -280.86807}
+ FRAME(12.41667) {x 46.32759 rz -286.03185}
+ FRAME(12.625) {x 47.32339 rz -292.17999}
+ FRAME(12.79167) {x 48.06753 rz -296.77439}
+ FRAME(12.91667) {x 48.5893 rz -299.9959}
+ FRAME(13.04167) {x 49.07665 rz -303.00485}
+ FRAME(13.125) {x 49.38124 rz -304.88541}
+ FRAME(13.20833) {x 49.66891 rz -306.66153}
+ FRAME(13.33333) {x 50.06776 rz -309.12406}
+ FRAME(13.41667) {x 50.31144 rz -310.62855}
+ FRAME(13.5) {x 50.53712 rz -312.02197}
+ FRAME(13.625) {x 50.84184 rz -313.90331}
+ FRAME(13.75) {x 51.10626 rz -315.53589}
+ FRAME(13.83333) {x 51.26055 rz -316.48851}
+ FRAME(13.95833) {x 51.45998 rz -317.71982}
+ FRAME(14.04167) {x 51.57237 rz -318.41371}
+ FRAME(14.16667) {x 51.71178 rz -319.2744}
+ FRAME(14.25) {x 51.78644 rz -319.73537}
+ FRAME(14.375) {x 51.87339 rz -320.27221}
+ FRAME(14.54167) {x 51.94843 rz -320.73551}
+ FRAME(14.75) {x 51.99123 rz -320.99981}
+ FRAME(14.875) {x 51.99883 rz -321.04674}
+ FRAME(16) {x 52 rz -321.05394}
+}
+
+rule DOUBLE * rotation(DRIVE) : rotation(DRIVE) { FRAME {} }
+rule FOUR * DOUBLE : DOUBLE { FRAME {} }
+rule EIGHT * FOUR : FOUR { FRAME {} }
+rule ROLL * EIGHT : EIGHT { FRAME {} }
+rule WIND * WIND_BASE : WIND_BASE { FRAME {} }
+rule KEY_TURN * KEY_BASE : KEY_BASE { FRAME {} }
+rule WIND_BASE spline {
+ FRAME(0) {}
+ FRAME(0.42) {rz 84}
+ FRAME(0.94) {rz 181}
+ FRAME(1.44) {rz 270}
+ FRAME(2) {rz 360}
+ FRAME(3) {rz 345}
+ FRAME(4) {rz 301}
+ FRAME(5) {rz 247}
+ FRAME(6) {rz 193}
+ FRAME(7) {rz 139}
+ FRAME(8) {rz 85}
+ FRAME(9) {rz 31}
+ FRAME(10) {rz -23}
+ FRAME(11) {rz -77}
+ FRAME(12) {rz -131}
+ FRAME(13) {rz -179}
+ FRAME(14) {rz -204}
+ FRAME(15) {rz -212}
+ FRAME(16) {rz -212}
+}
+rule KEY_BASE spline {
+ FRAME(0) {}
+ FRAME(0.46) {ry 84}
+ FRAME(1) {ry 180}
+ FRAME(1.52) {ry 275}
+ FRAME(2) {ry 360}
+ FRAME(3) {ry 344}
+ FRAME(5) {ry 290}
+ FRAME(7) {ry 220}
+ FRAME(9) {ry 150}
+ FRAME(11) {ry 80}
+ FRAME(13) {ry 19}
+ FRAME(15) {}
+ FRAME(16) {}
+}
+
+// Damped heave, pitch and roll. The ballistic interval is 8.5 to 10 s.
+rule SUPPORT spline {
+ FRAME(0) {y 1.12}
+ FRAME(0.66667) {y 1.1066}
+ FRAME(1.66667) {y 1.0262}
+ FRAME(2) {y 1.016}
+ FRAME(2.08333) {y 1.02766 rz 0.05139}
+ FRAME(2.125) {y 1.04012 rz 0.11281}
+ FRAME(2.16667) {y 1.01045 rz 0.19557}
+ FRAME(2.20833) {y 0.95691 rz 0.29778}
+ FRAME(2.25) {y 0.96158 rz 0.41757}
+ FRAME(2.29167) {y 1.00651 rz 0.55309}
+ FRAME(2.375) {y 1.11941 rz 0.86377}
+ FRAME(2.45833) {y 1.16147 rz 1.21487}
+ FRAME(2.58333) {y 1.12517 rz 1.78454}
+ FRAME(2.70833) {y 1.10713 rz 2.36095}
+ FRAME(2.91667) {y 1.12439 rz 3.19941}
+ FRAME(3.08333) {y 1.11905 rz 3.62546}
+ FRAME(3.29167) {y 1.12019 rz 3.6842}
+ FRAME(3.79167) {y 1.12007 rz 2.44377 rx 6e-05}
+ FRAME(4.16667) {y 1.13418 rz 1.69303 rx -0.17799}
+ FRAME(4.33333) {y 1.18821 rz 3.51925 rx -0.09212}
+ FRAME(4.45833) {y 1.22195 rz 4.68197 rx 0.76642}
+ FRAME(4.58333) {y 1.19195 rz 3.12653 rx 0.94836}
+ FRAME(4.70833) {y 1.15212 rz 0.628 rx 0.09991}
+ FRAME(4.79167) {y 1.17224 rz -0.26433 rx -0.53997}
+ FRAME(4.875) {y 1.22893 rz -0.86394 rx -0.84885}
+ FRAME(4.95833) {y 1.27316 rz -1.63376 rx -0.37153}
+ FRAME(5.04167) {y 1.268 rz -1.8284 rx 0.48277}
+ FRAME(5.08333) {y 1.25141 rz -1.37852 rx 0.77016}
+ FRAME(5.125) {y 1.2334 rz -0.55283 rx 0.94558}
+ FRAME(5.20833) {y 1.21648 rz 1.66643 rx 1.14995}
+ FRAME(5.29167) {y 1.24305 rz 3.41585 rx 0.98738}
+ FRAME(5.33333) {y 1.26842 rz 3.83019 rx 0.66163}
+ FRAME(5.45833) {y 1.32132 rz 3.83474 rx -0.74604}
+ FRAME(5.58333) {y 1.28347 rz 2.74587 rx -1.32836}
+ FRAME(5.70833) {y 1.24029 rz -0.43209 rx -0.12051}
+ FRAME(5.79167) {y 1.24728 rz -2.94978 rx 0.9185}
+ FRAME(5.875) {y 1.278 rz -4.47016 rx 1.29927}
+ FRAME(5.95833) {y 1.3106 rz -4.30171 rx 1.01706}
+ FRAME(6.04167) {y 1.31861 rz -2.83273 rx 0.23724}
+ FRAME(6.125) {y 1.28864 rz -1.1667 rx -0.66478}
+ FRAME(6.16667) {y 1.2635 rz -0.50692 rx -0.94069}
+ FRAME(6.29167) {y 1.20844 rz 1.13725 rx -1.06606}
+ FRAME(6.375) {y 1.22927 rz 2.42566 rx -0.7971}
+ FRAME(6.41667) {y 1.25312 rz 2.89556 rx -0.45765}
+ FRAME(6.45833) {y 1.27654 rz 3.00966 rx 0.00694}
+ FRAME(6.54167) {y 1.2945 rz 1.91101 rx 0.94901}
+ FRAME(6.66667) {y 1.23569 rz -0.7986 rx 0.87056}
+ FRAME(6.70833) {y 1.21223 rz -1.25508 rx 0.51562}
+ FRAME(6.79167) {y 1.198 rz -1.51011 rx -0.3159}
+ FRAME(6.875) {y 1.24231 rz -1.58256 rx -1.12103}
+ FRAME(6.95833) {y 1.3113 rz -1.34271 rx -1.51862}
+ FRAME(7.04167) {y 1.34309 rz 0.0085 rx -1.22182}
+ FRAME(7.125) {y 1.31443 rz 1.96364 rx -0.53945}
+ FRAME(7.20833) {y 1.25498 rz 2.88334 rx 0.18506}
+ FRAME(7.33333) {y 1.19368 rz 0.84394 rx 0.71021}
+ FRAME(7.41667) {y 1.19399 rz -1.77116 rx 0.17015}
+ FRAME(7.54167) {y 1.22667 rz -4.87775 rx -1.02654}
+ FRAME(7.66667) {y 1.23204 rz -5.11994 rx -0.91225}
+ FRAME(7.79167) {y 1.18851 rz -2.98484 rx 0.19473}
+ FRAME(7.91667) {y 1.1332 rz -0.7941 rx 0.49641}
+ FRAME(8) {y 1.08023 rz -0.05035 rx 0.26297}
+ FRAME(8.20833) {y 0.93616 rz 0.08645 rx -0.06433}
+ FRAME(8.33333) {y 0.89104 rz -0.01189 rx -0.02212}
+ FRAME(8.375) {y 0.90751 rz -0.02114 rx -0.00825}
+ FRAME(8.41667) {y 0.98642 rz -0.02216 rx 0.00121}
+ FRAME(8.45833) {y 1.07705 rz -0.01834 rx 0.0063}
+ FRAME(8.58333) {y 1.17903 rz -0.00219 rx 0.00545}
+ FRAME(8.83333) {y 1.25803 rz 0.00104 rx -0.00094}
+ FRAME(9.25) {y 1.304 rz 2e-05 rx 4e-05}
+ FRAME(9.54167) {y 1.28162 rx -1e-05}
+ FRAME(9.70833) {y 1.2482}
+ FRAME(9.91667) {y 1.17897}
+ FRAME(9.95833) {y 1.15767}
+ FRAME(10) {y 1.12}
+ FRAME(10.04167) {y 0.94335 rz -1.58868}
+ FRAME(10.08333) {y 0.88058 rz -2.1532}
+ FRAME(10.125) {y 0.91196 rz -1.87098}
+ FRAME(10.20833) {y 1.08891 rz -0.27956}
+ FRAME(10.25) {y 1.1597 rz 0.35709 rx 2e-05}
+ FRAME(10.29167) {y 1.19431 rz 0.66853 rx 7e-05}
+ FRAME(10.33333) {y 1.19456 rz 0.67164 rx 0.00016}
+ FRAME(10.375) {y 1.17214 rz 0.47283 rx 3e-05}
+ FRAME(10.41667) {y 1.14174 rz 0.20778 rx -0.00154}
+ FRAME(10.45833) {y 1.11568 rz -0.00454 rx -0.00834}
+ FRAME(10.54167) {y 1.10018 rz 0.01263 rx -0.0727}
+ FRAME(10.66667) {y 1.15062 rz 1.37325 rx -0.32357}
+ FRAME(10.79167) {y 1.20077 rz 3.24692 rx 0.02265}
+ FRAME(10.95833) {y 1.19542 rz 3.28615 rx 0.97652}
+ FRAME(11.08333) {y 1.21033 rz 3.09915 rx 0.49906}
+ FRAME(11.20833) {y 1.2741 rz 2.87409 rx -0.90275}
+ FRAME(11.29167) {y 1.30528 rz 1.83758 rx -1.19804}
+ FRAME(11.375) {y 1.29646 rz 0.46859 rx -0.55995}
+ FRAME(11.41667) {y 1.27834 rz -0.18429 rx -0.05087}
+ FRAME(11.54167) {y 1.22094 rz -2.15291 rx 0.95787}
+ FRAME(11.625) {y 1.21328 rz -3.6456 rx 0.6069}
+ FRAME(11.75) {y 1.22978 rz -5.12923 rx -0.74262}
+ FRAME(11.875) {y 1.21479 rz -4.25385 rx -1.18527}
+ FRAME(12.04167) {y 1.1489 rz -1.21597 rx -0.01091}
+ FRAME(12.20833) {y 1.11695 rz -0.02916 rx 0.20932}
+ FRAME(12.58333) {y 1.12051 rz -1.0995 rx -0.01187}
+ FRAME(13.41667) {y 1.12 rz -2.86383 rx 5e-05}
+ FRAME(14.70833) {y 1.12 rz -0.25089}
+ FRAME(16) {y 1.12}
+}
+rule LEAP spline {
+ FRAME(0) {}
+ FRAME(5.66667) {}
+ FRAME(7.54167) {}
+ FRAME(8.16667) {}
+ FRAME(8.375) {}
+ FRAME(8.45833) {}
+ FRAME(8.5) {}
+ FRAME(8.54167) {y 0.26038 rz 2.00976}
+ FRAME(8.58333) {y 0.5201 rz 3.95845}
+ FRAME(8.625) {y 0.76662 rz 5.78687}
+ FRAME(8.66667) {y 0.99839 rz 7.43946}
+ FRAME(8.75) {y 1.41555 rz 10.02316}
+ FRAME(8.83333) {y 1.76944 rz 11.39792}
+ FRAME(8.91667) {y 2.05933 rz 11.39792}
+ FRAME(9.04167) {y 2.37357 rz 8.866}
+ FRAME(9.125) {y 2.50252 rz 5.78687}
+ FRAME(9.25) {y 2.57506}
+ FRAME(9.375) {y 2.50252 rz -5.78687}
+ FRAME(9.5) {y 2.28492 rz -10.02316}
+ FRAME(9.625) {y 1.92241 rz -11.57375}
+ FRAME(9.70833) {y 1.60047 rz -10.87577}
+ FRAME(9.83333) {y 0.99839 rz -7.43946}
+ FRAME(9.91667) {y 0.5201 rz -3.95845}
+ FRAME(9.95833) {y 0.26038 rz -2.00976}
+ FRAME(10) {}
+ FRAME(10.04167) {}
+ FRAME(10.08333) {}
+ FRAME(10.20833) {}
+ FRAME(10.66667) {}
+ FRAME(12) {}
+ FRAME(16) {}
+}
+
+// NF and NR are the near front and rear. FF and FR are the far pair.
+// Subtract the chassis mount height from the banked contact.
+// Project onto the vertical guide for the axle and the turn angle.
+rule NF_FOOT * FRONT { FRAME {z 1.02} }
+rule NF_MOUNT * position(DRIVE) : SUPPORT { FRAME {x 1.32 z 1.28} }
+rule NF_TRAVEL * position(NF_FOOT) : ~position(NF_MOUNT) { FRAME {y .58} }
+rule NF_ANGLE * NF_TRAVEL : connect(SLOPE) { FRAME {} }
+rule NF {
+ NF_HUB {}
+ NF_A {x .16 y .48}
+}
+rule NF_HUB : position(NF_ANGLE) {
+ UPRIGHT {}
+ TYRE_SPIN {z -0.26}
+}
+rule NF_A : rotation(NF_ANGLE) { BEND {} NF_B {x -.32 ry 180} }
+rule NF_B : rotation(NF_ANGLE) : rotation(NF_ANGLE) { BEND {} NF_C {x -.32 ry 180} }
+rule NF_C : rotation(NF_ANGLE) : rotation(NF_ANGLE) { BEND {} NF_D {x -.32 ry 180} }
+rule NF_D : rotation(NF_ANGLE) : rotation(NF_ANGLE) { BEND {} NF_E {x -.32 ry 180} }
+rule NF_E : rotation(NF_ANGLE) : rotation(NF_ANGLE) { BEND {} NF_F {x -.32 ry 180} }
+rule NF_F : rotation(NF_ANGLE) : rotation(NF_ANGLE) { BEND {} NF_G {x -.32 ry 180} }
+rule NF_G : rotation(NF_ANGLE) : rotation(NF_ANGLE) { BEND {} NF_H {x -.32 ry 180} }
+rule NF_H : rotation(NF_ANGLE) : rotation(NF_ANGLE) { BEND {} NF_I {x -.32 ry 180} }
+rule NF_I : rotation(NF_ANGLE) : rotation(NF_ANGLE) { BEND {} NF_J {x -.32 ry 180} }
+rule NF_J : rotation(NF_ANGLE) : rotation(NF_ANGLE) { BEND {} NF_K {x -.32 ry 180} }
+rule NF_K : rotation(NF_ANGLE) : rotation(NF_ANGLE) { BEND {} NF_L {x -.32 ry 180} }
+rule NF_L : rotation(NF_ANGLE) : rotation(NF_ANGLE) { BEND {} }
+
+rule NR_FOOT * REAR { FRAME {z 1.02} }
+rule NR_MOUNT * position(DRIVE) : SUPPORT { FRAME {x -1.32 z 1.28} }
+rule NR_TRAVEL * position(NR_FOOT) : ~position(NR_MOUNT) { FRAME {y .58} }
+rule NR_ANGLE * NR_TRAVEL : connect(SLOPE) { FRAME {} }
+rule NR {
+ NR_HUB {}
+ NR_A {x .16 y .48}
+}
+rule NR_HUB : position(NR_ANGLE) {
+ UPRIGHT {}
+ TYRE_SPIN {z -0.26}
+}
+rule NR_A : rotation(NR_ANGLE) { BEND {} NR_B {x -.32 ry 180} }
+rule NR_B : rotation(NR_ANGLE) : rotation(NR_ANGLE) { BEND {} NR_C {x -.32 ry 180} }
+rule NR_C : rotation(NR_ANGLE) : rotation(NR_ANGLE) { BEND {} NR_D {x -.32 ry 180} }
+rule NR_D : rotation(NR_ANGLE) : rotation(NR_ANGLE) { BEND {} NR_E {x -.32 ry 180} }
+rule NR_E : rotation(NR_ANGLE) : rotation(NR_ANGLE) { BEND {} NR_F {x -.32 ry 180} }
+rule NR_F : rotation(NR_ANGLE) : rotation(NR_ANGLE) { BEND {} NR_G {x -.32 ry 180} }
+rule NR_G : rotation(NR_ANGLE) : rotation(NR_ANGLE) { BEND {} NR_H {x -.32 ry 180} }
+rule NR_H : rotation(NR_ANGLE) : rotation(NR_ANGLE) { BEND {} NR_I {x -.32 ry 180} }
+rule NR_I : rotation(NR_ANGLE) : rotation(NR_ANGLE) { BEND {} NR_J {x -.32 ry 180} }
+rule NR_J : rotation(NR_ANGLE) : rotation(NR_ANGLE) { BEND {} NR_K {x -.32 ry 180} }
+rule NR_K : rotation(NR_ANGLE) : rotation(NR_ANGLE) { BEND {} NR_L {x -.32 ry 180} }
+rule NR_L : rotation(NR_ANGLE) : rotation(NR_ANGLE) { BEND {} }
+
+rule FF_FOOT * FRONT { FRAME {z -1.02} }
+rule FF_MOUNT * position(DRIVE) : SUPPORT { FRAME {x 1.32 z -1.28} }
+rule FF_TRAVEL * position(FF_FOOT) : ~position(FF_MOUNT) { FRAME {y .58} }
+rule FF_ANGLE * FF_TRAVEL : connect(SLOPE) { FRAME {} }
+rule FF {
+ FF_HUB {}
+ FF_A {x .16 y .48}
+}
+rule FF_HUB : position(FF_ANGLE) {
+ UPRIGHT {ry 180}
+ TYRE_SPIN {z 0.26}
+}
+rule FF_A : rotation(FF_ANGLE) { BEND {} FF_B {x -.32 ry 180} }
+rule FF_B : rotation(FF_ANGLE) : rotation(FF_ANGLE) { BEND {} FF_C {x -.32 ry 180} }
+rule FF_C : rotation(FF_ANGLE) : rotation(FF_ANGLE) { BEND {} FF_D {x -.32 ry 180} }
+rule FF_D : rotation(FF_ANGLE) : rotation(FF_ANGLE) { BEND {} FF_E {x -.32 ry 180} }
+rule FF_E : rotation(FF_ANGLE) : rotation(FF_ANGLE) { BEND {} FF_F {x -.32 ry 180} }
+rule FF_F : rotation(FF_ANGLE) : rotation(FF_ANGLE) { BEND {} FF_G {x -.32 ry 180} }
+rule FF_G : rotation(FF_ANGLE) : rotation(FF_ANGLE) { BEND {} FF_H {x -.32 ry 180} }
+rule FF_H : rotation(FF_ANGLE) : rotation(FF_ANGLE) { BEND {} FF_I {x -.32 ry 180} }
+rule FF_I : rotation(FF_ANGLE) : rotation(FF_ANGLE) { BEND {} FF_J {x -.32 ry 180} }
+rule FF_J : rotation(FF_ANGLE) : rotation(FF_ANGLE) { BEND {} FF_K {x -.32 ry 180} }
+rule FF_K : rotation(FF_ANGLE) : rotation(FF_ANGLE) { BEND {} FF_L {x -.32 ry 180} }
+rule FF_L : rotation(FF_ANGLE) : rotation(FF_ANGLE) { BEND {} }
+
+rule FR_FOOT * REAR { FRAME {z -1.02} }
+rule FR_MOUNT * position(DRIVE) : SUPPORT { FRAME {x -1.32 z -1.28} }
+rule FR_TRAVEL * position(FR_FOOT) : ~position(FR_MOUNT) { FRAME {y .58} }
+rule FR_ANGLE * FR_TRAVEL : connect(SLOPE) { FRAME {} }
+rule FR {
+ FR_HUB {}
+ FR_A {x .16 y .48}
+}
+rule FR_HUB : position(FR_ANGLE) {
+ UPRIGHT {ry 180}
+ TYRE_SPIN {z 0.26}
+}
+rule FR_A : rotation(FR_ANGLE) { BEND {} FR_B {x -.32 ry 180} }
+rule FR_B : rotation(FR_ANGLE) : rotation(FR_ANGLE) { BEND {} FR_C {x -.32 ry 180} }
+rule FR_C : rotation(FR_ANGLE) : rotation(FR_ANGLE) { BEND {} FR_D {x -.32 ry 180} }
+rule FR_D : rotation(FR_ANGLE) : rotation(FR_ANGLE) { BEND {} FR_E {x -.32 ry 180} }
+rule FR_E : rotation(FR_ANGLE) : rotation(FR_ANGLE) { BEND {} FR_F {x -.32 ry 180} }
+rule FR_F : rotation(FR_ANGLE) : rotation(FR_ANGLE) { BEND {} FR_G {x -.32 ry 180} }
+rule FR_G : rotation(FR_ANGLE) : rotation(FR_ANGLE) { BEND {} FR_H {x -.32 ry 180} }
+rule FR_H : rotation(FR_ANGLE) : rotation(FR_ANGLE) { BEND {} FR_I {x -.32 ry 180} }
+rule FR_I : rotation(FR_ANGLE) : rotation(FR_ANGLE) { BEND {} FR_J {x -.32 ry 180} }
+rule FR_J : rotation(FR_ANGLE) : rotation(FR_ANGLE) { BEND {} FR_K {x -.32 ry 180} }
+rule FR_K : rotation(FR_ANGLE) : rotation(FR_ANGLE) { BEND {} FR_L {x -.32 ry 180} }
+rule FR_L : rotation(FR_ANGLE) : rotation(FR_ANGLE) { BEND {} }
+rule TYRE_SPIN : ROLL { WHEEL {} }
+
+// A continuous chase camera. The side view keeps the suspension in profile.
+rule CAMERA { s .08 $Side*{} SIDE_EYE {} CHASE {} }
+rule FOCUS { s .08 $Side*{} SIDE_AIM {} FOLLOW {} }
+rule SIDE_EYE * position(DRIVE) : position(LEAP) { FRAME {y 1.77 z 9} }
+rule SIDE_AIM * position(DRIVE) : position(LEAP) { FRAME {y 1.09} }
+rule CHASE * position(DRIVE) : VIEW { FRAME {} }
+rule FOLLOW * position(DRIVE) : AIM { FRAME {} }
+rule VIEW spline {
+ FRAME(0) {x 4.93 y 3.01 z 6.66}
+ FRAME(2) {x 1.51 y 2.37 z 5.64}
+ FRAME(3.95) {x -3.12 y 2.86 z 6.04}
+ FRAME(5.5) {x -4.74 y 3.3 z 7.54}
+ FRAME(7.1) {x -.67 y 1.67 z 7.7}
+ FRAME(8.45) {x .51 y 2.76 z 11.1}
+ FRAME(9.25) {x 1.82 y 4.65 z 12.64}
+ FRAME(10) {x .6 y 3.28 z 11.43}
+ FRAME(11) {x 2.73 y 2.2 z 8.31}
+ FRAME(12.66) {x 5.77 y 2.1 z 6.8}
+ FRAME(14.55) {x 6.48 y 3.41 z 4.69}
+ FRAME(16) {x 4.11 y 2.89 z 5.61}
+}
+rule AIM spline {
+ FRAME(0) {y 1.13}
+ FRAME(2) {y 1.108}
+ FRAME(4.5) {x .32 y 1.11}
+ FRAME(6) {x .34 y 1.31}
+ FRAME(7.5) {x .4 y 1.14}
+ FRAME(8.3) {x .61 y 1.38}
+ FRAME(9.25) {x .38 y 2.57}
+ FRAME(10.16) {x .33 y 1.16}
+ FRAME(11.9) {x .17 y 1.22}
+ FRAME(14.1) {y 1.13}
+ FRAME(16) {y 1.12}
+}
+
+// A timber road over a blue-green stream. The short approach boards
+// follow the road grade. The break leaves both stringers exposed.
+material CEDAR {basecolor .48 .258 .137 reflectivity .018}
+material MAPLE {basecolor .573 .342 .191 reflectivity .017}
+material LARCH {basecolor .63 .409 .233 reflectivity .013}
+material GRAIN {basecolor .381 .202 .091 reflectivity .015}
+material PILE {basecolor .198 .086 .041 reflectivity .017}
+material POST {basecolor .333 .142 .056}
+material GRASS {basecolor .162 .391 .095 reflectivity .009}
+material JUNE {basecolor .511 .708 .194 reflectivity .005}
+material MOSS {basecolor .081 .265 .135 reflectivity .005}
+material WATER {basecolor .058 .494 .543 glossiness .67 reflectivity .095}
+material RIPPLE {basecolor .383 .836 .796}
+material SHADOW {basecolor .105 .052 .028 reflectivity .008}
+material SHADE {basecolor .252 .12 .058 reflectivity .008}
+
+rule STAGE {
+ SKY {}
+ DISTANT_ROAD {x -12.35 y -.022 ry 180}
+ DISTANT_ROAD {x 68.115 y -.022}
+ EDGEPOST {x -10 z -2.13}
+ EDGEPOST {x 34.8 z -2.13}
+ VERGE {x -40.05 y -.128}
+ VERGE {x 34.93 y -.128}
+ CHANNEL {x 29.89 y -1.87}
+ WEST_BANK {}
+ EAST_BANK {}
+ GIRDERS {x 27.54}
+ GIRDERS {x 32.21 ry 180}
+ RAILINGS {x -10 z -2.13}
+ RAILINGS {x 34.8 z -2.13}
+}
+rule WEST_BANK * WEST { PLANK {} }
+rule EAST_BANK * EAST { PLANK {} }
+rule PLANK 3 { BOARD {material MAPLE} }
+rule PLANK 3 { BOARD {material CEDAR} }
+rule PLANK 2 { BOARD {material LARCH} }
+rule BOARD {
+ DECK {}
+ NAIL {z 1.93}
+ NAIL {z -1.93}
+ STREAK {x -.08 z -1.123 y .001}
+}
+rule DECK {MOVETO {z -2.16} LINETO(DECK_P) {z 4.32}}
+rule DECK_P {
+ VERTEX {x -.122 y -.46} VERTEX {x .122 y -.46}
+ VERTEX {x .122 y -.013} VERTEX {x .112}
+ VERTEX {x -.112} VERTEX {x -.122 y -.013} CLOSE CAP
+}
+rule NAIL {MOVETO {rx -90 s .028 material STEEL} LINETO(HEX) {z .22}}
+rule STREAK 2 {}
+rule STREAK 1 { STAIN {material GRAIN} }
+rule STAIN {
+ VERTEX {rx -90} VERTEX {z .63 rx -90} VERTEX {x .011 z .63 rx -90}
+ VERTEX {z .63 rx -90} VERTEX {z 1.42 rx -90} VERTEX {z .63 x .011 rx -90}
+}
+rule VERGE {MOVETO {z -60 material GRASS} LINETO(BANK_P) {z 114}}
+rule BANK_P {
+ VERTEX {x 0 y -3} VERTEX {x 65 y -3} VERTEX {x 65}
+ VERTEX {} CLOSE CAP
+}
+rule CHANNEL {
+ POOL {material WATER}
+ 34*{z 1.1} RIPPLES {z -26 y .012}
+}
+rule POOL {
+ VERTEX {x -6 z -48 rx -90} VERTEX {x -6 z 20 rx -90} VERTEX {x 6 z 20 rx -90}
+ VERTEX {x -6 z -48 rx -90} VERTEX {x 6 z 20 rx -90} VERTEX {x 6 z -48 rx -90}
+}
+rule RIPPLES 1 { STAIN {x 1 ry 90 s 1.6 material RIPPLE} STAIN {x -3 ry 90 s 2.3 material RIPPLE} }
+rule RIPPLES 1 { STAIN {x -1 ry 90 s 2 material RIPPLE} }
+rule GIRDERS {
+ STRINGER {z -1.6}
+ STRINGER {z 1.6}
+ BROKEN {x .12 z .22 rz -42 material CEDAR}
+ BROKEN {x -.07 z -.83 rz -31 material MAPLE}
+ BROKEN {x -.12 z 1.62 rz -63 material LARCH}
+ EDGEPOST {x -.56 z -2.04}
+ EDGEPOST {x -.56 z 2.04}
+}
+rule STRINGER {
+ GIRDER {x -3.29 y -.284 material PILE}
+ PILING {x -.91 y -.27 material POST}
+ ROD {x -1 y -1.33 rz 46 s 1.38 material PILE}
+}
+rule GIRDER { MOVETO {z -.149} LINETO(GIRDER_P) {z .298} }
+rule GIRDER_P {
+ VERTEX {y -.25} VERTEX {x 3.6 y -.25} VERTEX {x 3.6} VERTEX {} CLOSE CAP
+}
+rule PILING { MOVETO {rx 90 s .196} LINETO(WIRE) {z 11} }
+rule BROKEN {MOVETO {ry 90 s .72} LINETO(DECK_P) {z .95} LINETO(DECK_P) {z .45 s .2}}
+rule EDGEPOST {
+ STUMP {material POST}
+ HAT {y .494 material BRASS}
+ RED {y .325 material CHERRY}
+}
+rule STUMP {MOVETO {y -.33 rx -90 s .096} LINETO(WIRE) {z 8.8}}
+rule HAT {MOVETO {rx -90 s .108} LINETO(WIRE) {z .47} LINETO(WIRE) {z .36 s .45}}
+rule RED {MOVETO {rx -90 s .101} LINETO(WIRE) {z 1.3}}
+rule RAILINGS {14*{x 2.36} FENCE {}}
+rule FENCE {
+ STUMP {material POST}
+ HAT {y .488 material IVORY}
+ BOARDRAIL {x -2.36 y .309 material GRAIN}
+ BOARDRAIL {x -2.36 y .093 material POST}
+}
+rule BOARDRAIL {MOVETO {ry 90 s .061} LINETO(WIRE) {z 38.8}}
+// Nearest points on the same road used to build the deck. Carry the
+// banking to both tyres before measuring their height at each corner.
+rule ROAD { WEST {} EAST {} }
+rule FRONT_X * position(DRIVE) { FRAME {x 1.32} }
+rule REAR_X * position(DRIVE) { FRAME {x -1.32} }
+rule FRONT * FRONT_X : connect(ROAD) { FRAME {} }
+rule REAR * REAR_X : connect(ROAD) { FRAME {} }
+
+// Each short section of the shadow follows the tangent and bank
+// beneath it. Lift the contact patches out of view during the leap.
+rule CONTACTS : LIFT_OFF {
+ FRONT_MARKS {}
+ REAR_MARKS {}
+ SHADE_BEHIND5 {}
+ SHADE_BEHIND4 {}
+ SHADE_BEHIND3 {}
+ SHADE_BEHIND2 {}
+ SHADE_BEHIND1 {}
+ SHADE_MID {}
+ SHADE_AHEAD1 {}
+ SHADE_AHEAD2 {}
+ SHADE_AHEAD3 {}
+ SHADE_AHEAD4 {}
+ SHADE_AHEAD5 {}
+}
+rule FRONT_MARKS : FRONT { MARKS {} }
+rule REAR_MARKS : REAR { MARKS {} }
+rule MARKS {
+ SMUDGE {z 1.02 y .021}
+ SMUDGE {z -1.02 y .021}
+}
+rule PATCH { MOVETO {} LINETO(PATCH_P) {z .003} }
+rule PATCH_P {
+ VERTEX {x -.262}
+ BEZIERTO(-.262,-.948,-.166,-.947,0,-.947,6)
+ BEZIERTO(.166,-.947,.262,-.948,.262,0,6)
+ BEZIERTO(.262,.948,.166,.947,0,.947,6)
+ BEZIERTO(-.166,.947,-.262,.948,-.262,0,6)
+ CLOSE CAP
+}
+rule BEHIND5 * position(DRIVE) { FRAME {x -1.6} }
+rule DECK_BEHIND5 * BEHIND5 : connect(ROAD) { FRAME {y .024} }
+rule SHADE_BEHIND5 : DECK_BEHIND5 { PATCH {rx -90 s 0.73 material SHADE} }
+rule BEHIND4 * position(DRIVE) { FRAME {x -1.28} }
+rule DECK_BEHIND4 * BEHIND4 : connect(ROAD) { FRAME {y .024} }
+rule SHADE_BEHIND4 : DECK_BEHIND4 { PATCH {rx -90 s 0.825 material SHADE} }
+rule BEHIND3 * position(DRIVE) { FRAME {x -0.96} }
+rule DECK_BEHIND3 * BEHIND3 : connect(ROAD) { FRAME {y .024} }
+rule SHADE_BEHIND3 : DECK_BEHIND3 { PATCH {rx -90 s 0.84 material SHADE} }
+rule BEHIND2 * position(DRIVE) { FRAME {x -0.64} }
+rule DECK_BEHIND2 * BEHIND2 : connect(ROAD) { FRAME {y .024} }
+rule SHADE_BEHIND2 : DECK_BEHIND2 { PATCH {rx -90 s 0.93 material SHADE} }
+rule BEHIND1 * position(DRIVE) { FRAME {x -0.32} }
+rule DECK_BEHIND1 * BEHIND1 : connect(ROAD) { FRAME {y .024} }
+rule SHADE_BEHIND1 : DECK_BEHIND1 { PATCH {rx -90 s 0.98 material SHADE} }
+rule MID * position(DRIVE) { FRAME {x 0.0} }
+rule DECK_MID * MID : connect(ROAD) { FRAME {y .024} }
+rule SHADE_MID : DECK_MID { PATCH {rx -90 s 1 material SHADE} }
+rule AHEAD1 * position(DRIVE) { FRAME {x 0.32} }
+rule DECK_AHEAD1 * AHEAD1 : connect(ROAD) { FRAME {y .024} }
+rule SHADE_AHEAD1 : DECK_AHEAD1 { PATCH {rx -90 s 0.98 material SHADE} }
+rule AHEAD2 * position(DRIVE) { FRAME {x 0.64} }
+rule DECK_AHEAD2 * AHEAD2 : connect(ROAD) { FRAME {y .024} }
+rule SHADE_AHEAD2 : DECK_AHEAD2 { PATCH {rx -90 s 0.93 material SHADE} }
+rule AHEAD3 * position(DRIVE) { FRAME {x 0.96} }
+rule DECK_AHEAD3 * AHEAD3 : connect(ROAD) { FRAME {y .024} }
+rule SHADE_AHEAD3 : DECK_AHEAD3 { PATCH {rx -90 s 0.84 material SHADE} }
+rule AHEAD4 * position(DRIVE) { FRAME {x 1.28} }
+rule DECK_AHEAD4 * AHEAD4 : connect(ROAD) { FRAME {y .024} }
+rule SHADE_AHEAD4 : DECK_AHEAD4 { PATCH {rx -90 s 0.825 material SHADE} }
+rule AHEAD5 * position(DRIVE) { FRAME {x 1.6} }
+rule DECK_AHEAD5 * AHEAD5 : connect(ROAD) { FRAME {y .024} }
+rule SHADE_AHEAD5 : DECK_AHEAD5 { PATCH {rx -90 s 0.73 material SHADE} }
+rule LIFT_OFF {205*{} K {} 35*{} K {y -3.2} 145*{} K {}}
+rule SMUDGE {
+ SPOT {rx -90 s .31 material SHADE}
+ SPOT {rx -90 z .002 s .263 material SHADOW}
+}
+rule SPOT {MOVETO {} LINETO(SHADOW_P) {z .006}}
+rule SHADOW_P {
+ VERTEX {x -1}
+ BEZIERTO(-1,-.737,1,-.737,1,0,9)
+ BEZIERTO(1,.737,-1,.737,-1,0,9) CLOSE CAP
+}
+rule SKY {MOVETO {x 20 y -8 rx -90 s 80 material HAZE} LINETO(DOME) {z 1.5}}
+material HAZE {basecolor .35 .64 .91 emission .32 .56 .82 reflectivity .008}
+rule DOME {48*{rz 7.5} VERTEX {x 1 ry 90} CLOSE CAP}
+
+// The orchard is built from tiers of pink blossom, with small individual
+// flowers under the canopy and an older blue-green ridge behind it.
+material PETAL {basecolor .996 .446 .542 emission .164 .063 .069}
+material BLOOM {basecolor .958 .245 .342 emission .093 .024 .035}
+material PINK {basecolor 1 .763 .781 emission .236 .14 .125}
+material CORAL {basecolor .737 .158 .214}
+material BARK {basecolor .133 .067 .054 reflectivity .015}
+material SPRUCE {basecolor .088 .253 .178}
+material TEA {basecolor .142 .378 .194}
+material FERN {basecolor .456 .666 .075 reflectivity .004}
+material LEMON {basecolor 1 .582 .044 emission .17 .043 .005}
+material SKYBLUE {basecolor .211 .463 .504 emission .133 .167 .195}
+material DISTANT {basecolor .356 .543 .67 emission .28 .382 .399}
+material HILL {basecolor .245 .423 .37 emission .139 .214 .182}
+material CLOUD {basecolor .89 .916 .92 emission .825 .821 .715}
+material SHINGLE {basecolor .247 .289 .285}
+material CHALK {basecolor .89 .848 .67}
+rule GARDEN {
+ RANGE {}
+ OLD_ORCHARD {}
+ ROW {x -16.98 z -5.3}
+ ROW {x 34 z -5.44}
+ SHRUBS {x -16 z -2.985}
+ SHRUBS {x 34 z -2.85}
+ FLOWERS {x -9 y -.129 z 2.45}
+ FLOWERS {x 34.93 y -.129 z 2.55}
+ FLOWERS {x -9 y -.123 z -2.31}
+ FLOWERS {x 35 y -.128 z -2.4}
+ RIVERBED {x 25.11 y -1.834}
+ RIVERBED {x 34.76 y -1.834 ry 180}
+ LILIES {x 27.1 y -1.851 z 3.5}
+ LILIES {x 31.7 y -1.853 z -5 ry 45}
+ LILIES {x 26.3 y -1.848 z -11 s 1.26}
+ LILIES {x 33.25 y -1.855 z 2.38 s .87}
+ SHOWER {}
+ SCATTER {x -5 z 1.7 y .016}
+ SCATTER {x 46 z 1.68 y .017}
+ SCATTER {x -5 z -1.65 y .016}
+ SCATTER {x 46 z -1.7 y .016}
+}
+rule RANGE {
+ FAR_HILLS {x -70 y -3 z -40 material DISTANT}
+ FAR_HILLS {x -53 y -3 z 31 ry 90 material DISTANT}
+ FAR_HILLS {x 80 y -2 z 40 ry 90 material DISTANT}
+ ROLLS {x -54 z -24 y -1 material HILL}
+ ROLLS {x 78 z 32 y -1 ry 90 material HILL}
+ ROLLS {x -33 z 24 y -1 ry 90 material HILL}
+ PUFFS {x -50 z -33 y 10 material CLOUD}
+ PUFFS {x -42 z 14 y 11 ry 90 material CLOUD}
+ PUFFS {x 79 z 13 y 9 ry 90 material CLOUD}
+}
+rule FAR_HILLS {10*{x 15} RIDGE {}}
+rule RIDGE 1 {MOUND {s 12.21}}
+rule RIDGE 2 {MOUND {z 3 s 16.44}}
+rule RIDGE 1 {MOUND {z -5 s 20.25}}
+rule ROLLS {18*{x 7.4} RISE {}}
+rule RISE 1 {MOUND {s 6.36}}
+rule RISE 1 {MOUND {z 1.77 s 9.7}}
+rule RISE 1 {MOUND {z -1.63 s 7.21}}
+rule PUFFS {9*{x 15} STRATUS {}}
+rule STRATUS 1 {}
+rule STRATUS 1 {MOUND {s 3.4} MOUND {x 3 y .11 s 2.1} MOUND {x -2.9 s 2.46}}
+rule MOUND {
+ MOVETO {rx -90 z -.28 s .73}
+ LINETO(CROWN) {z .41 s 1.37}
+ LINETO(CROWN) {z .209 s .89}
+ LINETO(CROWN) {z .208 s .71}
+ LINETO(CROWN) {z .18 s .46}
+ LINETO(CROWN) {z .16 s .046}
+}
+rule CROWN {11*{rz 32.7272727} VERTEX {x 1 ry 90} CLOSE CAP}
+rule OLD_ORCHARD {
+ WOOD {x -32 z -11}
+ WOOD {x 71 z 19 ry 90}
+ WOOD {x -17 z 15 ry 90}
+}
+rule WOOD {29*{x 3.03} GROUP {y -.2}}
+rule GROUP 3 { CYPRESS {s .79 material SPRUCE} CYPRESS {x .87 z -1.3 s 1.31 material TEA} }
+rule GROUP 2 { CYPRESS {z -3 s 1.36 material HILL} MOUND {s 2.32 material TEA} }
+rule GROUP 2 { MOUND {s 3.21 material SKYBLUE} }
+rule CYPRESS {
+ MOVETO {rx -90 s .668}
+ LINETO(CROWN) {z 1.6 s 1.3}
+ LINETO(CROWN) {z 1.63 s .851}
+ LINETO(CROWN) {z 1.91 s .524}
+ LINETO(CROWN) {z 1.835 s .048}
+}
+rule ROW {7*{x 5.37} CHERRY_TREE {y -.14}}
+rule CHERRY_TREE 1 {SAPLING {z -.93 s 1.22 ry 29}}
+rule CHERRY_TREE 1 {SAPLING {z .554 s .889 ry 148}}
+rule CHERRY_TREE 2 {SAPLING {s 1.025 ry -18}}
+rule SAPLING {
+ MOUND {s 1.09 material MOSS}
+ SPOT {z -.16 y .026 rx -90 s 1.862 material MOSS}
+ MOUND {z .469 s .779 material FERN}
+ TRUNK {material BARK}
+ FORKS {y 1.48 x -.085}
+ SPRAY {x -.03 y 3.47 z -.03 s 1.35}
+}
+rule TRUNK {
+ MOVETO {rx -90 s .312}
+ LINETO(WIRE) {z 1.13 s .764 ry -7}
+ LINETO(WIRE) {z 5 s .84 ry 13}
+ LINETO(WIRE) {z 5 s .676 ry 3}
+ LINETO(WIRE) {z 6.86 s .445}
+}
+rule FORKS {4*{ry 138} BOUGH {}}
+rule BOUGH 2 { LIMB {s .922 rz -14} }
+rule BOUGH 1 { LIMB {s 1.22 rz 5} }
+rule BOUGH 2 { LIMB {s 1.096 rz -3} }
+rule LIMB {
+ BRANCH {material BARK}
+ SPRAY {x 1.44 y 1.191}
+ SPRAY {x .726 y 1.705 s .883}
+}
+rule BRANCH {
+ TWIG {x .72 y .643 rx -90 ry 2 s .064}
+ ARMATURE {x .67 y .61 rx -90 ry 62 s .081}
+ MOVETO {rx -90 ry 46 s .133}
+ LINETO(WIRE) {z 7.18 s .72}
+}
+rule TWIG {MOVETO {} LINETO(WIRE) {z 8 ry -3 s .77} LINETO(WIRE) {z 9 s .52}}
+rule ARMATURE {MOVETO {} LINETO(WIRE) {z 7.6 ry -43 s .759} LINETO(WIRE) {z 6 s .536}}
+rule SPRAY {
+ MOUND {s .962 y -.192 material BLOOM}
+ MOUND {s .916 y .071 material PETAL}
+ MOUND {s .572 y .37 z .134 material PINK}
+ MOUND {s .574 y .149 x .566 z -.26 material PINK}
+ MOUND {s .469 y -.08 x -.31 z .592 material PETAL}
+ 8*{ry 137.5077} FLORETS {}
+}
+rule FLORETS 1 { STAR {x .837 y .26 rz 54 s .121 material PINK} }
+rule FLORETS 1 { STAR {x .928 y -.061 rz 78 s .094 material PINK} }
+rule FLORETS 1 { STAR {x .828 y -.29 rz 110 s .117 material PINK} }
+rule STAR {
+ 5*{ry 72} LOBE {}
+}
+rule LOBE {
+ VERTEX {y -.032 rx -90}
+ VERTEX {x -.31 z .6 y .21 rx -90}
+ VERTEX {z 1 y .34 rx -90}
+ VERTEX {y -.032 rx -90}
+ VERTEX {z 1 y .34 rx -90}
+ VERTEX {x .31 z .6 y .21 rx -90}
+}
+rule SHRUBS {26*{x 1.47} CLUMP {y -.13}}
+rule CLUMP 1 { MOUND {z -.45 s 1.01 material TEA} MOUND {s .71 x -.336 material JUNE} }
+rule CLUMP 1 { MOUND {z -.52 s 1.23 material SPRUCE} MOUND {s .61 x .316 material FERN} }
+rule CLUMP 1 { MOUND {z -1.06 s 1.34 material FERN} }
+rule FLOWERS {55*{x .605} BED {}}
+rule BED 1 { HERB {s 1.18 z .14} DAISY {x .186 s .767 material IVORY} }
+rule BED 2 { HERB {} DAISY {material IVORY} DAISY {x .146 z .22 s 1.216 material LEMON} }
+rule BED 1 { HERB {s 1.59} DAISY {x -.123 z -.076 s 1.412 material BLOOM} }
+rule BED 1 { HERB {s .7} }
+rule HERB 1 { TUFT {material FERN} }
+rule HERB 1 { TUFT {material JUNE} }
+rule HERB 1 { TUFT {material MOSS} }
+rule TUFT {
+ 9*{ry 137.51} LEAF {}
+}
+rule LEAF 1 { BLADE {rz 26} }
+rule LEAF 2 { BLADE {rz 64 s .804} }
+rule LEAF 2 { BLADE {rz 47 s 1.21} }
+rule BLADE {
+ VERTEX {z -.05 rx -90} VERTEX {x .41 y .08 rx -90} VERTEX {x .116 z .061 y .066 rx -90}
+ VERTEX {z -.05 rx -90} VERTEX {x .116 z .061 y .066 rx -90} VERTEX {rx -90}
+}
+rule DAISY {
+ STEM {rx -90 s .015 material MOSS}
+ STAR {y .348 s .133 rz 24}
+ POLLEN {y .353 s .05 material LEMON}
+}
+rule STEM {MOVETO {} LINETO(HEX) {z 24 s .61}}
+rule POLLEN {MOVETO {rx -90} LINETO(HEX) {z .62}}
+rule RIVERBED {20*{z 2} STONES {z -25}}
+rule STONES 1 {MOUND {s .864 material SHINGLE} MOUND {s .671 x .64 z -.25 material CHALK}}
+rule STONES 1 {MOUND {s 1.182 material SHINGLE} REEDS {x .817}}
+rule REEDS {6*{ry 137.5} STEM {s .026 rz 16 material FERN}}
+rule LILIES {
+ PAD {s .61 material MOSS}
+ PAD {z .62 x .33 s .44 material TEA}
+ PAD {x -.72 z -.135 s .36 material FERN}
+ STAR {y .036 s .225 material PINK}
+}
+rule PAD {MOVETO {rx -90} LINETO(CROWN) {z .012}}
+rule SCATTER {26*{x .322} FLURRY {}}
+rule FLURRY 1 {LOBE {s .138 ry 57 material PINK}}
+rule FLURRY 1 {LOBE {s .108 ry -143 z .23 material PINK} LOBE {x .117 s .122 ry 19 material BLOOM}}
+rule FLURRY 2 {LOBE {s .125 ry 164 z -.297 material PETAL}}
+rule FLURRY 1 {}
+rule SHOWER {
+ 9*{x 6.11} DRIFT {x -7 z -1.47}
+}
+rule DRIFT {
+ sample(FLUTTER, 0) {x 1.13 z -.457}
+ sample(FLUTTER, 18) {x -.72 z -.143}
+ sample(FLUTTER, 43) {x -1.27 z .837}
+ sample(FLUTTER, 71) {x .439 z -.79}
+ sample(FLUTTER, 87) {x 1.883 z .279}
+}
+rule FLUTTER : FLOAT { LOBE {s .151 material PETAL} }
+rule FLOAT cyclic spline {
+ FRAME(0) {y 4.77}
+ FRAME(.56) {x .34 y 3.48 rz 106}
+ FRAME(1.13) {x .128 y 2.911 z .36 rz 207}
+ FRAME(1.76) {x .621 y 2.27 z .76 rz 304}
+ FRAME(2.46) {x 1.21 y 1.366 z .59 rz 409}
+ FRAME(3.12) {x 1.84 y .728 z 1.225 rz 516}
+ FRAME(3.61) {x 1.62 y .182 z 1.64 rz 620}
+ FRAME(4) {x 2.06 y -.43 z 1.91 rz 713}
+}
+rule DISTANT_ROAD {
+ VERTEX {z -2.16 rx -90 material CEDAR}
+ VERTEX {z 2.16 rx -90 material CEDAR}
+ VERTEX {z 2.16 x 25 rx -90 material CEDAR}
+ VERTEX {z -2.16 rx -90 material CEDAR}
+ VERTEX {z 2.16 x 25 rx -90 material CEDAR}
+ VERTEX {z -2.16 x 25 rx -90 material CEDAR}
+}
+
+// Banked stations for the two halves of the causeway.
+rule WEST spline {
+ FRAME(0) {x -12.25}
+ FRAME(0.04167) {x -12}
+ FRAME(0.08333) {x -11.75}
+ FRAME(0.20833) {x -11}
+ FRAME(0.58333) {x -8.75}
+ FRAME(1.75) {x -1.75}
+ FRAME(2.375) {x 2}
+ FRAME(2.75) {x 4.25 y 0.00328 rz 0.88863 rx -0.03827}
+ FRAME(2.83333) {x 4.75 y 0.02491 rz 4.8129 rx -0.35091}
+ FRAME(2.875) {x 5 y 0.05329 rz 8.20052 rx -0.61441}
+ FRAME(2.91667) {x 5.25 y 0.09629 rz 11.04973 rx -0.66625}
+ FRAME(2.95833) {x 5.5 y 0.14692 rz 11.23508 rx -0.15847}
+ FRAME(3) {x 5.75 y 0.18931 rz 7.29322 rx 0.82566}
+ FRAME(3.04167) {x 6 y 0.206 rz 0.0016 rx 1.68419}
+ FRAME(3.08333) {x 6.25 y 0.18933 rz -7.28131 rx 2.24307}
+ FRAME(3.125) {x 6.5 y 0.14709 rz -11.16575 rx 2.12062}
+ FRAME(3.16667) {x 6.75 y 0.09723 rz -10.72374 rx 1.24556}
+ FRAME(3.20833) {x 7 y 0.05728 rz -7.01441 rx 0.51124}
+ FRAME(3.25) {x 7.25 y 0.03809 rz -1.59262 rx 0.13147}
+ FRAME(3.29167) {x 7.5 y 0.0437 rz 4.05386 rx -0.11521}
+ FRAME(3.33333) {x 7.75 y 0.07092 rz 7.84247 rx -0.58547}
+ FRAME(3.375) {x 8 y 0.10617 rz 7.36137 rx -1.31707}
+ FRAME(3.41667) {x 8.25 y 0.12861 rz 2.32009 rx -1.84523}
+ FRAME(3.45833) {x 8.5 y 0.12515 rz -3.59713 rx -1.71929}
+ FRAME(3.5) {x 8.75 y 0.1029 rz -5.71397 rx -1.09936}
+ FRAME(3.54167) {x 9 y 0.08228 rz -3.07524 rx -0.47132}
+ FRAME(3.58333) {x 9.25 y 0.07924 rz 1.77954 rx 0.01949}
+ FRAME(3.625) {x 9.5 y 0.09694 rz 6.08015 rx 0.59873}
+ FRAME(3.70833) {x 10 y 0.17144 rz 9.77359 rx 2.31353}
+ FRAME(3.75) {x 10.25 y 0.21395 rz 9.27342 rx 2.38074}
+ FRAME(3.79167) {x 10.5 y 0.25088 rz 7.29074 rx 2.02436}
+ FRAME(3.875) {x 11 y 0.285 rz 0.00042 rx 0.35855}
+ FRAME(3.95833) {x 11.5 y 0.2509 rz -7.28375 rx -1.55108}
+ FRAME(4.04167) {x 12 y 0.17158 rz -9.77271 rx -2.40592}
+ FRAME(4.125) {x 12.5 y 0.0948 rz -6.91821 rx -0.92407}
+ FRAME(4.20833) {x 13 y 0.06052 rz -0.53236 rx 0.09493}
+ FRAME(4.29167) {x 13.5 y 0.08515 rz 5.5674 rx 1.00638}
+ FRAME(4.33333) {x 13.75 y 0.11189 rz 6.25152 rx 1.58738}
+ FRAME(4.375) {x 14 y 0.13626 rz 4.47719 rx 1.91191}
+ FRAME(4.41667) {x 14.25 y 0.14816 rz 0.75992 rx 1.686}
+ FRAME(4.45833) {x 14.5 y 0.14249 rz -3.22775 rx 0.95501}
+ FRAME(4.5) {x 14.75 y 0.12263 rz -5.3936 rx 0.10218}
+ FRAME(4.54167) {x 15 y 0.10018 rz -4.25711 rx -0.51934}
+ FRAME(4.58333) {x 15.25 y 0.09064 rz 0.40857 rx -0.93167}
+ FRAME(4.625) {x 15.5 y 0.10668 rz 7.00048 rx -1.44501}
+ FRAME(4.66667) {x 15.75 y 0.15001 rz 12.06719 rx -2.16036}
+ FRAME(4.70833) {x 16 y 0.20588 rz 12.07896 rx -2.1159}
+ FRAME(4.75) {x 16.25 y 0.24725 rz 5.70846 rx -1.45506}
+ FRAME(4.79167) {x 16.5 y 0.25059 rz -4.32684 rx -0.53533}
+ FRAME(4.83333) {x 16.75 y 0.21249 rz -12.16761 rx 0.47965}
+ FRAME(4.875) {x 17 y 0.1515 rz -14.23877 rx 1.281}
+ FRAME(4.91667) {x 17.25 y 0.09365 rz -11.1461 rx 1.17339}
+ FRAME(4.95833) {x 17.5 y 0.05645 rz -5.6117 rx 0.81143}
+ FRAME(5) {x 17.75 y 0.04404 rz -0.23717 rx 0.60163}
+ FRAME(5.04167) {x 18 y 0.05248 rz 3.87323 rx 0.55186}
+ FRAME(5.08333) {x 18.25 y 0.07612 rz 6.7429 rx 0.41879}
+ FRAME(5.125) {x 18.5 y 0.11002 rz 8.51542 rx -0.05412}
+ FRAME(5.20833) {x 19 y 0.18733 rz 8.05413 rx -1.86095}
+ FRAME(5.25) {x 19.25 y 0.21755 rz 5.47842 rx -2.32447}
+ FRAME(5.29167) {x 19.5 y 0.23352 rz 1.68499 rx -2.37442}
+ FRAME(5.33333) {x 19.75 y 0.23169 rz -2.50691 rx -2.0019}
+ FRAME(5.375) {x 20 y 0.21247 rz -6.1111 rx -1.2732}
+ FRAME(5.45833) {x 20.5 y 0.14109 rz -9.08823 rx 0.58735}
+ FRAME(5.54167) {x 21 y 0.06838 rz -6.87621 rx 0.89806}
+ FRAME(5.66667) {x 21.75 y 0.01278 rz -1.98263 rx 0.12225}
+ FRAME(5.79167) {x 22.5 y 0.00118 rz -0.2462 rx -0.00889}
+ FRAME(6.16667) {x 24.75}
+ FRAME(6.45833) {x 26.5}
+ FRAME(6.58333) {x 27.25}
+ FRAME(6.625) {x 27.5}
+}
+rule EAST spline {
+ FRAME(0) {x 32.25}
+ FRAME(0.04167) {x 32.5}
+ FRAME(0.125) {x 33}
+ FRAME(0.41667) {x 34.75}
+ FRAME(0.79167) {x 37 y 0.00068 rz 0.21188 rx -0.00067}
+ FRAME(0.875) {x 37.5 y 0.00729 rz 1.69565 rx -0.08365}
+ FRAME(0.95833) {x 38 y 0.03966 rz 6.14775 rx -0.5615}
+ FRAME(1) {x 38.25 y 0.07195 rz 8.38995 rx -0.84403}
+ FRAME(1.04167) {x 38.5 y 0.11063 rz 8.76866 rx -0.79842}
+ FRAME(1.08333) {x 38.75 y 0.14475 rz 6.29503 rx -0.20541}
+ FRAME(1.125) {x 39 y 0.16266 rz 1.71896 rx 0.75336}
+ FRAME(1.16667) {x 39.25 y 0.16039 rz -2.44842 rx 1.58112}
+ FRAME(1.20833) {x 39.5 y 0.14553 rz -3.76412 rx 1.94}
+ FRAME(1.25) {x 39.75 y 0.1325 rz -1.72058 rx 1.91216}
+ FRAME(1.29167) {x 40 y 0.13322 rz 2.17024 rx 1.7272}
+ FRAME(1.33333) {x 40.25 y 0.15083 rz 5.65022 rx 1.38632}
+ FRAME(1.375) {x 40.5 y 0.17973 rz 7.131 rx 0.63035}
+ FRAME(1.41667) {x 40.75 y 0.20973 rz 6.16222 rx -0.3833}
+ FRAME(1.5) {x 41.25 y 0.23578 rz -0.92036 rx -2.03779}
+ FRAME(1.58333) {x 41.75 y 0.19447 rz -7.79767 rx -2.30651}
+ FRAME(1.625) {x 42 y 0.15668 rz -9.11546 rx -1.70949}
+ FRAME(1.66667) {x 42.25 y 0.11654 rz -8.90192 rx -0.70395}
+ FRAME(1.75) {x 42.75 y 0.05072 rz -5.74574 rx 0.29749}
+ FRAME(1.83333) {x 43.25 y 0.01603 rz -2.40804 rx 0.22089}
+ FRAME(1.95833) {x 44 y 0.00156 rz -0.32084 rx 0.0127}
+ FRAME(2.25) {x 45.75 rz -0.00014}
+ FRAME(2.79167) {x 49}
+ FRAME(4.375) {x 58.5}
+ FRAME(5.41667) {x 64.75}
+ FRAME(5.79167) {x 67}
+ FRAME(5.91667) {x 67.75}
+ FRAME(5.95833) {x 68}
+}

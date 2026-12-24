@@ -1982,6 +1982,54 @@
         "pngSHA256": "8a2dd7ea54dd8c516dac791fcf932c820d42290bcae49da3ad0a522d69b8d434",
         "webp": "./thumbnails/5c7974c65185ed26561cea6d2882977d8fe3be95c54bca9e57180a64e42ab734.webp"
       }
+    },
+    "mechanical/springtail.mdg": {
+      "sourceSHA256": "c5be2a92b1fc604fa84af0a70547c51820cfe98a885d3610267c0cd56d1f65ae",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "25fa80da4c8d2f3ac75631113b4df5f7ed18609860fc692cf871aca73b958df4",
+        "webp": "./thumbnails/3d136c8dadaa521df53236a45f9998550963c009125effa3d66028f45dbdff06.webp"
+      }
+    },
+    "mechanical/vesper.mdg": {
+      "sourceSHA256": "ab4051b2daee3b5681b0c15ed949b6a2c591c8895c5c4dcf078ad5f2c3afdcee",
+      "dependencies": {},
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "41c53dba3abf314434f32671513a7c225b0157785a5f83dea9af52170bf91d1c",
+        "webp": "./thumbnails/c00e8e0b6c081f45908efe6ccb1a15c7afe13c3105f4455e2dccb804b76290f9.webp"
+      }
+    },
+    "mechanical/vesper-soft.scene.json": {
+      "sourceSHA256": "4fc5dfbd225aa30b911749b32ac0bc268b1c44704003c2193c5684ffcc3d4623",
+      "dependencies": {
+        "mechanical/vesper-soft/Hangar.hdr": "425172381c168e4d01cd8881a14a08de1cdb23216db73717b8173f27da93566c",
+        "mechanical/vesper-soft/Twill.png": "fcd53f999df43abf4adb0b40e3758b88a7c4560d905634245d5a481d18c9711f",
+        "mechanical/vesper-soft/Mesh.png": "b810051c1b98ef962e602cff5e41d0159b77b291570abefef617eacb571ca3c7",
+        "mechanical/vesper-soft/Tyre.png": "22572481ac18aef0ec12cbfdd7d969d50423ac3f96b76a16d21eb8688ee7042b",
+        "mechanical/vesper-soft/Livery.png": "9305f5c4b768f869dd0891dd2a9ee5dbf83c0645a931affde90abd8822f6471b",
+        "mechanical/vesper-soft/Spine.png": "822b19b654ff488014b6baafdf76bbc1f7b97153c930599037faf3ad0c4d249f",
+        "mechanical/vesper-soft/Windscreen.png": "0531739e3eba0ad01dfea7d66a920bbddd4d7814b9f67cf2fe1c43139d8bcbc3",
+        "mechanical/vesper-soft/Side.png": "11c7c85f385bda932152b084a6d7d1e5ad3c29cbb2d58fd821d60c5c2b92ba41",
+        "mechanical/vesper-soft/Armor.png": "2b1f216b45a42e84711db10fada1d39fdb9eb0918c2bd0721d81938768d3b86f",
+        "mechanical/vesper-soft/RimBand.png": "817c7ef08921ac036d192cb1bbc0f7b6da06c57e58c063bd680fdd389bb0ee76",
+        "mechanical/vesper-soft/Brush.png": "d4df57a0c75e8e3cb853e54059f05da3f06f238cbca636d91c316641636970d2"
+      },
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "8c64b9438e5d9edaec680594258f11db94df9c31e1b23eae2114de60342f8211",
+        "webp": "./thumbnails/137b56a10ecd23f1492ff2a1a603f45352e38bcb16d76c4fa0f948d80068ea0f.webp"
+      }
     }
   }
 }

@@ -146,3 +146,5 @@
 | RND-R192 | 0980-automatic-raster-preview.md | Verified | webapp | `modeler-playground/test/browser.test.mjs` |
 | RND-R195 | 0990-studio-textures.md | Verified | webapp | `modeler-playground/test/browser.test.mjs` |
 | RND-R199 | 1000-raster-hdr.md | Verified | webapp | `modeler-playground/test/browser.test.mjs` |
+| RND-R200 | 1040-gallery-floor-shadows.md | Implemented | webapp | `modeler-playground/test/conformance/render/studio.test.ts` |
+| RND-R201 | 1040-gallery-floor-shadows.md | Implemented | webapp | `modeler-playground/test/conformance/render/studio.test.ts` |
