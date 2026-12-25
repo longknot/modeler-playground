@@ -1,4 +1,4 @@
-import { studioRaster, withFloorShadows } from './studio';
+import { rasterShadows, shadowControls, withShadows } from './studio';
 import { bundledURL } from './bundled-url';
 import type {MeshResources} from '../../modeler-v2/src/meshes/index.js';
 import { cameraNeedsReset } from './reset-view';
@@ -63,8 +63,16 @@ const showEditorEl = el<HTMLButtonElement>('show-editor');
 const showGalleryEl = el<HTMLButtonElement>('show-gallery');
 let workspacePane: 'editor' | 'gallery' | 'assets' | null = 'gallery';
 let acceptedSample = '';
-const studioSample = 'mechanical/vesper-soft.scene.json';
-let studioSelected = false;
+const shadows = shadowControls((value) => {
+  if (sourceLoading || initializing) {
+    shadows.load(workingManifest.render?.shadows);
+    return;
+  }
+  workingManifest = withShadows(workingManifest, value);
+  fontLoadVersion++;
+  refreshAssets();
+  restartRenderer(parameterPlayback());
+});
 const gallery = createGallery((sample) => { sampleEl.value = sample; void loadSample(sample); });
 function showWorkspacePane(pane: 'editor' | 'gallery' | 'assets' | null): void {
   workspacePane = pane;
@@ -151,6 +159,7 @@ let fontLoadVersion = 0;
 let fontResourcesDisposed = false;
 const bundledFontEl = el<HTMLSelectElement>('bundled-font');
 let assetPanel:ReturnType<typeof createAssetPanel>|undefined;
+let activeShadows: string | undefined;
 let workingManifest: SceneManifest = {version:1,source:sourceURI('')};
 let manifestBaseURL = location.href;
 let saveGeneration = 0;
@@ -478,6 +487,7 @@ function watchTraceProgress(backend: WebGPUPathTracerBackend, generation: number
 
 function updateCompileButton(): void {
   compileEl.disabled = sourceLoading || initializing;
+  shadows.setBusy(compileEl.disabled);
   for (const control of document.querySelectorAll<HTMLInputElement | HTMLSelectElement>(
     '#params input, #params select, #presets select',
   )) control.disabled = compileEl.disabled || view === null;
@@ -520,7 +530,7 @@ async function startWebGPU(surface: HTMLCanvasElement, options: WebGPUBackendOpt
   }
 }
 
-async function initializeRenderer(): Promise<void> {
+async function initializeRenderer(playback?: PlaybackSnapshot): Promise<void> {
   const generation = ++rendererGeneration;
   const surface = canvas;
   const technology = backendEl.value;
@@ -530,6 +540,10 @@ async function initializeRenderer(): Promise<void> {
   const imageOptions=names.length?{images:Object.fromEntries(names.filter(name=>Object.hasOwn(textureImages,name)).map(name=>[name,textureImages[name]!]))}:{};
   const variant = selectShader(sceneShaders, useShaders.checked, technology, names.length > 0 || !!environment);
   const customShader = variant.shaders || variant.shader;
+  shadows.display(technology, !!customShader);
+  activeShadows = JSON.stringify(workingManifest.render?.shadows);
+  const profile = rasterShadows(workingManifest, technology, !!customShader);
+  const shadowOptions = profile ? { shadows: profile } : {};
   shaderStatus.textContent = customShader ? '' : variant.message;
   useShaders.title = customShader ? variant.message : 'Use the shaders assigned to this scene';
   const label = backendLabel();
@@ -588,18 +602,17 @@ async function initializeRenderer(): Promise<void> {
           ? await startWebGPU(surface, {
               materialPreview: !variant.shader && !environment,
               ...imageOptions,
+              ...shadowOptions,
               ...(variant.shader ? { shader: variant.shader } : {}),
               ...(environment ? { environmentMap: environment } : {}),
             })
           : createWebGL2Backend(surface, {
               materialPreview: !variant.shaders && !environment,
               ...imageOptions,
+              ...shadowOptions,
               ...(environment ? { environmentMap: environment } : {}),
               ...(variant.shaders ? { shaders: variant.shaders } : {}),
             });
-    if (technology === 'webgl2' && studioSelected && environment) {
-      backend = withFloorShadows(surface, backend);
-    }
     if (generation !== rendererGeneration) {
       backend.dispose();
       return;
@@ -656,7 +669,7 @@ async function initializeRenderer(): Promise<void> {
         error instanceof RenderError &&
         (error.code === 'RND-E007' || (!customShader && error.code === 'RND-E002'))) {
       backendEl.value = 'webgl2';
-      switchBackend();
+      restartRenderer(playback);
       return;
     }
     renderer = null;
@@ -673,12 +686,15 @@ async function initializeRenderer(): Promise<void> {
     if (generation === rendererGeneration) {
       initializing = false;
       updateCompileButton();
-      if (view !== null && !sourceLoading) compile();
+      if (view !== null && !sourceLoading) compile('source', playback);
     }
   }
 }
 
 function switchBackend(): void {
+  restartRenderer();
+}
+function restartRenderer(playback?: PlaybackSnapshot): void {
   cancelParameterUpdate();
   cancelPendingResize();
   stopTraceProgress();
@@ -710,7 +726,7 @@ function switchBackend(): void {
   history.replaceState(null, '', url);
   setSourceState('Starting', 'warn');
   previewNote(`Starting ${backendLabel()} preview…`);
-  void initializeRenderer();
+  void initializeRenderer(playback);
 }
 
 function showDiagnostics(result: CompileResult): void {
@@ -746,14 +762,8 @@ function showDiagnostics(result: CompileResult): void {
   }
 }
 
-function compile(reason: 'source' | 'parameters' = 'source'): void {
+function compile(reason: 'source' | 'parameters' = 'source', playback?: PlaybackSnapshot): void {
   if (compileEl.disabled) return;
-  if (studioSelected && acceptedSample !== studioSample) {
-    studioSelected = false;
-    backendEl.value = studioRaster(automaticRaster, true, false, backendEl.value);
-    switchBackend();
-    return;
-  }
   const preserveParameterControls = compiledSource === editor.value;
   const restore = reason === 'parameters' && preserveParameterControls
     ? parameterPlayback()
@@ -782,7 +792,7 @@ function compile(reason: 'source' | 'parameters' = 'source'): void {
     const result = active.compile(editor.value);
     lightingCommitted = result.ok;
     showDiagnostics(result);
-    if (result.ok) configurePlayback(active, editor.value, restore);
+    if (result.ok) configurePlayback(active, editor.value, playback ?? restore);
     else disablePlayback();
     if (preserveParameterControls && result.ok) syncParamControls(active);
     else {
@@ -924,7 +934,23 @@ function paramControl(param: ParamMetadata, values: Params): HTMLElement {
   output.textContent = String(value);
   range.addEventListener('input', () => {
     output.textContent = range.value;
-    setParams({ [param.name]: range.valueAsNumber }, { slider: true });
+    const patch = { [param.name]: range.valueAsNumber };
+    // A pending ordinary edit already has a compile scheduled. Keep its full
+    // override map together, including any joint changes made in the meantime.
+    if (!param.live || !canExport || pendingParameters !== null || !view || sourceLoading) {
+      setParams(patch, { slider: true });
+      return;
+    }
+    try {
+      view.setLiveParams(patch);
+      currentParams = { ...currentParams, ...patch };
+      documentVersion++;
+      const preset = presetsEl.querySelector('select');
+      if (preset) preset.value = '';
+    } catch (error) {
+      syncParamControls(view);
+      setStatus(`Pose update failed: ${formatError(error)}`, 'error');
+    }
   });
   row.append(output, range);
   return row;
@@ -1118,10 +1144,7 @@ function openSource(source: string, name: string, bundledSample = false, environ
   else url.searchParams.delete('sample');
   history.replaceState(null, '', url);
   acceptedSample = bundledSample ? name : '';
-  const nextStudio = acceptedSample === studioSample;
-  backendEl.value = studioRaster(automaticRaster, studioSelected, nextStudio, backendEl.value);
-  const studioChanged = studioSelected !== nextStudio;
-  studioSelected = nextStudio;
+  shadows.load(workingManifest.render?.shadows);
   sampleEl.value = acceptedSample;
   gallery.select(acceptedSample);
   documentNameEl.textContent = name;
@@ -1137,7 +1160,7 @@ function openSource(source: string, name: string, bundledSample = false, environ
     backendEl.value = 'pathtracer';
   }
   refreshAssets();
-  if (studioChanged || resetShader || selectTracer || environmentChanged || textureSwitch) {
+  if (activeShadows !== JSON.stringify(workingManifest.render?.shadows) || resetShader || selectTracer || environmentChanged || textureSwitch) {
     switchBackend();
   } else compile();
 }

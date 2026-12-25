@@ -33,10 +33,16 @@ give Preview the whole workspace. Both buttons are unselected in this state;
 click either to show its pane. Every reload returns to Gallery, including direct
 sample links.
 
-**Vesper IX — Soft Shadows** selects WebGL2 in automatic mode. The gallery
-adds a floor shadow to the HDR preview and PNG export. Choose WebGL2 if you
-previously selected WebGPU. The shadow pass belongs to the bundled preview.
-Recompiling edited source or opening a saved scene uses the standard renderer.
+**Shadows** in the Preview pane applies to WebGPU and WebGL2 raster rendering.
+Choose **Contact** for an existing horizontal floor and set **Ground Y** in
+world coordinates. **PCSS** uses the position and radius of direct lights
+for shadows between surfaces, including self-shadowing. Larger map sizes
+improve fine detail at the cost of GPU memory and rendering time. Scene
+shader overrides and ray tracing use their own lighting.
+
+**Vesper IX — Soft Shadows** uses Contact with moving parts and fixed map
+bounds. Changes to the controls are saved with the scene and survive editing
+and PNG export. A standalone MDG carries geometry and animation only.
 
 The gallery reads titles, descriptions, tags and preview URLs from
 `public/samples/gallery.json`. All cards are searchable immediately. The grid
@@ -110,11 +116,52 @@ or file clears the map; source edits, quality changes and renderer switching ret
 the active map. Choose **WebGPU** or **WebGL2** for raster lighting or **Ray tracing**
 for traced visibility. Direct raster links add `backend=webgpu`, for example
 `?backend=webgpu&sample=environments/01-studio-metals.scene.json`.
-Raster uses approximate diffuse illumination, rough reflections and single-interface
-glass without shadows or reflections of other scene objects. Use `backend=webgl2` to open a scene directly in WebGL2.
+Raster uses approximate diffuse illumination, rough environment reflections
+and single-interface glass. Enable **Shadows** for contact or direct-light
+shadows. Reflections of other objects require ray tracing. Use `backend=webgl2`
+to open a scene directly in WebGL2.
 
 `npm run build` type-checks and produces a static build in `dist/`.
 
+
+### Showcase
+
+Run `npm run dev` and open [Showcase](http://localhost:5174/showcase/) or
+follow **Showcase** in the gallery. The editor stays at the site root.
+The showcase uses still images until you launch an experience. Each entry
+has its own HTML document, so refresh and direct links work on static hosting.
+
+[Halcyon](http://localhost:5174/showcase/halcyon/) shares its scene manifest,
+MDG and textures with the Sci-Fi gallery sample. Select a starting view on the
+showcase page, or link directly to `showcase/halcyon/?view=Observatory`.
+Arrows or WASD walk and turn, Q/E strafe, Shift runs and dragging looks around.
+On touch screens, hold an arrow and drag the scene. H toggles the HUD and R
+or **Reset** returns to the selected view. The walkthrough provides WebGL2
+reflections, lighting effects, collision handling and the map. **Open in
+playground** opens the editable scene at its default camera.
+
+The two silent animation players use the same HDR maps, models and textures as
+the gallery. Both open paused at the selected preview frame. Use the timeline
+or chapter buttons to inspect a pose, change cameras at that time, or choose
+¼×, ½× or normal playback. Outside controls, Space plays or pauses and the
+left and right arrows step one frame. H hides or restores the interface and R
+resets the launch view.
+
+- [Vingslag](http://localhost:5174/showcase/vingslag/) follows the dragonfly in
+  Cinematic, Chase and Macro views. Adjust mist, defocus and sunlight. The lens
+  uses the 24 fps LOOK track for focus and the four authored shot boundaries.
+- [Vesper IX](http://localhost:5174/showcase/vesper/) offers Hero, Profile and
+  Rig views. Drag to orbit. Choose a paint swatch and Hangar, Showroom or Night
+  lighting. The display shader recolors the red range, including livery accents.
+  The original materials and textures stay intact.
+
+To add an experience, register its gallery sample, slug and preset previews in
+`showcase/entries.ts`, place the previews in `public/showcase/previews/` and
+create `showcase/<slug>/index.html` with its own entry script. Vite builds the
+registered documents together. Use document-relative URLs throughout. The
+Pages smoke test checks preview selection, launch, refresh, controls and editor
+links under both supported mounts. The library revision used by Pages must
+include live camera controls and WebGL2 effects (SPEC-1070 through SPEC-1090).
 
 ### GitHub CI and Pages
 
@@ -764,9 +811,14 @@ If the font cannot load, the toolbar keeps its text labels.
 The top-right Actions menu contains Compile and STL/PNG exports. Hover over the
 scene to reveal presets and vertically stacked parameters; use the Parameters
 button to pin the overlay on touch or with a keyboard. Escape dismisses it.
-Sliders update their readouts immediately. The preview rebuilds after a 100 ms
+Sliders update their readouts immediately. Declare a bounded joint with
+`param live float Elbow = 0 [-120, 120]` and apply it with `rz $Elbow`.
+Dragging the slider moves the joint and its descendants while playback and
+exports stay active. This requires a fully rigid model.
+
+For ordinary sliders the preview rebuilds after a 100 ms
 pause in slider input, with exports disabled until the preview is current.
-Parameter and preset edits hold the current frame during the update. Playback
+Ordinary parameter and preset edits hold the current frame during the update. Playback
 resumes from that time if it was running, and paused scenes stay paused.
 Editing one control keeps the other values. Choosing a preset applies its
 assignments and restores defaults for parameters it omits.

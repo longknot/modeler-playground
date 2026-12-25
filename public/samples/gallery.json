@@ -268,29 +268,10 @@
       "thumbnail": "./thumbnails/3d136c8dadaa521df53236a45f9998550963c009125effa3d66028f45dbdff06.webp"
     },
     {
-      "sample": "mechanical/vesper.mdg",
-      "manifest": "./mechanical/vesper.scene.json",
-      "title": "Vesper IX — Conversion Sequence",
-      "description": "A scarlet supercar unfolds into a robot in a circular hangar. The front axles pivot onto the shoulders and the doors become arm guards. Choose Rig to see the linked knees, elbows and wheel mounts.",
-      "tags": [
-        "mechanical",
-        "car",
-        "supercar",
-        "robot",
-        "transformation",
-        "animation",
-        "connect",
-        "linkage",
-        "spline"
-      ],
-      "alt": "Vesper IX — Conversion Sequence rendered at the start of the scene",
-      "thumbnail": "./thumbnails/c00e8e0b6c081f45908efe6ccb1a15c7afe13c3105f4455e2dccb804b76290f9.webp"
-    },
-    {
       "sample": "mechanical/vesper-soft.scene.json",
       "manifest": "./mechanical/vesper-soft.scene.json",
       "title": "Vesper IX — Soft Shadows",
-      "description": "A metallic supercar unfolds into a robot. WebGL2 projects soft shadows from the moving wheels, chassis and feet onto the hangar floor. Try the Rig preset to see the linkage.",
+      "description": "A metallic supercar unfolds into a robot. Soft contact shadows follow the wheels, chassis and feet across the hangar floor. Try the Rig preset to see the linkage.",
       "tags": [
         "car",
         "robot",
@@ -302,10 +283,11 @@
         "metallic",
         "HDR",
         "shadows",
-        "WebGL2"
+        "WebGL2",
+        "WebGPU"
       ],
       "alt": "Vesper IX — Soft Shadows rendered at the start of the scene",
-      "thumbnail": "./thumbnails/137b56a10ecd23f1492ff2a1a603f45352e38bcb16d76c4fa0f948d80068ea0f.webp"
+      "thumbnail": "./thumbnails/cffeed44fd6d107027b92f29d60dc02d6f7bd4c4b96153d1f9d7c5f9f6afb750.webp"
     },
     {
       "sample": "motion/pendulum.mdg",
@@ -1310,6 +1292,23 @@
       ],
       "alt": "Jellyfish Medusa rendered at the start of the scene",
       "thumbnail": "./thumbnails/bdde7f11a749621797ffb776e88e922c498c3cc4fe3c76e913911f1927dd0e22.webp"
+    },
+    {
+      "sample": "sci-fi/halcyon.scene.json",
+      "manifest": "./sci-fi/halcyon.scene.json",
+      "title": "Halcyon",
+      "description": "Walk the orbital station on Deck 07. Switch camera presets or launch the interactive showcase.",
+      "tags": [
+        "sci-fi",
+        "space",
+        "station",
+        "halcyon",
+        "walkthrough",
+        "textures",
+        "camera"
+      ],
+      "alt": "Halcyon rendered at the start of the scene",
+      "thumbnail": "./thumbnails/0ed8ed4e9a8282c17ecb342dd4a052dd5ae029fe9f88df7eb5c698b38dbcd398.webp"
     },
     {
       "sample": "sci-fi/01-orbital-ring-station.mdg",

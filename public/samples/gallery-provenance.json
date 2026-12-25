@@ -1995,18 +1995,6 @@
         "webp": "./thumbnails/3d136c8dadaa521df53236a45f9998550963c009125effa3d66028f45dbdff06.webp"
       }
     },
-    "mechanical/vesper.mdg": {
-      "sourceSHA256": "ab4051b2daee3b5681b0c15ed949b6a2c591c8895c5c4dcf078ad5f2c3afdcee",
-      "dependencies": {},
-      "renderer": "webgl2",
-      "time": 0,
-      "width": 192,
-      "height": 192,
-      "thumbnail": {
-        "pngSHA256": "41c53dba3abf314434f32671513a7c225b0157785a5f83dea9af52170bf91d1c",
-        "webp": "./thumbnails/c00e8e0b6c081f45908efe6ccb1a15c7afe13c3105f4455e2dccb804b76290f9.webp"
-      }
-    },
     "mechanical/vesper-soft.scene.json": {
       "sourceSHA256": "4fc5dfbd225aa30b911749b32ac0bc268b1c44704003c2193c5684ffcc3d4623",
       "dependencies": {
@@ -2027,8 +2015,36 @@
       "width": 192,
       "height": 192,
       "thumbnail": {
-        "pngSHA256": "8c64b9438e5d9edaec680594258f11db94df9c31e1b23eae2114de60342f8211",
-        "webp": "./thumbnails/137b56a10ecd23f1492ff2a1a603f45352e38bcb16d76c4fa0f948d80068ea0f.webp"
+        "pngSHA256": "d25e3fa64d9d114185b19293d5ab0cbe8e8a3c3e143a94ad933f309faee4cfe1",
+        "webp": "./thumbnails/cffeed44fd6d107027b92f29d60dc02d6f7bd4c4b96153d1f9d7c5f9f6afb750.webp"
+      }
+    },
+    "sci-fi/halcyon.scene.json": {
+      "sourceSHA256": "8e215e29ab7d326bf9f861fc8f6bd39d32178cc6c0c0033e5f668f107adf045b",
+      "dependencies": {
+        "sci-fi/halcyon/maps/Alloy.jpg": "b125ea6720bc8375afc31798cfd29ff4fab0acf9f2cb0f3654829b72b558dd6a",
+        "sci-fi/halcyon/maps/Deck.jpg": "fa2b7a9580ade23bbe2abdfdb196dc1290702610bb17edf39d62023ba4d2c06e",
+        "sci-fi/halcyon/maps/Vent.jpg": "87135c899a1a6042267c861e4293668366fc101ccc5c64c8b57a0902db81463f",
+        "sci-fi/halcyon/maps/Hull.jpg": "67fb6bf7c5b65b0074a88bc9b8a614959723ced1851be0f498f7fb8a8d7c673b",
+        "sci-fi/halcyon/maps/Orange.jpg": "f9e652e82d6256b33538f2017ea70f2d523fead74bda37ea2373dc8f53f5ad15",
+        "sci-fi/halcyon/maps/Cargo.jpg": "1ca236aadaf2428e473148c21d8ea6f1bf92003585c0c44d82852255a31a4afe",
+        "sci-fi/halcyon/maps/Gate.jpg": "cfe5fddca8065b9dea46c6cad67ce7a264d76bfb020cecb7d3433fcb7ce586a8",
+        "sci-fi/halcyon/maps/Telemetry.jpg": "be3552d3e2639353ae9a01e2a067accbbb74f1026830021e603303bcc6447485",
+        "sci-fi/halcyon/maps/Nav.jpg": "41fcc5ec8bc3c63720c534979905b6bde2366c090a3316c3d72d2b68040b88aa",
+        "sci-fi/halcyon/maps/Dock.jpg": "107e27072e35141f7912d856dba5b10806ef07cfff651bd2eef6e4f18e295e30",
+        "sci-fi/halcyon/maps/Hub.jpg": "c101a5d46faaa2f9b0b7487cb44bb7ac2484e63861d2dc8d89f4afa912714c5b",
+        "sci-fi/halcyon/maps/Insignia.jpg": "05901a328f8272049e81099060b1e5278620839e695cf53048b523512c252de2",
+        "sci-fi/halcyon/maps/Grille.jpg": "8ceeb4a1a27e7534c6ccc35b722a7e387e4669e2af60e41ee8d4c9616cc4a744",
+        "sci-fi/halcyon/maps/Warning.jpg": "4b2838f0214ba90375a77a901a028858c1e8a56bea64a5833fed0504f526921c",
+        "sci-fi/halcyon/maps/Cosmos.jpg": "f22f6d8d33e477e8caa8d50c5780f3d45d7be5130608a438b7f6627e089cff5a"
+      },
+      "renderer": "webgl2",
+      "time": 0,
+      "width": 192,
+      "height": 192,
+      "thumbnail": {
+        "pngSHA256": "9ebb470dbddc79e99a50360f777de9f266f0cdaceaeace76338522bf44896505",
+        "webp": "./thumbnails/0ed8ed4e9a8282c17ecb342dd4a052dd5ae029fe9f88df7eb5c698b38dbcd398.webp"
       }
     }
   }

@@ -1,3 +1,4 @@
+import { experiences } from '../showcase/entries';
 import { bundledURL } from './bundled-url';
 import { fetchSceneResource, loadSceneResource, parseSceneManifest } from '@modeler/scene';
 import type { SceneManifest } from '@modeler/scene';
@@ -125,6 +126,11 @@ export function createGallery(open: (sample: string) => void) {
   }
   function select(sample: string) {
     current = sample;
+    const entry = experiences.find(item => item.sample === sample);
+    const launch = get<HTMLAnchorElement>('launch-experience');
+    launch.hidden = !entry;
+    if (entry) launch.href = './showcase/' + entry.slug + '/';
+    else launch.removeAttribute('href');
     for (const entry of entries) {
       if (entry.sample === sample) entry.card.setAttribute('aria-current', 'true');
       else entry.card.removeAttribute('aria-current');

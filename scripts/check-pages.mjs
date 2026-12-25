@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { experiences } from '../showcase/entries.ts';
 import { launchTestBrowser } from '../../modeler-v2/scripts/browser-session.mjs';
 
 // Verify the same build at both supported mounts; positional paths select a subset.
@@ -22,7 +23,7 @@ async function checkPages(base) {
     try {
       const path = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
       if (!path.startsWith(base)) throw Error('Outside deployment base');
-      const relative = path.slice(base.length) || 'index.html';
+      const relative = path.slice(base.length) + (path.endsWith('/') ? 'index.html' : '');
       const file = resolve(root, relative);
       if (!file.startsWith(`${resolve(root)}${sep}`)) throw Error('Outside dist');
       const bytes = await readFile(file);
@@ -193,7 +194,7 @@ rule SCENE {
       if (keyboard) { await link.focus(); await page.keyboard.press(keyboard === true ? 'Enter' : keyboard); }
       else await link.click();
       const opened = await popup;
-      await opened.waitForLoadState('domcontentloaded');
+      await opened.waitForURL(url, { waitUntil: 'domcontentloaded' });
       assert.equal(opened.url(), url);
       await opened.close();
       assert.equal(await page.locator('#action-menu').isVisible(), false);
@@ -227,13 +228,104 @@ rule SCENE {
     assert.equal(await fallback.getByRole('menuitem', { name: 'Documentation', exact: true }).isVisible(), true);
     await fallback.screenshot({path: `/tmp/webapp-links-${base === '/' ? 'root' : 'project'}-fallback.png`});
     await fallback.close();
+    await checkShowcase(page, home, catalog, requests);
     assert.deepEqual(errors, []);
-    console.log(`[pages] ${base}: ${catalog.entries.length} manifests and ${verified.size} built URLs verified; standalone UMD compile/render, query sample, gallery, font import and icons passed (${session.mode}).`);
+    console.log(`[pages] ${base}: ${catalog.entries.length} manifests and ${verified.size} built URLs verified; showcase, standalone UMD compile/render, query sample, gallery, font import and icons passed (${session.mode}).`);
   } finally {
     try { await session?.close(); }
     finally {
       server.closeAllConnections();
       await new Promise((accept, reject) => server.close(error => error ? reject(error) : accept()));
     }
+  }
+}
+
+// GOV-R013, RND-R214, RND-R215. Follow the live registry so art can change independently.
+async function checkShowcase(page, home, catalog, requests) {
+  const landing = home + 'showcase/';
+  const href = link => link.evaluate(a => a.href);
+  assert.equal(await href(page.locator('#gallery-pane a[href="./showcase/"]')), landing);
+  const ready = async () => {
+    await page.locator('#status[hidden], #status.error').waitFor({ state: 'attached' });
+    assert.ok(await page.locator('#status').isHidden(), await page.locator('#status').textContent());
+    assert.equal(await page.locator('#screen').evaluate(c => c.getContext('webgl2').getError()), 0);
+  };
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (let i = 0; i < Math.max(1, experiences.length); i++) {
+    requests.clear();
+    await page.goto(landing);
+    await page.evaluate(() => Promise.all(Array.from(document.images, img => img.decode())));
+    assert.equal(await page.locator('article').count(), experiences.length);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    for (const path of requests) assert.doesNotMatch(path, /\/(samples\/|assets\/(modeler|playground|experience)-)/);
+    const entry = experiences[i];
+    if (!entry) break;
+    assert.ok(catalog.entries.some(item => item.sample === entry.sample));
+    const card = page.locator('article').nth(i);
+    assert.equal(await card.locator('h2').textContent(), entry.title);
+    const editor = new URL(await href(card.locator('.edit')));
+    assert.equal(editor.searchParams.get('sample'), entry.sample);
+    assert.equal(editor.origin + editor.pathname, home);
+    const choice = entry.views.at(-1);
+    await card.getByRole('radio', { name: choice.preset, exact: true }).focus();
+    await page.keyboard.press('Space');
+    assert.equal(await card.locator('.hero').evaluate(img => img.src), new URL(choice.image, landing).href);
+    const app = landing + entry.slug + '/';
+    await card.locator('.launch').click();
+    assert.equal(page.url(), app + '?view=' + encodeURIComponent(choice.preset));
+    await ready();
+    assert.ok(requests.has(new URL('samples/' + entry.sample, home).pathname));
+    for (const path of requests) assert.doesNotMatch(path, /\/assets\/playground-/);
+    await page.reload();
+    await ready();
+    assert.equal(await href(page.locator('#links a').first()), entry.kind === 'animation' ? landing + '#' + entry.slug : landing);
+    assert.equal(await href(page.locator('#editor-link')), editor.href);
+    if (entry.kind === 'animation') {
+      // RND-R216, RND-R217, RND-R218. Launch settings come from the live registry.
+      const current = page.locator('#timeline');
+      assert.equal(Number(await current.inputValue()), choice.time);
+      assert.equal(await page.locator('#cameras [aria-pressed=true]').textContent(), choice.preset);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      await page.locator('#chapters button').nth(1).click();
+      const position = Number(await current.inputValue());
+      assert.ok(position > 0);
+      if (await page.locator('#mist').count()) {
+        await page.locator('#mist').press('Home');
+        await page.locator('#blur').press('Home');
+        await page.locator('#sun').press('End');
+      } else {
+        await page.locator('#paints button').nth(1).click();
+        await page.selectOption('#lighting', { index: 2 });
+        await page.mouse.move(160, 310);
+        await page.mouse.down();
+        await page.mouse.move(230, 315);
+        await page.mouse.up();
+      }
+      assert.equal(Number(await current.inputValue()), position);
+      await page.locator('#reset').click();
+      assert.equal(Number(await current.inputValue()), choice.time);
+      await page.selectOption('#speed', '.25');
+      await page.locator('#play').click();
+      await page.waitForFunction(t => Number(document.querySelector('#timeline').value) > t, choice.time);
+      await page.locator('#play').click();
+      await page.locator('#hide').click();
+      assert.ok(await page.locator('#hud').isHidden());
+      await page.locator('#hide').click();
+    } else {
+      const bearing = await page.locator('#bearing').evaluate(c => c.toDataURL());
+      await page.keyboard.down('ArrowRight');
+      await page.waitForFunction(initial => document.querySelector('#bearing').toDataURL() !== initial, bearing);
+      await page.keyboard.up('ArrowRight');
+      await page.keyboard.press('r');
+      assert.ok(await page.locator('#bearing').evaluate((c, initial) => c.toDataURL() === initial, bearing));
+      await page.keyboard.press('h');
+      assert.ok(await page.locator('#hud').isHidden());
+      await page.keyboard.press('h');
+    }
+    await page.locator('#editor-link').click();
+    await page.waitForFunction(name =>
+      document.querySelector('#document-name')?.textContent === name &&
+      document.querySelector('#source-state')?.textContent === 'Compiled', entry.sample);
+    assert.equal(await href(page.locator('#launch-experience:not([hidden])')), app);
   }
 }

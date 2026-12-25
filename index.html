@@ -51,9 +51,9 @@
       </section>
 
       <section id="gallery-pane" class="editor-pane gallery-pane" aria-labelledby="gallery-heading">
-        <div class="pane-header"><h2 id="gallery-heading">Model library</h2><span id="gallery-count" class="pane-hint" role="status" aria-live="polite">0 / 0 models</span></div>
+        <div class="pane-header"><h2 id="gallery-heading">Model library</h2><a class="gallery-link" href="./showcase/" target="_blank" rel="noopener">Showcase <span aria-hidden="true">↗</span></a><span id="gallery-count" class="pane-hint" role="status" aria-live="polite">0 / 0 models</span></div>
         <div class="gallery-filters">
-          <label for="gallery-search">Search models</label>
+          <div class="gallery-search-label"><label for="gallery-search">Search models</label><a id="launch-experience" class="gallery-link" target="_blank" rel="noopener" hidden>Launch experience <span aria-hidden="true">↗</span></a></div>
           <div class="gallery-search-row"><input id="gallery-search" type="search" placeholder="Name, subject, or technique…" /><button id="gallery-clear" type="button" aria-label="Clear search">Clear</button></div>
           <div class="category-row">
             <button type="button" id="category-prev" aria-label="Previous categories" aria-controls="gallery-category" hidden>
@@ -177,6 +177,13 @@
           <select id="backend" aria-label="Rendering backend"><option value="webgpu">WebGPU</option><option value="webgl2">WebGL2</option><option value="pathtracer" title="WebGPU progressive ray tracing">Ray tracing</option></select>
           <label id="shader-controls" hidden><input id="use-shaders" type="checkbox" autocomplete="off"> Use scene shaders</label>
           <span id="backend-status" class="pane-hint" role="status">Starting…</span>
+          <button id="shadow-summary" type="button" aria-controls="shadow-controls" aria-expanded="false" aria-label="Shadows" title="Shadows">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <circle cx="8" cy="8" r="6.5" stroke="currentColor" fill="none"/>
+              <path d="M8 1.5a6.5 6.5 0 0 1 0 13Z" fill="currentColor"/>
+            </svg>
+            <span id="shadow-label">Shadows · Off</span>
+          </button>
           <button id="reset-camera" type="button" title="Restore the scene's camera view" disabled class="icon-only" aria-label="Reset view"><span class="ui-icon codicon-debug-restart" aria-hidden="true"></span><span class="button-label">Reset view</span></button>
         </div>
         <div id="shader-status" role="status"></div>
@@ -207,9 +214,23 @@
           <span id="trace-progress" aria-label="Ray tracing progress"></span>
           <p>Diffuse lighting, soft shadows and ideal mirrors. BVH maps approximate indirect light on diffuse triangles; mirrors and balls retain stochastic tracing. Targeted replacement samples reflected spherical LIGHTs; suppression can remove energy. Photon mapping gathers smoothed light from ideal mirrors; its radius can blur or leak detail. Quality changes restart the view.</p>
           </div>
-          <p id="raster-environment-note" hidden>Raster environment lighting omits shadows and reflections of other scene objects. Glass refracts the panorama at each visible surface.</p>
+          <p id="raster-environment-note" hidden>The panorama supplies reflections. Use Shadows for floor contact or direct-light occlusion. Glass refracts the panorama at each visible surface.</p>
         </div>
         </details>
+        <div id="shadow-controls" class="control-panel" hidden>
+          <p id="shadow-override" hidden>Disable scene shaders to use built-in shadows.</p>
+          <fieldset id="shadow-fields" class="trace-controls" aria-label="Raster shadows">
+            <label>Mode <select id="shadow-mode" aria-label="Shadow mode">
+              <option value="off">Off</option><option value="contact">Contact</option><option value="pcss">PCSS</option>
+            </select></label>
+            <label>Strength <input id="shadow-strength" type="number" min="0" max="1" step="any" required></label>
+            <label>Softness <input id="shadow-softness" type="number" min="0" max="1" step="any" required></label>
+            <label>Map size <select id="shadow-resolution"><option>128</option><option>256</option><option>512</option><option>1024</option></select></label>
+            <label>Ground Y <input id="shadow-ground" type="number" step="any" required></label>
+            <label>Casters <select id="shadow-casters"><option value="all">All geometry</option><option value="moving">Moving parts</option></select></label>
+            <p id="shadow-help"></p>
+          </fieldset>
+        </div>
         <div id="view">
           <canvas id="canvas" role="img" aria-label="Rendered model" title="Left drag to rotate · Right drag to pan · Scroll to zoom"></canvas>
           <p id="preview-note" class="preview-note" hidden></p>

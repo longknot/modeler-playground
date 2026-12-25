@@ -506,6 +506,51 @@ test('animation sample plays, pauses, and seeks with the timeline', async () => 
   }
 });
 
+test('[RND-R205] shadow controls preserve animation time and travel with a renamed scene', async () => {
+  const session = await openPage();
+  const { page } = session;
+  try {
+    const source = await readFile(new URL('./fixtures/public/samples/animation.mdg', import.meta.url));
+    const open = async (name, buffer, mimeType) => {
+      await page.locator('#file').setInputFiles({ name, buffer, mimeType });
+      await page.waitForFunction(
+        name => document.querySelector('#document-name').textContent === name, name,
+      );
+      await waitForState(page, 'Compiled');
+    };
+    await open('motion.mdg', source, 'text/plain');
+    await page.locator('#timeline').evaluate(element => {
+      element.value = '3';
+      element.dispatchEvent(new Event('input'));
+    });
+    await page.click('#shadow-summary');
+    assert.equal(await page.inputValue('#shadow-mode'), 'off');
+    await page.selectOption('#shadow-mode', 'contact');
+    await waitForState(page, 'Compiled');
+    await page.fill('#shadow-ground', '-0.25');
+    await page.press('#shadow-ground', 'Enter');
+    await page.locator('#shadow-ground').blur();
+    await waitForState(page, 'Compiled');
+    assert.equal(await page.inputValue('#timeline'), '3');
+    const pending = page.waitForEvent('download');
+    await clickAction(page, '#save-scene');
+    const bytes = await readFile(await browserSession.downloadPath(await pending));
+    assert.equal(JSON.parse(bytes.toString()).render.shadows.ground, -0.25);
+    await page.selectOption('#shadow-mode', 'pcss');
+    await waitForState(page, 'Compiled');
+    assert.ok(await page.isDisabled('#shadow-ground'));
+    await open('copy.scene.json', bytes, 'application/json');
+    assert.equal(await page.inputValue('#shadow-mode'), 'contact');
+    assert.equal(await page.inputValue('#shadow-ground'), '-0.25');
+    assert.equal(await page.inputValue('#backend'), 'webgl2');
+    await open('fresh.mdg', source, 'text/plain');
+    assert.equal(await page.inputValue('#shadow-mode'), 'off');
+    assert.deepEqual(session.errors, []);
+  } finally {
+    await session.close();
+  }
+});
+
 test('primitives sample plays a camera orbit and supports quarter-turn seeking', async () => {
   const session = await openPage();
   const { page } = session;
@@ -4280,4 +4325,52 @@ test('[RND-R199] WebGL2 raster environment survives selection and automatic fall
     assert.ok((await coloredBounds(page,await capture())).colored>10000);
     assert.deepEqual(app.errors,[]);
   } finally {await app.close();}
+});
+
+test('[ANIM-R082] live joint input draws immediately without uploading meshes or suspending playback', async () => {
+  const app = await openPage();
+  const { page } = app;
+  try {
+    const source = `startshape S
+duration 5
+param live float Shoulder = 0 [-90,90]
+param float Size = .2 [.1,.3]
+rule S { rz $Shoulder BALL { x .3 s $Size } }`;
+    await page.locator('#file').setInputFiles({name:'joint.mdg',mimeType:'text/plain',buffer:Buffer.from(source)});
+    await waitForState(page, 'Compiled');
+    await openParameters(page);
+    const input = page.locator('#params input[name=Shoulder]');
+    const during = await input.evaluate(el => {
+      const timeline = document.querySelector('#timeline');
+      timeline.value = '2';
+      timeline.dispatchEvent(new Event('input',{bubbles:true}));
+      window.liveInput = el;
+      window.jointCalls = {bufferData:0,drawArrays:0};
+      for (const key of Object.keys(window.jointCalls)) {
+        const proto = WebGL2RenderingContext.prototype;
+        const original = proto[key];
+        proto[key] = function(...args) {
+          window.jointCalls[key]++;
+          return original.apply(this,args);
+        };
+      }
+      for(const value of ['15','45']) {
+        el.value = value;
+        el.dispatchEvent(new Event('input',{bubbles:true}));
+      }
+      return { ...window.jointCalls, time:timeline.value, disabled:timeline.disabled,
+        state:document.querySelector('#source-state').textContent, exportable:!document.querySelector('#stl').disabled };
+    });
+    assert.ok(during.drawArrays >= 2);
+    assert.deepEqual({...during,drawArrays:0},{bufferData:0,drawArrays:0,time:'2',disabled:false,state:'Compiled',exportable:true});
+    await page.waitForTimeout(180);
+    assert.equal(await page.evaluate(()=>window.jointCalls.bufferData),0);
+    await page.locator('#params input[name=Size]').evaluate(el => {
+      el.value = '0.25';
+      el.dispatchEvent(new Event('input',{bubbles:true}));
+    });
+    await waitForState(page,'Compiled');
+    assert.equal(await input.evaluate(el=>el === window.liveInput && el.value === '45'),true);
+    assert.ok(await page.evaluate(()=>window.jointCalls.bufferData > 0));
+  } finally { await app.close(); }
 });

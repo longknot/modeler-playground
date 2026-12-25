@@ -1,26 +1,31 @@
 import { expect, it } from 'vitest';
-import { studioRaster, casterBuffers, packPose } from '../../../src/studio';
+import { portableManifest, prepareDocument, sourceURI } from '../../../src/scene-document';
+import { rasterShadows, withShadows } from '../../../src/studio';
 
-it('[RND-R200] scopes automatic selection to trusted gallery studios', () => {
-  expect(studioRaster(true, false, true, 'webgpu')).toBe('webgl2');
-  expect(studioRaster(true, true, false, 'webgl2')).toBe('webgpu');
-  expect(studioRaster(true, false, false, 'webgl2')).toBe('webgl2');
-  expect(studioRaster(false, false, true, 'webgpu')).toBe('webgpu');
-  expect(studioRaster(false, true, false, 'webgl2')).toBe('webgl2');
-});
-
-it('[RND-R201] excludes the static stage and samples moving triangles at the current pose', () => {
-  const positions = Float32Array.from({ length: 24 }, (_, i) => i);
-  const bones = new Uint16Array([0, 0, 0, 1, 1, 1]);
-  const casters = casterBuffers({ positions, bones });
-  expect(casters.ids).toEqual(bones.slice(3));
-  expect(casters.points).toEqual(positions.slice(12));
-  expect(casterBuffers({ positions, bones: new Uint16Array(6) }).ids.length).toBe(0);
-  const matrix = new Float32Array(16);
-  const packed = new Float32Array(32);
-  for (const height of [0, 2, 0]) {
-    matrix[13] = height;
-    packPose(packed, [new Float32Array(16), matrix]);
-    expect(packed[29]).toBe(height);
+it('[RND-R205] keeps automatic and explicit raster choices independent of file names and restores portable shadows', async () => {
+  const source = 'startshape S\nrule S { BALL {} }';
+  const shadows = {
+    mode: 'contact',
+    bounds: [0.2, 0, 2],
+    casters: 'moving',
+    ground: -0.1,
+    strength: 0.6,
+    resolution: 256,
+    softness: 0.3,
+  } as const;
+  const original = { version: 1, source: sourceURI(source), render: {} } as const;
+  const edited = withShadows(original, shadows);
+  const saved = await portableManifest(edited, source, 'https://example.test/');
+  const loaded = (await prepareDocument(saved)).manifest;
+  for (const tech of ['webgl2', 'webgpu']) {
+    expect(rasterShadows(loaded, tech, false)).toEqual(shadows);
+    expect(rasterShadows(loaded, tech, true)).toBeUndefined();
+    expect(rasterShadows(original, tech, false)).toBeUndefined();
+    expect(rasterShadows(withShadows(loaded, false), tech, false)).toBeUndefined();
+    expect(rasterShadows(withShadows(loaded, { mode: 'pcss' }), tech, false)).toEqual({
+      mode: 'pcss',
+    });
   }
+  expect(rasterShadows(loaded, 'pathtracer', false)).toBeUndefined();
+  expect(edited.render?.shadows).toEqual(shadows);
 });

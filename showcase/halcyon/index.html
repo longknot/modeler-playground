@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Halcyon · Orbital walk</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./main.ts"></script>
+</head><body>
+<canvas id="screen" aria-label="Halcyon observation deck. Use up and down to walk and left and right to turn. Drag to look around."></canvas>
+<section id="hud">
+<header><svg viewBox="-35 -28 70 56" width="56" fill="none" stroke="#ffb856" stroke-width="2.7"><circle r="21"/><ellipse rx="33" ry="7" transform="rotate(-25)"/><circle r="5" fill="#ffb856" stroke="none"/><circle r="2" cx="21" cy="-15" fill="#ffb856"/></svg>
+<div><h1>HALCYON</h1><div id="where">07 &nbsp; / &nbsp; Promenade</div></div></header>
+<canvas id="bearing" width="720" height="104" aria-label="Compass"></canvas>
+<canvas id="map" width="330" height="444" aria-label="Deck map. North is up."></canvas>
+<div id="scope"></div>
+<footer>
+<span class="hint"><kbd>↑</kbd><kbd>↓</kbd> Walk</span>
+<span class="hint"><kbd>←</kbd><kbd>→</kbd> Turn</span>
+<span class="hint"><kbd>Shift</kbd> Run</span>
+<span class="optional">Drag to look</span>
+<span class="optional"><kbd>H</kbd> HUD</span>
+<span><button id="reset" title="Return to the starting point (R)">Reset</button></span>
+</footer>
+<nav id="arrows" aria-label="Movement">
+<button data-key="ArrowUp" aria-label="Walk forward">↑</button><button data-key="ArrowLeft" aria-label="Turn left">←</button>
+<button data-key="ArrowDown" aria-label="Walk backward">↓</button><button data-key="ArrowRight" aria-label="Turn right">→</button>
+</nav></section>
+<nav id="links" aria-label="Showcase navigation">
+  <a href="../">‹ Showcase</a>
+  <a id="editor-link">Open in playground ↗</a>
+</nav>
+<div id="status" role="status">Loading Deck 07…</div>
+</body></html>

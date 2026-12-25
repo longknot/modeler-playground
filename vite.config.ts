@@ -1,7 +1,22 @@
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 
+import { experiences } from './showcase/entries';
+
+const entry = (path: string) => fileURLToPath(new URL(path, import.meta.url));
+
 export default defineConfig({
+  build: {
+    rollupOptions: {
+      input: {
+        playground: entry('./index.html'),
+        showcase: entry('./showcase/index.html'),
+        ...Object.fromEntries(experiences.map(({slug}) => [
+          'experience-' + slug, entry('./showcase/' + slug + '/index.html'),
+        ])),
+      },
+    },
+  },
   base: './',
   resolve: {
     alias: {

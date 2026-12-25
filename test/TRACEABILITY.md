@@ -9,6 +9,7 @@
 | ANIM-R043 | 0600-nested-bone-scenes.md | Superseded | webapp | — |
 | ANIM-R044 | 0780-bone-explorations.md | Superseded | webapp | — |
 | ANIM-R045 | 0780-bone-explorations.md | Superseded | webapp | — |
+| ANIM-R082 | 1060-live-pose-parameters.md | Verified | webapp | `modeler-playground/test/browser.test.mjs` |
 | CAM-R026 | 0170-scene-camera-interaction.md | Verified | modeler-v2 | `modeler-playground/test/browser.test.mjs`<br>External ownership; not audited |
 | CAM-R028 | 0170-scene-camera-interaction.md | Verified | modeler-v2 | `modeler-playground/test/browser.test.mjs`<br>External ownership; not audited |
 | CAM-R032 | 0170-scene-camera-interaction.md | Verified | modeler-v2 | `modeler-playground/test/browser.test.mjs`<br>External ownership; not audited |
@@ -50,6 +51,7 @@
 | GOV-R008 | 0800-playground-pages.md | Verified | webapp | `modeler-playground/test/conformance/deployment/pages.test.ts` |
 | GOV-R009 | 0800-playground-pages.md | Verified | webapp | `modeler-playground/test/conformance/deployment/pages.test.ts` |
 | GOV-R010 | 0830-gallery-test-isolation.md | Verified | webapp | `modeler-playground/test/conformance/governance/sample-isolation.test.ts` |
+| GOV-R013 | 1100-playground-showcase.md | Verified | webapp | `modeler-playground/test/conformance/deployment/showcase.test.ts` |
 | MSH-R005 | 0760-mesh-assets.md | Verified | modeler-v2 | `modeler-playground/test/browser.test.mjs`<br>External ownership; not audited |
 | MSH-R006 | 0760-mesh-assets.md | Verified | modeler-v2 | `modeler-playground/test/browser.test.mjs`<br>External ownership; not audited |
 | MSH-R007 | 0760-mesh-assets.md | Verified | webapp | `modeler-playground/test/browser.test.mjs`<br>`modeler-playground/test/conformance/meshes/scene.test.ts` |
@@ -146,5 +148,11 @@
 | RND-R192 | 0980-automatic-raster-preview.md | Verified | webapp | `modeler-playground/test/browser.test.mjs` |
 | RND-R195 | 0990-studio-textures.md | Verified | webapp | `modeler-playground/test/browser.test.mjs` |
 | RND-R199 | 1000-raster-hdr.md | Verified | webapp | `modeler-playground/test/browser.test.mjs` |
-| RND-R200 | 1040-gallery-floor-shadows.md | Implemented | webapp | `modeler-playground/test/conformance/render/studio.test.ts` |
-| RND-R201 | 1040-gallery-floor-shadows.md | Implemented | webapp | `modeler-playground/test/conformance/render/studio.test.ts` |
+| RND-R200 | 1040-gallery-floor-shadows.md | Superseded | webapp | — |
+| RND-R201 | 1040-gallery-floor-shadows.md | Superseded | webapp | — |
+| RND-R205 | 1050-raster-shadows.md | Verified | webapp | `modeler-playground/test/browser.test.mjs`<br>`modeler-playground/test/conformance/render/studio.test.ts` |
+| RND-R214 | 1100-playground-showcase.md | Verified | webapp | `modeler-playground/test/conformance/deployment/showcase.test.ts` |
+| RND-R215 | 1100-playground-showcase.md | Verified | webapp | `modeler-playground/test/conformance/deployment/showcase.test.ts` |
+| RND-R216 | 1110-showcase-animation.md | Verified | webapp | `modeler-playground/test/conformance/deployment/showcase.test.ts` |
+| RND-R217 | 1110-showcase-animation.md | Verified | webapp | `modeler-playground/test/conformance/deployment/showcase.test.ts` |
+| RND-R218 | 1110-showcase-animation.md | Verified | webapp | `modeler-playground/test/conformance/deployment/showcase.test.ts` |

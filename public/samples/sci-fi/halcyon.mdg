@@ -1,0 +1,2932 @@
+// HALCYON   /   Observatory loop, deck 07
+// Local +Z points forward. The sky tracks position, the station and lights stay fixed.
+// H stores a surface tag in vWeight.z for the optional GLSL hook.
+startshape WALK
+maxiter 240000
+camerarule EYE
+fov 70
+lightrule FIXTURES
+background .01 .02 .04 1
+param live float Heading = 165 [-180,180]
+param live float Pitch = 3 [-75,75]
+param live float X = 3.25 [-6,6]
+param live float Z = 6.02 [-9,9]
+param live float Y = 1.6 [1.5,1.7]
+preset Promenade {Heading=165,Pitch=3,X=3.25,Z=6.02,Y=1.6}
+preset Observatory {Heading=142,Pitch=-3,X=-.35,Z=-7.5,Y=1.6}
+preset Transit {Heading=4,Pitch=0,X=-3.5,Z=-5.7,Y=1.6}
+rule EYE {s .24 FRAME {x $X y $Y z $Z ry $Heading rx $Pitch}}
+rule WALK {
+  s .24
+  FIRMAMENT {x $X y $Y z $Z}
+  DECK {}
+}
+rule FIXTURES {
+  s .24
+  LIGHT {x 4 y 3.2 z 4 R .58 G .74 B .92}
+  LIGHT {x -4 y 3.2 z -4 R .86 G .69 B .5}
+  LIGHT {x 4 y 3.2 z -4 R .57 G .8 B 1}
+  LIGHT {x -4 y 3.2 z 4 R .88 G .74 B .52}
+}
+
+material M_Alloy { basecolor 1 1 1 texture "Alloy" wrap "clamp" glossiness .64 metallicity .18 }
+
+material M_Deck { basecolor 1 1 1 texture "Deck" wrap "clamp" glossiness .64 metallicity .18 }
+
+material M_Vent { basecolor 1 1 1 texture "Vent" wrap "clamp" glossiness .64 metallicity .18 }
+
+material M_Hull { basecolor 1 1 1 texture "Hull" wrap "clamp" glossiness .64 metallicity .18 }
+
+material M_Orange { basecolor 1 1 1 texture "Orange" wrap "clamp" glossiness .64 metallicity .18 }
+
+material M_Cargo { basecolor 1 1 1 texture "Cargo" wrap "clamp" glossiness .64 metallicity .18 }
+
+material M_Gate { basecolor 1 1 1 texture "Gate" wrap "clamp" glossiness .64 metallicity .18 }
+
+material M_Telemetry { basecolor 1 1 1 texture "Telemetry" wrap "clamp" glossiness .64 metallicity .18 }
+
+material M_Nav { basecolor 1 1 1 texture "Nav" wrap "clamp" glossiness .64 metallicity .18 }
+
+material M_Dock { basecolor 1 1 1 texture "Dock" wrap "clamp" glossiness .64 metallicity .18 }
+
+material M_Hub { basecolor 1 1 1 texture "Hub" wrap "clamp" glossiness .64 metallicity .18 }
+
+material M_Insignia { basecolor 1 1 1 texture "Insignia" wrap "clamp" glossiness .64 metallicity .18 }
+
+material M_Grille { basecolor 1 1 1 texture "Grille" wrap "clamp" glossiness .64 metallicity .18 }
+
+material M_Warning { basecolor 1 1 1 texture "Warning" wrap "clamp" glossiness .64 metallicity .18 }
+
+material M_Cosmos { basecolor 1 1 1 texture "Cosmos" wrap "clamp" glossiness .64 metallicity .18 }
+
+material M_Carbon { basecolor .055 .088 .13 metallicity .42 glossiness .68 }
+
+material M_Iron { basecolor .15 .21 .29 metallicity .42 glossiness .68 }
+
+material M_Silver { basecolor .55 .63 .68 metallicity .42 glossiness .68 }
+
+material M_Salt { basecolor .89 .91 .83 metallicity .42 glossiness .68 }
+
+material M_Tangerine { basecolor .96 .23 .041 metallicity .42 glossiness .68 }
+
+material M_Brass { basecolor .97 .56 .1 metallicity .42 glossiness .68 }
+
+material M_Ink { basecolor .018 .031 .058 metallicity .42 glossiness .68 }
+
+material M_Ice { basecolor 0 0 0 emission .26 1.22 1.7 }
+
+material M_Lamp { basecolor 0 0 0 emission 1.4 1.55 1.56 }
+
+material M_Amber { basecolor 0 0 0 emission 1.9 .54 .055 }
+
+material M_Red { basecolor 0 0 0 emission 2 .085 .014 }
+
+rule DECK {
+  TILE {x -5.25 z -8.25}
+  TILE {x -3.75 z -8.25}
+  TILE {x -2.25 z -8.25}
+  TILE {x -0.75 z -8.25}
+  TILE {x 0.75 z -8.25}
+  TILE {x 2.25 z -8.25}
+  TILE {x 3.75 z -8.25}
+  TILE {x 5.25 z -8.25}
+  TILE {x -5.25 z -6.75}
+  TILE {x -3.75 z -6.75}
+  TILE {x -2.25 z -6.75}
+  TILE {x -0.75 z -6.75}
+  TILE {x 0.75 z -6.75}
+  TILE {x 2.25 z -6.75}
+  TILE {x 3.75 z -6.75}
+  TILE {x 5.25 z -6.75}
+  TILE {x -5.25 z -5.25}
+  TILE {x -3.75 z -5.25}
+  TILE {x -2.25 z -5.25}
+  TILE {x -0.75 z -5.25}
+  TILE {x 0.75 z -5.25}
+  TILE {x 2.25 z -5.25}
+  TILE {x 3.75 z -5.25}
+  TILE {x 5.25 z -5.25}
+  TILE {x -5.25 z -3.75}
+  TILE {x -3.75 z -3.75}
+  TILE {x -2.25 z -3.75}
+  TILE {x -0.75 z -3.75}
+  TILE {x 0.75 z -3.75}
+  TILE {x 2.25 z -3.75}
+  TILE {x 3.75 z -3.75}
+  TILE {x 5.25 z -3.75}
+  TILE {x -5.25 z -2.25}
+  TILE {x -3.75 z -2.25}
+  TILE {x -2.25 z -2.25}
+  TILE {x -0.75 z -2.25}
+  TILE {x 0.75 z -2.25}
+  TILE {x 2.25 z -2.25}
+  TILE {x 3.75 z -2.25}
+  TILE {x 5.25 z -2.25}
+  TILE {x -5.25 z -0.75}
+  TILE {x -3.75 z -0.75}
+  TILE {x -2.25 z -0.75}
+  TILE {x -0.75 z -0.75}
+  TILE {x 0.75 z -0.75}
+  TILE {x 2.25 z -0.75}
+  TILE {x 3.75 z -0.75}
+  TILE {x 5.25 z -0.75}
+  TILE {x -5.25 z 0.75}
+  TILE {x -3.75 z 0.75}
+  TILE {x -2.25 z 0.75}
+  TILE {x -0.75 z 0.75}
+  TILE {x 0.75 z 0.75}
+  TILE {x 2.25 z 0.75}
+  TILE {x 3.75 z 0.75}
+  TILE {x 5.25 z 0.75}
+  TILE {x -5.25 z 2.25}
+  TILE {x -3.75 z 2.25}
+  TILE {x -2.25 z 2.25}
+  TILE {x -0.75 z 2.25}
+  TILE {x 0.75 z 2.25}
+  TILE {x 2.25 z 2.25}
+  TILE {x 3.75 z 2.25}
+  TILE {x 5.25 z 2.25}
+  TILE {x -5.25 z 3.75}
+  TILE {x -3.75 z 3.75}
+  TILE {x -2.25 z 3.75}
+  TILE {x -0.75 z 3.75}
+  TILE {x 0.75 z 3.75}
+  TILE {x 2.25 z 3.75}
+  TILE {x 3.75 z 3.75}
+  TILE {x 5.25 z 3.75}
+  TILE {x -5.25 z 5.25}
+  TILE {x -3.75 z 5.25}
+  TILE {x -2.25 z 5.25}
+  TILE {x -0.75 z 5.25}
+  TILE {x 0.75 z 5.25}
+  TILE {x 2.25 z 5.25}
+  TILE {x 3.75 z 5.25}
+  TILE {x 5.25 z 5.25}
+  TILE {x -5.25 z 6.75}
+  TILE {x -3.75 z 6.75}
+  TILE {x -2.25 z 6.75}
+  TILE {x -0.75 z 6.75}
+  TILE {x 0.75 z 6.75}
+  TILE {x 2.25 z 6.75}
+  TILE {x 3.75 z 6.75}
+  TILE {x 5.25 z 6.75}
+  TILE {x -5.25 z 8.25}
+  TILE {x -3.75 z 8.25}
+  TILE {x -2.25 z 8.25}
+  TILE {x -0.75 z 8.25}
+  TILE {x 0.75 z 8.25}
+  TILE {x 2.25 z 8.25}
+  TILE {x 3.75 z 8.25}
+  TILE {x 5.25 z 8.25}
+  CORE {}
+  PORT {x -4.5 z -9}
+  PANEL {x -4.5 z 9 ry 180}
+  PORT {x -1.5 z -9}
+  PANEL {x -1.5 z 9 ry 180}
+  PORT {x 1.5 z -9}
+  HATCH {x 1.5 z 9 ry 180}
+  PORT {x 4.5 z -9}
+  PANEL {x 4.5 z 9 ry 180}
+  RIB {x -6 z -8.84 ry -90}
+  RIB {x -6 z 8.77 ry 90}
+  RIB {x -3 z -8.84 ry -90}
+  RIB {x -3 z 8.77 ry 90}
+  RIB {z -8.84 ry -90}
+  RIB {z 8.77 ry 90}
+  RIB {x 3 z -8.84 ry -90}
+  RIB {x 3 z 8.77 ry 90}
+  RIB {x 6 z -8.84 ry -90}
+  RIB {x 6 z 8.77 ry 90}
+  PORT {x 6 z -7.5 ry -90}
+  PANEL {x -6 z -7.5 ry 90}
+  PORT {x 6 z -4.5 ry -90}
+  PANEL {x -6 z -4.5 ry 90}
+  PORT {x 6 z -1.5 ry -90}
+  PANEL {x -6 z -1.5 ry 90}
+  PORT {x 6 z 1.5 ry -90}
+  HATCH {x -6 z 1.5 ry 90}
+  PORT {x 6 z 4.5 ry -90}
+  PANEL {x -6 z 4.5 ry 90}
+  PORT {x 6 z 7.5 ry -90}
+  PANEL {x -6 z 7.5 ry 90}
+  DISPLAY {x -6 z -4.5 ry 90}
+  DISPLAY {x -1.5 z 9 ry 180}
+  TRACK {x -3.75 z -6 ry 180}
+  TRACK {x -3.75 z -3 ry 180}
+  TRACK {x -3.75 ry 180}
+  TRACK {x -3.75 z 3 ry 180}
+  TRACK {x -3.75 z 6 ry 180}
+  RIB {x -5.82 z -7.5}
+  RIB {x -1.68 z -7.5 ry 180}
+  RIB {x -5.82 z -4.5}
+  RIB {x -1.68 z -4.5 ry 180}
+  RIB {x -5.82 z -1.5}
+  RIB {x -1.68 z -1.5 ry 180}
+  RIB {x -5.82 z 1.5}
+  RIB {x -1.68 z 1.5 ry 180}
+  RIB {x -5.82 z 4.5}
+  RIB {x -1.68 z 4.5 ry 180}
+  RIB {x -5.82 z 7.5}
+  RIB {x -1.68 z 7.5 ry 180}
+  LUMINAIRE {x -1.49 z -6.75 ry 90}
+  B_2p994_0p009_0p038 {x -1.5 y 0.01 z -8.255 H 0 material M_Brass}
+  B_2p994_0p009_0p038 {x -1.5 y 0.01 z -5.245 H 0 material M_Brass}
+  LUMINAIRE {x -1.49 z 6.75 ry 90}
+  B_2p994_0p009_0p038 {x -1.5 y 0.01 z 5.245 H 0 material M_Brass}
+  B_2p994_0p009_0p038 {x -1.5 y 0.01 z 8.255 H 0 material M_Brass}
+  TRACK {x 3.75 z -6}
+  TRACK {x 3.75 z -3}
+  TRACK {x 3.75}
+  TRACK {x 3.75 z 3}
+  TRACK {x 3.75 z 6}
+  RIB {x 5.82 z -7.5 ry 180}
+  RIB {x 1.68 z -7.5}
+  RIB {x 5.82 z -4.5 ry 180}
+  RIB {x 1.68 z -4.5}
+  RIB {x 5.82 z -1.5 ry 180}
+  RIB {x 1.68 z -1.5}
+  RIB {x 5.82 z 1.5 ry 180}
+  RIB {x 1.68 z 1.5}
+  RIB {x 5.82 z 4.5 ry 180}
+  RIB {x 1.68 z 4.5}
+  RIB {x 5.82 z 7.5 ry 180}
+  RIB {x 1.68 z 7.5}
+  LUMINAIRE {x 1.49 z -6.75 ry 90}
+  B_2p994_0p009_0p038 {x 1.5 y 0.01 z -8.255 H 0 material M_Brass}
+  B_2p994_0p009_0p038 {x 1.5 y 0.01 z -5.245 H 0 material M_Brass}
+  LUMINAIRE {x 1.49 z 6.75 ry 90}
+  B_2p994_0p009_0p038 {x 1.5 y 0.01 z 5.245 H 0 material M_Brass}
+  B_2p994_0p009_0p038 {x 1.5 y 0.01 z 8.255 H 0 material M_Brass}
+  SIGN_Nav {x 3.75 z 1.5}
+  SIGN_Dock {x -3.75 z -1.5 ry 180}
+  SIGN_Hub {x 0.05 z -6.61 ry 90}
+  CRATE {x 2.34 z 2}
+  CRATE {x -2.35 z -1.5}
+  CRATE {x -2.35 y 1.023 z -1.5}
+  CRATE {x -5.08 z 4.94}
+  CRATE {x -5.08 y 1.023 z 4.94}
+  CRATE {x -4.01 z 5.1}
+  CRATE {x -5 z 7.94}
+  CRATE {x 5 z 7.92}
+  CRATE {x 5.01 z -4.92}
+  CRATE {x -4.97 z -7.91}
+  CRATE {x -4.97 y 1.023 z -7.91}
+}
+
+rule B_2p994_0p009_0p038 {
+  Q_2p994_0p009 {z 0.019}
+  Q_2p994_0p009 {z -0.019 ry 180}
+  Q_0p038_0p009 {x -1.497 ry -90}
+  Q_2p994_0p038 {y -0.0045 rx 90}
+  Q_0p038_0p009 {x 1.497 ry 90}
+  Q_2p994_0p038 {y 0.0045 rx -90}
+}
+
+rule Q_2p994_0p038 {
+  VERTEX {x -1.497 y -0.019 u 0 v 0}
+  VERTEX {x 1.497 y -0.019 u 1 v 0}
+  VERTEX {x 1.497 y 0.019 u 1 v 1}
+  VERTEX {x -1.497 y -0.019 u 0 v 0}
+  VERTEX {x 1.497 y 0.019 u 1 v 1}
+  VERTEX {x -1.497 y 0.019 u 0 v 1}
+}
+
+rule Q_0p038_0p009 {
+  VERTEX {x -0.019 y -0.0045 u 0 v 0}
+  VERTEX {x 0.019 y -0.0045 u 1 v 0}
+  VERTEX {x 0.019 y 0.0045 u 1 v 1}
+  VERTEX {x -0.019 y -0.0045 u 0 v 0}
+  VERTEX {x 0.019 y 0.0045 u 1 v 1}
+  VERTEX {x -0.019 y 0.0045 u 0 v 1}
+}
+
+rule Q_2p994_0p009 {
+  VERTEX {x -1.497 y -0.0045 u 0 v 0}
+  VERTEX {x 1.497 y -0.0045 u 1 v 0}
+  VERTEX {x 1.497 y 0.0045 u 1 v 1}
+  VERTEX {x -1.497 y -0.0045 u 0 v 0}
+  VERTEX {x 1.497 y 0.0045 u 1 v 1}
+  VERTEX {x -1.497 y 0.0045 u 0 v 1}
+}
+
+rule CORE {
+  PANEL {z -4.5 ry 180}
+  B_2p18_2p26_0p196 {y 1.856 z -4.677 H 0 material M_Carbon}
+  Q_2p051_2p121 {y 1.857 z -4.78 ry 180 H 12 material M_Insignia}
+  B_0p091_2p67_0p219 {x -1.28 y 1.73 z -4.678 H 0 material M_Amber}
+  B_0p091_2p67_0p219 {x 1.28 y 1.73 z -4.678 H 0 material M_Amber}
+  PANEL {x -1.5 z -3 ry -90}
+  Q_1p92_2p681 {x -1.604 y 1.864 z -3 ry -90 H 5 material M_Orange}
+  B_0p12_2p84_0p047 {x -1.622 y 1.864 z -3.987 H 0 material M_Carbon}
+  B_0p12_2p84_0p047 {x -1.622 y 1.864 z -2.013 H 0 material M_Carbon}
+  HATCH {x -1.5 ry -90}
+  PANEL {x -1.5 z 3 ry -90}
+  DISPLAY {x -1.5 z 3 ry -90}
+  PANEL {z 4.5}
+  B_2p18_2p26_0p196 {y 1.856 z 4.677 H 0 material M_Carbon}
+  Q_2p051_2p121 {y 1.857 z 4.78 H 12 material M_Insignia}
+  B_0p091_2p67_0p219 {x -1.28 y 1.73 z 4.678 H 0 material M_Amber}
+  B_0p091_2p67_0p219 {x 1.28 y 1.73 z 4.678 H 0 material M_Amber}
+  PANEL {x 1.5 z -3 ry 90}
+  DISPLAY {x 1.5 z -3 ry 90}
+  HATCH {x 1.5 ry 90}
+  PANEL {x 1.5 z 3 ry 90}
+  Q_1p92_2p681 {x 1.604 y 1.864 z 3 ry 90 H 5 material M_Orange}
+  B_0p12_2p84_0p047 {x 1.622 y 1.864 z 2.013 H 0 material M_Carbon}
+  B_0p12_2p84_0p047 {x 1.622 y 1.864 z 3.987 H 0 material M_Carbon}
+}
+
+rule B_0p12_2p84_0p047 {
+  Q_0p12_2p84 {z 0.0235}
+  Q_0p12_2p84 {z -0.0235 ry 180}
+  Q_0p047_2p84 {x -0.06 ry -90}
+  Q_0p12_0p047 {y -1.42 rx 90}
+  Q_0p047_2p84 {x 0.06 ry 90}
+  Q_0p12_0p047 {y 1.42 rx -90}
+}
+
+rule Q_0p12_0p047 {
+  VERTEX {x -0.06 y -0.0235 u 0 v 0}
+  VERTEX {x 0.06 y -0.0235 u 1 v 0}
+  VERTEX {x 0.06 y 0.0235 u 1 v 1}
+  VERTEX {x -0.06 y -0.0235 u 0 v 0}
+  VERTEX {x 0.06 y 0.0235 u 1 v 1}
+  VERTEX {x -0.06 y 0.0235 u 0 v 1}
+}
+
+rule Q_0p047_2p84 {
+  VERTEX {x -0.0235 y -1.42 u 0 v 0}
+  VERTEX {x 0.0235 y -1.42 u 1 v 0}
+  VERTEX {x 0.0235 y 1.42 u 1 v 1}
+  VERTEX {x -0.0235 y -1.42 u 0 v 0}
+  VERTEX {x 0.0235 y 1.42 u 1 v 1}
+  VERTEX {x -0.0235 y 1.42 u 0 v 1}
+}
+
+rule Q_0p12_2p84 {
+  VERTEX {x -0.06 y -1.42 u 0 v 0}
+  VERTEX {x 0.06 y -1.42 u 1 v 0}
+  VERTEX {x 0.06 y 1.42 u 1 v 1}
+  VERTEX {x -0.06 y -1.42 u 0 v 0}
+  VERTEX {x 0.06 y 1.42 u 1 v 1}
+  VERTEX {x -0.06 y 1.42 u 0 v 1}
+}
+
+rule Q_1p92_2p681 {
+  VERTEX {x -0.96 y -1.3405 u 0 v 0}
+  VERTEX {x 0.96 y -1.3405 u 1 v 0}
+  VERTEX {x 0.96 y 1.3405 u 1 v 1}
+  VERTEX {x -0.96 y -1.3405 u 0 v 0}
+  VERTEX {x 0.96 y 1.3405 u 1 v 1}
+  VERTEX {x -0.96 y 1.3405 u 0 v 1}
+}
+
+rule B_0p091_2p67_0p219 {
+  Q_0p091_2p67 {z 0.1095}
+  Q_0p091_2p67 {z -0.1095 ry 180}
+  Q_0p219_2p67 {x -0.0455 ry -90}
+  Q_0p091_0p219 {y -1.335 rx 90}
+  Q_0p219_2p67 {x 0.0455 ry 90}
+  Q_0p091_0p219 {y 1.335 rx -90}
+}
+
+rule Q_0p091_0p219 {
+  VERTEX {x -0.0455 y -0.1095 u 0 v 0}
+  VERTEX {x 0.0455 y -0.1095 u 1 v 0}
+  VERTEX {x 0.0455 y 0.1095 u 1 v 1}
+  VERTEX {x -0.0455 y -0.1095 u 0 v 0}
+  VERTEX {x 0.0455 y 0.1095 u 1 v 1}
+  VERTEX {x -0.0455 y 0.1095 u 0 v 1}
+}
+
+rule Q_0p219_2p67 {
+  VERTEX {x -0.1095 y -1.335 u 0 v 0}
+  VERTEX {x 0.1095 y -1.335 u 1 v 0}
+  VERTEX {x 0.1095 y 1.335 u 1 v 1}
+  VERTEX {x -0.1095 y -1.335 u 0 v 0}
+  VERTEX {x 0.1095 y 1.335 u 1 v 1}
+  VERTEX {x -0.1095 y 1.335 u 0 v 1}
+}
+
+rule Q_0p091_2p67 {
+  VERTEX {x -0.0455 y -1.335 u 0 v 0}
+  VERTEX {x 0.0455 y -1.335 u 1 v 0}
+  VERTEX {x 0.0455 y 1.335 u 1 v 1}
+  VERTEX {x -0.0455 y -1.335 u 0 v 0}
+  VERTEX {x 0.0455 y 1.335 u 1 v 1}
+  VERTEX {x -0.0455 y 1.335 u 0 v 1}
+}
+
+rule Q_2p051_2p121 {
+  VERTEX {x -1.0255 y -1.0605 u 0 v 0}
+  VERTEX {x 1.0255 y -1.0605 u 1 v 0}
+  VERTEX {x 1.0255 y 1.0605 u 1 v 1}
+  VERTEX {x -1.0255 y -1.0605 u 0 v 0}
+  VERTEX {x 1.0255 y 1.0605 u 1 v 1}
+  VERTEX {x -1.0255 y 1.0605 u 0 v 1}
+}
+
+rule B_2p18_2p26_0p196 {
+  Q_2p18_2p26 {z 0.098}
+  Q_2p18_2p26 {z -0.098 ry 180}
+  Q_0p196_2p26 {x -1.09 ry -90}
+  Q_2p18_0p196 {y -1.13 rx 90}
+  Q_0p196_2p26 {x 1.09 ry 90}
+  Q_2p18_0p196 {y 1.13 rx -90}
+}
+
+rule Q_2p18_0p196 {
+  VERTEX {x -1.09 y -0.098 u 0 v 0}
+  VERTEX {x 1.09 y -0.098 u 1 v 0}
+  VERTEX {x 1.09 y 0.098 u 1 v 1}
+  VERTEX {x -1.09 y -0.098 u 0 v 0}
+  VERTEX {x 1.09 y 0.098 u 1 v 1}
+  VERTEX {x -1.09 y 0.098 u 0 v 1}
+}
+
+rule Q_0p196_2p26 {
+  VERTEX {x -0.098 y -1.13 u 0 v 0}
+  VERTEX {x 0.098 y -1.13 u 1 v 0}
+  VERTEX {x 0.098 y 1.13 u 1 v 1}
+  VERTEX {x -0.098 y -1.13 u 0 v 0}
+  VERTEX {x 0.098 y 1.13 u 1 v 1}
+  VERTEX {x -0.098 y 1.13 u 0 v 1}
+}
+
+rule Q_2p18_2p26 {
+  VERTEX {x -1.09 y -1.13 u 0 v 0}
+  VERTEX {x 1.09 y -1.13 u 1 v 0}
+  VERTEX {x 1.09 y 1.13 u 1 v 1}
+  VERTEX {x -1.09 y -1.13 u 0 v 0}
+  VERTEX {x 1.09 y 1.13 u 1 v 1}
+  VERTEX {x -1.09 y 1.13 u 0 v 1}
+}
+
+rule SIGN_Hub {
+  B_2p65_0p636_0p12 {y 3.073 H 0 material M_Carbon}
+  Q_2p56_0p55 {y 3.073 z 0.063 H 11 material M_Hub}
+  Q_2p56_0p55 {y 3.073 z -0.063 ry 180 H 11 material M_Hub}
+  B_0p038_0p635_0p04 {x -0.99 y 3.696 H 1 material M_Alloy}
+  B_0p038_0p635_0p04 {x 0.99 y 3.696 H 1 material M_Alloy}
+  B_2p53_0p022_0p1 {y 2.752 H 0 material M_Ice}
+}
+
+rule SIGN_Dock {
+  B_2p65_0p636_0p12 {y 3.073 H 0 material M_Carbon}
+  Q_2p56_0p55 {y 3.073 z 0.063 H 10 material M_Dock}
+  Q_2p56_0p55 {y 3.073 z -0.063 ry 180 H 9 material M_Nav}
+  B_0p038_0p635_0p04 {x -0.99 y 3.696 H 1 material M_Alloy}
+  B_0p038_0p635_0p04 {x 0.99 y 3.696 H 1 material M_Alloy}
+  B_2p53_0p022_0p1 {y 2.752 H 0 material M_Ice}
+}
+
+rule SIGN_Nav {
+  B_2p65_0p636_0p12 {y 3.073 H 0 material M_Carbon}
+  Q_2p56_0p55 {y 3.073 z 0.063 H 9 material M_Nav}
+  Q_2p56_0p55 {y 3.073 z -0.063 ry 180 H 10 material M_Dock}
+  B_0p038_0p635_0p04 {x -0.99 y 3.696 H 1 material M_Alloy}
+  B_0p038_0p635_0p04 {x 0.99 y 3.696 H 1 material M_Alloy}
+  B_2p53_0p022_0p1 {y 2.752 H 0 material M_Ice}
+}
+
+rule B_2p53_0p022_0p1 {
+  Q_2p53_0p022 {z 0.05}
+  Q_2p53_0p022 {z -0.05 ry 180}
+  Q_0p1_0p022 {x -1.265 ry -90}
+  Q_2p53_0p1 {y -0.011 rx 90}
+  Q_0p1_0p022 {x 1.265 ry 90}
+  Q_2p53_0p1 {y 0.011 rx -90}
+}
+
+rule Q_2p53_0p1 {
+  VERTEX {x -1.265 y -0.05 u 0 v 0}
+  VERTEX {x 1.265 y -0.05 u 1 v 0}
+  VERTEX {x 1.265 y 0.05 u 1 v 1}
+  VERTEX {x -1.265 y -0.05 u 0 v 0}
+  VERTEX {x 1.265 y 0.05 u 1 v 1}
+  VERTEX {x -1.265 y 0.05 u 0 v 1}
+}
+
+rule Q_0p1_0p022 {
+  VERTEX {x -0.05 y -0.011 u 0 v 0}
+  VERTEX {x 0.05 y -0.011 u 1 v 0}
+  VERTEX {x 0.05 y 0.011 u 1 v 1}
+  VERTEX {x -0.05 y -0.011 u 0 v 0}
+  VERTEX {x 0.05 y 0.011 u 1 v 1}
+  VERTEX {x -0.05 y 0.011 u 0 v 1}
+}
+
+rule Q_2p53_0p022 {
+  VERTEX {x -1.265 y -0.011 u 0 v 0}
+  VERTEX {x 1.265 y -0.011 u 1 v 0}
+  VERTEX {x 1.265 y 0.011 u 1 v 1}
+  VERTEX {x -1.265 y -0.011 u 0 v 0}
+  VERTEX {x 1.265 y 0.011 u 1 v 1}
+  VERTEX {x -1.265 y 0.011 u 0 v 1}
+}
+
+rule B_0p038_0p635_0p04 {
+  Q_0p038_0p635 {z 0.02}
+  Q_0p038_0p635 {z -0.02 ry 180}
+  Q_0p04_0p635 {x -0.019 ry -90}
+  Q_0p038_0p04 {y -0.3175 rx 90}
+  Q_0p04_0p635 {x 0.019 ry 90}
+  Q_0p038_0p04 {y 0.3175 rx -90}
+}
+
+rule Q_0p038_0p04 {
+  VERTEX {x -0.019 y -0.02 u 0 v 0}
+  VERTEX {x 0.019 y -0.02 u 1 v 0}
+  VERTEX {x 0.019 y 0.02 u 1 v 1}
+  VERTEX {x -0.019 y -0.02 u 0 v 0}
+  VERTEX {x 0.019 y 0.02 u 1 v 1}
+  VERTEX {x -0.019 y 0.02 u 0 v 1}
+}
+
+rule Q_0p04_0p635 {
+  VERTEX {x -0.02 y -0.3175 u 0 v 0}
+  VERTEX {x 0.02 y -0.3175 u 1 v 0}
+  VERTEX {x 0.02 y 0.3175 u 1 v 1}
+  VERTEX {x -0.02 y -0.3175 u 0 v 0}
+  VERTEX {x 0.02 y 0.3175 u 1 v 1}
+  VERTEX {x -0.02 y 0.3175 u 0 v 1}
+}
+
+rule Q_0p038_0p635 {
+  VERTEX {x -0.019 y -0.3175 u 0 v 0}
+  VERTEX {x 0.019 y -0.3175 u 1 v 0}
+  VERTEX {x 0.019 y 0.3175 u 1 v 1}
+  VERTEX {x -0.019 y -0.3175 u 0 v 0}
+  VERTEX {x 0.019 y 0.3175 u 1 v 1}
+  VERTEX {x -0.019 y 0.3175 u 0 v 1}
+}
+
+rule Q_2p56_0p55 {
+  VERTEX {x -1.28 y -0.275 u 0 v 0}
+  VERTEX {x 1.28 y -0.275 u 1 v 0}
+  VERTEX {x 1.28 y 0.275 u 1 v 1}
+  VERTEX {x -1.28 y -0.275 u 0 v 0}
+  VERTEX {x 1.28 y 0.275 u 1 v 1}
+  VERTEX {x -1.28 y 0.275 u 0 v 1}
+}
+
+rule B_2p65_0p636_0p12 {
+  Q_2p65_0p636 {z 0.06}
+  Q_2p65_0p636 {z -0.06 ry 180}
+  Q_0p12_0p636 {x -1.325 ry -90}
+  Q_2p65_0p12 {y -0.318 rx 90}
+  Q_0p12_0p636 {x 1.325 ry 90}
+  Q_2p65_0p12 {y 0.318 rx -90}
+}
+
+rule Q_2p65_0p12 {
+  VERTEX {x -1.325 y -0.06 u 0 v 0}
+  VERTEX {x 1.325 y -0.06 u 1 v 0}
+  VERTEX {x 1.325 y 0.06 u 1 v 1}
+  VERTEX {x -1.325 y -0.06 u 0 v 0}
+  VERTEX {x 1.325 y 0.06 u 1 v 1}
+  VERTEX {x -1.325 y 0.06 u 0 v 1}
+}
+
+rule Q_0p12_0p636 {
+  VERTEX {x -0.06 y -0.318 u 0 v 0}
+  VERTEX {x 0.06 y -0.318 u 1 v 0}
+  VERTEX {x 0.06 y 0.318 u 1 v 1}
+  VERTEX {x -0.06 y -0.318 u 0 v 0}
+  VERTEX {x 0.06 y 0.318 u 1 v 1}
+  VERTEX {x -0.06 y 0.318 u 0 v 1}
+}
+
+rule Q_2p65_0p636 {
+  VERTEX {x -1.325 y -0.318 u 0 v 0}
+  VERTEX {x 1.325 y -0.318 u 1 v 0}
+  VERTEX {x 1.325 y 0.318 u 1 v 1}
+  VERTEX {x -1.325 y -0.318 u 0 v 0}
+  VERTEX {x 1.325 y 0.318 u 1 v 1}
+  VERTEX {x -1.325 y 0.318 u 0 v 1}
+}
+
+rule CRATE {
+  B_0p98_0p98_0p98 {y 0.5 H 6 material M_Cargo}
+  B_0p079_1p015_0p079 {x -0.462 y 0.51 z -0.462 H 0 material M_Iron}
+  B_1p004_0p055_0p067 {y 0.04 z -0.466 H 0 material M_Carbon}
+  B_0p067_0p055_1p004 {x -0.466 y 0.04 H 0 material M_Carbon}
+  B_0p079_1p015_0p079 {x -0.462 y 0.51 z 0.462 H 0 material M_Iron}
+  B_1p004_0p055_0p067 {y 0.04 z 0.466 H 0 material M_Carbon}
+  B_0p067_0p055_1p004 {x 0.466 y 0.04 H 0 material M_Carbon}
+  B_0p079_1p015_0p079 {x 0.462 y 0.51 z -0.462 H 0 material M_Iron}
+  B_1p004_0p055_0p067 {y 0.96 z -0.466 H 0 material M_Carbon}
+  B_0p067_0p055_1p004 {x -0.466 y 0.96 H 0 material M_Carbon}
+  B_0p079_1p015_0p079 {x 0.462 y 0.51 z 0.462 H 0 material M_Iron}
+  B_1p004_0p055_0p067 {y 0.96 z 0.466 H 0 material M_Carbon}
+  B_0p067_0p055_1p004 {x 0.466 y 0.96 H 0 material M_Carbon}
+  Q_0p79_0p76 {y 0.998 rx -90 H 3 material M_Vent}
+}
+
+rule Q_0p79_0p76 {
+  VERTEX {x -0.395 y -0.38 u 0 v 0}
+  VERTEX {x 0.395 y -0.38 u 1 v 0}
+  VERTEX {x 0.395 y 0.38 u 1 v 1}
+  VERTEX {x -0.395 y -0.38 u 0 v 0}
+  VERTEX {x 0.395 y 0.38 u 1 v 1}
+  VERTEX {x -0.395 y 0.38 u 0 v 1}
+}
+
+rule B_0p067_0p055_1p004 {
+  Q_0p067_0p055 {z 0.502}
+  Q_0p067_0p055 {z -0.502 ry 180}
+  Q_1p004_0p055 {x -0.0335 ry -90}
+  Q_0p067_1p004 {y -0.0275 rx 90}
+  Q_1p004_0p055 {x 0.0335 ry 90}
+  Q_0p067_1p004 {y 0.0275 rx -90}
+}
+
+rule Q_0p067_1p004 {
+  VERTEX {x -0.0335 y -0.502 u 0 v 0}
+  VERTEX {x 0.0335 y -0.502 u 1 v 0}
+  VERTEX {x 0.0335 y 0.502 u 1 v 1}
+  VERTEX {x -0.0335 y -0.502 u 0 v 0}
+  VERTEX {x 0.0335 y 0.502 u 1 v 1}
+  VERTEX {x -0.0335 y 0.502 u 0 v 1}
+}
+
+rule B_1p004_0p055_0p067 {
+  Q_1p004_0p055 {z 0.0335}
+  Q_1p004_0p055 {z -0.0335 ry 180}
+  Q_0p067_0p055 {x -0.502 ry -90}
+  Q_1p004_0p067 {y -0.0275 rx 90}
+  Q_0p067_0p055 {x 0.502 ry 90}
+  Q_1p004_0p067 {y 0.0275 rx -90}
+}
+
+rule Q_1p004_0p067 {
+  VERTEX {x -0.502 y -0.0335 u 0 v 0}
+  VERTEX {x 0.502 y -0.0335 u 1 v 0}
+  VERTEX {x 0.502 y 0.0335 u 1 v 1}
+  VERTEX {x -0.502 y -0.0335 u 0 v 0}
+  VERTEX {x 0.502 y 0.0335 u 1 v 1}
+  VERTEX {x -0.502 y 0.0335 u 0 v 1}
+}
+
+rule Q_0p067_0p055 {
+  VERTEX {x -0.0335 y -0.0275 u 0 v 0}
+  VERTEX {x 0.0335 y -0.0275 u 1 v 0}
+  VERTEX {x 0.0335 y 0.0275 u 1 v 1}
+  VERTEX {x -0.0335 y -0.0275 u 0 v 0}
+  VERTEX {x 0.0335 y 0.0275 u 1 v 1}
+  VERTEX {x -0.0335 y 0.0275 u 0 v 1}
+}
+
+rule Q_1p004_0p055 {
+  VERTEX {x -0.502 y -0.0275 u 0 v 0}
+  VERTEX {x 0.502 y -0.0275 u 1 v 0}
+  VERTEX {x 0.502 y 0.0275 u 1 v 1}
+  VERTEX {x -0.502 y -0.0275 u 0 v 0}
+  VERTEX {x 0.502 y 0.0275 u 1 v 1}
+  VERTEX {x -0.502 y 0.0275 u 0 v 1}
+}
+
+rule B_0p079_1p015_0p079 {
+  Q_0p079_1p015 {z 0.0395}
+  Q_0p079_1p015 {z -0.0395 ry 180}
+  Q_0p079_1p015 {x -0.0395 ry -90}
+  Q_0p079_0p079 {y -0.5075 rx 90}
+  Q_0p079_1p015 {x 0.0395 ry 90}
+  Q_0p079_0p079 {y 0.5075 rx -90}
+}
+
+rule Q_0p079_0p079 {
+  VERTEX {x -0.0395 y -0.0395 u 0 v 0}
+  VERTEX {x 0.0395 y -0.0395 u 1 v 0}
+  VERTEX {x 0.0395 y 0.0395 u 1 v 1}
+  VERTEX {x -0.0395 y -0.0395 u 0 v 0}
+  VERTEX {x 0.0395 y 0.0395 u 1 v 1}
+  VERTEX {x -0.0395 y 0.0395 u 0 v 1}
+}
+
+rule Q_0p079_1p015 {
+  VERTEX {x -0.0395 y -0.5075 u 0 v 0}
+  VERTEX {x 0.0395 y -0.5075 u 1 v 0}
+  VERTEX {x 0.0395 y 0.5075 u 1 v 1}
+  VERTEX {x -0.0395 y -0.5075 u 0 v 0}
+  VERTEX {x 0.0395 y 0.5075 u 1 v 1}
+  VERTEX {x -0.0395 y 0.5075 u 0 v 1}
+}
+
+rule B_0p98_0p98_0p98 {
+  Q_0p98_0p98 {z 0.49}
+  Q_0p98_0p98 {z -0.49 ry 180}
+  Q_0p98_0p98 {x -0.49 ry -90}
+  Q_0p98_0p98 {y -0.49 rx 90}
+  Q_0p98_0p98 {x 0.49 ry 90}
+  Q_0p98_0p98 {y 0.49 rx -90}
+}
+
+rule Q_0p98_0p98 {
+  VERTEX {x -0.49 y -0.49 u 0 v 0}
+  VERTEX {x 0.49 y -0.49 u 1 v 0}
+  VERTEX {x 0.49 y 0.49 u 1 v 1}
+  VERTEX {x -0.49 y -0.49 u 0 v 0}
+  VERTEX {x 0.49 y 0.49 u 1 v 1}
+  VERTEX {x -0.49 y 0.49 u 0 v 1}
+}
+
+rule DISPLAY {
+  B_1p46_0p95_0p18 {y 1.75 z 0.18 H 0 material M_Carbon}
+  Q_1p35_0p845 {y 1.75 z 0.274 H 8 material M_Telemetry}
+  B_1p51_0p045_0p211 {y 2.23 z 0.177 H 0 material M_Silver}
+  B_0p81_1p2_0p39 {y 0.605 z 0.277 H 0 material M_Iron}
+  Q_0p635_0p736 {y 0.693 z 0.476 H 13 material M_Grille}
+  B_1p46_0p187_0p61 {y 1.171 z 0.51 rx 22 H 0 material M_Carbon}
+  Q_1p28_0p53 {y 1.268 z 0.53 rx -68 H 8 material M_Telemetry}
+  B_0p12_0p03_0p044 {x -0.62 y 1.06 z 0.849 H 0 material M_Ice}
+  B_0p12_0p03_0p044 {x 0.62 y 1.06 z 0.849 H 0 material M_Ice}
+}
+
+rule B_0p12_0p03_0p044 {
+  Q_0p12_0p03 {z 0.022}
+  Q_0p12_0p03 {z -0.022 ry 180}
+  Q_0p044_0p03 {x -0.06 ry -90}
+  Q_0p12_0p044 {y -0.015 rx 90}
+  Q_0p044_0p03 {x 0.06 ry 90}
+  Q_0p12_0p044 {y 0.015 rx -90}
+}
+
+rule Q_0p12_0p044 {
+  VERTEX {x -0.06 y -0.022 u 0 v 0}
+  VERTEX {x 0.06 y -0.022 u 1 v 0}
+  VERTEX {x 0.06 y 0.022 u 1 v 1}
+  VERTEX {x -0.06 y -0.022 u 0 v 0}
+  VERTEX {x 0.06 y 0.022 u 1 v 1}
+  VERTEX {x -0.06 y 0.022 u 0 v 1}
+}
+
+rule Q_0p044_0p03 {
+  VERTEX {x -0.022 y -0.015 u 0 v 0}
+  VERTEX {x 0.022 y -0.015 u 1 v 0}
+  VERTEX {x 0.022 y 0.015 u 1 v 1}
+  VERTEX {x -0.022 y -0.015 u 0 v 0}
+  VERTEX {x 0.022 y 0.015 u 1 v 1}
+  VERTEX {x -0.022 y 0.015 u 0 v 1}
+}
+
+rule Q_0p12_0p03 {
+  VERTEX {x -0.06 y -0.015 u 0 v 0}
+  VERTEX {x 0.06 y -0.015 u 1 v 0}
+  VERTEX {x 0.06 y 0.015 u 1 v 1}
+  VERTEX {x -0.06 y -0.015 u 0 v 0}
+  VERTEX {x 0.06 y 0.015 u 1 v 1}
+  VERTEX {x -0.06 y 0.015 u 0 v 1}
+}
+
+rule Q_1p28_0p53 {
+  VERTEX {x -0.64 y -0.265 u 0 v 0}
+  VERTEX {x 0.64 y -0.265 u 1 v 0}
+  VERTEX {x 0.64 y 0.265 u 1 v 1}
+  VERTEX {x -0.64 y -0.265 u 0 v 0}
+  VERTEX {x 0.64 y 0.265 u 1 v 1}
+  VERTEX {x -0.64 y 0.265 u 0 v 1}
+}
+
+rule B_1p46_0p187_0p61 {
+  Q_1p46_0p187 {z 0.305}
+  Q_1p46_0p187 {z -0.305 ry 180}
+  Q_0p61_0p187 {x -0.73 ry -90}
+  Q_1p46_0p61 {y -0.0935 rx 90}
+  Q_0p61_0p187 {x 0.73 ry 90}
+  Q_1p46_0p61 {y 0.0935 rx -90}
+}
+
+rule Q_1p46_0p61 {
+  VERTEX {x -0.73 y -0.305 u 0 v 0}
+  VERTEX {x 0.73 y -0.305 u 1 v 0}
+  VERTEX {x 0.73 y 0.305 u 1 v 1}
+  VERTEX {x -0.73 y -0.305 u 0 v 0}
+  VERTEX {x 0.73 y 0.305 u 1 v 1}
+  VERTEX {x -0.73 y 0.305 u 0 v 1}
+}
+
+rule Q_0p61_0p187 {
+  VERTEX {x -0.305 y -0.0935 u 0 v 0}
+  VERTEX {x 0.305 y -0.0935 u 1 v 0}
+  VERTEX {x 0.305 y 0.0935 u 1 v 1}
+  VERTEX {x -0.305 y -0.0935 u 0 v 0}
+  VERTEX {x 0.305 y 0.0935 u 1 v 1}
+  VERTEX {x -0.305 y 0.0935 u 0 v 1}
+}
+
+rule Q_1p46_0p187 {
+  VERTEX {x -0.73 y -0.0935 u 0 v 0}
+  VERTEX {x 0.73 y -0.0935 u 1 v 0}
+  VERTEX {x 0.73 y 0.0935 u 1 v 1}
+  VERTEX {x -0.73 y -0.0935 u 0 v 0}
+  VERTEX {x 0.73 y 0.0935 u 1 v 1}
+  VERTEX {x -0.73 y 0.0935 u 0 v 1}
+}
+
+rule Q_0p635_0p736 {
+  VERTEX {x -0.3175 y -0.368 u 0 v 0}
+  VERTEX {x 0.3175 y -0.368 u 1 v 0}
+  VERTEX {x 0.3175 y 0.368 u 1 v 1}
+  VERTEX {x -0.3175 y -0.368 u 0 v 0}
+  VERTEX {x 0.3175 y 0.368 u 1 v 1}
+  VERTEX {x -0.3175 y 0.368 u 0 v 1}
+}
+
+rule B_0p81_1p2_0p39 {
+  Q_0p81_1p2 {z 0.195}
+  Q_0p81_1p2 {z -0.195 ry 180}
+  Q_0p39_1p2 {x -0.405 ry -90}
+  Q_0p81_0p39 {y -0.6 rx 90}
+  Q_0p39_1p2 {x 0.405 ry 90}
+  Q_0p81_0p39 {y 0.6 rx -90}
+}
+
+rule Q_0p81_0p39 {
+  VERTEX {x -0.405 y -0.195 u 0 v 0}
+  VERTEX {x 0.405 y -0.195 u 1 v 0}
+  VERTEX {x 0.405 y 0.195 u 1 v 1}
+  VERTEX {x -0.405 y -0.195 u 0 v 0}
+  VERTEX {x 0.405 y 0.195 u 1 v 1}
+  VERTEX {x -0.405 y 0.195 u 0 v 1}
+}
+
+rule Q_0p39_1p2 {
+  VERTEX {x -0.195 y -0.6 u 0 v 0}
+  VERTEX {x 0.195 y -0.6 u 1 v 0}
+  VERTEX {x 0.195 y 0.6 u 1 v 1}
+  VERTEX {x -0.195 y -0.6 u 0 v 0}
+  VERTEX {x 0.195 y 0.6 u 1 v 1}
+  VERTEX {x -0.195 y 0.6 u 0 v 1}
+}
+
+rule Q_0p81_1p2 {
+  VERTEX {x -0.405 y -0.6 u 0 v 0}
+  VERTEX {x 0.405 y -0.6 u 1 v 0}
+  VERTEX {x 0.405 y 0.6 u 1 v 1}
+  VERTEX {x -0.405 y -0.6 u 0 v 0}
+  VERTEX {x 0.405 y 0.6 u 1 v 1}
+  VERTEX {x -0.405 y 0.6 u 0 v 1}
+}
+
+rule B_1p51_0p045_0p211 {
+  Q_1p51_0p045 {z 0.1055}
+  Q_1p51_0p045 {z -0.1055 ry 180}
+  Q_0p211_0p045 {x -0.755 ry -90}
+  Q_1p51_0p211 {y -0.0225 rx 90}
+  Q_0p211_0p045 {x 0.755 ry 90}
+  Q_1p51_0p211 {y 0.0225 rx -90}
+}
+
+rule Q_1p51_0p211 {
+  VERTEX {x -0.755 y -0.1055 u 0 v 0}
+  VERTEX {x 0.755 y -0.1055 u 1 v 0}
+  VERTEX {x 0.755 y 0.1055 u 1 v 1}
+  VERTEX {x -0.755 y -0.1055 u 0 v 0}
+  VERTEX {x 0.755 y 0.1055 u 1 v 1}
+  VERTEX {x -0.755 y 0.1055 u 0 v 1}
+}
+
+rule Q_0p211_0p045 {
+  VERTEX {x -0.1055 y -0.0225 u 0 v 0}
+  VERTEX {x 0.1055 y -0.0225 u 1 v 0}
+  VERTEX {x 0.1055 y 0.0225 u 1 v 1}
+  VERTEX {x -0.1055 y -0.0225 u 0 v 0}
+  VERTEX {x 0.1055 y 0.0225 u 1 v 1}
+  VERTEX {x -0.1055 y 0.0225 u 0 v 1}
+}
+
+rule Q_1p51_0p045 {
+  VERTEX {x -0.755 y -0.0225 u 0 v 0}
+  VERTEX {x 0.755 y -0.0225 u 1 v 0}
+  VERTEX {x 0.755 y 0.0225 u 1 v 1}
+  VERTEX {x -0.755 y -0.0225 u 0 v 0}
+  VERTEX {x 0.755 y 0.0225 u 1 v 1}
+  VERTEX {x -0.755 y 0.0225 u 0 v 1}
+}
+
+rule Q_1p35_0p845 {
+  VERTEX {x -0.675 y -0.4225 u 0 v 0}
+  VERTEX {x 0.675 y -0.4225 u 1 v 0}
+  VERTEX {x 0.675 y 0.4225 u 1 v 1}
+  VERTEX {x -0.675 y -0.4225 u 0 v 0}
+  VERTEX {x 0.675 y 0.4225 u 1 v 1}
+  VERTEX {x -0.675 y 0.4225 u 0 v 1}
+}
+
+rule B_1p46_0p95_0p18 {
+  Q_1p46_0p95 {z 0.09}
+  Q_1p46_0p95 {z -0.09 ry 180}
+  Q_0p18_0p95 {x -0.73 ry -90}
+  Q_1p46_0p18 {y -0.475 rx 90}
+  Q_0p18_0p95 {x 0.73 ry 90}
+  Q_1p46_0p18 {y 0.475 rx -90}
+}
+
+rule Q_1p46_0p18 {
+  VERTEX {x -0.73 y -0.09 u 0 v 0}
+  VERTEX {x 0.73 y -0.09 u 1 v 0}
+  VERTEX {x 0.73 y 0.09 u 1 v 1}
+  VERTEX {x -0.73 y -0.09 u 0 v 0}
+  VERTEX {x 0.73 y 0.09 u 1 v 1}
+  VERTEX {x -0.73 y 0.09 u 0 v 1}
+}
+
+rule Q_0p18_0p95 {
+  VERTEX {x -0.09 y -0.475 u 0 v 0}
+  VERTEX {x 0.09 y -0.475 u 1 v 0}
+  VERTEX {x 0.09 y 0.475 u 1 v 1}
+  VERTEX {x -0.09 y -0.475 u 0 v 0}
+  VERTEX {x 0.09 y 0.475 u 1 v 1}
+  VERTEX {x -0.09 y 0.475 u 0 v 1}
+}
+
+rule Q_1p46_0p95 {
+  VERTEX {x -0.73 y -0.475 u 0 v 0}
+  VERTEX {x 0.73 y -0.475 u 1 v 0}
+  VERTEX {x 0.73 y 0.475 u 1 v 1}
+  VERTEX {x -0.73 y -0.475 u 0 v 0}
+  VERTEX {x 0.73 y 0.475 u 1 v 1}
+  VERTEX {x -0.73 y 0.475 u 0 v 1}
+}
+
+rule HATCH {
+  B_3_4_0p16 {y 2 z -0.09 H 0 material M_Iron}
+  Q_2p32_3p06 {y 1.54 z 0.02 H 7 material M_Gate}
+  B_0p31_3p29_0p34 {x -1.316 y 1.645 z 0.03 H 1 material M_Alloy}
+  B_0p1_2p99_0p14 {x -1.202 y 1.5 z 0.171 H 0 material M_Carbon}
+  B_0p028_2p31_0p058 {x -1.202 y 1.58 z 0.26 H 0 material M_Amber}
+  B_0p26_1_0p05 {x -1.35 y 2.13 z 0.205 H 0 material M_Tangerine}
+  Q_0p23_0p44 {x -1.35 y 2.16 z 0.236 H 8 material M_Telemetry}
+  B_0p31_3p29_0p34 {x 1.316 y 1.645 z 0.03 H 1 material M_Alloy}
+  B_0p1_2p99_0p14 {x 1.202 y 1.5 z 0.171 H 0 material M_Carbon}
+  B_0p028_2p31_0p058 {x 1.202 y 1.58 z 0.26 H 0 material M_Amber}
+  B_0p26_1_0p05 {x 1.35 y 2.13 z 0.205 H 0 material M_Tangerine}
+  Q_0p23_0p44 {x 1.35 y 2.16 z 0.236 H 8 material M_Telemetry}
+  B_2p95_0p3_0p22 {y 3.162 z 0.099 H 0 material M_Carbon}
+  Q_2p67_0p17 {y 3.167 z 0.211 H 3 material M_Vent}
+  B_1p43_0p093_0p13 {y 2.997 z 0.113 H 0 material M_Red}
+  B_2p95_0p055_0p38 {y 0.029 z 0.16 H 0 material M_Ink}
+  Q_2p85_0p29 {y 0.059 z 0.19 rx -90 H 14 material M_Warning}
+}
+
+rule Q_2p85_0p29 {
+  VERTEX {x -1.425 y -0.145 u 0 v 0}
+  VERTEX {x 1.425 y -0.145 u 1 v 0}
+  VERTEX {x 1.425 y 0.145 u 1 v 1}
+  VERTEX {x -1.425 y -0.145 u 0 v 0}
+  VERTEX {x 1.425 y 0.145 u 1 v 1}
+  VERTEX {x -1.425 y 0.145 u 0 v 1}
+}
+
+rule B_2p95_0p055_0p38 {
+  Q_2p95_0p055 {z 0.19}
+  Q_2p95_0p055 {z -0.19 ry 180}
+  Q_0p38_0p055 {x -1.475 ry -90}
+  Q_2p95_0p38 {y -0.0275 rx 90}
+  Q_0p38_0p055 {x 1.475 ry 90}
+  Q_2p95_0p38 {y 0.0275 rx -90}
+}
+
+rule Q_2p95_0p38 {
+  VERTEX {x -1.475 y -0.19 u 0 v 0}
+  VERTEX {x 1.475 y -0.19 u 1 v 0}
+  VERTEX {x 1.475 y 0.19 u 1 v 1}
+  VERTEX {x -1.475 y -0.19 u 0 v 0}
+  VERTEX {x 1.475 y 0.19 u 1 v 1}
+  VERTEX {x -1.475 y 0.19 u 0 v 1}
+}
+
+rule Q_0p38_0p055 {
+  VERTEX {x -0.19 y -0.0275 u 0 v 0}
+  VERTEX {x 0.19 y -0.0275 u 1 v 0}
+  VERTEX {x 0.19 y 0.0275 u 1 v 1}
+  VERTEX {x -0.19 y -0.0275 u 0 v 0}
+  VERTEX {x 0.19 y 0.0275 u 1 v 1}
+  VERTEX {x -0.19 y 0.0275 u 0 v 1}
+}
+
+rule Q_2p95_0p055 {
+  VERTEX {x -1.475 y -0.0275 u 0 v 0}
+  VERTEX {x 1.475 y -0.0275 u 1 v 0}
+  VERTEX {x 1.475 y 0.0275 u 1 v 1}
+  VERTEX {x -1.475 y -0.0275 u 0 v 0}
+  VERTEX {x 1.475 y 0.0275 u 1 v 1}
+  VERTEX {x -1.475 y 0.0275 u 0 v 1}
+}
+
+rule B_1p43_0p093_0p13 {
+  Q_1p43_0p093 {z 0.065}
+  Q_1p43_0p093 {z -0.065 ry 180}
+  Q_0p13_0p093 {x -0.715 ry -90}
+  Q_1p43_0p13 {y -0.0465 rx 90}
+  Q_0p13_0p093 {x 0.715 ry 90}
+  Q_1p43_0p13 {y 0.0465 rx -90}
+}
+
+rule Q_1p43_0p13 {
+  VERTEX {x -0.715 y -0.065 u 0 v 0}
+  VERTEX {x 0.715 y -0.065 u 1 v 0}
+  VERTEX {x 0.715 y 0.065 u 1 v 1}
+  VERTEX {x -0.715 y -0.065 u 0 v 0}
+  VERTEX {x 0.715 y 0.065 u 1 v 1}
+  VERTEX {x -0.715 y 0.065 u 0 v 1}
+}
+
+rule Q_0p13_0p093 {
+  VERTEX {x -0.065 y -0.0465 u 0 v 0}
+  VERTEX {x 0.065 y -0.0465 u 1 v 0}
+  VERTEX {x 0.065 y 0.0465 u 1 v 1}
+  VERTEX {x -0.065 y -0.0465 u 0 v 0}
+  VERTEX {x 0.065 y 0.0465 u 1 v 1}
+  VERTEX {x -0.065 y 0.0465 u 0 v 1}
+}
+
+rule Q_1p43_0p093 {
+  VERTEX {x -0.715 y -0.0465 u 0 v 0}
+  VERTEX {x 0.715 y -0.0465 u 1 v 0}
+  VERTEX {x 0.715 y 0.0465 u 1 v 1}
+  VERTEX {x -0.715 y -0.0465 u 0 v 0}
+  VERTEX {x 0.715 y 0.0465 u 1 v 1}
+  VERTEX {x -0.715 y 0.0465 u 0 v 1}
+}
+
+rule Q_2p67_0p17 {
+  VERTEX {x -1.335 y -0.085 u 0 v 0}
+  VERTEX {x 1.335 y -0.085 u 1 v 0}
+  VERTEX {x 1.335 y 0.085 u 1 v 1}
+  VERTEX {x -1.335 y -0.085 u 0 v 0}
+  VERTEX {x 1.335 y 0.085 u 1 v 1}
+  VERTEX {x -1.335 y 0.085 u 0 v 1}
+}
+
+rule B_2p95_0p3_0p22 {
+  Q_2p95_0p3 {z 0.11}
+  Q_2p95_0p3 {z -0.11 ry 180}
+  Q_0p22_0p3 {x -1.475 ry -90}
+  Q_2p95_0p22 {y -0.15 rx 90}
+  Q_0p22_0p3 {x 1.475 ry 90}
+  Q_2p95_0p22 {y 0.15 rx -90}
+}
+
+rule Q_2p95_0p22 {
+  VERTEX {x -1.475 y -0.11 u 0 v 0}
+  VERTEX {x 1.475 y -0.11 u 1 v 0}
+  VERTEX {x 1.475 y 0.11 u 1 v 1}
+  VERTEX {x -1.475 y -0.11 u 0 v 0}
+  VERTEX {x 1.475 y 0.11 u 1 v 1}
+  VERTEX {x -1.475 y 0.11 u 0 v 1}
+}
+
+rule Q_0p22_0p3 {
+  VERTEX {x -0.11 y -0.15 u 0 v 0}
+  VERTEX {x 0.11 y -0.15 u 1 v 0}
+  VERTEX {x 0.11 y 0.15 u 1 v 1}
+  VERTEX {x -0.11 y -0.15 u 0 v 0}
+  VERTEX {x 0.11 y 0.15 u 1 v 1}
+  VERTEX {x -0.11 y 0.15 u 0 v 1}
+}
+
+rule Q_2p95_0p3 {
+  VERTEX {x -1.475 y -0.15 u 0 v 0}
+  VERTEX {x 1.475 y -0.15 u 1 v 0}
+  VERTEX {x 1.475 y 0.15 u 1 v 1}
+  VERTEX {x -1.475 y -0.15 u 0 v 0}
+  VERTEX {x 1.475 y 0.15 u 1 v 1}
+  VERTEX {x -1.475 y 0.15 u 0 v 1}
+}
+
+rule Q_0p23_0p44 {
+  VERTEX {x -0.115 y -0.22 u 0 v 0}
+  VERTEX {x 0.115 y -0.22 u 1 v 0}
+  VERTEX {x 0.115 y 0.22 u 1 v 1}
+  VERTEX {x -0.115 y -0.22 u 0 v 0}
+  VERTEX {x 0.115 y 0.22 u 1 v 1}
+  VERTEX {x -0.115 y 0.22 u 0 v 1}
+}
+
+rule B_0p26_1_0p05 {
+  Q_0p26_1 {z 0.025}
+  Q_0p26_1 {z -0.025 ry 180}
+  Q_0p05_1 {x -0.13 ry -90}
+  Q_0p26_0p05 {y -0.5 rx 90}
+  Q_0p05_1 {x 0.13 ry 90}
+  Q_0p26_0p05 {y 0.5 rx -90}
+}
+
+rule Q_0p26_0p05 {
+  VERTEX {x -0.13 y -0.025 u 0 v 0}
+  VERTEX {x 0.13 y -0.025 u 1 v 0}
+  VERTEX {x 0.13 y 0.025 u 1 v 1}
+  VERTEX {x -0.13 y -0.025 u 0 v 0}
+  VERTEX {x 0.13 y 0.025 u 1 v 1}
+  VERTEX {x -0.13 y 0.025 u 0 v 1}
+}
+
+rule Q_0p05_1 {
+  VERTEX {x -0.025 y -0.5 u 0 v 0}
+  VERTEX {x 0.025 y -0.5 u 1 v 0}
+  VERTEX {x 0.025 y 0.5 u 1 v 1}
+  VERTEX {x -0.025 y -0.5 u 0 v 0}
+  VERTEX {x 0.025 y 0.5 u 1 v 1}
+  VERTEX {x -0.025 y 0.5 u 0 v 1}
+}
+
+rule Q_0p26_1 {
+  VERTEX {x -0.13 y -0.5 u 0 v 0}
+  VERTEX {x 0.13 y -0.5 u 1 v 0}
+  VERTEX {x 0.13 y 0.5 u 1 v 1}
+  VERTEX {x -0.13 y -0.5 u 0 v 0}
+  VERTEX {x 0.13 y 0.5 u 1 v 1}
+  VERTEX {x -0.13 y 0.5 u 0 v 1}
+}
+
+rule B_0p028_2p31_0p058 {
+  Q_0p028_2p31 {z 0.029}
+  Q_0p028_2p31 {z -0.029 ry 180}
+  Q_0p058_2p31 {x -0.014 ry -90}
+  Q_0p028_0p058 {y -1.155 rx 90}
+  Q_0p058_2p31 {x 0.014 ry 90}
+  Q_0p028_0p058 {y 1.155 rx -90}
+}
+
+rule Q_0p028_0p058 {
+  VERTEX {x -0.014 y -0.029 u 0 v 0}
+  VERTEX {x 0.014 y -0.029 u 1 v 0}
+  VERTEX {x 0.014 y 0.029 u 1 v 1}
+  VERTEX {x -0.014 y -0.029 u 0 v 0}
+  VERTEX {x 0.014 y 0.029 u 1 v 1}
+  VERTEX {x -0.014 y 0.029 u 0 v 1}
+}
+
+rule Q_0p058_2p31 {
+  VERTEX {x -0.029 y -1.155 u 0 v 0}
+  VERTEX {x 0.029 y -1.155 u 1 v 0}
+  VERTEX {x 0.029 y 1.155 u 1 v 1}
+  VERTEX {x -0.029 y -1.155 u 0 v 0}
+  VERTEX {x 0.029 y 1.155 u 1 v 1}
+  VERTEX {x -0.029 y 1.155 u 0 v 1}
+}
+
+rule Q_0p028_2p31 {
+  VERTEX {x -0.014 y -1.155 u 0 v 0}
+  VERTEX {x 0.014 y -1.155 u 1 v 0}
+  VERTEX {x 0.014 y 1.155 u 1 v 1}
+  VERTEX {x -0.014 y -1.155 u 0 v 0}
+  VERTEX {x 0.014 y 1.155 u 1 v 1}
+  VERTEX {x -0.014 y 1.155 u 0 v 1}
+}
+
+rule B_0p1_2p99_0p14 {
+  Q_0p1_2p99 {z 0.07}
+  Q_0p1_2p99 {z -0.07 ry 180}
+  Q_0p14_2p99 {x -0.05 ry -90}
+  Q_0p1_0p14 {y -1.495 rx 90}
+  Q_0p14_2p99 {x 0.05 ry 90}
+  Q_0p1_0p14 {y 1.495 rx -90}
+}
+
+rule Q_0p1_0p14 {
+  VERTEX {x -0.05 y -0.07 u 0 v 0}
+  VERTEX {x 0.05 y -0.07 u 1 v 0}
+  VERTEX {x 0.05 y 0.07 u 1 v 1}
+  VERTEX {x -0.05 y -0.07 u 0 v 0}
+  VERTEX {x 0.05 y 0.07 u 1 v 1}
+  VERTEX {x -0.05 y 0.07 u 0 v 1}
+}
+
+rule Q_0p14_2p99 {
+  VERTEX {x -0.07 y -1.495 u 0 v 0}
+  VERTEX {x 0.07 y -1.495 u 1 v 0}
+  VERTEX {x 0.07 y 1.495 u 1 v 1}
+  VERTEX {x -0.07 y -1.495 u 0 v 0}
+  VERTEX {x 0.07 y 1.495 u 1 v 1}
+  VERTEX {x -0.07 y 1.495 u 0 v 1}
+}
+
+rule Q_0p1_2p99 {
+  VERTEX {x -0.05 y -1.495 u 0 v 0}
+  VERTEX {x 0.05 y -1.495 u 1 v 0}
+  VERTEX {x 0.05 y 1.495 u 1 v 1}
+  VERTEX {x -0.05 y -1.495 u 0 v 0}
+  VERTEX {x 0.05 y 1.495 u 1 v 1}
+  VERTEX {x -0.05 y 1.495 u 0 v 1}
+}
+
+rule B_0p31_3p29_0p34 {
+  Q_0p31_3p29 {z 0.17}
+  Q_0p31_3p29 {z -0.17 ry 180}
+  Q_0p34_3p29 {x -0.155 ry -90}
+  Q_0p31_0p34 {y -1.645 rx 90}
+  Q_0p34_3p29 {x 0.155 ry 90}
+  Q_0p31_0p34 {y 1.645 rx -90}
+}
+
+rule Q_0p31_0p34 {
+  VERTEX {x -0.155 y -0.17 u 0 v 0}
+  VERTEX {x 0.155 y -0.17 u 1 v 0}
+  VERTEX {x 0.155 y 0.17 u 1 v 1}
+  VERTEX {x -0.155 y -0.17 u 0 v 0}
+  VERTEX {x 0.155 y 0.17 u 1 v 1}
+  VERTEX {x -0.155 y 0.17 u 0 v 1}
+}
+
+rule Q_0p34_3p29 {
+  VERTEX {x -0.17 y -1.645 u 0 v 0}
+  VERTEX {x 0.17 y -1.645 u 1 v 0}
+  VERTEX {x 0.17 y 1.645 u 1 v 1}
+  VERTEX {x -0.17 y -1.645 u 0 v 0}
+  VERTEX {x 0.17 y 1.645 u 1 v 1}
+  VERTEX {x -0.17 y 1.645 u 0 v 1}
+}
+
+rule Q_0p31_3p29 {
+  VERTEX {x -0.155 y -1.645 u 0 v 0}
+  VERTEX {x 0.155 y -1.645 u 1 v 0}
+  VERTEX {x 0.155 y 1.645 u 1 v 1}
+  VERTEX {x -0.155 y -1.645 u 0 v 0}
+  VERTEX {x 0.155 y 1.645 u 1 v 1}
+  VERTEX {x -0.155 y 1.645 u 0 v 1}
+}
+
+rule Q_2p32_3p06 {
+  VERTEX {x -1.16 y -1.53 u 0 v 0}
+  VERTEX {x 1.16 y -1.53 u 1 v 0}
+  VERTEX {x 1.16 y 1.53 u 1 v 1}
+  VERTEX {x -1.16 y -1.53 u 0 v 0}
+  VERTEX {x 1.16 y 1.53 u 1 v 1}
+  VERTEX {x -1.16 y 1.53 u 0 v 1}
+}
+
+rule B_3_4_0p16 {
+  Q_3_4 {z 0.08}
+  Q_3_4 {z -0.08 ry 180}
+  Q_0p16_4 {x -1.5 ry -90}
+  Q_3_0p16 {y -2 rx 90}
+  Q_0p16_4 {x 1.5 ry 90}
+  Q_3_0p16 {y 2 rx -90}
+}
+
+rule Q_3_0p16 {
+  VERTEX {x -1.5 y -0.08 u 0 v 0}
+  VERTEX {x 1.5 y -0.08 u 1 v 0}
+  VERTEX {x 1.5 y 0.08 u 1 v 1}
+  VERTEX {x -1.5 y -0.08 u 0 v 0}
+  VERTEX {x 1.5 y 0.08 u 1 v 1}
+  VERTEX {x -1.5 y 0.08 u 0 v 1}
+}
+
+rule Q_0p16_4 {
+  VERTEX {x -0.08 y -2 u 0 v 0}
+  VERTEX {x 0.08 y -2 u 1 v 0}
+  VERTEX {x 0.08 y 2 u 1 v 1}
+  VERTEX {x -0.08 y -2 u 0 v 0}
+  VERTEX {x 0.08 y 2 u 1 v 1}
+  VERTEX {x -0.08 y 2 u 0 v 1}
+}
+
+rule Q_3_4 {
+  VERTEX {x -1.5 y -2 u 0 v 0}
+  VERTEX {x 1.5 y -2 u 1 v 0}
+  VERTEX {x 1.5 y 2 u 1 v 1}
+  VERTEX {x -1.5 y -2 u 0 v 0}
+  VERTEX {x 1.5 y 2 u 1 v 1}
+  VERTEX {x -1.5 y 2 u 0 v 1}
+}
+
+rule PANEL {
+  B_2p999_4_0p17 {y 2 z -0.088 H 0 material M_Iron}
+  B_1p491_2p81_0p1 {x -0.752 y 1.875 z 0.04 H 1 material M_Alloy}
+  Q_1p466_2p78 {x -0.752 y 1.875 z 0.091 H 4 material M_Hull}
+  Q_1p49_0p44 {x -0.752 y 3.549 z 0.022 H 3 material M_Vent}
+  B_1p491_2p81_0p1 {x 0.752 y 1.875 z 0.04 H 1 material M_Alloy}
+  Q_1p466_2p78 {x 0.752 y 1.875 z 0.091 H 4 material M_Hull}
+  Q_1p49_0p44 {x 0.752 y 3.549 z 0.022 H 3 material M_Vent}
+  B_2p99_0p32_0p17 {y 0.165 z 0.04 H 0 material M_Carbon}
+  B_2p99_0p047_0p2 {y 0.34 z 0.06 H 0 material M_Amber}
+  B_2p99_0p041_0p19 {y 3.32 z 0.06 H 0 material M_Tangerine}
+}
+
+rule B_2p99_0p041_0p19 {
+  Q_2p99_0p041 {z 0.095}
+  Q_2p99_0p041 {z -0.095 ry 180}
+  Q_0p19_0p041 {x -1.495 ry -90}
+  Q_2p99_0p19 {y -0.0205 rx 90}
+  Q_0p19_0p041 {x 1.495 ry 90}
+  Q_2p99_0p19 {y 0.0205 rx -90}
+}
+
+rule Q_2p99_0p19 {
+  VERTEX {x -1.495 y -0.095 u 0 v 0}
+  VERTEX {x 1.495 y -0.095 u 1 v 0}
+  VERTEX {x 1.495 y 0.095 u 1 v 1}
+  VERTEX {x -1.495 y -0.095 u 0 v 0}
+  VERTEX {x 1.495 y 0.095 u 1 v 1}
+  VERTEX {x -1.495 y 0.095 u 0 v 1}
+}
+
+rule Q_0p19_0p041 {
+  VERTEX {x -0.095 y -0.0205 u 0 v 0}
+  VERTEX {x 0.095 y -0.0205 u 1 v 0}
+  VERTEX {x 0.095 y 0.0205 u 1 v 1}
+  VERTEX {x -0.095 y -0.0205 u 0 v 0}
+  VERTEX {x 0.095 y 0.0205 u 1 v 1}
+  VERTEX {x -0.095 y 0.0205 u 0 v 1}
+}
+
+rule Q_2p99_0p041 {
+  VERTEX {x -1.495 y -0.0205 u 0 v 0}
+  VERTEX {x 1.495 y -0.0205 u 1 v 0}
+  VERTEX {x 1.495 y 0.0205 u 1 v 1}
+  VERTEX {x -1.495 y -0.0205 u 0 v 0}
+  VERTEX {x 1.495 y 0.0205 u 1 v 1}
+  VERTEX {x -1.495 y 0.0205 u 0 v 1}
+}
+
+rule B_2p99_0p047_0p2 {
+  Q_2p99_0p047 {z 0.1}
+  Q_2p99_0p047 {z -0.1 ry 180}
+  Q_0p2_0p047 {x -1.495 ry -90}
+  Q_2p99_0p2 {y -0.0235 rx 90}
+  Q_0p2_0p047 {x 1.495 ry 90}
+  Q_2p99_0p2 {y 0.0235 rx -90}
+}
+
+rule Q_2p99_0p2 {
+  VERTEX {x -1.495 y -0.1 u 0 v 0}
+  VERTEX {x 1.495 y -0.1 u 1 v 0}
+  VERTEX {x 1.495 y 0.1 u 1 v 1}
+  VERTEX {x -1.495 y -0.1 u 0 v 0}
+  VERTEX {x 1.495 y 0.1 u 1 v 1}
+  VERTEX {x -1.495 y 0.1 u 0 v 1}
+}
+
+rule Q_0p2_0p047 {
+  VERTEX {x -0.1 y -0.0235 u 0 v 0}
+  VERTEX {x 0.1 y -0.0235 u 1 v 0}
+  VERTEX {x 0.1 y 0.0235 u 1 v 1}
+  VERTEX {x -0.1 y -0.0235 u 0 v 0}
+  VERTEX {x 0.1 y 0.0235 u 1 v 1}
+  VERTEX {x -0.1 y 0.0235 u 0 v 1}
+}
+
+rule Q_2p99_0p047 {
+  VERTEX {x -1.495 y -0.0235 u 0 v 0}
+  VERTEX {x 1.495 y -0.0235 u 1 v 0}
+  VERTEX {x 1.495 y 0.0235 u 1 v 1}
+  VERTEX {x -1.495 y -0.0235 u 0 v 0}
+  VERTEX {x 1.495 y 0.0235 u 1 v 1}
+  VERTEX {x -1.495 y 0.0235 u 0 v 1}
+}
+
+rule B_2p99_0p32_0p17 {
+  Q_2p99_0p32 {z 0.085}
+  Q_2p99_0p32 {z -0.085 ry 180}
+  Q_0p17_0p32 {x -1.495 ry -90}
+  Q_2p99_0p17 {y -0.16 rx 90}
+  Q_0p17_0p32 {x 1.495 ry 90}
+  Q_2p99_0p17 {y 0.16 rx -90}
+}
+
+rule Q_2p99_0p17 {
+  VERTEX {x -1.495 y -0.085 u 0 v 0}
+  VERTEX {x 1.495 y -0.085 u 1 v 0}
+  VERTEX {x 1.495 y 0.085 u 1 v 1}
+  VERTEX {x -1.495 y -0.085 u 0 v 0}
+  VERTEX {x 1.495 y 0.085 u 1 v 1}
+  VERTEX {x -1.495 y 0.085 u 0 v 1}
+}
+
+rule Q_0p17_0p32 {
+  VERTEX {x -0.085 y -0.16 u 0 v 0}
+  VERTEX {x 0.085 y -0.16 u 1 v 0}
+  VERTEX {x 0.085 y 0.16 u 1 v 1}
+  VERTEX {x -0.085 y -0.16 u 0 v 0}
+  VERTEX {x 0.085 y 0.16 u 1 v 1}
+  VERTEX {x -0.085 y 0.16 u 0 v 1}
+}
+
+rule Q_2p99_0p32 {
+  VERTEX {x -1.495 y -0.16 u 0 v 0}
+  VERTEX {x 1.495 y -0.16 u 1 v 0}
+  VERTEX {x 1.495 y 0.16 u 1 v 1}
+  VERTEX {x -1.495 y -0.16 u 0 v 0}
+  VERTEX {x 1.495 y 0.16 u 1 v 1}
+  VERTEX {x -1.495 y 0.16 u 0 v 1}
+}
+
+rule Q_1p49_0p44 {
+  VERTEX {x -0.745 y -0.22 u 0 v 0}
+  VERTEX {x 0.745 y -0.22 u 1 v 0}
+  VERTEX {x 0.745 y 0.22 u 1 v 1}
+  VERTEX {x -0.745 y -0.22 u 0 v 0}
+  VERTEX {x 0.745 y 0.22 u 1 v 1}
+  VERTEX {x -0.745 y 0.22 u 0 v 1}
+}
+
+rule Q_1p466_2p78 {
+  VERTEX {x -0.733 y -1.39 u 0 v 0}
+  VERTEX {x 0.733 y -1.39 u 1 v 0}
+  VERTEX {x 0.733 y 1.39 u 1 v 1}
+  VERTEX {x -0.733 y -1.39 u 0 v 0}
+  VERTEX {x 0.733 y 1.39 u 1 v 1}
+  VERTEX {x -0.733 y 1.39 u 0 v 1}
+}
+
+rule B_1p491_2p81_0p1 {
+  Q_1p491_2p81 {z 0.05}
+  Q_1p491_2p81 {z -0.05 ry 180}
+  Q_0p1_2p81 {x -0.7455 ry -90}
+  Q_1p491_0p1 {y -1.405 rx 90}
+  Q_0p1_2p81 {x 0.7455 ry 90}
+  Q_1p491_0p1 {y 1.405 rx -90}
+}
+
+rule Q_1p491_0p1 {
+  VERTEX {x -0.7455 y -0.05 u 0 v 0}
+  VERTEX {x 0.7455 y -0.05 u 1 v 0}
+  VERTEX {x 0.7455 y 0.05 u 1 v 1}
+  VERTEX {x -0.7455 y -0.05 u 0 v 0}
+  VERTEX {x 0.7455 y 0.05 u 1 v 1}
+  VERTEX {x -0.7455 y 0.05 u 0 v 1}
+}
+
+rule Q_0p1_2p81 {
+  VERTEX {x -0.05 y -1.405 u 0 v 0}
+  VERTEX {x 0.05 y -1.405 u 1 v 0}
+  VERTEX {x 0.05 y 1.405 u 1 v 1}
+  VERTEX {x -0.05 y -1.405 u 0 v 0}
+  VERTEX {x 0.05 y 1.405 u 1 v 1}
+  VERTEX {x -0.05 y 1.405 u 0 v 1}
+}
+
+rule Q_1p491_2p81 {
+  VERTEX {x -0.7455 y -1.405 u 0 v 0}
+  VERTEX {x 0.7455 y -1.405 u 1 v 0}
+  VERTEX {x 0.7455 y 1.405 u 1 v 1}
+  VERTEX {x -0.7455 y -1.405 u 0 v 0}
+  VERTEX {x 0.7455 y 1.405 u 1 v 1}
+  VERTEX {x -0.7455 y 1.405 u 0 v 1}
+}
+
+rule B_2p999_4_0p17 {
+  Q_2p999_4 {z 0.085}
+  Q_2p999_4 {z -0.085 ry 180}
+  Q_0p17_4 {x -1.4995 ry -90}
+  Q_2p999_0p17 {y -2 rx 90}
+  Q_0p17_4 {x 1.4995 ry 90}
+  Q_2p999_0p17 {y 2 rx -90}
+}
+
+rule Q_2p999_0p17 {
+  VERTEX {x -1.4995 y -0.085 u 0 v 0}
+  VERTEX {x 1.4995 y -0.085 u 1 v 0}
+  VERTEX {x 1.4995 y 0.085 u 1 v 1}
+  VERTEX {x -1.4995 y -0.085 u 0 v 0}
+  VERTEX {x 1.4995 y 0.085 u 1 v 1}
+  VERTEX {x -1.4995 y 0.085 u 0 v 1}
+}
+
+rule Q_0p17_4 {
+  VERTEX {x -0.085 y -2 u 0 v 0}
+  VERTEX {x 0.085 y -2 u 1 v 0}
+  VERTEX {x 0.085 y 2 u 1 v 1}
+  VERTEX {x -0.085 y -2 u 0 v 0}
+  VERTEX {x 0.085 y 2 u 1 v 1}
+  VERTEX {x -0.085 y 2 u 0 v 1}
+}
+
+rule Q_2p999_4 {
+  VERTEX {x -1.4995 y -2 u 0 v 0}
+  VERTEX {x 1.4995 y -2 u 1 v 0}
+  VERTEX {x 1.4995 y 2 u 1 v 1}
+  VERTEX {x -1.4995 y -2 u 0 v 0}
+  VERTEX {x 1.4995 y 2 u 1 v 1}
+  VERTEX {x -1.4995 y 2 u 0 v 1}
+}
+
+rule PORT {
+  B_2p99_0p51_0p28 {y 0.255 H 0 material M_Carbon}
+  Q_2p9_0p37 {y 0.255 z 0.142 H 3 material M_Vent}
+  B_3_0p044_0p33 {y 0.52 H 0 material M_Silver}
+  B_3_0p05_0p22 {y 0.58 H 0 material M_Ink}
+  B_3_0p29_0p26 {y 3.855 H 0 material M_Iron}
+  B_3_0p096_0p23 {y 3.69 H 0 material M_Carbon}
+  B_0p057_0p58_0p087 {x -1.29 y 0.714 z 0.254 H 1 material M_Alloy}
+  B_0p057_0p58_0p087 {x 1.29 y 0.714 z 0.254 H 1 material M_Alloy}
+  B_3_0p047_0p048 {y 0.775 z 0.258 H 0 material M_Silver}
+  B_3_0p047_0p048 {y 1.02 z 0.258 H 0 material M_Silver}
+  B_3_0p031_0p064 {y 0.997 z 0.258 H 0 material M_Carbon}
+  B_2p38_0p027_0p02 {y 0.485 z 0.18 H 0 material M_Ice}
+}
+
+rule B_2p38_0p027_0p02 {
+  Q_2p38_0p027 {z 0.01}
+  Q_2p38_0p027 {z -0.01 ry 180}
+  Q_0p02_0p027 {x -1.19 ry -90}
+  Q_2p38_0p02 {y -0.0135 rx 90}
+  Q_0p02_0p027 {x 1.19 ry 90}
+  Q_2p38_0p02 {y 0.0135 rx -90}
+}
+
+rule Q_2p38_0p02 {
+  VERTEX {x -1.19 y -0.01 u 0 v 0}
+  VERTEX {x 1.19 y -0.01 u 1 v 0}
+  VERTEX {x 1.19 y 0.01 u 1 v 1}
+  VERTEX {x -1.19 y -0.01 u 0 v 0}
+  VERTEX {x 1.19 y 0.01 u 1 v 1}
+  VERTEX {x -1.19 y 0.01 u 0 v 1}
+}
+
+rule Q_0p02_0p027 {
+  VERTEX {x -0.01 y -0.0135 u 0 v 0}
+  VERTEX {x 0.01 y -0.0135 u 1 v 0}
+  VERTEX {x 0.01 y 0.0135 u 1 v 1}
+  VERTEX {x -0.01 y -0.0135 u 0 v 0}
+  VERTEX {x 0.01 y 0.0135 u 1 v 1}
+  VERTEX {x -0.01 y 0.0135 u 0 v 1}
+}
+
+rule Q_2p38_0p027 {
+  VERTEX {x -1.19 y -0.0135 u 0 v 0}
+  VERTEX {x 1.19 y -0.0135 u 1 v 0}
+  VERTEX {x 1.19 y 0.0135 u 1 v 1}
+  VERTEX {x -1.19 y -0.0135 u 0 v 0}
+  VERTEX {x 1.19 y 0.0135 u 1 v 1}
+  VERTEX {x -1.19 y 0.0135 u 0 v 1}
+}
+
+rule B_3_0p031_0p064 {
+  Q_3_0p031 {z 0.032}
+  Q_3_0p031 {z -0.032 ry 180}
+  Q_0p064_0p031 {x -1.5 ry -90}
+  Q_3_0p064 {y -0.0155 rx 90}
+  Q_0p064_0p031 {x 1.5 ry 90}
+  Q_3_0p064 {y 0.0155 rx -90}
+}
+
+rule Q_3_0p064 {
+  VERTEX {x -1.5 y -0.032 u 0 v 0}
+  VERTEX {x 1.5 y -0.032 u 1 v 0}
+  VERTEX {x 1.5 y 0.032 u 1 v 1}
+  VERTEX {x -1.5 y -0.032 u 0 v 0}
+  VERTEX {x 1.5 y 0.032 u 1 v 1}
+  VERTEX {x -1.5 y 0.032 u 0 v 1}
+}
+
+rule Q_0p064_0p031 {
+  VERTEX {x -0.032 y -0.0155 u 0 v 0}
+  VERTEX {x 0.032 y -0.0155 u 1 v 0}
+  VERTEX {x 0.032 y 0.0155 u 1 v 1}
+  VERTEX {x -0.032 y -0.0155 u 0 v 0}
+  VERTEX {x 0.032 y 0.0155 u 1 v 1}
+  VERTEX {x -0.032 y 0.0155 u 0 v 1}
+}
+
+rule Q_3_0p031 {
+  VERTEX {x -1.5 y -0.0155 u 0 v 0}
+  VERTEX {x 1.5 y -0.0155 u 1 v 0}
+  VERTEX {x 1.5 y 0.0155 u 1 v 1}
+  VERTEX {x -1.5 y -0.0155 u 0 v 0}
+  VERTEX {x 1.5 y 0.0155 u 1 v 1}
+  VERTEX {x -1.5 y 0.0155 u 0 v 1}
+}
+
+rule B_3_0p047_0p048 {
+  Q_3_0p047 {z 0.024}
+  Q_3_0p047 {z -0.024 ry 180}
+  Q_0p048_0p047 {x -1.5 ry -90}
+  Q_3_0p048 {y -0.0235 rx 90}
+  Q_0p048_0p047 {x 1.5 ry 90}
+  Q_3_0p048 {y 0.0235 rx -90}
+}
+
+rule Q_3_0p048 {
+  VERTEX {x -1.5 y -0.024 u 0 v 0}
+  VERTEX {x 1.5 y -0.024 u 1 v 0}
+  VERTEX {x 1.5 y 0.024 u 1 v 1}
+  VERTEX {x -1.5 y -0.024 u 0 v 0}
+  VERTEX {x 1.5 y 0.024 u 1 v 1}
+  VERTEX {x -1.5 y 0.024 u 0 v 1}
+}
+
+rule Q_0p048_0p047 {
+  VERTEX {x -0.024 y -0.0235 u 0 v 0}
+  VERTEX {x 0.024 y -0.0235 u 1 v 0}
+  VERTEX {x 0.024 y 0.0235 u 1 v 1}
+  VERTEX {x -0.024 y -0.0235 u 0 v 0}
+  VERTEX {x 0.024 y 0.0235 u 1 v 1}
+  VERTEX {x -0.024 y 0.0235 u 0 v 1}
+}
+
+rule Q_3_0p047 {
+  VERTEX {x -1.5 y -0.0235 u 0 v 0}
+  VERTEX {x 1.5 y -0.0235 u 1 v 0}
+  VERTEX {x 1.5 y 0.0235 u 1 v 1}
+  VERTEX {x -1.5 y -0.0235 u 0 v 0}
+  VERTEX {x 1.5 y 0.0235 u 1 v 1}
+  VERTEX {x -1.5 y 0.0235 u 0 v 1}
+}
+
+rule B_0p057_0p58_0p087 {
+  Q_0p057_0p58 {z 0.0435}
+  Q_0p057_0p58 {z -0.0435 ry 180}
+  Q_0p087_0p58 {x -0.0285 ry -90}
+  Q_0p057_0p087 {y -0.29 rx 90}
+  Q_0p087_0p58 {x 0.0285 ry 90}
+  Q_0p057_0p087 {y 0.29 rx -90}
+}
+
+rule Q_0p057_0p087 {
+  VERTEX {x -0.0285 y -0.0435 u 0 v 0}
+  VERTEX {x 0.0285 y -0.0435 u 1 v 0}
+  VERTEX {x 0.0285 y 0.0435 u 1 v 1}
+  VERTEX {x -0.0285 y -0.0435 u 0 v 0}
+  VERTEX {x 0.0285 y 0.0435 u 1 v 1}
+  VERTEX {x -0.0285 y 0.0435 u 0 v 1}
+}
+
+rule Q_0p087_0p58 {
+  VERTEX {x -0.0435 y -0.29 u 0 v 0}
+  VERTEX {x 0.0435 y -0.29 u 1 v 0}
+  VERTEX {x 0.0435 y 0.29 u 1 v 1}
+  VERTEX {x -0.0435 y -0.29 u 0 v 0}
+  VERTEX {x 0.0435 y 0.29 u 1 v 1}
+  VERTEX {x -0.0435 y 0.29 u 0 v 1}
+}
+
+rule Q_0p057_0p58 {
+  VERTEX {x -0.0285 y -0.29 u 0 v 0}
+  VERTEX {x 0.0285 y -0.29 u 1 v 0}
+  VERTEX {x 0.0285 y 0.29 u 1 v 1}
+  VERTEX {x -0.0285 y -0.29 u 0 v 0}
+  VERTEX {x 0.0285 y 0.29 u 1 v 1}
+  VERTEX {x -0.0285 y 0.29 u 0 v 1}
+}
+
+rule B_3_0p096_0p23 {
+  Q_3_0p096 {z 0.115}
+  Q_3_0p096 {z -0.115 ry 180}
+  Q_0p23_0p096 {x -1.5 ry -90}
+  Q_3_0p23 {y -0.048 rx 90}
+  Q_0p23_0p096 {x 1.5 ry 90}
+  Q_3_0p23 {y 0.048 rx -90}
+}
+
+rule Q_0p23_0p096 {
+  VERTEX {x -0.115 y -0.048 u 0 v 0}
+  VERTEX {x 0.115 y -0.048 u 1 v 0}
+  VERTEX {x 0.115 y 0.048 u 1 v 1}
+  VERTEX {x -0.115 y -0.048 u 0 v 0}
+  VERTEX {x 0.115 y 0.048 u 1 v 1}
+  VERTEX {x -0.115 y 0.048 u 0 v 1}
+}
+
+rule Q_3_0p096 {
+  VERTEX {x -1.5 y -0.048 u 0 v 0}
+  VERTEX {x 1.5 y -0.048 u 1 v 0}
+  VERTEX {x 1.5 y 0.048 u 1 v 1}
+  VERTEX {x -1.5 y -0.048 u 0 v 0}
+  VERTEX {x 1.5 y 0.048 u 1 v 1}
+  VERTEX {x -1.5 y 0.048 u 0 v 1}
+}
+
+rule B_3_0p29_0p26 {
+  Q_3_0p29 {z 0.13}
+  Q_3_0p29 {z -0.13 ry 180}
+  Q_0p26_0p29 {x -1.5 ry -90}
+  Q_3_0p26 {y -0.145 rx 90}
+  Q_0p26_0p29 {x 1.5 ry 90}
+  Q_3_0p26 {y 0.145 rx -90}
+}
+
+rule Q_3_0p26 {
+  VERTEX {x -1.5 y -0.13 u 0 v 0}
+  VERTEX {x 1.5 y -0.13 u 1 v 0}
+  VERTEX {x 1.5 y 0.13 u 1 v 1}
+  VERTEX {x -1.5 y -0.13 u 0 v 0}
+  VERTEX {x 1.5 y 0.13 u 1 v 1}
+  VERTEX {x -1.5 y 0.13 u 0 v 1}
+}
+
+rule Q_0p26_0p29 {
+  VERTEX {x -0.13 y -0.145 u 0 v 0}
+  VERTEX {x 0.13 y -0.145 u 1 v 0}
+  VERTEX {x 0.13 y 0.145 u 1 v 1}
+  VERTEX {x -0.13 y -0.145 u 0 v 0}
+  VERTEX {x 0.13 y 0.145 u 1 v 1}
+  VERTEX {x -0.13 y 0.145 u 0 v 1}
+}
+
+rule Q_3_0p29 {
+  VERTEX {x -1.5 y -0.145 u 0 v 0}
+  VERTEX {x 1.5 y -0.145 u 1 v 0}
+  VERTEX {x 1.5 y 0.145 u 1 v 1}
+  VERTEX {x -1.5 y -0.145 u 0 v 0}
+  VERTEX {x 1.5 y 0.145 u 1 v 1}
+  VERTEX {x -1.5 y 0.145 u 0 v 1}
+}
+
+rule B_3_0p05_0p22 {
+  Q_3_0p05 {z 0.11}
+  Q_3_0p05 {z -0.11 ry 180}
+  Q_0p22_0p05 {x -1.5 ry -90}
+  Q_3_0p22 {y -0.025 rx 90}
+  Q_0p22_0p05 {x 1.5 ry 90}
+  Q_3_0p22 {y 0.025 rx -90}
+}
+
+rule Q_3_0p22 {
+  VERTEX {x -1.5 y -0.11 u 0 v 0}
+  VERTEX {x 1.5 y -0.11 u 1 v 0}
+  VERTEX {x 1.5 y 0.11 u 1 v 1}
+  VERTEX {x -1.5 y -0.11 u 0 v 0}
+  VERTEX {x 1.5 y 0.11 u 1 v 1}
+  VERTEX {x -1.5 y 0.11 u 0 v 1}
+}
+
+rule Q_0p22_0p05 {
+  VERTEX {x -0.11 y -0.025 u 0 v 0}
+  VERTEX {x 0.11 y -0.025 u 1 v 0}
+  VERTEX {x 0.11 y 0.025 u 1 v 1}
+  VERTEX {x -0.11 y -0.025 u 0 v 0}
+  VERTEX {x 0.11 y 0.025 u 1 v 1}
+  VERTEX {x -0.11 y 0.025 u 0 v 1}
+}
+
+rule Q_3_0p05 {
+  VERTEX {x -1.5 y -0.025 u 0 v 0}
+  VERTEX {x 1.5 y -0.025 u 1 v 0}
+  VERTEX {x 1.5 y 0.025 u 1 v 1}
+  VERTEX {x -1.5 y -0.025 u 0 v 0}
+  VERTEX {x 1.5 y 0.025 u 1 v 1}
+  VERTEX {x -1.5 y 0.025 u 0 v 1}
+}
+
+rule B_3_0p044_0p33 {
+  Q_3_0p044 {z 0.165}
+  Q_3_0p044 {z -0.165 ry 180}
+  Q_0p33_0p044 {x -1.5 ry -90}
+  Q_3_0p33 {y -0.022 rx 90}
+  Q_0p33_0p044 {x 1.5 ry 90}
+  Q_3_0p33 {y 0.022 rx -90}
+}
+
+rule Q_3_0p33 {
+  VERTEX {x -1.5 y -0.165 u 0 v 0}
+  VERTEX {x 1.5 y -0.165 u 1 v 0}
+  VERTEX {x 1.5 y 0.165 u 1 v 1}
+  VERTEX {x -1.5 y -0.165 u 0 v 0}
+  VERTEX {x 1.5 y 0.165 u 1 v 1}
+  VERTEX {x -1.5 y 0.165 u 0 v 1}
+}
+
+rule Q_0p33_0p044 {
+  VERTEX {x -0.165 y -0.022 u 0 v 0}
+  VERTEX {x 0.165 y -0.022 u 1 v 0}
+  VERTEX {x 0.165 y 0.022 u 1 v 1}
+  VERTEX {x -0.165 y -0.022 u 0 v 0}
+  VERTEX {x 0.165 y 0.022 u 1 v 1}
+  VERTEX {x -0.165 y 0.022 u 0 v 1}
+}
+
+rule Q_3_0p044 {
+  VERTEX {x -1.5 y -0.022 u 0 v 0}
+  VERTEX {x 1.5 y -0.022 u 1 v 0}
+  VERTEX {x 1.5 y 0.022 u 1 v 1}
+  VERTEX {x -1.5 y -0.022 u 0 v 0}
+  VERTEX {x 1.5 y 0.022 u 1 v 1}
+  VERTEX {x -1.5 y 0.022 u 0 v 1}
+}
+
+rule Q_2p9_0p37 {
+  VERTEX {x -1.45 y -0.185 u 0 v 0}
+  VERTEX {x 1.45 y -0.185 u 1 v 0}
+  VERTEX {x 1.45 y 0.185 u 1 v 1}
+  VERTEX {x -1.45 y -0.185 u 0 v 0}
+  VERTEX {x 1.45 y 0.185 u 1 v 1}
+  VERTEX {x -1.45 y 0.185 u 0 v 1}
+}
+
+rule B_2p99_0p51_0p28 {
+  Q_2p99_0p51 {z 0.14}
+  Q_2p99_0p51 {z -0.14 ry 180}
+  Q_0p28_0p51 {x -1.495 ry -90}
+  Q_2p99_0p28 {y -0.255 rx 90}
+  Q_0p28_0p51 {x 1.495 ry 90}
+  Q_2p99_0p28 {y 0.255 rx -90}
+}
+
+rule Q_2p99_0p28 {
+  VERTEX {x -1.495 y -0.14 u 0 v 0}
+  VERTEX {x 1.495 y -0.14 u 1 v 0}
+  VERTEX {x 1.495 y 0.14 u 1 v 1}
+  VERTEX {x -1.495 y -0.14 u 0 v 0}
+  VERTEX {x 1.495 y 0.14 u 1 v 1}
+  VERTEX {x -1.495 y 0.14 u 0 v 1}
+}
+
+rule Q_0p28_0p51 {
+  VERTEX {x -0.14 y -0.255 u 0 v 0}
+  VERTEX {x 0.14 y -0.255 u 1 v 0}
+  VERTEX {x 0.14 y 0.255 u 1 v 1}
+  VERTEX {x -0.14 y -0.255 u 0 v 0}
+  VERTEX {x 0.14 y 0.255 u 1 v 1}
+  VERTEX {x -0.14 y 0.255 u 0 v 1}
+}
+
+rule Q_2p99_0p51 {
+  VERTEX {x -1.495 y -0.255 u 0 v 0}
+  VERTEX {x 1.495 y -0.255 u 1 v 0}
+  VERTEX {x 1.495 y 0.255 u 1 v 1}
+  VERTEX {x -1.495 y -0.255 u 0 v 0}
+  VERTEX {x 1.495 y 0.255 u 1 v 1}
+  VERTEX {x -1.495 y 0.255 u 0 v 1}
+}
+
+rule RIB {
+  B_0p23_2p99_0p29 {y 1.495 H 0 material M_Iron}
+  B_0p27_2p18_0p32 {y 1.62 H 1 material M_Alloy}
+  B_0p44_0p62_0p47 {x 0.06 y 0.31 H 0 material M_Carbon}
+  B_0p45_0p123_0p48 {x 0.06 y 0.55 H 0 material M_Tangerine}
+  B_0p3_0p52_0p345 {x 0.015 y 2.78 H 0 material M_Carbon}
+  B_0p085_1p97_0p335 {x 0.04 y 1.628 H 0 material M_Ink}
+  B_0p042_1p21_0p346 {x 0.04 y 1.9 H 0 material M_Ice}
+  B_0p06_0p14_0p352 {x 0.04 y 1.126 H 0 material M_Amber}
+  B_0p07_0p24_0p307 {x 0.136 y 2.48 H 0 material M_Brass}
+  B_0p37_1p38_0p38 {x 0.38 y 3.32 rz -46 H 0 material M_Carbon}
+  B_0p24_1p41_0p4 {x 0.405 y 3.35 rz -46 H 1 material M_Alloy}
+  B_0p058_1p14_0p411 {x 0.375 y 3.39 rz -46 H 0 material M_Amber}
+  B_1p43_0p2_0p4 {x 1.46 y 3.844 H 0 material M_Iron}
+  B_1p4_0p048_0p29 {x 1.473 y 3.714 H 0 material M_Carbon}
+}
+
+rule B_1p4_0p048_0p29 {
+  Q_1p4_0p048 {z 0.145}
+  Q_1p4_0p048 {z -0.145 ry 180}
+  Q_0p29_0p048 {x -0.7 ry -90}
+  Q_1p4_0p29 {y -0.024 rx 90}
+  Q_0p29_0p048 {x 0.7 ry 90}
+  Q_1p4_0p29 {y 0.024 rx -90}
+}
+
+rule Q_1p4_0p29 {
+  VERTEX {x -0.7 y -0.145 u 0 v 0}
+  VERTEX {x 0.7 y -0.145 u 1 v 0}
+  VERTEX {x 0.7 y 0.145 u 1 v 1}
+  VERTEX {x -0.7 y -0.145 u 0 v 0}
+  VERTEX {x 0.7 y 0.145 u 1 v 1}
+  VERTEX {x -0.7 y 0.145 u 0 v 1}
+}
+
+rule Q_0p29_0p048 {
+  VERTEX {x -0.145 y -0.024 u 0 v 0}
+  VERTEX {x 0.145 y -0.024 u 1 v 0}
+  VERTEX {x 0.145 y 0.024 u 1 v 1}
+  VERTEX {x -0.145 y -0.024 u 0 v 0}
+  VERTEX {x 0.145 y 0.024 u 1 v 1}
+  VERTEX {x -0.145 y 0.024 u 0 v 1}
+}
+
+rule Q_1p4_0p048 {
+  VERTEX {x -0.7 y -0.024 u 0 v 0}
+  VERTEX {x 0.7 y -0.024 u 1 v 0}
+  VERTEX {x 0.7 y 0.024 u 1 v 1}
+  VERTEX {x -0.7 y -0.024 u 0 v 0}
+  VERTEX {x 0.7 y 0.024 u 1 v 1}
+  VERTEX {x -0.7 y 0.024 u 0 v 1}
+}
+
+rule B_1p43_0p2_0p4 {
+  Q_1p43_0p2 {z 0.2}
+  Q_1p43_0p2 {z -0.2 ry 180}
+  Q_0p4_0p2 {x -0.715 ry -90}
+  Q_1p43_0p4 {y -0.1 rx 90}
+  Q_0p4_0p2 {x 0.715 ry 90}
+  Q_1p43_0p4 {y 0.1 rx -90}
+}
+
+rule Q_1p43_0p4 {
+  VERTEX {x -0.715 y -0.2 u 0 v 0}
+  VERTEX {x 0.715 y -0.2 u 1 v 0}
+  VERTEX {x 0.715 y 0.2 u 1 v 1}
+  VERTEX {x -0.715 y -0.2 u 0 v 0}
+  VERTEX {x 0.715 y 0.2 u 1 v 1}
+  VERTEX {x -0.715 y 0.2 u 0 v 1}
+}
+
+rule Q_0p4_0p2 {
+  VERTEX {x -0.2 y -0.1 u 0 v 0}
+  VERTEX {x 0.2 y -0.1 u 1 v 0}
+  VERTEX {x 0.2 y 0.1 u 1 v 1}
+  VERTEX {x -0.2 y -0.1 u 0 v 0}
+  VERTEX {x 0.2 y 0.1 u 1 v 1}
+  VERTEX {x -0.2 y 0.1 u 0 v 1}
+}
+
+rule Q_1p43_0p2 {
+  VERTEX {x -0.715 y -0.1 u 0 v 0}
+  VERTEX {x 0.715 y -0.1 u 1 v 0}
+  VERTEX {x 0.715 y 0.1 u 1 v 1}
+  VERTEX {x -0.715 y -0.1 u 0 v 0}
+  VERTEX {x 0.715 y 0.1 u 1 v 1}
+  VERTEX {x -0.715 y 0.1 u 0 v 1}
+}
+
+rule B_0p058_1p14_0p411 {
+  Q_0p058_1p14 {z 0.2055}
+  Q_0p058_1p14 {z -0.2055 ry 180}
+  Q_0p411_1p14 {x -0.029 ry -90}
+  Q_0p058_0p411 {y -0.57 rx 90}
+  Q_0p411_1p14 {x 0.029 ry 90}
+  Q_0p058_0p411 {y 0.57 rx -90}
+}
+
+rule Q_0p058_0p411 {
+  VERTEX {x -0.029 y -0.2055 u 0 v 0}
+  VERTEX {x 0.029 y -0.2055 u 1 v 0}
+  VERTEX {x 0.029 y 0.2055 u 1 v 1}
+  VERTEX {x -0.029 y -0.2055 u 0 v 0}
+  VERTEX {x 0.029 y 0.2055 u 1 v 1}
+  VERTEX {x -0.029 y 0.2055 u 0 v 1}
+}
+
+rule Q_0p411_1p14 {
+  VERTEX {x -0.2055 y -0.57 u 0 v 0}
+  VERTEX {x 0.2055 y -0.57 u 1 v 0}
+  VERTEX {x 0.2055 y 0.57 u 1 v 1}
+  VERTEX {x -0.2055 y -0.57 u 0 v 0}
+  VERTEX {x 0.2055 y 0.57 u 1 v 1}
+  VERTEX {x -0.2055 y 0.57 u 0 v 1}
+}
+
+rule Q_0p058_1p14 {
+  VERTEX {x -0.029 y -0.57 u 0 v 0}
+  VERTEX {x 0.029 y -0.57 u 1 v 0}
+  VERTEX {x 0.029 y 0.57 u 1 v 1}
+  VERTEX {x -0.029 y -0.57 u 0 v 0}
+  VERTEX {x 0.029 y 0.57 u 1 v 1}
+  VERTEX {x -0.029 y 0.57 u 0 v 1}
+}
+
+rule B_0p24_1p41_0p4 {
+  Q_0p24_1p41 {z 0.2}
+  Q_0p24_1p41 {z -0.2 ry 180}
+  Q_0p4_1p41 {x -0.12 ry -90}
+  Q_0p24_0p4 {y -0.705 rx 90}
+  Q_0p4_1p41 {x 0.12 ry 90}
+  Q_0p24_0p4 {y 0.705 rx -90}
+}
+
+rule Q_0p24_0p4 {
+  VERTEX {x -0.12 y -0.2 u 0 v 0}
+  VERTEX {x 0.12 y -0.2 u 1 v 0}
+  VERTEX {x 0.12 y 0.2 u 1 v 1}
+  VERTEX {x -0.12 y -0.2 u 0 v 0}
+  VERTEX {x 0.12 y 0.2 u 1 v 1}
+  VERTEX {x -0.12 y 0.2 u 0 v 1}
+}
+
+rule Q_0p4_1p41 {
+  VERTEX {x -0.2 y -0.705 u 0 v 0}
+  VERTEX {x 0.2 y -0.705 u 1 v 0}
+  VERTEX {x 0.2 y 0.705 u 1 v 1}
+  VERTEX {x -0.2 y -0.705 u 0 v 0}
+  VERTEX {x 0.2 y 0.705 u 1 v 1}
+  VERTEX {x -0.2 y 0.705 u 0 v 1}
+}
+
+rule Q_0p24_1p41 {
+  VERTEX {x -0.12 y -0.705 u 0 v 0}
+  VERTEX {x 0.12 y -0.705 u 1 v 0}
+  VERTEX {x 0.12 y 0.705 u 1 v 1}
+  VERTEX {x -0.12 y -0.705 u 0 v 0}
+  VERTEX {x 0.12 y 0.705 u 1 v 1}
+  VERTEX {x -0.12 y 0.705 u 0 v 1}
+}
+
+rule B_0p37_1p38_0p38 {
+  Q_0p37_1p38 {z 0.19}
+  Q_0p37_1p38 {z -0.19 ry 180}
+  Q_0p38_1p38 {x -0.185 ry -90}
+  Q_0p37_0p38 {y -0.69 rx 90}
+  Q_0p38_1p38 {x 0.185 ry 90}
+  Q_0p37_0p38 {y 0.69 rx -90}
+}
+
+rule Q_0p37_0p38 {
+  VERTEX {x -0.185 y -0.19 u 0 v 0}
+  VERTEX {x 0.185 y -0.19 u 1 v 0}
+  VERTEX {x 0.185 y 0.19 u 1 v 1}
+  VERTEX {x -0.185 y -0.19 u 0 v 0}
+  VERTEX {x 0.185 y 0.19 u 1 v 1}
+  VERTEX {x -0.185 y 0.19 u 0 v 1}
+}
+
+rule Q_0p38_1p38 {
+  VERTEX {x -0.19 y -0.69 u 0 v 0}
+  VERTEX {x 0.19 y -0.69 u 1 v 0}
+  VERTEX {x 0.19 y 0.69 u 1 v 1}
+  VERTEX {x -0.19 y -0.69 u 0 v 0}
+  VERTEX {x 0.19 y 0.69 u 1 v 1}
+  VERTEX {x -0.19 y 0.69 u 0 v 1}
+}
+
+rule Q_0p37_1p38 {
+  VERTEX {x -0.185 y -0.69 u 0 v 0}
+  VERTEX {x 0.185 y -0.69 u 1 v 0}
+  VERTEX {x 0.185 y 0.69 u 1 v 1}
+  VERTEX {x -0.185 y -0.69 u 0 v 0}
+  VERTEX {x 0.185 y 0.69 u 1 v 1}
+  VERTEX {x -0.185 y 0.69 u 0 v 1}
+}
+
+rule B_0p07_0p24_0p307 {
+  Q_0p07_0p24 {z 0.1535}
+  Q_0p07_0p24 {z -0.1535 ry 180}
+  Q_0p307_0p24 {x -0.035 ry -90}
+  Q_0p07_0p307 {y -0.12 rx 90}
+  Q_0p307_0p24 {x 0.035 ry 90}
+  Q_0p07_0p307 {y 0.12 rx -90}
+}
+
+rule Q_0p07_0p307 {
+  VERTEX {x -0.035 y -0.1535 u 0 v 0}
+  VERTEX {x 0.035 y -0.1535 u 1 v 0}
+  VERTEX {x 0.035 y 0.1535 u 1 v 1}
+  VERTEX {x -0.035 y -0.1535 u 0 v 0}
+  VERTEX {x 0.035 y 0.1535 u 1 v 1}
+  VERTEX {x -0.035 y 0.1535 u 0 v 1}
+}
+
+rule Q_0p307_0p24 {
+  VERTEX {x -0.1535 y -0.12 u 0 v 0}
+  VERTEX {x 0.1535 y -0.12 u 1 v 0}
+  VERTEX {x 0.1535 y 0.12 u 1 v 1}
+  VERTEX {x -0.1535 y -0.12 u 0 v 0}
+  VERTEX {x 0.1535 y 0.12 u 1 v 1}
+  VERTEX {x -0.1535 y 0.12 u 0 v 1}
+}
+
+rule Q_0p07_0p24 {
+  VERTEX {x -0.035 y -0.12 u 0 v 0}
+  VERTEX {x 0.035 y -0.12 u 1 v 0}
+  VERTEX {x 0.035 y 0.12 u 1 v 1}
+  VERTEX {x -0.035 y -0.12 u 0 v 0}
+  VERTEX {x 0.035 y 0.12 u 1 v 1}
+  VERTEX {x -0.035 y 0.12 u 0 v 1}
+}
+
+rule B_0p06_0p14_0p352 {
+  Q_0p06_0p14 {z 0.176}
+  Q_0p06_0p14 {z -0.176 ry 180}
+  Q_0p352_0p14 {x -0.03 ry -90}
+  Q_0p06_0p352 {y -0.07 rx 90}
+  Q_0p352_0p14 {x 0.03 ry 90}
+  Q_0p06_0p352 {y 0.07 rx -90}
+}
+
+rule Q_0p06_0p352 {
+  VERTEX {x -0.03 y -0.176 u 0 v 0}
+  VERTEX {x 0.03 y -0.176 u 1 v 0}
+  VERTEX {x 0.03 y 0.176 u 1 v 1}
+  VERTEX {x -0.03 y -0.176 u 0 v 0}
+  VERTEX {x 0.03 y 0.176 u 1 v 1}
+  VERTEX {x -0.03 y 0.176 u 0 v 1}
+}
+
+rule Q_0p352_0p14 {
+  VERTEX {x -0.176 y -0.07 u 0 v 0}
+  VERTEX {x 0.176 y -0.07 u 1 v 0}
+  VERTEX {x 0.176 y 0.07 u 1 v 1}
+  VERTEX {x -0.176 y -0.07 u 0 v 0}
+  VERTEX {x 0.176 y 0.07 u 1 v 1}
+  VERTEX {x -0.176 y 0.07 u 0 v 1}
+}
+
+rule Q_0p06_0p14 {
+  VERTEX {x -0.03 y -0.07 u 0 v 0}
+  VERTEX {x 0.03 y -0.07 u 1 v 0}
+  VERTEX {x 0.03 y 0.07 u 1 v 1}
+  VERTEX {x -0.03 y -0.07 u 0 v 0}
+  VERTEX {x 0.03 y 0.07 u 1 v 1}
+  VERTEX {x -0.03 y 0.07 u 0 v 1}
+}
+
+rule B_0p042_1p21_0p346 {
+  Q_0p042_1p21 {z 0.173}
+  Q_0p042_1p21 {z -0.173 ry 180}
+  Q_0p346_1p21 {x -0.021 ry -90}
+  Q_0p042_0p346 {y -0.605 rx 90}
+  Q_0p346_1p21 {x 0.021 ry 90}
+  Q_0p042_0p346 {y 0.605 rx -90}
+}
+
+rule Q_0p042_0p346 {
+  VERTEX {x -0.021 y -0.173 u 0 v 0}
+  VERTEX {x 0.021 y -0.173 u 1 v 0}
+  VERTEX {x 0.021 y 0.173 u 1 v 1}
+  VERTEX {x -0.021 y -0.173 u 0 v 0}
+  VERTEX {x 0.021 y 0.173 u 1 v 1}
+  VERTEX {x -0.021 y 0.173 u 0 v 1}
+}
+
+rule Q_0p346_1p21 {
+  VERTEX {x -0.173 y -0.605 u 0 v 0}
+  VERTEX {x 0.173 y -0.605 u 1 v 0}
+  VERTEX {x 0.173 y 0.605 u 1 v 1}
+  VERTEX {x -0.173 y -0.605 u 0 v 0}
+  VERTEX {x 0.173 y 0.605 u 1 v 1}
+  VERTEX {x -0.173 y 0.605 u 0 v 1}
+}
+
+rule Q_0p042_1p21 {
+  VERTEX {x -0.021 y -0.605 u 0 v 0}
+  VERTEX {x 0.021 y -0.605 u 1 v 0}
+  VERTEX {x 0.021 y 0.605 u 1 v 1}
+  VERTEX {x -0.021 y -0.605 u 0 v 0}
+  VERTEX {x 0.021 y 0.605 u 1 v 1}
+  VERTEX {x -0.021 y 0.605 u 0 v 1}
+}
+
+rule B_0p085_1p97_0p335 {
+  Q_0p085_1p97 {z 0.1675}
+  Q_0p085_1p97 {z -0.1675 ry 180}
+  Q_0p335_1p97 {x -0.0425 ry -90}
+  Q_0p085_0p335 {y -0.985 rx 90}
+  Q_0p335_1p97 {x 0.0425 ry 90}
+  Q_0p085_0p335 {y 0.985 rx -90}
+}
+
+rule Q_0p085_0p335 {
+  VERTEX {x -0.0425 y -0.1675 u 0 v 0}
+  VERTEX {x 0.0425 y -0.1675 u 1 v 0}
+  VERTEX {x 0.0425 y 0.1675 u 1 v 1}
+  VERTEX {x -0.0425 y -0.1675 u 0 v 0}
+  VERTEX {x 0.0425 y 0.1675 u 1 v 1}
+  VERTEX {x -0.0425 y 0.1675 u 0 v 1}
+}
+
+rule Q_0p335_1p97 {
+  VERTEX {x -0.1675 y -0.985 u 0 v 0}
+  VERTEX {x 0.1675 y -0.985 u 1 v 0}
+  VERTEX {x 0.1675 y 0.985 u 1 v 1}
+  VERTEX {x -0.1675 y -0.985 u 0 v 0}
+  VERTEX {x 0.1675 y 0.985 u 1 v 1}
+  VERTEX {x -0.1675 y 0.985 u 0 v 1}
+}
+
+rule Q_0p085_1p97 {
+  VERTEX {x -0.0425 y -0.985 u 0 v 0}
+  VERTEX {x 0.0425 y -0.985 u 1 v 0}
+  VERTEX {x 0.0425 y 0.985 u 1 v 1}
+  VERTEX {x -0.0425 y -0.985 u 0 v 0}
+  VERTEX {x 0.0425 y 0.985 u 1 v 1}
+  VERTEX {x -0.0425 y 0.985 u 0 v 1}
+}
+
+rule B_0p3_0p52_0p345 {
+  Q_0p3_0p52 {z 0.1725}
+  Q_0p3_0p52 {z -0.1725 ry 180}
+  Q_0p345_0p52 {x -0.15 ry -90}
+  Q_0p3_0p345 {y -0.26 rx 90}
+  Q_0p345_0p52 {x 0.15 ry 90}
+  Q_0p3_0p345 {y 0.26 rx -90}
+}
+
+rule Q_0p3_0p345 {
+  VERTEX {x -0.15 y -0.1725 u 0 v 0}
+  VERTEX {x 0.15 y -0.1725 u 1 v 0}
+  VERTEX {x 0.15 y 0.1725 u 1 v 1}
+  VERTEX {x -0.15 y -0.1725 u 0 v 0}
+  VERTEX {x 0.15 y 0.1725 u 1 v 1}
+  VERTEX {x -0.15 y 0.1725 u 0 v 1}
+}
+
+rule Q_0p345_0p52 {
+  VERTEX {x -0.1725 y -0.26 u 0 v 0}
+  VERTEX {x 0.1725 y -0.26 u 1 v 0}
+  VERTEX {x 0.1725 y 0.26 u 1 v 1}
+  VERTEX {x -0.1725 y -0.26 u 0 v 0}
+  VERTEX {x 0.1725 y 0.26 u 1 v 1}
+  VERTEX {x -0.1725 y 0.26 u 0 v 1}
+}
+
+rule Q_0p3_0p52 {
+  VERTEX {x -0.15 y -0.26 u 0 v 0}
+  VERTEX {x 0.15 y -0.26 u 1 v 0}
+  VERTEX {x 0.15 y 0.26 u 1 v 1}
+  VERTEX {x -0.15 y -0.26 u 0 v 0}
+  VERTEX {x 0.15 y 0.26 u 1 v 1}
+  VERTEX {x -0.15 y 0.26 u 0 v 1}
+}
+
+rule B_0p45_0p123_0p48 {
+  Q_0p45_0p123 {z 0.24}
+  Q_0p45_0p123 {z -0.24 ry 180}
+  Q_0p48_0p123 {x -0.225 ry -90}
+  Q_0p45_0p48 {y -0.0615 rx 90}
+  Q_0p48_0p123 {x 0.225 ry 90}
+  Q_0p45_0p48 {y 0.0615 rx -90}
+}
+
+rule Q_0p45_0p48 {
+  VERTEX {x -0.225 y -0.24 u 0 v 0}
+  VERTEX {x 0.225 y -0.24 u 1 v 0}
+  VERTEX {x 0.225 y 0.24 u 1 v 1}
+  VERTEX {x -0.225 y -0.24 u 0 v 0}
+  VERTEX {x 0.225 y 0.24 u 1 v 1}
+  VERTEX {x -0.225 y 0.24 u 0 v 1}
+}
+
+rule Q_0p48_0p123 {
+  VERTEX {x -0.24 y -0.0615 u 0 v 0}
+  VERTEX {x 0.24 y -0.0615 u 1 v 0}
+  VERTEX {x 0.24 y 0.0615 u 1 v 1}
+  VERTEX {x -0.24 y -0.0615 u 0 v 0}
+  VERTEX {x 0.24 y 0.0615 u 1 v 1}
+  VERTEX {x -0.24 y 0.0615 u 0 v 1}
+}
+
+rule Q_0p45_0p123 {
+  VERTEX {x -0.225 y -0.0615 u 0 v 0}
+  VERTEX {x 0.225 y -0.0615 u 1 v 0}
+  VERTEX {x 0.225 y 0.0615 u 1 v 1}
+  VERTEX {x -0.225 y -0.0615 u 0 v 0}
+  VERTEX {x 0.225 y 0.0615 u 1 v 1}
+  VERTEX {x -0.225 y 0.0615 u 0 v 1}
+}
+
+rule B_0p44_0p62_0p47 {
+  Q_0p44_0p62 {z 0.235}
+  Q_0p44_0p62 {z -0.235 ry 180}
+  Q_0p47_0p62 {x -0.22 ry -90}
+  Q_0p44_0p47 {y -0.31 rx 90}
+  Q_0p47_0p62 {x 0.22 ry 90}
+  Q_0p44_0p47 {y 0.31 rx -90}
+}
+
+rule Q_0p44_0p47 {
+  VERTEX {x -0.22 y -0.235 u 0 v 0}
+  VERTEX {x 0.22 y -0.235 u 1 v 0}
+  VERTEX {x 0.22 y 0.235 u 1 v 1}
+  VERTEX {x -0.22 y -0.235 u 0 v 0}
+  VERTEX {x 0.22 y 0.235 u 1 v 1}
+  VERTEX {x -0.22 y 0.235 u 0 v 1}
+}
+
+rule Q_0p47_0p62 {
+  VERTEX {x -0.235 y -0.31 u 0 v 0}
+  VERTEX {x 0.235 y -0.31 u 1 v 0}
+  VERTEX {x 0.235 y 0.31 u 1 v 1}
+  VERTEX {x -0.235 y -0.31 u 0 v 0}
+  VERTEX {x 0.235 y 0.31 u 1 v 1}
+  VERTEX {x -0.235 y 0.31 u 0 v 1}
+}
+
+rule Q_0p44_0p62 {
+  VERTEX {x -0.22 y -0.31 u 0 v 0}
+  VERTEX {x 0.22 y -0.31 u 1 v 0}
+  VERTEX {x 0.22 y 0.31 u 1 v 1}
+  VERTEX {x -0.22 y -0.31 u 0 v 0}
+  VERTEX {x 0.22 y 0.31 u 1 v 1}
+  VERTEX {x -0.22 y 0.31 u 0 v 1}
+}
+
+rule B_0p27_2p18_0p32 {
+  Q_0p27_2p18 {z 0.16}
+  Q_0p27_2p18 {z -0.16 ry 180}
+  Q_0p32_2p18 {x -0.135 ry -90}
+  Q_0p27_0p32 {y -1.09 rx 90}
+  Q_0p32_2p18 {x 0.135 ry 90}
+  Q_0p27_0p32 {y 1.09 rx -90}
+}
+
+rule Q_0p27_0p32 {
+  VERTEX {x -0.135 y -0.16 u 0 v 0}
+  VERTEX {x 0.135 y -0.16 u 1 v 0}
+  VERTEX {x 0.135 y 0.16 u 1 v 1}
+  VERTEX {x -0.135 y -0.16 u 0 v 0}
+  VERTEX {x 0.135 y 0.16 u 1 v 1}
+  VERTEX {x -0.135 y 0.16 u 0 v 1}
+}
+
+rule Q_0p32_2p18 {
+  VERTEX {x -0.16 y -1.09 u 0 v 0}
+  VERTEX {x 0.16 y -1.09 u 1 v 0}
+  VERTEX {x 0.16 y 1.09 u 1 v 1}
+  VERTEX {x -0.16 y -1.09 u 0 v 0}
+  VERTEX {x 0.16 y 1.09 u 1 v 1}
+  VERTEX {x -0.16 y 1.09 u 0 v 1}
+}
+
+rule Q_0p27_2p18 {
+  VERTEX {x -0.135 y -1.09 u 0 v 0}
+  VERTEX {x 0.135 y -1.09 u 1 v 0}
+  VERTEX {x 0.135 y 1.09 u 1 v 1}
+  VERTEX {x -0.135 y -1.09 u 0 v 0}
+  VERTEX {x 0.135 y 1.09 u 1 v 1}
+  VERTEX {x -0.135 y 1.09 u 0 v 1}
+}
+
+rule B_0p23_2p99_0p29 {
+  Q_0p23_2p99 {z 0.145}
+  Q_0p23_2p99 {z -0.145 ry 180}
+  Q_0p29_2p99 {x -0.115 ry -90}
+  Q_0p23_0p29 {y -1.495 rx 90}
+  Q_0p29_2p99 {x 0.115 ry 90}
+  Q_0p23_0p29 {y 1.495 rx -90}
+}
+
+rule Q_0p23_0p29 {
+  VERTEX {x -0.115 y -0.145 u 0 v 0}
+  VERTEX {x 0.115 y -0.145 u 1 v 0}
+  VERTEX {x 0.115 y 0.145 u 1 v 1}
+  VERTEX {x -0.115 y -0.145 u 0 v 0}
+  VERTEX {x 0.115 y 0.145 u 1 v 1}
+  VERTEX {x -0.115 y 0.145 u 0 v 1}
+}
+
+rule Q_0p29_2p99 {
+  VERTEX {x -0.145 y -1.495 u 0 v 0}
+  VERTEX {x 0.145 y -1.495 u 1 v 0}
+  VERTEX {x 0.145 y 1.495 u 1 v 1}
+  VERTEX {x -0.145 y -1.495 u 0 v 0}
+  VERTEX {x 0.145 y 1.495 u 1 v 1}
+  VERTEX {x -0.145 y 1.495 u 0 v 1}
+}
+
+rule Q_0p23_2p99 {
+  VERTEX {x -0.115 y -1.495 u 0 v 0}
+  VERTEX {x 0.115 y -1.495 u 1 v 0}
+  VERTEX {x 0.115 y 1.495 u 1 v 1}
+  VERTEX {x -0.115 y -1.495 u 0 v 0}
+  VERTEX {x 0.115 y 1.495 u 1 v 1}
+  VERTEX {x -0.115 y 1.495 u 0 v 1}
+}
+
+rule TRACK {
+  Q_0p36_2p994 {x -1.65 y 0.006 rx -90 H 13 material M_Grille}
+  B_0p035_0p005_2p95 {x -1.408 y 0.009 H 0 material M_Brass}
+  B_0p046_0p018_2p61 {x -1.89 y 0.014 H 0 material M_Ice}
+  B_0p075_0p019_0p19 {x -1.89 y 0.014 z 1.41 H 0 material M_Iron}
+  B_0p064_0p005_0p03 {x -1.33 y 0.012 z 0.36 H 0 material M_Salt}
+  B_0p064_0p005_0p03 {x -1.33 y 0.012 z 0.46 H 0 material M_Salt}
+  B_0p064_0p005_0p03 {x -1.33 y 0.012 z 0.56 H 0 material M_Salt}
+  B_0p064_0p005_0p03 {x -1.33 y 0.012 z 0.66 H 0 material M_Salt}
+  B_0p064_0p005_0p03 {x -1.33 y 0.012 z 0.76 H 0 material M_Salt}
+  B_0p32_0p23_3 {x -1.52 y 3.86 H 0 material M_Carbon}
+  B_0p125_0p1_3 {x -1.52 y 3.714 H 0 material M_Tangerine}
+  B_0p07_0p085_3 {x -1.28 y 3.85 H 0 material M_Silver}
+  B_0p046_0p085_3 {x -1.13 y 3.85 H 1 material M_Alloy}
+  Q_0p54_3 {x -0.76 y 3.96 rx 90 H 4 material M_Hull}
+  Q_0p36_2p994 {x 1.65 y 0.006 rx -90 H 13 material M_Grille}
+  B_0p035_0p005_2p95 {x 1.408 y 0.009 H 0 material M_Brass}
+  B_0p046_0p018_2p61 {x 1.89 y 0.014 H 0 material M_Ice}
+  B_0p075_0p019_0p19 {x 1.89 y 0.014 z 1.41 H 0 material M_Iron}
+  B_0p064_0p005_0p03 {x 1.33 y 0.012 z 0.36 H 0 material M_Salt}
+  B_0p064_0p005_0p03 {x 1.33 y 0.012 z 0.46 H 0 material M_Salt}
+  B_0p064_0p005_0p03 {x 1.33 y 0.012 z 0.56 H 0 material M_Salt}
+  B_0p064_0p005_0p03 {x 1.33 y 0.012 z 0.66 H 0 material M_Salt}
+  B_0p064_0p005_0p03 {x 1.33 y 0.012 z 0.76 H 0 material M_Salt}
+  B_0p32_0p23_3 {x 1.52 y 3.86 H 0 material M_Carbon}
+  B_0p125_0p1_3 {x 1.52 y 3.714 H 0 material M_Tangerine}
+  B_0p07_0p085_3 {x 1.28 y 3.85 H 0 material M_Silver}
+  B_0p046_0p085_3 {x 1.13 y 3.85 H 1 material M_Alloy}
+  Q_0p54_3 {x 0.76 y 3.96 rx 90 H 4 material M_Hull}
+  LUMINAIRE {}
+  ARROW {z 0.2}
+  ARROW {z 0.47}
+}
+
+rule Q_0p54_3 {
+  VERTEX {x -0.27 y -1.5 u 0 v 0}
+  VERTEX {x 0.27 y -1.5 u 1 v 0}
+  VERTEX {x 0.27 y 1.5 u 1 v 1}
+  VERTEX {x -0.27 y -1.5 u 0 v 0}
+  VERTEX {x 0.27 y 1.5 u 1 v 1}
+  VERTEX {x -0.27 y 1.5 u 0 v 1}
+}
+
+rule B_0p046_0p085_3 {
+  Q_0p046_0p085 {z 1.5}
+  Q_0p046_0p085 {z -1.5 ry 180}
+  Q_3_0p085 {x -0.023 ry -90}
+  Q_0p046_3 {y -0.0425 rx 90}
+  Q_3_0p085 {x 0.023 ry 90}
+  Q_0p046_3 {y 0.0425 rx -90}
+}
+
+rule Q_0p046_3 {
+  VERTEX {x -0.023 y -1.5 u 0 v 0}
+  VERTEX {x 0.023 y -1.5 u 1 v 0}
+  VERTEX {x 0.023 y 1.5 u 1 v 1}
+  VERTEX {x -0.023 y -1.5 u 0 v 0}
+  VERTEX {x 0.023 y 1.5 u 1 v 1}
+  VERTEX {x -0.023 y 1.5 u 0 v 1}
+}
+
+rule Q_0p046_0p085 {
+  VERTEX {x -0.023 y -0.0425 u 0 v 0}
+  VERTEX {x 0.023 y -0.0425 u 1 v 0}
+  VERTEX {x 0.023 y 0.0425 u 1 v 1}
+  VERTEX {x -0.023 y -0.0425 u 0 v 0}
+  VERTEX {x 0.023 y 0.0425 u 1 v 1}
+  VERTEX {x -0.023 y 0.0425 u 0 v 1}
+}
+
+rule B_0p07_0p085_3 {
+  Q_0p07_0p085 {z 1.5}
+  Q_0p07_0p085 {z -1.5 ry 180}
+  Q_3_0p085 {x -0.035 ry -90}
+  Q_0p07_3 {y -0.0425 rx 90}
+  Q_3_0p085 {x 0.035 ry 90}
+  Q_0p07_3 {y 0.0425 rx -90}
+}
+
+rule Q_0p07_3 {
+  VERTEX {x -0.035 y -1.5 u 0 v 0}
+  VERTEX {x 0.035 y -1.5 u 1 v 0}
+  VERTEX {x 0.035 y 1.5 u 1 v 1}
+  VERTEX {x -0.035 y -1.5 u 0 v 0}
+  VERTEX {x 0.035 y 1.5 u 1 v 1}
+  VERTEX {x -0.035 y 1.5 u 0 v 1}
+}
+
+rule Q_3_0p085 {
+  VERTEX {x -1.5 y -0.0425 u 0 v 0}
+  VERTEX {x 1.5 y -0.0425 u 1 v 0}
+  VERTEX {x 1.5 y 0.0425 u 1 v 1}
+  VERTEX {x -1.5 y -0.0425 u 0 v 0}
+  VERTEX {x 1.5 y 0.0425 u 1 v 1}
+  VERTEX {x -1.5 y 0.0425 u 0 v 1}
+}
+
+rule Q_0p07_0p085 {
+  VERTEX {x -0.035 y -0.0425 u 0 v 0}
+  VERTEX {x 0.035 y -0.0425 u 1 v 0}
+  VERTEX {x 0.035 y 0.0425 u 1 v 1}
+  VERTEX {x -0.035 y -0.0425 u 0 v 0}
+  VERTEX {x 0.035 y 0.0425 u 1 v 1}
+  VERTEX {x -0.035 y 0.0425 u 0 v 1}
+}
+
+rule B_0p125_0p1_3 {
+  Q_0p125_0p1 {z 1.5}
+  Q_0p125_0p1 {z -1.5 ry 180}
+  Q_3_0p1 {x -0.0625 ry -90}
+  Q_0p125_3 {y -0.05 rx 90}
+  Q_3_0p1 {x 0.0625 ry 90}
+  Q_0p125_3 {y 0.05 rx -90}
+}
+
+rule Q_0p125_3 {
+  VERTEX {x -0.0625 y -1.5 u 0 v 0}
+  VERTEX {x 0.0625 y -1.5 u 1 v 0}
+  VERTEX {x 0.0625 y 1.5 u 1 v 1}
+  VERTEX {x -0.0625 y -1.5 u 0 v 0}
+  VERTEX {x 0.0625 y 1.5 u 1 v 1}
+  VERTEX {x -0.0625 y 1.5 u 0 v 1}
+}
+
+rule Q_3_0p1 {
+  VERTEX {x -1.5 y -0.05 u 0 v 0}
+  VERTEX {x 1.5 y -0.05 u 1 v 0}
+  VERTEX {x 1.5 y 0.05 u 1 v 1}
+  VERTEX {x -1.5 y -0.05 u 0 v 0}
+  VERTEX {x 1.5 y 0.05 u 1 v 1}
+  VERTEX {x -1.5 y 0.05 u 0 v 1}
+}
+
+rule Q_0p125_0p1 {
+  VERTEX {x -0.0625 y -0.05 u 0 v 0}
+  VERTEX {x 0.0625 y -0.05 u 1 v 0}
+  VERTEX {x 0.0625 y 0.05 u 1 v 1}
+  VERTEX {x -0.0625 y -0.05 u 0 v 0}
+  VERTEX {x 0.0625 y 0.05 u 1 v 1}
+  VERTEX {x -0.0625 y 0.05 u 0 v 1}
+}
+
+rule B_0p32_0p23_3 {
+  Q_0p32_0p23 {z 1.5}
+  Q_0p32_0p23 {z -1.5 ry 180}
+  Q_3_0p23 {x -0.16 ry -90}
+  Q_0p32_3 {y -0.115 rx 90}
+  Q_3_0p23 {x 0.16 ry 90}
+  Q_0p32_3 {y 0.115 rx -90}
+}
+
+rule Q_0p32_3 {
+  VERTEX {x -0.16 y -1.5 u 0 v 0}
+  VERTEX {x 0.16 y -1.5 u 1 v 0}
+  VERTEX {x 0.16 y 1.5 u 1 v 1}
+  VERTEX {x -0.16 y -1.5 u 0 v 0}
+  VERTEX {x 0.16 y 1.5 u 1 v 1}
+  VERTEX {x -0.16 y 1.5 u 0 v 1}
+}
+
+rule Q_3_0p23 {
+  VERTEX {x -1.5 y -0.115 u 0 v 0}
+  VERTEX {x 1.5 y -0.115 u 1 v 0}
+  VERTEX {x 1.5 y 0.115 u 1 v 1}
+  VERTEX {x -1.5 y -0.115 u 0 v 0}
+  VERTEX {x 1.5 y 0.115 u 1 v 1}
+  VERTEX {x -1.5 y 0.115 u 0 v 1}
+}
+
+rule Q_0p32_0p23 {
+  VERTEX {x -0.16 y -0.115 u 0 v 0}
+  VERTEX {x 0.16 y -0.115 u 1 v 0}
+  VERTEX {x 0.16 y 0.115 u 1 v 1}
+  VERTEX {x -0.16 y -0.115 u 0 v 0}
+  VERTEX {x 0.16 y 0.115 u 1 v 1}
+  VERTEX {x -0.16 y 0.115 u 0 v 1}
+}
+
+rule B_0p064_0p005_0p03 {
+  Q_0p064_0p005 {z 0.015}
+  Q_0p064_0p005 {z -0.015 ry 180}
+  Q_0p03_0p005 {x -0.032 ry -90}
+  Q_0p064_0p03 {y -0.0025 rx 90}
+  Q_0p03_0p005 {x 0.032 ry 90}
+  Q_0p064_0p03 {y 0.0025 rx -90}
+}
+
+rule Q_0p064_0p03 {
+  VERTEX {x -0.032 y -0.015 u 0 v 0}
+  VERTEX {x 0.032 y -0.015 u 1 v 0}
+  VERTEX {x 0.032 y 0.015 u 1 v 1}
+  VERTEX {x -0.032 y -0.015 u 0 v 0}
+  VERTEX {x 0.032 y 0.015 u 1 v 1}
+  VERTEX {x -0.032 y 0.015 u 0 v 1}
+}
+
+rule Q_0p03_0p005 {
+  VERTEX {x -0.015 y -0.0025 u 0 v 0}
+  VERTEX {x 0.015 y -0.0025 u 1 v 0}
+  VERTEX {x 0.015 y 0.0025 u 1 v 1}
+  VERTEX {x -0.015 y -0.0025 u 0 v 0}
+  VERTEX {x 0.015 y 0.0025 u 1 v 1}
+  VERTEX {x -0.015 y 0.0025 u 0 v 1}
+}
+
+rule Q_0p064_0p005 {
+  VERTEX {x -0.032 y -0.0025 u 0 v 0}
+  VERTEX {x 0.032 y -0.0025 u 1 v 0}
+  VERTEX {x 0.032 y 0.0025 u 1 v 1}
+  VERTEX {x -0.032 y -0.0025 u 0 v 0}
+  VERTEX {x 0.032 y 0.0025 u 1 v 1}
+  VERTEX {x -0.032 y 0.0025 u 0 v 1}
+}
+
+rule B_0p075_0p019_0p19 {
+  Q_0p075_0p019 {z 0.095}
+  Q_0p075_0p019 {z -0.095 ry 180}
+  Q_0p19_0p019 {x -0.0375 ry -90}
+  Q_0p075_0p19 {y -0.0095 rx 90}
+  Q_0p19_0p019 {x 0.0375 ry 90}
+  Q_0p075_0p19 {y 0.0095 rx -90}
+}
+
+rule Q_0p075_0p19 {
+  VERTEX {x -0.0375 y -0.095 u 0 v 0}
+  VERTEX {x 0.0375 y -0.095 u 1 v 0}
+  VERTEX {x 0.0375 y 0.095 u 1 v 1}
+  VERTEX {x -0.0375 y -0.095 u 0 v 0}
+  VERTEX {x 0.0375 y 0.095 u 1 v 1}
+  VERTEX {x -0.0375 y 0.095 u 0 v 1}
+}
+
+rule Q_0p19_0p019 {
+  VERTEX {x -0.095 y -0.0095 u 0 v 0}
+  VERTEX {x 0.095 y -0.0095 u 1 v 0}
+  VERTEX {x 0.095 y 0.0095 u 1 v 1}
+  VERTEX {x -0.095 y -0.0095 u 0 v 0}
+  VERTEX {x 0.095 y 0.0095 u 1 v 1}
+  VERTEX {x -0.095 y 0.0095 u 0 v 1}
+}
+
+rule Q_0p075_0p019 {
+  VERTEX {x -0.0375 y -0.0095 u 0 v 0}
+  VERTEX {x 0.0375 y -0.0095 u 1 v 0}
+  VERTEX {x 0.0375 y 0.0095 u 1 v 1}
+  VERTEX {x -0.0375 y -0.0095 u 0 v 0}
+  VERTEX {x 0.0375 y 0.0095 u 1 v 1}
+  VERTEX {x -0.0375 y 0.0095 u 0 v 1}
+}
+
+rule B_0p046_0p018_2p61 {
+  Q_0p046_0p018 {z 1.305}
+  Q_0p046_0p018 {z -1.305 ry 180}
+  Q_2p61_0p018 {x -0.023 ry -90}
+  Q_0p046_2p61 {y -0.009 rx 90}
+  Q_2p61_0p018 {x 0.023 ry 90}
+  Q_0p046_2p61 {y 0.009 rx -90}
+}
+
+rule Q_0p046_2p61 {
+  VERTEX {x -0.023 y -1.305 u 0 v 0}
+  VERTEX {x 0.023 y -1.305 u 1 v 0}
+  VERTEX {x 0.023 y 1.305 u 1 v 1}
+  VERTEX {x -0.023 y -1.305 u 0 v 0}
+  VERTEX {x 0.023 y 1.305 u 1 v 1}
+  VERTEX {x -0.023 y 1.305 u 0 v 1}
+}
+
+rule Q_2p61_0p018 {
+  VERTEX {x -1.305 y -0.009 u 0 v 0}
+  VERTEX {x 1.305 y -0.009 u 1 v 0}
+  VERTEX {x 1.305 y 0.009 u 1 v 1}
+  VERTEX {x -1.305 y -0.009 u 0 v 0}
+  VERTEX {x 1.305 y 0.009 u 1 v 1}
+  VERTEX {x -1.305 y 0.009 u 0 v 1}
+}
+
+rule Q_0p046_0p018 {
+  VERTEX {x -0.023 y -0.009 u 0 v 0}
+  VERTEX {x 0.023 y -0.009 u 1 v 0}
+  VERTEX {x 0.023 y 0.009 u 1 v 1}
+  VERTEX {x -0.023 y -0.009 u 0 v 0}
+  VERTEX {x 0.023 y 0.009 u 1 v 1}
+  VERTEX {x -0.023 y 0.009 u 0 v 1}
+}
+
+rule B_0p035_0p005_2p95 {
+  Q_0p035_0p005 {z 1.475}
+  Q_0p035_0p005 {z -1.475 ry 180}
+  Q_2p95_0p005 {x -0.0175 ry -90}
+  Q_0p035_2p95 {y -0.0025 rx 90}
+  Q_2p95_0p005 {x 0.0175 ry 90}
+  Q_0p035_2p95 {y 0.0025 rx -90}
+}
+
+rule Q_0p035_2p95 {
+  VERTEX {x -0.0175 y -1.475 u 0 v 0}
+  VERTEX {x 0.0175 y -1.475 u 1 v 0}
+  VERTEX {x 0.0175 y 1.475 u 1 v 1}
+  VERTEX {x -0.0175 y -1.475 u 0 v 0}
+  VERTEX {x 0.0175 y 1.475 u 1 v 1}
+  VERTEX {x -0.0175 y 1.475 u 0 v 1}
+}
+
+rule Q_2p95_0p005 {
+  VERTEX {x -1.475 y -0.0025 u 0 v 0}
+  VERTEX {x 1.475 y -0.0025 u 1 v 0}
+  VERTEX {x 1.475 y 0.0025 u 1 v 1}
+  VERTEX {x -1.475 y -0.0025 u 0 v 0}
+  VERTEX {x 1.475 y 0.0025 u 1 v 1}
+  VERTEX {x -1.475 y 0.0025 u 0 v 1}
+}
+
+rule Q_0p035_0p005 {
+  VERTEX {x -0.0175 y -0.0025 u 0 v 0}
+  VERTEX {x 0.0175 y -0.0025 u 1 v 0}
+  VERTEX {x 0.0175 y 0.0025 u 1 v 1}
+  VERTEX {x -0.0175 y -0.0025 u 0 v 0}
+  VERTEX {x 0.0175 y 0.0025 u 1 v 1}
+  VERTEX {x -0.0175 y 0.0025 u 0 v 1}
+}
+
+rule Q_0p36_2p994 {
+  VERTEX {x -0.18 y -1.497 u 0 v 0}
+  VERTEX {x 0.18 y -1.497 u 1 v 0}
+  VERTEX {x 0.18 y 1.497 u 1 v 1}
+  VERTEX {x -0.18 y -1.497 u 0 v 0}
+  VERTEX {x 0.18 y 1.497 u 1 v 1}
+  VERTEX {x -0.18 y 1.497 u 0 v 1}
+}
+
+rule ARROW {
+  B_0p29_0p006_0p052 {x -0.118 y 0.008 ry 32 H 0 material M_Brass}
+  B_0p29_0p006_0p052 {x 0.118 y 0.008 ry -32 H 0 material M_Brass}
+}
+
+rule B_0p29_0p006_0p052 {
+  Q_0p29_0p006 {z 0.026}
+  Q_0p29_0p006 {z -0.026 ry 180}
+  Q_0p052_0p006 {x -0.145 ry -90}
+  Q_0p29_0p052 {y -0.003 rx 90}
+  Q_0p052_0p006 {x 0.145 ry 90}
+  Q_0p29_0p052 {y 0.003 rx -90}
+}
+
+rule Q_0p29_0p052 {
+  VERTEX {x -0.145 y -0.026 u 0 v 0}
+  VERTEX {x 0.145 y -0.026 u 1 v 0}
+  VERTEX {x 0.145 y 0.026 u 1 v 1}
+  VERTEX {x -0.145 y -0.026 u 0 v 0}
+  VERTEX {x 0.145 y 0.026 u 1 v 1}
+  VERTEX {x -0.145 y 0.026 u 0 v 1}
+}
+
+rule Q_0p052_0p006 {
+  VERTEX {x -0.026 y -0.003 u 0 v 0}
+  VERTEX {x 0.026 y -0.003 u 1 v 0}
+  VERTEX {x 0.026 y 0.003 u 1 v 1}
+  VERTEX {x -0.026 y -0.003 u 0 v 0}
+  VERTEX {x 0.026 y 0.003 u 1 v 1}
+  VERTEX {x -0.026 y 0.003 u 0 v 1}
+}
+
+rule Q_0p29_0p006 {
+  VERTEX {x -0.145 y -0.003 u 0 v 0}
+  VERTEX {x 0.145 y -0.003 u 1 v 0}
+  VERTEX {x 0.145 y 0.003 u 1 v 1}
+  VERTEX {x -0.145 y -0.003 u 0 v 0}
+  VERTEX {x 0.145 y 0.003 u 1 v 1}
+  VERTEX {x -0.145 y 0.003 u 0 v 1}
+}
+
+rule LUMINAIRE {
+  B_1p75_0p12_0p58 {y 3.83 H 0 material M_Ink}
+  B_1p5_0p04_0p113 {y 3.75 z -0.14 H 0 material M_Lamp}
+  B_1p5_0p04_0p113 {y 3.75 z 0.14 H 0 material M_Lamp}
+  B_0p072_0p18_0p59 {x -0.848 y 3.8 H 1 material M_Alloy}
+  B_0p072_0p18_0p59 {x 0.848 y 3.8 H 1 material M_Alloy}
+}
+
+rule B_0p072_0p18_0p59 {
+  Q_0p072_0p18 {z 0.295}
+  Q_0p072_0p18 {z -0.295 ry 180}
+  Q_0p59_0p18 {x -0.036 ry -90}
+  Q_0p072_0p59 {y -0.09 rx 90}
+  Q_0p59_0p18 {x 0.036 ry 90}
+  Q_0p072_0p59 {y 0.09 rx -90}
+}
+
+rule Q_0p072_0p59 {
+  VERTEX {x -0.036 y -0.295 u 0 v 0}
+  VERTEX {x 0.036 y -0.295 u 1 v 0}
+  VERTEX {x 0.036 y 0.295 u 1 v 1}
+  VERTEX {x -0.036 y -0.295 u 0 v 0}
+  VERTEX {x 0.036 y 0.295 u 1 v 1}
+  VERTEX {x -0.036 y 0.295 u 0 v 1}
+}
+
+rule Q_0p59_0p18 {
+  VERTEX {x -0.295 y -0.09 u 0 v 0}
+  VERTEX {x 0.295 y -0.09 u 1 v 0}
+  VERTEX {x 0.295 y 0.09 u 1 v 1}
+  VERTEX {x -0.295 y -0.09 u 0 v 0}
+  VERTEX {x 0.295 y 0.09 u 1 v 1}
+  VERTEX {x -0.295 y 0.09 u 0 v 1}
+}
+
+rule Q_0p072_0p18 {
+  VERTEX {x -0.036 y -0.09 u 0 v 0}
+  VERTEX {x 0.036 y -0.09 u 1 v 0}
+  VERTEX {x 0.036 y 0.09 u 1 v 1}
+  VERTEX {x -0.036 y -0.09 u 0 v 0}
+  VERTEX {x 0.036 y 0.09 u 1 v 1}
+  VERTEX {x -0.036 y 0.09 u 0 v 1}
+}
+
+rule B_1p5_0p04_0p113 {
+  Q_1p5_0p04 {z 0.0565}
+  Q_1p5_0p04 {z -0.0565 ry 180}
+  Q_0p113_0p04 {x -0.75 ry -90}
+  Q_1p5_0p113 {y -0.02 rx 90}
+  Q_0p113_0p04 {x 0.75 ry 90}
+  Q_1p5_0p113 {y 0.02 rx -90}
+}
+
+rule Q_1p5_0p113 {
+  VERTEX {x -0.75 y -0.0565 u 0 v 0}
+  VERTEX {x 0.75 y -0.0565 u 1 v 0}
+  VERTEX {x 0.75 y 0.0565 u 1 v 1}
+  VERTEX {x -0.75 y -0.0565 u 0 v 0}
+  VERTEX {x 0.75 y 0.0565 u 1 v 1}
+  VERTEX {x -0.75 y 0.0565 u 0 v 1}
+}
+
+rule Q_0p113_0p04 {
+  VERTEX {x -0.0565 y -0.02 u 0 v 0}
+  VERTEX {x 0.0565 y -0.02 u 1 v 0}
+  VERTEX {x 0.0565 y 0.02 u 1 v 1}
+  VERTEX {x -0.0565 y -0.02 u 0 v 0}
+  VERTEX {x 0.0565 y 0.02 u 1 v 1}
+  VERTEX {x -0.0565 y 0.02 u 0 v 1}
+}
+
+rule Q_1p5_0p04 {
+  VERTEX {x -0.75 y -0.02 u 0 v 0}
+  VERTEX {x 0.75 y -0.02 u 1 v 0}
+  VERTEX {x 0.75 y 0.02 u 1 v 1}
+  VERTEX {x -0.75 y -0.02 u 0 v 0}
+  VERTEX {x 0.75 y 0.02 u 1 v 1}
+  VERTEX {x -0.75 y 0.02 u 0 v 1}
+}
+
+rule B_1p75_0p12_0p58 {
+  Q_1p75_0p12 {z 0.29}
+  Q_1p75_0p12 {z -0.29 ry 180}
+  Q_0p58_0p12 {x -0.875 ry -90}
+  Q_1p75_0p58 {y -0.06 rx 90}
+  Q_0p58_0p12 {x 0.875 ry 90}
+  Q_1p75_0p58 {y 0.06 rx -90}
+}
+
+rule Q_1p75_0p58 {
+  VERTEX {x -0.875 y -0.29 u 0 v 0}
+  VERTEX {x 0.875 y -0.29 u 1 v 0}
+  VERTEX {x 0.875 y 0.29 u 1 v 1}
+  VERTEX {x -0.875 y -0.29 u 0 v 0}
+  VERTEX {x 0.875 y 0.29 u 1 v 1}
+  VERTEX {x -0.875 y 0.29 u 0 v 1}
+}
+
+rule Q_0p58_0p12 {
+  VERTEX {x -0.29 y -0.06 u 0 v 0}
+  VERTEX {x 0.29 y -0.06 u 1 v 0}
+  VERTEX {x 0.29 y 0.06 u 1 v 1}
+  VERTEX {x -0.29 y -0.06 u 0 v 0}
+  VERTEX {x 0.29 y 0.06 u 1 v 1}
+  VERTEX {x -0.29 y 0.06 u 0 v 1}
+}
+
+rule Q_1p75_0p12 {
+  VERTEX {x -0.875 y -0.06 u 0 v 0}
+  VERTEX {x 0.875 y -0.06 u 1 v 0}
+  VERTEX {x 0.875 y 0.06 u 1 v 1}
+  VERTEX {x -0.875 y -0.06 u 0 v 0}
+  VERTEX {x 0.875 y 0.06 u 1 v 1}
+  VERTEX {x -0.875 y 0.06 u 0 v 1}
+}
+
+rule TILE {
+  Q_1p5_1p5 {rx -90 H 2 material M_Deck}
+  Q_1p5_1p5 {y 4 rx 90 H 3 material M_Vent}
+}
+
+rule Q_1p5_1p5 {
+  VERTEX {x -0.75 y -0.75 u 0 v 0}
+  VERTEX {x 0.75 y -0.75 u 1 v 0}
+  VERTEX {x 0.75 y 0.75 u 1 v 1}
+  VERTEX {x -0.75 y -0.75 u 0 v 0}
+  VERTEX {x 0.75 y 0.75 u 1 v 1}
+  VERTEX {x -0.75 y 0.75 u 0 v 1}
+}
+
+rule FIRMAMENT {
+  H 15 material M_Cosmos
+  SKY_0 {}
+  SKY_1 {ry -90}
+  SKY_2 {ry 180}
+  SKY_3 {ry 90}
+  SKY_4 {rx 90}
+  SKY_5 {rx -90}
+}
+
+rule SKY_5 {
+  VERTEX {x -20 y -20 z -20 u 0.667 v 0.5005}
+  VERTEX {x 20 y -20 z -20 u 0.999667 v 0.5005}
+  VERTEX {x 20 y 20 z -20 u 0.999667 v 0.9995}
+  VERTEX {x -20 y -20 z -20 u 0.667 v 0.5005}
+  VERTEX {x 20 y 20 z -20 u 0.999667 v 0.9995}
+  VERTEX {x -20 y 20 z -20 u 0.667 v 0.9995}
+}
+
+rule SKY_4 {
+  VERTEX {x -20 y -20 z -20 u 0.333667 v 0.5005}
+  VERTEX {x 20 y -20 z -20 u 0.666333 v 0.5005}
+  VERTEX {x 20 y 20 z -20 u 0.666333 v 0.9995}
+  VERTEX {x -20 y -20 z -20 u 0.333667 v 0.5005}
+  VERTEX {x 20 y 20 z -20 u 0.666333 v 0.9995}
+  VERTEX {x -20 y 20 z -20 u 0.333667 v 0.9995}
+}
+
+rule SKY_3 {
+  VERTEX {x -20 y -20 z -20 u 0.000333 v 0.5005}
+  VERTEX {x 20 y -20 z -20 u 0.333 v 0.5005}
+  VERTEX {x 20 y 20 z -20 u 0.333 v 0.9995}
+  VERTEX {x -20 y -20 z -20 u 0.000333 v 0.5005}
+  VERTEX {x 20 y 20 z -20 u 0.333 v 0.9995}
+  VERTEX {x -20 y 20 z -20 u 0.000333 v 0.9995}
+}
+
+rule SKY_2 {
+  VERTEX {x -20 y -20 z -20 u 0.667 v 0.0005}
+  VERTEX {x 20 y -20 z -20 u 0.999667 v 0.0005}
+  VERTEX {x 20 y 20 z -20 u 0.999667 v 0.4995}
+  VERTEX {x -20 y -20 z -20 u 0.667 v 0.0005}
+  VERTEX {x 20 y 20 z -20 u 0.999667 v 0.4995}
+  VERTEX {x -20 y 20 z -20 u 0.667 v 0.4995}
+}
+
+rule SKY_1 {
+  VERTEX {x -20 y -20 z -20 u 0.333667 v 0.0005}
+  VERTEX {x 20 y -20 z -20 u 0.666333 v 0.0005}
+  VERTEX {x 20 y 20 z -20 u 0.666333 v 0.4995}
+  VERTEX {x -20 y -20 z -20 u 0.333667 v 0.0005}
+  VERTEX {x 20 y 20 z -20 u 0.666333 v 0.4995}
+  VERTEX {x -20 y 20 z -20 u 0.333667 v 0.4995}
+}
+
+rule SKY_0 {
+  VERTEX {x -20 y -20 z -20 u 0.000333 v 0.0005}
+  VERTEX {x 20 y -20 z -20 u 0.333 v 0.0005}
+  VERTEX {x 20 y 20 z -20 u 0.333 v 0.4995}
+  VERTEX {x -20 y -20 z -20 u 0.000333 v 0.0005}
+  VERTEX {x 20 y 20 z -20 u 0.333 v 0.4995}
+  VERTEX {x -20 y 20 z -20 u 0.000333 v 0.4995}
+}
